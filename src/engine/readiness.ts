@@ -30,7 +30,7 @@ export function dateKey(d = new Date()) {
 const isSick = (c?: CheckIn) => !!c && (c.illness === 'fever' || c.illness === 'below');
 
 /** @param today Check-in von heute  @param previous Check-ins der letzten Tage (ohne heute) */
-export function assessReadiness(today: CheckIn | undefined, previous: CheckIn[] = []): Readiness | undefined {
+export function assessReadiness(today: CheckIn | undefined, previous: CheckIn[] = [], history: string[] = []): Readiness | undefined {
   if (!today) return undefined;
   const f: ReadinessFactor[] = [];
   const r: Readiness = { level: 'green', factors: f, noTraining: false, maxIntensity: 'hoch', avoidLegHeavy: false, avoidImpact: false, returnAfterIllness: false, complaints: today.complaints };
@@ -81,6 +81,8 @@ export function assessReadiness(today: CheckIn | undefined, previous: CheckIn[] 
     if (today.complaints.includes('back')) r.avoidLegHeavy = true;
     f.push({ effect: pain >= 6 ? 'avoid' : 'caution', text: `Beschwerden: ${names}${pain ? ` (Schmerz ${pain}/10)` : ''}. Übungen, die schmerzen, weglassen. Warnzeichen im Bereich Beschwerden prüfen.`, sources: ['heuristic'] });
     if (pain >= 6) cap('niedrig');
+    const again = today.complaints.filter((c) => history.includes(c));
+    if (again.length) f.push({ effect: 'caution', text: `Im Bereich ${again.map((c) => COMPLAINT_LABEL[c]).join(', ')} hattest du früher schon Beschwerden. Lieber früh ärztlich oder physiotherapeutisch abklären als durchspielen.${again.includes('hamstring') ? ' Eine frühere Verletzung hinten am Oberschenkel erhöht das Risiko für eine neue deutlich.' : ''}`, sources: again.includes('hamstring') ? ['green2020hamstring'] : ['heuristic'] });
   }
 
   const cautions = f.filter((x) => x.effect !== 'ok').length;

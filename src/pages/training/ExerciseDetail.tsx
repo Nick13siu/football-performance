@@ -10,7 +10,7 @@ import { paceText, ZONE_LABEL } from '../../engine/pace';
 import { usePace } from '../../ui/usePace';
 import { fmtDay } from '../../ui/format';
 import { useEquipment } from '../../ui/useTraining';
-import { useHistory } from '../../ui/useHistory';
+import { useActiveHistory } from '../../ui/useHistory';
 import { exerciseNotes } from '../../engine/history';
 import HistoryNotes from '../../ui/HistoryNotes';
 
@@ -24,7 +24,7 @@ export default function ExerciseDetail() {
   const stats = useLiveQuery(() => exerciseStats(id), [id]);
   const eq = useEquipment();
   const pace = usePace();
-  const history = useHistory();
+  const history = useActiveHistory();
   if (!ex || !groups || !equipment) return null;
   const gName = (m: string) => groups.find((g) => g.id === m)?.name ?? m;
   const missing = ex.equipment.filter((q) => eq && !eq.has(q));

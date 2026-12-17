@@ -79,12 +79,13 @@ export default function Health() {
   const data = useLiveQuery(async () => {
     const from = new Date(); from.setDate(from.getDate() - 6);
     const list = await db.checkins.where('date').between(dateKey(from), key, true, true).toArray();
-    return { list, today: list.find((c) => c.date === key) };
+    const history = ((await db.settings.get('history'))?.value as string[] | undefined) ?? [];
+    return { list, today: list.find((c) => c.date === key), history };
   }, [key]);
   const [editing, setEditing] = useState(false);
   if (!data) return null;
   const prev = data.list.filter((c) => c.date !== key && c.date >= dateKey(new Date(Date.now() - 3 * 86400000)));
-  const r = assessReadiness(data.today, prev);
+  const r = assessReadiness(data.today, prev, data.history);
   const tip = dailyTip();
   const linked = data.today ? [ILL_TO_SYMPTOM[data.today.illness], ...data.today.complaints.map((k) => COMPLAINT_TO_SYMPTOM[k])].filter(Boolean) as string[] : [];
   return (
@@ -123,17 +124,6 @@ export default function Health() {
         <p className="small muted" style={{ marginTop: 0 }}>{symptoms.disclaimer}</p>
         <div className="grid2">{symptoms.items.map((s) => <Link key={s.id} className="tile" to={`/health/${s.id}`}><b>{s.title}</b><span>{s.kind === 'illness' ? 'Krankheit' : 'Beschwerden'}</span></Link>)}</div>
       </div>
-      <EmergencyCard />
     </>
-  );
-}
-
-export function EmergencyCard() {
-  return (
-    <div className="card">
-      <h2>Notfall</h2>
-      <ul className="list">{symptoms.emergency.map((e) => <li key={e.number}><span><b><a href={`tel:${e.number}`}>{e.number}</a></b> {e.label}<br /><span className="small muted">{e.when}</span></span></li>)}</ul>
-      <SourceLine ids={['kbv_116117']} />
-    </div>
   );
 }

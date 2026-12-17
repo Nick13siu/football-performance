@@ -4,17 +4,19 @@ import { db } from '../db/db';
 import md from '../../content/matchday.json';
 import { buildTimeline, type MatchInput } from '../engine/matchday';
 import { dateKey, COMPLAINT_LABEL } from '../engine/readiness';
-import { useLoadContext } from '../ui/useTraining';
+import { useEquipment, useLoadContext } from '../ui/useTraining';
 import SourceLine from '../ui/SourceLine';
-import { EmergencyCard } from './Health';
 
 const KEY = 'matchdayInput';
+const BOOT_LABEL: Record<string, string> = { boots_sg: 'SG (Schraubstollen)', boots_mg: 'Multiground', boots_tf: 'Tausendfüßler', boots_fg: 'FG (feste Nocken)', boots_ag: 'AG (Kunstrasen)' };
 const hhmm = (d: Date) => d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 
 export default function Matchday() {
   const saved = useLiveQuery(async () => (await db.settings.get(KEY))?.value as MatchInput | undefined ?? null, []);
   const lc = useLoadContext();
-  if (saved === undefined || !lc) return null;
+  const owned = useEquipment();
+  const profile = useLiveQuery(() => db.profile.get('me'), []);
+  if (saved === undefined || !lc || !owned) return null;
   const next = lc.ctx.day.nextMatch;
   const nextDate = next ? dateKey(new Date(next.start)) : undefined;
   // Vorbelegung aus dem Kalender, solange für dieses Spiel noch nichts gespeichert ist.
@@ -23,7 +25,7 @@ export default function Matchday() {
     ? saved
     : { ...(saved ?? {}), meet: undefined, ...(fromCal ?? { kickoff: '15:00', date: dateKey() }) };
   const set = (p: Partial<MatchInput>) => db.settings.put({ key: KEY, value: { ...input, ...p } });
-  const steps = buildTimeline(input);
+  const steps = buildTimeline({ ...input, weightKg: input.weightKg ?? profile?.bodyWeightKg });
   const surface = md.surfaces.find((s) => s.id === input.surface);
   const weather = md.weather.find((w) => w.id === (input.weather ?? 'normal'));
   const isToday = input.date === dateKey();
@@ -48,8 +50,7 @@ export default function Matchday() {
         <div className="seg">{md.weather.map((w) => <button key={w.id} className={(input.weather ?? 'normal') === w.id ? 'active' : ''} onClick={() => set({ weather: w.id as MatchInput['weather'] })}>{w.label}</button>)}</div>
         <label>Energielevel (1 leer, 5 voll)</label>
         <div className="seg">{[1, 2, 3, 4, 5].map((n) => <button key={n} className={input.energy === n ? 'active' : ''} onClick={() => set({ energy: n })}>{n}</button>)}</div>
-        <label>Körpergewicht in kg (optional, nur für Gramm-Angaben, bleibt auf dem Gerät)</label>
-        <input type="number" inputMode="decimal" min={30} max={150} value={input.weightKg ?? ''} onChange={(e) => set({ weightKg: e.target.value ? Number(e.target.value) : undefined })} />
+        <p className="small muted" style={{ marginBottom: 0 }}>{profile?.bodyWeightKg ? `Mengen gerechnet mit ${profile.bodyWeightKg} kg (Einstellungen).` : 'Trag in den Einstellungen dein Gewicht ein, dann rechnet die App Gramm und Milliliter aus.'}</p>
       </div>
 
       <div className="card">
@@ -82,7 +83,7 @@ export default function Matchday() {
       <div className="card">
         <h2>Platz und Schuhe</h2>
         {surface
-          ? <><b>{surface.boot}</b><p className="small" style={{ margin: '4px 0 0' }}>{surface.text}</p><SourceLine ids={surface.sources} /></>
+          ? <>{(() => { const mine = (surface as { prefer?: string[] }).prefer?.find((b) => owned.has(b)); return mine ? <div className="notice" style={{ marginBottom: 8 }}>Von deinen Schuhen: <b>{BOOT_LABEL[mine]}</b></div> : null; })()}<b>Allgemein: {surface.boot}</b><p className="small" style={{ margin: '4px 0 0' }}>{surface.text}</p><SourceLine ids={surface.sources} /></>
           : <p className="small muted" style={{ margin: 0 }}>Wähle oben den Platz, dann zeigt die App die passende Sohle laut Herstellerangaben.</p>}
       </div>
 
@@ -106,7 +107,6 @@ export default function Matchday() {
         <p className="small muted" style={{ margin: 0 }}>Der Effekt ist für das ganze Programm mit Teil 2 an Trainingstagen belegt (Verletzungen etwa −30 bis −39 %). Für die verkürzte Spieltagsversion allein gibt es diesen Nachweis nicht.</p>
         <SourceLine ids={md.fifa.sources.concat(['sadigursky2017fifa'])} />
       </div>
-      <EmergencyCard />
     </>
   );
 }

@@ -101,10 +101,9 @@
       "id": "s_heatsigns",
       "season": "summer",
       "title": "Warnzeichen Hitze",
-      "text": "Schwindel, Kopfschmerz, Übelkeit, Krämpfe, starker Durst: sofort in den Schatten, abkühlen, trinken. Verwirrtheit, heiße trockene Haut oder keine Besserung nach 30 Minuten: Notruf 112.",
+      "text": "Schwindel, Kopfschmerz, Übelkeit, Krämpfe, starker Durst: sofort in den Schatten, abkühlen, trinken. Verwirrtheit, heiße trockene Haut oder keine Besserung nach 30 Minuten: Notruf.",
       "sources": [
-        "nhs_heat",
-        "kbv_116117"
+        "nhs_heat"
       ]
     },
     {

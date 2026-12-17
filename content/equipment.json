@@ -63,5 +63,30 @@
     "id": "massage_gun",
     "name": "Massagepistole",
     "available": true
+  },
+  {
+    "id": "boots_sg",
+    "name": "Fußballschuhe SG (Schraubstollen)",
+    "available": true
+  },
+  {
+    "id": "boots_mg",
+    "name": "Fußballschuhe MG (Multiground)",
+    "available": true
+  },
+  {
+    "id": "boots_tf",
+    "name": "Fußballschuhe TF (Tausendfüßler)",
+    "available": true
+  },
+  {
+    "id": "boots_fg",
+    "name": "Fußballschuhe FG (feste Nocken)",
+    "available": false
+  },
+  {
+    "id": "boots_ag",
+    "name": "Fußballschuhe AG (Kunstrasen)",
+    "available": false
   }
 ]

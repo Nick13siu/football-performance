@@ -1,0 +1,74 @@
+import { Link } from 'react-router-dom';
+
+type Sec = { title: string; to?: string; items: string[] };
+const SECTIONS: Sec[] = [
+  { title: '1. Einmal einrichten (10 Minuten)', to: '/settings', items: [
+    'iPhone: Seite in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Danach die App immer über dieses Icon öffnen. Safari und das Icon haben getrennte Speicher, Daten aus dem einen siehst du im anderen nicht.',
+    'Einstellungen (Zahnrad oben rechts) → SpielerPlus: Kalender-Passwort eingeben. Spiele und Trainings kommen dann automatisch, die Liste wird etwa alle 2 Stunden aktualisiert.',
+    'Einstellungen → Profil: Position, Körpergewicht und Größe. Das Gewicht braucht der Spieltag für Gramm- und Milliliter-Angaben.',
+    'Einstellungen → Equipment: an- oder abschalten, was du hast, auch deine Fußballschuhe. Die App zeigt nur Übungen, die mit deinem Equipment gehen.',
+    'Einstellungen → Vorbelastungen: frühere Beschwerden. Sie bleiben im Hintergrund und lösen erst wieder Hinweise aus, wenn du im Check-in Beschwerden im selben Bereich meldest.',
+    'Training → Laufen → Pace-Basis: z. B. deinen Köhlbrandbrückenlauf eintragen, dann zeigt die App deine Tempobereiche.',
+    'Einstellungen → „Dauerhaften Speicher anfordern“ und ab und zu „Backup exportieren“.',
+  ] },
+  { title: '2. Jeden Tag (1–2 Minuten)', to: '/health', items: [
+    'Morgens: Gesundheit → Check-in (Schlaf, Müdigkeit, Muskelkater, Wohlbefinden, Belastung gestern, Krankheitszeichen, Beschwerden).',
+    'Cockpit: zeigt Regenerationsstatus, nächstes Spiel und Training, die empfohlene Zusatzeinheit, Snack, Mobility und den Gesundheitstipp.',
+    'Empfehlung antippen → Plan ansehen → Einheit starten. Sätze, Wiederholungen und Gewicht eintragen, am Ende abschließen. Die App rechnet die Einheit in die nächsten 48 Stunden ein.',
+    'Läufe, FPRO-Einheiten oder Peloton: Training → Nachtragen.',
+  ] },
+  { title: 'Cockpit', to: '/', items: [
+    'Die Ampel bei Plänen: grün passt, gelb mit Einschränkung, rot heute lieber nicht. Darunter steht immer der Grund (Spielnähe, Vereinstraining, letzte Einheiten, Check-in).',
+    'MD = Spieltag, MD-1 = Tag davor, MD+1 = Tag danach.',
+  ] },
+  { title: 'Training', to: '/training', items: [
+    'Körperregion → Muskel → Übung: Animation (antippen zum Pausieren), Ausführungshinweise, häufige Fehler, Dosierung, Quellen.',
+    'Pläne: alle Programme, z. B. Unterkörper explosiv, Oberkörper, Core-Zirkel, Lauf-ABC, Laufkraft, Schnelligkeit S1–S3, Agility, Sprunggelenk 8 Wochen, Klimmzüge.',
+    'Laufen: Fußball-Laufplan und Halbmarathon (12 Wochen) mit deinen Pace-Zonen.',
+    'Videos: Sascha-Huber- und andere Videos, laden erst beim Antippen.',
+    'Verlauf: alle Einheiten und Bestwerte.',
+  ] },
+  { title: 'Ernährung', to: '/nutrition', items: [
+    'Genau ein Snack pro Tag, passend zum Tag (Spieltag, Tag davor, Trainingstag, Ruhetag).',
+    'Deine Routinen (Shake, isotonisches Getränk) und eine Einordnung deiner Nahrungsergänzung mit Höchstmengen.',
+  ] },
+  { title: 'Mobility', to: '/mobility', items: ['Blackroll, Blackroll-Ball, Mobility-Flow, Massagepistole und Sprunggelenk-Programme, mit Tipp für heute.'] },
+  { title: 'Gesundheit', to: '/health', items: [
+    'Check-in und Regenerationsstatus mit Begründung und Quellen, Verlauf der letzten 7 Tage.',
+    'Beschwerden & Krankheit: 10 Themen mit möglichen Ursachen, Alltag, Regeneration, Training, rezeptfreien Mitteln laut Quelle, wann zum Arzt und Warnzeichen.',
+    'Tipp des Tages passend zur Jahreszeit.',
+  ] },
+  { title: 'Spieltag', to: '/matchday', items: [
+    'Anstoß kommt aus dem Kalender. Ergänze Treffpunkt, Anfahrt, Heim/Auswärts, Platz, Wetter und Energielevel.',
+    'Die App baut den Ablauf: Hauptmahlzeit, Trinken, Losfahren, Snack, Beschwerden-Check, Aktivierung, FIFA 11+ (Teil 1 und 3), Halbzeit, Auslaufen, Shake, Nachtrinken.',
+    'Platz und Schuhe: welche deiner Schuhe passen.',
+  ] },
+  { title: 'Kalender', to: '/calendar', items: [
+    'Kalender-Symbol oben rechts. Termine aus SpielerPlus siehst du hier. Wenn ein Termin falsch erkannt wurde (z. B. Spiel statt Training), den Typ direkt ändern.',
+    'Eigene Termine (z. B. Läufe) mit „Termin hinzufügen“.',
+  ] },
+  { title: 'Daten und Quellen', to: '/sources', items: [
+    'Alles bleibt auf deinem Gerät. Ein neues Gerät oder ein anderer Browser startet leer: dort das Backup laden und das Kalender-Passwort eingeben.',
+    'Alle Studien und Quellen mit Evidenzstufe findest du unter Quellen. „Planungsregel der App“ bedeutet: eigene Festlegung ohne direkte Studie.',
+  ] },
+];
+
+export default function Guide() {
+  return (
+    <>
+      <div className="card">
+        <h2>So nutzt du ELEVENX</h2>
+        <p className="small" style={{ margin: 0 }}>Deine persönliche Fußball-App: Training, Laufen, Ernährung, Mobility, Gesundheit und Spieltag, gesteuert über deinen SpielerPlus-Kalender und deinen täglichen Check-in.</p>
+      </div>
+      {SECTIONS.map((s) => (
+        <div className="card" key={s.title}>
+          <div className="row" style={{ justifyContent: 'space-between' }}>
+            <h2 style={{ margin: 0 }}>{s.title}</h2>
+            {s.to && <Link to={s.to} className="small" style={{ textDecoration: 'underline' }}>öffnen</Link>}
+          </div>
+          <ul style={{ margin: '8px 0 0', paddingLeft: 18 }}>{s.items.map((x, i) => <li key={i} className="small" style={{ marginBottom: 4 }}>{x}</li>)}</ul>
+        </div>
+      ))}
+    </>
+  );
+}

@@ -7,7 +7,7 @@ import { useEquipment, useLoadContext } from '../../ui/useTraining';
 import { LOAD_LABEL, VerdictBox } from '../../ui/bits';
 import { usePace } from '../../ui/usePace';
 import { paceText } from '../../engine/pace';
-import { useHistory } from '../../ui/useHistory';
+import { useActiveHistory } from '../../ui/useHistory';
 import { planNotes } from '../../engine/history';
 import HistoryNotes from '../../ui/HistoryNotes';
 import VideoEmbed from '../../ui/VideoEmbed';
@@ -24,7 +24,7 @@ export default function PlanDetail() {
   const lc = useLoadContext();
   const eq = useEquipment();
   const pace = usePace();
-  const history = useHistory();
+  const history = useActiveHistory();
   if (!plan || !exercises || !lc || !eq) return null;
   const exName = (eid: string) => exercises.find((e) => e.id === eid)?.name ?? eid;
   const missingEq = new Set(plan.sessions.flatMap((s) => s.items).flatMap((i) => exercises.find((e) => e.id === i.exerciseId)?.equipment ?? []).filter((q) => !eq.has(q)));

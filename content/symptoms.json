@@ -1,23 +1,5 @@
 {
-  "disclaimer": "Allgemeine Informationen, keine Diagnose und kein Ersatz für eine ärztliche Untersuchung. Die App kann nicht feststellen, was du hast. Medikamente und Nahrungsergänzung empfiehlt sie bewusst nicht.",
-  "emergency": [
-    {
-      "number": "112",
-      "label": "Rettungsdienst / Notarzt",
-      "when": "Lebensbedrohliche Lage, z. B. Atemnot, Bewusstlosigkeit, Brustschmerz.",
-      "sources": [
-        "kbv_116117"
-      ]
-    },
-    {
-      "number": "116117",
-      "label": "Ärztlicher Bereitschaftsdienst",
-      "when": "Außerhalb der Sprechzeiten, wenn es nicht bis zum nächsten Werktag warten kann, aber nicht lebensbedrohlich ist. Kostenlos, rund um die Uhr.",
-      "sources": [
-        "kbv_116117"
-      ]
-    }
-  ],
+  "disclaimer": "Allgemeine Informationen, keine Diagnose und kein Ersatz für eine ärztliche Untersuchung. Die App kann nicht feststellen, was du hast. Medikamente: nur rezeptfreie Mittel, die die genannte Quelle nennt, ohne Dosierung. Immer Beipackzettel lesen oder in der Apotheke fragen.",
   "items": [
     {
       "id": "fever",
@@ -49,7 +31,13 @@
         "nhs_cold",
         "nhs_cough",
         "mayo_illness"
-      ]
+      ],
+      "medication": {
+        "text": "Paracetamol oder Ibuprofen, wenn du dich unwohl fühlst.",
+        "sources": [
+          "nhs_fever"
+        ]
+      }
     },
     {
       "id": "cold",
@@ -83,7 +71,13 @@
         "nhs_cold",
         "mayo_illness",
         "schwellnus2016illness"
-      ]
+      ],
+      "medication": {
+        "text": "Paracetamol oder Ibuprofen gegen Schmerzen oder Fieber, nicht zusammen mit Kombi-Erkältungsmitteln (Gefahr der Doppeldosierung). Abschwellende Nasensprays höchstens eine Woche. Antibiotika helfen bei Erkältung nicht, sie ist viral.",
+        "sources": [
+          "nhs_cold"
+        ]
+      }
     },
     {
       "id": "sore_throat",
@@ -118,7 +112,13 @@
       "sources": [
         "nhs_sorethroat",
         "mayo_illness"
-      ]
+      ],
+      "medication": {
+        "text": "Paracetamol oder Ibuprofen, Lutschtabletten mit Wirkstoff. Betäubende Sprays helfen allein laut NHS kaum. Antibiotika sind meist nicht nötig.",
+        "sources": [
+          "nhs_sorethroat"
+        ]
+      }
     },
     {
       "id": "cough",
@@ -149,7 +149,13 @@
       "sources": [
         "nhs_cough",
         "mayo_illness"
-      ]
+      ],
+      "medication": {
+        "text": "Gegen Begleitbeschwerden wie bei der Erkältung (Paracetamol oder Ibuprofen, nicht doppelt mit Kombi-Mitteln). Hustenmittel: in der Apotheke beraten lassen.",
+        "sources": [
+          "nhs_cold"
+        ]
+      }
     },
     {
       "id": "back",
@@ -186,7 +192,13 @@
       ],
       "sources": [
         "nhs_back"
-      ]
+      ],
+      "medication": {
+        "text": "Entzündungshemmende Schmerzmittel wie Ibuprofen können helfen, aber nicht jeder verträgt sie. Paracetamol allein wird bei Rückenschmerzen nicht empfohlen, nur in Kombination.",
+        "sources": [
+          "nhs_back"
+        ]
+      }
     },
     {
       "id": "knee",
@@ -206,7 +218,7 @@
       },
       "doctor": [
         "Keine Besserung nach einigen Wochen (auch Physiotherapie möglich).",
-        "Zeitnah (Praxis, außerhalb der Sprechzeiten 116117): sehr starker Schmerz; du kannst das Knie nicht bewegen oder belasten; starke Schwellung oder Formveränderung; das Knie blockiert, knickt weg oder klickt schmerzhaft; Fieber mit Rötung oder Überwärmung am Knie."
+        "Zeitnah: sehr starker Schmerz; du kannst das Knie nicht bewegen oder belasten; starke Schwellung oder Formveränderung; das Knie blockiert, knickt weg oder klickt schmerzhaft; Fieber mit Rötung oder Überwärmung am Knie."
       ],
       "urgent": [
         "Knacken beim Unfall gehört und das Knie steht schief oder sieht verformt aus.",
@@ -215,7 +227,16 @@
       "sources": [
         "nhs_knee",
         "nhs_sprains"
-      ]
+      ],
+      "medication": {
+        "text": "Paracetamol oder Ibuprofen, als Tablette oder Gel.",
+        "sources": [
+          "nhs_knee",
+          "gonzalez2013traumeel",
+          "traumeel_pil"
+        ],
+        "traumeel": "Traumeel (dein Mittel): Traumeel S ist als homöopathisches Arzneimittel ohne Angabe einer Indikation registriert. In einer Studie mit 449 Sportlern nach leichtem bis mittlerem Umknicken linderte Traumeel-Salbe/-Gel Schmerzen nicht schlechter als Diclofenac-Gel. Eine Placebo-Gruppe gab es nicht, deshalb zeigt die Studie nicht, ob der Effekt über die natürliche Heilung hinausgeht."
+      }
     },
     {
       "id": "ankle",
@@ -252,7 +273,16 @@
       "sources": [
         "nhs_sprains",
         "hupperets2009ankle"
-      ]
+      ],
+      "medication": {
+        "text": "Paracetamol gegen Schmerzen, Ibuprofen als Gel, Schaum oder Spray gegen Schwellung; bei Bedarf Ibuprofen-Tabletten.",
+        "sources": [
+          "nhs_sprains",
+          "gonzalez2013traumeel",
+          "traumeel_pil"
+        ],
+        "traumeel": "Traumeel (dein Mittel): Traumeel S ist als homöopathisches Arzneimittel ohne Angabe einer Indikation registriert. In einer Studie mit 449 Sportlern nach leichtem bis mittlerem Umknicken linderte Traumeel-Salbe/-Gel Schmerzen nicht schlechter als Diclofenac-Gel. Eine Placebo-Gruppe gab es nicht, deshalb zeigt die Studie nicht, ob der Effekt über die natürliche Heilung hinausgeht."
+      }
     },
     {
       "id": "groin",
@@ -283,7 +313,16 @@
       "sources": [
         "nhs_sprains",
         "haroy2019adductor"
-      ]
+      ],
+      "medication": {
+        "text": "Wie bei Zerrungen: Paracetamol gegen Schmerzen, Ibuprofen als Gel oder Spray gegen Schwellung.",
+        "sources": [
+          "nhs_sprains",
+          "gonzalez2013traumeel",
+          "traumeel_pil"
+        ],
+        "traumeel": "Traumeel (dein Mittel): Traumeel S ist als homöopathisches Arzneimittel ohne Angabe einer Indikation registriert. In einer Studie mit 449 Sportlern nach leichtem bis mittlerem Umknicken linderte Traumeel-Salbe/-Gel Schmerzen nicht schlechter als Diclofenac-Gel. Eine Placebo-Gruppe gab es nicht, deshalb zeigt die Studie nicht, ob der Effekt über die natürliche Heilung hinausgeht."
+      }
     },
     {
       "id": "hamstring",
@@ -316,7 +355,16 @@
         "nhs_hamstring",
         "green2020hamstring",
         "vanderhorst2015nordic"
-      ]
+      ],
+      "medication": {
+        "text": "Wie bei Zerrungen: Paracetamol gegen Schmerzen, Ibuprofen als Gel oder Spray gegen Schwellung.",
+        "sources": [
+          "nhs_sprains",
+          "gonzalez2013traumeel",
+          "traumeel_pil"
+        ],
+        "traumeel": "Traumeel (dein Mittel): Traumeel S ist als homöopathisches Arzneimittel ohne Angabe einer Indikation registriert. In einer Studie mit 449 Sportlern nach leichtem bis mittlerem Umknicken linderte Traumeel-Salbe/-Gel Schmerzen nicht schlechter als Diclofenac-Gel. Eine Placebo-Gruppe gab es nicht, deshalb zeigt die Studie nicht, ob der Effekt über die natürliche Heilung hinausgeht."
+      }
     },
     {
       "id": "doms",

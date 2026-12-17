@@ -85,6 +85,7 @@ export default function Dashboard() {
         <div className="small"><b>{tip.title}</b></div>
         <div className="small muted">{tip.text}</div>
       </Link>
+      <Link to="/guide" className="small muted" style={{ display: 'block', textAlign: 'center', textDecoration: 'underline', margin: '4px 0 12px' }}>So nutzt du ELEVENX</Link>
     </>
   );
 }

@@ -436,17 +436,6 @@
     "evidence": "moderat"
   },
   {
-    "id": "kbv_116117",
-    "authors": "Kassenärztliche Bundesvereinigung",
-    "title": "116117 – Der Patientenservice",
-    "journal": "116117.de",
-    "year": 0,
-    "url": "https://www.116117.de/",
-    "type": "Offizielle Information",
-    "supports": "116117: ärztlicher Bereitschaftsdienst außerhalb der Sprechzeiten, kostenlos, rund um die Uhr. In lebensbedrohlichen Fällen Rettungsdienst über 112.",
-    "evidence": "gut"
-  },
-  {
     "id": "fifa11_manual",
     "authors": "FIFA Medical Assessment and Research Centre (F-MARC)",
     "title": "The 11+ – A complete warm-up programme to prevent injuries (Manual)",
@@ -511,5 +500,49 @@
     "type": "Herstellerinformation",
     "supports": "MG für Kunstrasen, Hybridrasen sowie trockenen, kurzen Rasen und harten Boden; auf weichem/nassem Rasen weniger Halt.",
     "evidence": "begrenzt"
+  },
+  {
+    "id": "gonzalez2013traumeel",
+    "authors": "González de Vega C, Speed C, Wolfarth B, González J",
+    "title": "Traumeel vs. diclofenac for reducing pain and improving ankle mobility after acute ankle sprain: a multicentre, randomised, blinded, controlled and non-inferiority trial",
+    "journal": "Int J Clin Pract 67(10):979–989",
+    "year": 2013,
+    "doi": "10.1111/ijcp.12219",
+    "type": "RCT (Nichtunterlegenheit)",
+    "supports": "449 körperlich aktive Erwachsene mit Umknicken Grad 1–2: Traumeel-Salbe, Traumeel-Gel oder Diclofenac-Gel 1 %, 14 Tage. Schmerzreduktion an Tag 7: 60,6 %, 71,1 %, 68,9 %; Traumeel nicht unterlegen. Keine Placebo-Gruppe. Finanzierung im gelesenen Abstract nicht genannt.",
+    "evidence": "begrenzt"
+  },
+  {
+    "id": "traumeel_pil",
+    "authors": "Biologische Heilmittel Heel GmbH",
+    "title": "Gebrauchsinformation Traumeel S (Injektionslösung)",
+    "journal": "Beipackzettel",
+    "year": 0,
+    "url": "https://cdn.shop-apotheke.com/PDF/D04/312/305/D04312305-bp.pdf",
+    "type": "Beipackzettel",
+    "supports": "‚Registriertes homöopathisches Arzneimittel, daher ohne Angabe einer therapeutischen Indikation.‘ Für Salbe/Gel habe ich den Beipackzettel nicht gelesen.",
+    "evidence": "begrenzt"
+  },
+  {
+    "id": "hemila2013vitc",
+    "authors": "Hemilä H, Chalker E",
+    "title": "Vitamin C for preventing and treating the common cold",
+    "journal": "Cochrane Database Syst Rev (1):CD000980",
+    "year": 2013,
+    "type": "Cochrane-Review",
+    "supports": "Regelmäßig Vitamin C senkt das Erkältungsrisiko in der Allgemeinbevölkerung nicht (RR 0,97), bei Menschen unter starker körperlicher Belastung (Marathon, Skilanglauf, Soldaten) etwa um die Hälfte (RR 0,48; 5 Studien, 598 Personen). Erkältungsdauer bei Erwachsenen 8 % kürzer. Erst bei Symptombeginn eingenommen: kein einheitlicher Effekt.",
+    "evidence": "moderat",
+    "url": "https://www.cochrane.org/CD000980/ARI_vitamin-c-for-preventing-and-treating-the-common-cold"
+  },
+  {
+    "id": "efsa_ul",
+    "authors": "EFSA",
+    "title": "Overview on Tolerable Upper Intake Levels as derived by the SCF and EFSA",
+    "journal": "efsa.europa.eu (Stand 2024)",
+    "year": 2024,
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf",
+    "type": "Behördliche Referenzwerte",
+    "supports": "Tolerierbare Höchstmengen für Erwachsene (aus Nahrung und Ergänzung zusammen): Zink 25 mg/Tag, Vitamin D 100 µg (4000 IE)/Tag. Für Vitamin C wurde keine Höchstmenge festgelegt (Datenlage nicht ausreichend).",
+    "evidence": "gut"
   }
 ]

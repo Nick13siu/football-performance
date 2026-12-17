@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Football Performance',
-        short_name: 'Performance',
+        name: 'ELEVENX',
+        short_name: 'ELEVENX',
         lang: 'de',
         start_url: './',
         display: 'standalone',

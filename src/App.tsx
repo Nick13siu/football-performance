@@ -11,6 +11,7 @@ import SpielerPlus from './pages/SpielerPlus';
 import Health from './pages/Health';
 import SymptomDetail from './pages/SymptomDetail';
 import Matchday from './pages/Matchday';
+import Guide from './pages/Guide';
 import Regions from './pages/training/Regions';
 import MuscleExercises from './pages/training/MuscleExercises';
 import ExerciseDetail from './pages/training/ExerciseDetail';
@@ -24,15 +25,15 @@ import RunPlanDetail from './pages/training/RunPlanDetail';
 import LogActivity from './pages/training/LogActivity';
 
 const TABS = [
-  { to: '/', label: 'Cockpit', icon: Icon.home, title: 'Performance-Cockpit' },
+  { to: '/', label: 'Cockpit', icon: Icon.home, title: 'Cockpit' },
   { to: '/training', label: 'Training', icon: Icon.train, title: 'Training' },
   { to: '/nutrition', label: 'Ernährung', icon: Icon.food, title: 'Ernährung' },
   { to: '/mobility', label: 'Mobility', icon: Icon.mobility, title: 'Mobility & Stretching' },
   { to: '/health', label: 'Gesundheit', icon: Icon.health, title: 'Gesundheit & Regeneration' },
   { to: '/matchday', label: 'Spieltag', icon: Icon.match, title: 'Spieltagsroutine' },
 ];
-const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/training/plans': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
-const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : p.startsWith('/training/run/') ? 'Laufplan' : '');
+const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/guide': 'So nutzt du ELEVENX', '/training/plans': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
+const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : p.startsWith('/training/run/') ? 'Laufplan' : p.startsWith('/health/') ? 'Gesundheit' : '');
 const TOP_LEVEL = ['/training/plans', '/training/history', '/training/run'];
 
 function Topbar() {
@@ -45,7 +46,7 @@ function Topbar() {
     <header className="topbar">
       <div className="row">
         {!top && <button className="iconbtn" aria-label="Zurück" onClick={() => nav(-1)}><Icon.back /></button>}
-        <div><div className="eyebrow">Football Performance</div><h1>{title}</h1></div>
+        <div><div className="eyebrow">ELEVENX</div><h1>{title}</h1></div>
       </div>
       {top && <div className="row" style={{ gap: 8 }}>
         <Link className="iconbtn" to="/calendar" aria-label="Kalender"><Icon.calendar /></Link>
@@ -80,6 +81,7 @@ export default function App() {
           <Route path="/health" element={<Health />} />
           <Route path="/health/:id" element={<SymptomDetail />} />
           <Route path="/matchday" element={<Matchday />} />
+          <Route path="/guide" element={<Guide />} />
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/settings/spielerplus" element={<SpielerPlus />} />

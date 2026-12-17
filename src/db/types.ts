@@ -38,6 +38,8 @@ export interface Profile {
   name: string;
   level: string;
   position?: string;
+  bodyWeightKg?: number;
+  heightCm?: number;
   goals: string[];
 }
 

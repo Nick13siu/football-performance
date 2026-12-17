@@ -1,23 +1,156 @@
 {
   "surfaces": [
-    { "id": "grass_dry", "label": "Rasen trocken/fest", "boot": "FG (feste Nocken)", "text": "Laut adidas sind FG-Schuhe am besten auf trockenem, hartem Naturrasen. MG geht laut adidas auch auf trockenem, kurzem Rasen.", "sources": ["adidas_fg", "adidas_mg"] },
-    { "id": "grass_wet", "label": "Rasen nass/rutschig", "boot": "SG (Schraubstollen) oder FG", "text": "Soft-Ground-Schuhe sind laut adidas für rutschige, nasse Bedingungen gedacht. MG-Sohlen geben laut adidas auf nassem Rasen weniger Halt. Prüf vorher, ob deine Liga oder der Platzwart Schraubstollen erlaubt (konnte ich nicht allgemein prüfen).", "sources": ["adidas_fg", "adidas_mg"] },
-    { "id": "grass_deep", "label": "Rasen tief/schwer", "boot": "SG (Schraubstollen)", "text": "Wie bei nassem Rasen: SG für weichen, rutschigen Boden. Auf tiefem Boden kosten Sprints mehr Kraft; die App rechnet nicht damit, das ist nur ein Hinweis.", "sources": ["adidas_fg"] },
-    { "id": "artificial", "label": "Kunstrasen", "boot": "AG oder TF (keine Schraubstollen)", "text": "Für langfaserigen Kunstrasen nennt adidas Artificial-Ground-Sohlen, für kurzfaserigen Turf. Ausdrückliche Warnung: auf Kunstrasen keine Klingen oder Stollen, sie können sich in den Fasern verfangen. Auch MG ist laut adidas für Kunstrasen gedacht.", "sources": ["adidas_surfaces", "adidas_turf", "adidas_mg"] },
-    { "id": "hard", "label": "Hartplatz/Asche", "boot": "TF (Noppen) oder MG", "text": "Turf-Sohlen sind laut adidas für Kunstrasen und harte Untergründe gedacht, MG laut adidas auch für harten Boden. Eine Herstellerangabe speziell für Asche- oder Tennenplätze konnte ich nicht prüfen.", "sources": ["adidas_turf", "adidas_mg"] }
+    {
+      "id": "grass_dry",
+      "label": "Rasen trocken/fest",
+      "boot": "FG (feste Nocken)",
+      "text": "Laut adidas sind FG-Schuhe am besten auf trockenem, hartem Naturrasen. MG geht laut adidas auch auf trockenem, kurzem Rasen.",
+      "sources": [
+        "adidas_fg",
+        "adidas_mg"
+      ],
+      "prefer": [
+        "boots_fg",
+        "boots_mg"
+      ]
+    },
+    {
+      "id": "grass_wet",
+      "label": "Rasen nass/rutschig",
+      "boot": "SG (Schraubstollen) oder FG",
+      "text": "Soft-Ground-Schuhe sind laut adidas für rutschige, nasse Bedingungen gedacht. MG-Sohlen geben laut adidas auf nassem Rasen weniger Halt. Prüf vorher, ob deine Liga oder der Platzwart Schraubstollen erlaubt (konnte ich nicht allgemein prüfen).",
+      "sources": [
+        "adidas_fg",
+        "adidas_mg"
+      ],
+      "prefer": [
+        "boots_sg",
+        "boots_fg"
+      ]
+    },
+    {
+      "id": "grass_short",
+      "label": "Rasen sehr kurz/glatt",
+      "boot": "TF (Tausendfüßler) oder MG",
+      "text": "Deine eigene Erfahrung: Tausendfüßler auf sehr kurzem, glitschigem Rasen. Eine Herstellerangabe genau für diesen Fall habe ich nicht gefunden. Turf-Sohlen sind laut adidas für Kunstrasen und harte Untergründe gedacht.",
+      "sources": [
+        "adidas_turf"
+      ],
+      "prefer": [
+        "boots_tf",
+        "boots_mg"
+      ]
+    },
+    {
+      "id": "grass_deep",
+      "label": "Rasen tief/schwer",
+      "boot": "SG (Schraubstollen)",
+      "text": "Wie bei nassem Rasen: SG für weichen, rutschigen Boden. Auf tiefem Boden kosten Sprints mehr Kraft; die App rechnet nicht damit, das ist nur ein Hinweis.",
+      "sources": [
+        "adidas_fg"
+      ],
+      "prefer": [
+        "boots_sg"
+      ]
+    },
+    {
+      "id": "artificial",
+      "label": "Kunstrasen",
+      "boot": "AG oder TF (keine Schraubstollen)",
+      "text": "Für langfaserigen Kunstrasen nennt adidas Artificial-Ground-Sohlen, für kurzfaserigen Turf. Ausdrückliche Warnung: auf Kunstrasen keine Klingen oder Stollen, sie können sich in den Fasern verfangen. Auch MG ist laut adidas für Kunstrasen gedacht.",
+      "sources": [
+        "adidas_surfaces",
+        "adidas_turf",
+        "adidas_mg"
+      ],
+      "prefer": [
+        "boots_ag",
+        "boots_mg",
+        "boots_tf"
+      ]
+    },
+    {
+      "id": "hard",
+      "label": "Hartplatz/Asche",
+      "boot": "TF (Noppen) oder MG",
+      "text": "Turf-Sohlen sind laut adidas für Kunstrasen und harte Untergründe gedacht, MG laut adidas auch für harten Boden. Eine Herstellerangabe speziell für Asche- oder Tennenplätze konnte ich nicht prüfen.",
+      "sources": [
+        "adidas_turf",
+        "adidas_mg"
+      ],
+      "prefer": [
+        "boots_tf",
+        "boots_mg"
+      ]
+    }
   ],
   "weather": [
-    { "id": "normal", "label": "Normal", "tips": [], "sources": [] },
-    { "id": "cold", "label": "Kalt", "tips": ["Warm angezogen zum Platz und bis kurz vor dem Anpfiff Trainingsjacke anlassen.", "Nicht zwischen Aufwärmen und Anpfiff auskühlen: Pause nach dem Aufwärmen kurz halten.", "Diese Kälte-Hinweise sind Erfahrungsregeln der App; eine Studie dazu habe ich nicht geprüft."], "sources": ["heuristic"] },
-    { "id": "hot", "label": "Heiß", "tips": ["Gut getrunken anreisen. Durst allein reicht nicht immer.", "Etwa 2 % Gewichtsverlust durch Schweiß verschlechtern die Leistung in der Hitze. Vorher und nachher wiegen hilft beim Nachtrinken.", "Sonnencreme mindestens LSF 30, vor dem Aufwärmen.", "Warnzeichen Hitzeerschöpfung: Schwindel, Kopfschmerz, Übelkeit, Krämpfe. Bei Verwirrtheit oder heißer, trockener Haut: 112."], "sources": ["racinais2015heat", "nhs_sun", "nhs_heat"] }
+    {
+      "id": "normal",
+      "label": "Normal",
+      "tips": [],
+      "sources": []
+    },
+    {
+      "id": "cold",
+      "label": "Kalt",
+      "tips": [
+        "Warm angezogen zum Platz und bis kurz vor dem Anpfiff Trainingsjacke anlassen.",
+        "Nicht zwischen Aufwärmen und Anpfiff auskühlen: Pause nach dem Aufwärmen kurz halten.",
+        "Diese Kälte-Hinweise sind Erfahrungsregeln der App; eine Studie dazu habe ich nicht geprüft."
+      ],
+      "sources": [
+        "heuristic"
+      ]
+    },
+    {
+      "id": "hot",
+      "label": "Heiß",
+      "tips": [
+        "Gut getrunken anreisen. Durst allein reicht nicht immer.",
+        "Etwa 2 % Gewichtsverlust durch Schweiß verschlechtern die Leistung in der Hitze. Vorher und nachher wiegen hilft beim Nachtrinken.",
+        "Sonnencreme mindestens LSF 30, vor dem Aufwärmen.",
+        "Warnzeichen Hitzeerschöpfung: Schwindel, Kopfschmerz, Übelkeit, Krämpfe. Bei Verwirrtheit oder heißer, trockener Haut: Notruf."
+      ],
+      "sources": [
+        "racinais2015heat",
+        "nhs_sun",
+        "nhs_heat"
+      ]
+    }
   ],
   "fifa": {
     "note": "Laut Handbuch vor Spielen nur die Laufübungen (Teile 1 und 3). Teil 2 (Kraft, Balance, Sprünge) gehört an Trainingstage, mindestens 2× pro Woche. Wenn dein Team ein eigenes Aufwärmprogramm macht, gilt das. Teil 1 und 3 passen dann davor oder als Einstieg.",
     "parts": [
-      { "title": "Teil 1: Laufübungen", "minutes": 8, "items": ["Geradeaus laufen", "Laufen mit Hüfte öffnen", "Laufen mit Hüfte schließen", "Partner umkreisen", "Laufen mit Schulterkontakt (Sprung)", "Schnell vor und zurück"], "dose": "jede Übung 2×, locker bis mittleres Tempo" },
-      { "title": "Teil 3: Laufübungen", "minutes": 2, "items": ["Über den Platz laufen (zügig)", "Sprungläufe", "Stoppen und Richtungswechsel"], "dose": "jede Übung 2×, Tempo steigern" }
+      {
+        "title": "Teil 1: Laufübungen",
+        "minutes": 8,
+        "items": [
+          "Geradeaus laufen",
+          "Laufen mit Hüfte öffnen",
+          "Laufen mit Hüfte schließen",
+          "Partner umkreisen",
+          "Laufen mit Schulterkontakt (Sprung)",
+          "Schnell vor und zurück"
+        ],
+        "dose": "jede Übung 2×, locker bis mittleres Tempo"
+      },
+      {
+        "title": "Teil 3: Laufübungen",
+        "minutes": 2,
+        "items": [
+          "Über den Platz laufen (zügig)",
+          "Sprungläufe",
+          "Stoppen und Richtungswechsel"
+        ],
+        "dose": "jede Übung 2×, Tempo steigern"
+      }
     ],
-    "sources": ["fifa11_manual", "sadigursky_table", "thorborg2017fifa"]
+    "sources": [
+      "fifa11_manual",
+      "sadigursky_table",
+      "thorborg2017fifa"
+    ]
   },
   "readyCheck": [
     "Kannst du schmerzfrei gehen, joggen und voll sprinten?",

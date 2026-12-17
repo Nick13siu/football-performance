@@ -4,7 +4,7 @@ import { db } from '../db/db';
 import { exportBackup, importBackup } from '../db/backup';
 import { useState } from 'react';
 import { HISTORY_OPTIONS } from '../engine/history';
-import { setHistory, useHistory } from '../ui/useHistory';
+import { setHistory, setHistoryAlways, useHistory, useHistoryAlways } from '../ui/useHistory';
 
 export default function Settings() {
   const equipment = useLiveQuery(() => db.equipment.toArray());
@@ -13,6 +13,7 @@ export default function Settings() {
   const [msg, setMsg] = useState('');
   const [confirmDel, setConfirmDel] = useState(false);
   const history = useHistory();
+  const historyAlways = useHistoryAlways();
   useLiveQuery(async () => setPersisted(navigator.storage?.persisted ? await navigator.storage.persisted() : null));
   return (
     <>
@@ -25,17 +26,24 @@ export default function Settings() {
           <label>Name</label><input value={profile.name} onChange={(e) => db.profile.update('me', { name: e.target.value })} />
           <label>Spielniveau</label><input value={profile.level} onChange={(e) => db.profile.update('me', { level: e.target.value })} />
           <label>Position</label><input value={profile.position ?? ''} placeholder="z. B. Innenverteidiger" onChange={(e) => db.profile.update('me', { position: e.target.value })} />
+          <div className="grid2">
+            <div><label>Körpergewicht (kg)</label><input type="number" inputMode="decimal" value={profile.bodyWeightKg ?? ''} onChange={(e) => db.profile.update('me', { bodyWeightKg: e.target.value ? Number(e.target.value) : undefined })} /></div>
+            <div><label>Größe (cm)</label><input type="number" inputMode="numeric" value={profile.heightCm ?? ''} onChange={(e) => db.profile.update('me', { heightCm: e.target.value ? Number(e.target.value) : undefined })} /></div>
+          </div>
+          <p className="small muted" style={{ marginBottom: 0 }}>Gewicht nutzt die App für Gramm- und Milliliter-Angaben (Spieltag). Bleibt auf dem Gerät.</p>
         </div>
       )}
       {history && (
         <div className="card">
           <h2>Vorbelastungen</h2>
-          <p className="small muted" style={{ marginTop: 0 }}>Frühere Beschwerden oder Verletzungen. Die Auswahl bleibt nur auf diesem Gerät und blendet passende Vorsichtshinweise bei Übungen und Plänen ein. Keine Diagnose.</p>
+          <p className="small muted" style={{ marginTop: 0 }}>Frühere Beschwerden oder Verletzungen, im Hintergrund gemerkt. Hinweise bei Übungen und Plänen erscheinen nur, wenn du im Check-in der letzten 7 Tage wieder Beschwerden im selben Bereich meldest. Bleibt nur auf diesem Gerät. Keine Diagnose.</p>
           <ul className="list">{HISTORY_OPTIONS.map((o) => {
             const on = history.includes(o.id);
             return <li key={o.id}><span>{o.label}</span>
               <button aria-label={`${o.label} früher`} className={`switch ${on ? 'on' : ''}`} onClick={() => setHistory(on ? history.filter((f) => f !== o.id) : [...history, o.id])} /></li>;
           })}</ul>
+          <div className="row" style={{ justifyContent: 'space-between', marginTop: 8 }}><span className="small">Hinweise immer anzeigen</span>
+            <button aria-label="Hinweise immer anzeigen" className={`switch ${historyAlways ? 'on' : ''}`} onClick={() => setHistoryAlways(!historyAlways)} /></div>
           {history.includes('ankle') && <Link to="/training/plan/ankle_stability" className="small" style={{ textDecoration: 'underline' }}>Empfohlen: Sprunggelenk-Stabilität (8 Wochen)</Link>}
         </div>
       )}
@@ -46,6 +54,7 @@ export default function Settings() {
             <button aria-label={`${e.name} verfügbar`} className={`switch ${e.available ? 'on' : ''}`} onClick={() => db.equipment.update(e.id, { available: !e.available })} /></li>
         ))}</ul>
       </div>
+      <Link className="btn block" style={{ marginBottom: 12 }} to="/guide">Anleitung: So nutzt du ELEVENX</Link>
       <div className="card">
         <h2>Daten & Datenschutz</h2>
         <p className="small muted">Alle Daten liegen nur lokal auf diesem Gerät. Es gibt keinen Server und kein Konto. Gesundheitsangaben (Check-ins, Vorbelastungen) verlassen das Gerät nur, wenn du selbst ein Backup exportierst.</p>

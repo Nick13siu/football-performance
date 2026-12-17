@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import symptoms from '../../content/symptoms.json';
 import SourceLine from '../ui/SourceLine';
-import { EmergencyCard } from './Health';
 
 const STATUS: Record<string, { label: string; cls: string }> = {
   pause: { label: 'Training pausieren', cls: 'danger' },
@@ -29,7 +28,7 @@ export default function SymptomDetail() {
       </div>
       {s.urgent.length > 0 && (
         <div className="notice error" style={{ marginBottom: 12 }}>
-          <b>Sofort ärztliche Hilfe holen (116117, bei Lebensgefahr 112), wenn:</b>
+          <b>Sofort ärztliche Hilfe holen, wenn:</b>
           <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>{s.urgent.map((x, i) => <li key={i} className="small">{x}</li>)}</ul>
         </div>
       )}
@@ -41,12 +40,20 @@ export default function SymptomDetail() {
       </div>
       <Section title="Im Alltag" items={s.everyday} />
       <Section title="Regeneration" items={s.recovery} />
+      {'medication' in s && s.medication && (
+        <div className="card">
+          <h2>Medikamente (rezeptfrei)</h2>
+          <p className="small" style={{ marginTop: 0 }}>{s.medication.text}</p>
+          {'traumeel' in s.medication && s.medication.traumeel && <p className="small">{s.medication.traumeel}</p>}
+          <p className="small muted" style={{ marginBottom: 0 }}>Ohne Dosierung: Beipackzettel lesen oder in der Apotheke fragen, besonders wenn du andere Mittel nimmst.</p>
+          <SourceLine ids={s.medication.sources} />
+        </div>
+      )}
       <Section title="Ärztlich abklären, wenn" items={s.doctor} />
       <div className="card">
-        <p className="small muted" style={{ marginTop: 0 }}>{symptoms.disclaimer} Außerhalb der Sprechzeiten: 116117.</p>
+        <p className="small muted" style={{ marginTop: 0 }}>{symptoms.disclaimer}</p>
         <SourceLine ids={s.sources} />
       </div>
-      <EmergencyCard />
     </>
   );
 }

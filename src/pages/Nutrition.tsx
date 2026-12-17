@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import snacks from '../../content/snacks.json';
+import supplements from '../../content/supplements.json';
 import { useCalendar } from '../ui/useCalendar';
 import { snackSituation } from '../engine/snack';
 import { EvidenceBadge } from '../ui/bits';
@@ -35,6 +36,13 @@ export default function Nutrition() {
         <h2>Deine Routinen</h2>
         <ul className="list small">{snacks.routines.map((r) => (
           <li key={r.id}><span><b>{r.title}</b> <span className="pill ok">{r.verdict}</span><br /><span className="muted">{r.text}</span><br /><span className="muted">{r.sources.map(srcName).join(' · ')}</span></span></li>
+        ))}</ul>
+      </div>
+      <div className="card">
+        <h2>Nahrungsergänzung: Einordnung</h2>
+        <p className="small muted" style={{ marginTop: 0 }}>{supplements.note}</p>
+        <ul className="list small">{supplements.items.map((x) => (
+          <li key={x.id}><span><b>{x.title}</b><br /><span className="muted">{x.text}</span><br /><span className="muted">{x.sources.map(srcName).join(' · ')}</span></span></li>
         ))}</ul>
       </div>
       <div className="card">
