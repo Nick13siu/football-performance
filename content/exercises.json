@@ -5361,5 +5361,535 @@
     ],
     "evidence": "begrenzt",
     "unit": "time"
+  },
+  {
+    "id": "neck_mobility",
+    "name": "Nacken-Mobilisation",
+    "primary": [
+      "shoulders"
+    ],
+    "secondary": [
+      "back"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "m": {
+        "sets": "1–2",
+        "reps": "je Richtung 5 langsame Wiederholungen",
+        "rest": "–",
+        "intensity": "angenehmes Ziehen, kein Schmerz"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Nacken lockern, z. B. nach langem Sitzen oder Lernen.",
+    "steps": [
+      "Aufrecht stehen oder sitzen, Schultern locker nach unten.",
+      "Ohr langsam Richtung Schulter neigen, kurz halten, zurück zur Mitte.",
+      "Danach Kinn Richtung Brust und langsam nach links und rechts drehen."
+    ],
+    "mistakes": [
+      "Schultern hochziehen.",
+      "Ruckartige oder kreisende Bewegungen mit Schwung.",
+      "In Schmerz oder Schwindel hinein bewegen."
+    ],
+    "cues": [
+      "Langsam, wie in Zeitlupe.",
+      "Schultern schwer.",
+      "Ruhig weiteratmen."
+    ],
+    "progression": [
+      "im Sitzen",
+      "im Stehen",
+      "mit leichtem Zug der Hand"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "thoracic_rotation",
+    "name": "Brustwirbelsäulen-Rotation im Vierfüßlerstand",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "shoulders",
+      "core"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "methods": {
+      "m": {
+        "sets": "1–2",
+        "reps": "8 je Seite",
+        "rest": "–",
+        "intensity": "angenehmes Ziehen, kein Schmerz"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Brustwirbelsäule drehfähig halten, wichtig für Schuss, Kopfball und Laufarmarbeit.",
+    "steps": [
+      "Vierfüßlerstand, Hände unter den Schultern, Knie unter der Hüfte.",
+      "Eine Hand an den Hinterkopf legen.",
+      "Ellbogen Richtung anderen Arm führen, dann weit nach oben zur Decke aufdrehen, Blick folgt."
+    ],
+    "mistakes": [
+      "Hüfte dreht mit und kippt zur Seite.",
+      "Bewegung nur aus dem Arm statt aus dem Oberkörper.",
+      "Zu schnell."
+    ],
+    "cues": [
+      "Becken bleibt still.",
+      "Brustbein zur Seite drehen.",
+      "Ausatmen beim Aufdrehen."
+    ],
+    "progression": [
+      "Hand am Hinterkopf",
+      "Arm gestreckt zur Decke",
+      "im Fersensitz (Hüfte fixiert)"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "cat_cow",
+    "name": "Katze-Kuh",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "core"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "methods": {
+      "m": {
+        "sets": "1–2",
+        "reps": "8–10 langsame Wiederholungen",
+        "rest": "–",
+        "intensity": "angenehmes Ziehen, kein Schmerz"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Wirbelsäule Wirbel für Wirbel bewegen, gut morgens oder am Ruhetag.",
+    "steps": [
+      "Vierfüßlerstand, Hände unter den Schultern.",
+      "Ausatmen: Rücken rund machen, Kinn zur Brust (Katze).",
+      "Einatmen: Brust nach vorne, Blick leicht nach vorne-oben, Rücken sinkt etwas (Kuh)."
+    ],
+    "mistakes": [
+      "Bewegung nur im Nacken.",
+      "Arme beugen.",
+      "Gegen Schmerz ins Hohlkreuz drücken."
+    ],
+    "cues": [
+      "Langsam mit dem Atem.",
+      "Bewegung beginnt im Becken.",
+      "Kleiner Bereich ist okay."
+    ],
+    "progression": [
+      "kleiner Bewegungsumfang",
+      "voller Bewegungsumfang",
+      "mit Pause in jeder Position"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "childs_pose",
+    "name": "Kindhaltung (Rücken und Lat)",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "shoulders",
+      "glutes"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "methods": {
+      "m": {
+        "sets": "1–2",
+        "reps": "30–60 s",
+        "rest": "–",
+        "intensity": "angenehmes Ziehen, kein Schmerz"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Rücken und breiten Rückenmuskel entspannen, gut im Cool-down.",
+    "steps": [
+      "Im Fersensitz knien, Knie etwas auseinander.",
+      "Oberkörper nach vorne ablegen, Arme weit nach vorne strecken.",
+      "Gesäß Richtung Fersen sinken lassen und ruhig in den Rücken atmen."
+    ],
+    "mistakes": [
+      "Gesäß hebt ab.",
+      "Schultern hochgezogen.",
+      "Luft anhalten."
+    ],
+    "cues": [
+      "Lang nach vorne greifen.",
+      "In den unteren Rücken atmen.",
+      "Stirn auf der Matte."
+    ],
+    "progression": [
+      "Arme nah",
+      "Arme weit vorne",
+      "Hände zur Seite wandern lassen (seitlich)"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "leg_swing_front",
+    "name": "Beinpendel vor und zurück",
+    "primary": [
+      "hamstrings",
+      "hip_flexors"
+    ],
+    "secondary": [
+      "glutes"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "m": {
+        "sets": "1–2",
+        "reps": "10–12 je Bein",
+        "rest": "–",
+        "intensity": "locker, steigernd"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Dynamische Vorbereitung für hinteren Oberschenkel und Hüftbeuger vor Training oder Spiel.",
+    "steps": [
+      "Seitlich an eine Wand oder einen Zaun stellen, eine Hand stützt.",
+      "Äußeres Bein locker vor und zurück pendeln.",
+      "Ausschlag langsam größer werden lassen, Oberkörper bleibt aufrecht."
+    ],
+    "mistakes": [
+      "Hohlkreuz beim Rückschwung.",
+      "Mit Gewalt nach oben schleudern.",
+      "Standbein knickt ein."
+    ],
+    "cues": [
+      "Locker aus der Hüfte.",
+      "Groß bleiben.",
+      "Kontrolliert, nicht wild."
+    ],
+    "progression": [
+      "kleiner Ausschlag",
+      "voller Ausschlag",
+      "zügiger, mit Gegenarm"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "leg_swing_side",
+    "name": "Beinpendel seitlich",
+    "primary": [
+      "adductors"
+    ],
+    "secondary": [
+      "glutes"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "m": {
+        "sets": "1–2",
+        "reps": "10–12 je Bein",
+        "rest": "–",
+        "intensity": "locker, steigernd"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Dynamische Vorbereitung für Adduktoren und Hüfte vor Training oder Spiel.",
+    "steps": [
+      "Frontal zur Wand stellen, beide Hände stützen.",
+      "Ein Bein seitlich nach außen und vor dem Standbein vorbei pendeln.",
+      "Ausschlag langsam steigern, Becken bleibt gerade."
+    ],
+    "mistakes": [
+      "Oberkörper kippt mit.",
+      "Zu großer Ausschlag gleich zu Beginn.",
+      "Standfuß dreht aus."
+    ],
+    "cues": [
+      "Becken zur Wand.",
+      "Locker aus der Hüfte.",
+      "Steigern, nicht reißen."
+    ],
+    "progression": [
+      "kleiner Ausschlag",
+      "voller Ausschlag",
+      "zügiger"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "quad_stretch",
+    "name": "Oberschenkel-Dehnung vorne im Stand",
+    "primary": [
+      "quads"
+    ],
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "m": {
+        "sets": "1–2",
+        "reps": "30–45 s je Seite",
+        "rest": "–",
+        "intensity": "angenehmes Ziehen, kein Schmerz"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Vorderen Oberschenkel dehnen, z. B. im Cool-down.",
+    "steps": [
+      "Auf einem Bein stehen, bei Bedarf an einer Wand abstützen.",
+      "Fuß des anderen Beins zum Gesäß ziehen.",
+      "Knie zeigt nach unten, Becken leicht nach vorne schieben."
+    ],
+    "mistakes": [
+      "Hohlkreuz.",
+      "Knie zeigt nach vorne oder außen.",
+      "Am Fuß reißen."
+    ],
+    "cues": [
+      "Knie neben Knie.",
+      "Gesäß anspannen.",
+      "Ruhig atmen."
+    ],
+    "progression": [
+      "mit Abstützen",
+      "frei stehend",
+      "in Seitlage"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "hamstring_stretch",
+    "name": "Dehnung hinterer Oberschenkel (Ferse erhöht)",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": [
+      "plyobox"
+    ],
+    "methods": {
+      "m": {
+        "sets": "1–2",
+        "reps": "30–45 s je Seite",
+        "rest": "–",
+        "intensity": "angenehmes Ziehen, kein Schmerz"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Hinteren Oberschenkel dehnen, z. B. im Cool-down oder am Ruhetag.",
+    "steps": [
+      "Ferse auf eine niedrige Erhöhung legen (Kasten, Bank, Stufe).",
+      "Knie fast gestreckt, Zehen zeigen nach oben.",
+      "Mit geradem Rücken aus der Hüfte nach vorne neigen, bis es hinten zieht."
+    ],
+    "mistakes": [
+      "Rücken rund machen.",
+      "Knie durchdrücken mit Schmerz.",
+      "Erhöhung zu hoch."
+    ],
+    "cues": [
+      "Brust nach vorne, nicht Kopf zum Knie.",
+      "Becken kippt nach vorne.",
+      "Ruhig atmen."
+    ],
+    "progression": [
+      "niedrige Stufe",
+      "Kasten",
+      "mit Fußspitze zu dir gezogen"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "calf_stretch_wall",
+    "name": "Wadendehnung an der Wand",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "m": {
+        "sets": "1–2",
+        "reps": "30–45 s je Seite",
+        "rest": "–",
+        "intensity": "angenehmes Ziehen, kein Schmerz"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Wade dehnen, z. B. nach Laufeinheiten.",
+    "steps": [
+      "Hände an die Wand, ein Bein weit nach hinten stellen.",
+      "Hintere Ferse bleibt am Boden, Bein gestreckt.",
+      "Hüfte Richtung Wand schieben, bis es in der Wade zieht. Danach mit gebeugtem Knie wiederholen."
+    ],
+    "mistakes": [
+      "Ferse hebt ab.",
+      "Fuß dreht nach außen.",
+      "Hohlkreuz."
+    ],
+    "cues": [
+      "Fußspitzen nach vorne.",
+      "Ferse schwer.",
+      "Körper wie ein Brett."
+    ],
+    "progression": [
+      "kurze Schrittlänge",
+      "lange Schrittlänge",
+      "Knie gebeugt (tiefe Wade)"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "adductor_rockback",
+    "name": "Adduktoren-Rockback",
+    "primary": [
+      "adductors"
+    ],
+    "secondary": [
+      "glutes"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "methods": {
+      "m": {
+        "sets": "1–2",
+        "reps": "8–10 Wiederholungen je Seite",
+        "rest": "–",
+        "intensity": "angenehmes Ziehen, kein Schmerz"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Innenseite des Oberschenkels beweglich machen, aktive Mobility für die Leiste.",
+    "steps": [
+      "Vierfüßlerstand, ein Bein gestreckt zur Seite, Fuß flach am Boden.",
+      "Gesäß langsam nach hinten Richtung Ferse schieben.",
+      "Kurz halten, wieder nach vorne kommen."
+    ],
+    "mistakes": [
+      "Rücken rund.",
+      "Gestrecktes Bein dreht auf.",
+      "Zu weit in den Schmerz."
+    ],
+    "cues": [
+      "Rücken lang.",
+      "Hüfte nach hinten.",
+      "Fuß bleibt flach."
+    ],
+    "progression": [
+      "kleiner Weg",
+      "voller Weg",
+      "2 s halten"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "band_dislocate",
+    "name": "Schulter-Kreisen mit Band",
+    "primary": [
+      "shoulders"
+    ],
+    "secondary": [
+      "back",
+      "chest"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "methods": {
+      "m": {
+        "sets": "1–2",
+        "reps": "10–12 Wiederholungen",
+        "rest": "–",
+        "intensity": "leichter Zug"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Schultern und Brustwirbelsäule mobilisieren, z. B. vor Oberkörpertraining.",
+    "steps": [
+      "Band breit greifen, Arme gestreckt vor dem Körper.",
+      "Band mit gestreckten Armen über den Kopf nach hinten führen.",
+      "Und wieder zurück nach vorne, ohne die Ellbogen zu beugen."
+    ],
+    "mistakes": [
+      "Griff zu eng.",
+      "Ellbogen beugen.",
+      "Hohlkreuz statt Schulterbewegung."
+    ],
+    "cues": [
+      "Bauch fest.",
+      "Breit greifen.",
+      "Langsam."
+    ],
+    "progression": [
+      "sehr breiter Griff",
+      "etwas enger",
+      "mit kurzer Pause hinten"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
   }
 ]

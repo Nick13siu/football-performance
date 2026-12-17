@@ -29,10 +29,10 @@ const SECTIONS: Sec[] = [
     'Verlauf: alle Einheiten und Bestwerte.',
   ] },
   { title: 'Ernährung', to: '/nutrition', items: [
-    'Genau ein Snack pro Tag, passend zum Tag (Spieltag, Tag davor, Trainingstag, Ruhetag).',
+    'Genau ein Snack pro Tag, passend zum Tag (Spieltag, Tag davor, Trainingstag, Ruhetag). Rezepte antippen für Zutaten, Mengen, Nährwerte, Zubereitung und Alternativen.',
     'Deine Routinen (Shake, isotonisches Getränk) und eine Einordnung deiner Nahrungsergänzung mit Höchstmengen.',
   ] },
-  { title: 'Mobility', to: '/mobility', items: ['Blackroll, Blackroll-Ball, Mobility-Flow, Massagepistole und Sprunggelenk-Programme, mit Tipp für heute.'] },
+  { title: 'Mobility', to: '/mobility', items: ['Nach Situation: vor dem Training, Aktivierung vor dem Spiel, Cool-down, Ruhetag, allgemein (viel Sitzen). Die App wählt die passende automatisch.', 'Nach Körperregion: Nacken bis Ganzkörper, jede Übung als dynamisch, statisch, Mobility, Aktivierung, neuromuskulär oder Rollen markiert.', 'Dazu Blackroll, Massagepistole und die Sprunggelenk-Programme.'] },
   { title: 'Gesundheit', to: '/health', items: [
     'Check-in und Regenerationsstatus mit Begründung und Quellen, Verlauf der letzten 7 Tage.',
     'Beschwerden & Krankheit: 10 Themen mit möglichen Ursachen, Alltag, Regeneration, Training, rezeptfreien Mitteln laut Quelle, wann zum Arzt und Warnzeichen.',

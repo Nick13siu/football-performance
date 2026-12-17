@@ -22,3 +22,21 @@ describe('Snack-Rezepte', () => {
     expect(t.rows[0].carb).toBe(23.6); // 120 g × 19,7 / 100
   });
 });
+
+import mob from '../content/mobility.json';
+import exercises from '../content/exercises.json';
+import sources from '../content/sources.json';
+
+describe('Mobility nach Region und Situation', () => {
+  const ex = new Set(exercises.map((e) => e.id));
+  const src = new Set(sources.map((s) => s.id));
+  it('alle Verweise gültig, 5 Situationen', () => {
+    mob.regions.forEach((r) => r.items.forEach((i) => { expect(ex.has(i.exerciseId), i.exerciseId).toBe(true); expect(i.type in mob.types).toBe(true); }));
+    mob.situations.forEach((s) => { s.routine.forEach((id) => expect(ex.has(id), id).toBe(true)); s.sources.forEach((x) => expect(src.has(x), x).toBe(true)); });
+    expect(mob.situations.map((s) => s.id)).toEqual(['pre_training', 'pre_match', 'cooldown', 'rest', 'general']);
+  });
+  it('vor Belastung keine statischen Übungen in der Routine', () => {
+    const typeOf = new Map(mob.regions.flatMap((r) => r.items.map((i) => [i.exerciseId, i.type] as const)));
+    for (const s of mob.situations.filter((x) => x.id.startsWith('pre_'))) s.routine.forEach((id) => expect(typeOf.get(id), id).not.toBe('s'));
+  });
+});

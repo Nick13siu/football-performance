@@ -3,6 +3,14 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import { EvidenceBadge } from '../ui/bits';
 import { useCalendar } from '../ui/useCalendar';
+import { useState } from 'react';
+import { effectiveType } from '../engine/dayContext';
+import mob from '../../content/mobility.json';
+import SourceLine from '../ui/SourceLine';
+import type { Exercise } from '../db/types';
+
+const TYPES = mob.types as Record<string, string>;
+const dose = (e?: Exercise) => (e ? Object.values(e.methods)[0]?.reps : '');
 
 const GROUPS: { title: string; ids: string[] }[] = [
   { title: 'Blackroll und Ball', ids: ['roll_calves', 'roll_hamstrings', 'roll_quads', 'roll_glutes_ball', 'roll_upper_back'] },
@@ -14,6 +22,8 @@ export default function Mobility() {
   const exercises = useLiveQuery(() => db.exercises.toArray());
   const plans = useLiveQuery(() => db.plans.bulkGet(['regen_roll', 'mobility_flow', 'ankle_stability', 'foot_ankle']));
   const cal = useCalendar();
+  const [sitSel, setSit] = useState<string | null>(null);
+  const [region, setRegion] = useState('hip');
   if (!exercises || !plans) return null;
   const tag = cal?.ctx.matchdayTag;
   const tip = tag === 'MD+1' ? 'Gestern war Spiel: heute lockeres Rollen und Mobility statt hartem Training.'
@@ -25,6 +35,29 @@ export default function Mobility() {
         <h2>Heute</h2>
         {tag && <span className="pill accent">{tag}</span>}
         <p className="small" style={{ marginBottom: 0 }}>{tip}</p>
+      </div>
+      {(() => {
+        const auto = tag === 'MD' ? 'pre_match' : tag === 'MD+1' ? 'rest' : cal?.ctx.eventsToday.some((e) => effectiveType(e, cal.overrides) === 'club_training') ? 'pre_training' : 'general';
+        const sit = mob.situations.find((x) => x.id === (sitSel ?? auto))!;
+        return (
+          <div className="card">
+            <h2>Nach Situation</h2>
+            <div className="chips" style={{ flexWrap: 'wrap' }}>{mob.situations.map((x) => <button key={x.id} className={`chip ${x.id === sit.id ? 'on' : ''}`} onClick={() => setSit(x.id)}>{x.title}</button>)}</div>
+            <p className="small" style={{ marginTop: 0 }}><b>ca. {sit.minutes} Min</b> · {sit.types.map((t) => TYPES[t]).join(', ')}</p>
+            <p className="small muted">{sit.rule}</p>
+            <ol className="steps">{sit.routine.map((id) => { const e = exercises.find((x) => x.id === id); return e && <li key={id}><Link to={`/training/exercise/${id}`} style={{ textDecoration: 'underline' }}>{e.name}</Link> <span className="muted">{dose(e)}</span></li>; })}</ol>
+            {'link' in sit && sit.link && <Link className="btn" style={{ marginTop: 8 }} to={sit.link.to}>{sit.link.label}</Link>}
+            <SourceLine ids={sit.sources} />
+          </div>
+        );
+      })()}
+      <div className="card">
+        <h2>Nach Körperregion</h2>
+        <div className="chips" style={{ flexWrap: 'wrap' }}>{mob.regions.map((r) => <button key={r.id} className={`chip ${r.id === region ? 'on' : ''}`} onClick={() => setRegion(r.id)}>{r.name}</button>)}</div>
+        <ul className="list">{mob.regions.find((r) => r.id === region)!.items.map((it) => { const e = exercises.find((x) => x.id === it.exerciseId); return e && (
+          <li key={it.exerciseId}><Link to={`/training/exercise/${e.id}`} style={{ flex: 1 }}><b className="small">{e.name}</b><div className="small muted">{dose(e)}</div></Link><span className="pill">{TYPES[it.type]}</span></li>
+        ); })}</ul>
+        <p className="small muted" style={{ marginBottom: 0 }}>Dynamisch und Aktivierung vor der Belastung, statisch und Rollen eher danach oder am Ruhetag.</p>
       </div>
       {plans.filter(Boolean).map((p) => (
         <Link key={p!.id} to={`/training/plan/${p!.id}`} className="card" style={{ display: 'block' }}>

@@ -1,0 +1,336 @@
+{
+  "types": {
+    "d": "Dynamisch",
+    "s": "Statisch",
+    "m": "Mobility",
+    "a": "Aktivierung",
+    "n": "Neuromuskulär",
+    "f": "Rollen/Faszien"
+  },
+  "regions": [
+    {
+      "id": "neck",
+      "name": "Nacken",
+      "items": [
+        {
+          "exerciseId": "neck_mobility",
+          "type": "m"
+        },
+        {
+          "exerciseId": "roll_upper_back",
+          "type": "f"
+        }
+      ]
+    },
+    {
+      "id": "shoulders",
+      "name": "Schultern & Brustwirbelsäule",
+      "items": [
+        {
+          "exerciseId": "band_dislocate",
+          "type": "d"
+        },
+        {
+          "exerciseId": "thoracic_rotation",
+          "type": "m"
+        },
+        {
+          "exerciseId": "band_pull_apart",
+          "type": "a"
+        },
+        {
+          "exerciseId": "dead_hang",
+          "type": "s"
+        },
+        {
+          "exerciseId": "roll_upper_back",
+          "type": "f"
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "name": "Rücken",
+      "items": [
+        {
+          "exerciseId": "cat_cow",
+          "type": "m"
+        },
+        {
+          "exerciseId": "worlds_greatest_stretch",
+          "type": "d"
+        },
+        {
+          "exerciseId": "childs_pose",
+          "type": "s"
+        }
+      ]
+    },
+    {
+      "id": "hip",
+      "name": "Hüfte & Hüftbeuger",
+      "items": [
+        {
+          "exerciseId": "leg_swing_front",
+          "type": "d"
+        },
+        {
+          "exerciseId": "hip_90_90",
+          "type": "m"
+        },
+        {
+          "exerciseId": "worlds_greatest_stretch",
+          "type": "d"
+        },
+        {
+          "exerciseId": "hip_flexor_stretch",
+          "type": "s"
+        }
+      ]
+    },
+    {
+      "id": "groin",
+      "name": "Leiste & Adduktoren",
+      "items": [
+        {
+          "exerciseId": "leg_swing_side",
+          "type": "d"
+        },
+        {
+          "exerciseId": "adductor_rockback",
+          "type": "m"
+        },
+        {
+          "exerciseId": "copenhagen",
+          "type": "a"
+        }
+      ]
+    },
+    {
+      "id": "glutes",
+      "name": "Gesäß",
+      "items": [
+        {
+          "exerciseId": "band_lateral_walk",
+          "type": "a"
+        },
+        {
+          "exerciseId": "hip_90_90",
+          "type": "m"
+        },
+        {
+          "exerciseId": "roll_glutes_ball",
+          "type": "f"
+        }
+      ]
+    },
+    {
+      "id": "quads",
+      "name": "Oberschenkel vorne",
+      "items": [
+        {
+          "exerciseId": "quad_stretch",
+          "type": "s"
+        },
+        {
+          "exerciseId": "hip_flexor_stretch",
+          "type": "s"
+        },
+        {
+          "exerciseId": "roll_quads",
+          "type": "f"
+        }
+      ]
+    },
+    {
+      "id": "hamstrings",
+      "name": "Oberschenkel hinten",
+      "items": [
+        {
+          "exerciseId": "leg_swing_front",
+          "type": "d"
+        },
+        {
+          "exerciseId": "hamstring_stretch",
+          "type": "s"
+        },
+        {
+          "exerciseId": "roll_hamstrings",
+          "type": "f"
+        }
+      ]
+    },
+    {
+      "id": "calves",
+      "name": "Wade & Sprunggelenk",
+      "items": [
+        {
+          "exerciseId": "ankle_rocker",
+          "type": "m"
+        },
+        {
+          "exerciseId": "pogo",
+          "type": "a"
+        },
+        {
+          "exerciseId": "ankle_balance",
+          "type": "n"
+        },
+        {
+          "exerciseId": "calf_stretch_wall",
+          "type": "s"
+        },
+        {
+          "exerciseId": "roll_calves",
+          "type": "f"
+        }
+      ]
+    },
+    {
+      "id": "foot",
+      "name": "Fuß",
+      "items": [
+        {
+          "exerciseId": "towel_curl",
+          "type": "a"
+        },
+        {
+          "exerciseId": "ankle_balance",
+          "type": "n"
+        }
+      ]
+    },
+    {
+      "id": "full",
+      "name": "Ganzkörper",
+      "items": [
+        {
+          "exerciseId": "worlds_greatest_stretch",
+          "type": "d"
+        },
+        {
+          "exerciseId": "a_skip",
+          "type": "n"
+        },
+        {
+          "exerciseId": "thoracic_rotation",
+          "type": "m"
+        }
+      ]
+    }
+  ],
+  "situations": [
+    {
+      "id": "pre_training",
+      "title": "Vor dem Training",
+      "minutes": 8,
+      "types": [
+        "d",
+        "m",
+        "a",
+        "n"
+      ],
+      "rule": "Dynamisch und aktivierend. Statisches Dehnen nur kurz und danach wieder dynamische Übungen: Lange statische Dehnungen direkt vor der Belastung kosten laut Review etwas Leistung, Dehnen innerhalb eines vollständigen Aufwärmens dagegen kaum.",
+      "routine": [
+        "leg_swing_front",
+        "leg_swing_side",
+        "worlds_greatest_stretch",
+        "ankle_rocker",
+        "band_lateral_walk",
+        "a_skip"
+      ],
+      "sources": [
+        "behm2016stretching"
+      ]
+    },
+    {
+      "id": "pre_match",
+      "title": "Aktivierung vor dem Spiel",
+      "minutes": 5,
+      "types": [
+        "d",
+        "a",
+        "n"
+      ],
+      "rule": "Kurz und dynamisch vor dem Team-Aufwärmen bzw. FIFA 11+ Teil 1 und 3. Kein langes Halten, kein ausgiebiges Rollen.",
+      "routine": [
+        "leg_swing_front",
+        "leg_swing_side",
+        "worlds_greatest_stretch",
+        "pogo",
+        "a_skip"
+      ],
+      "sources": [
+        "behm2016stretching",
+        "fifa11_manual"
+      ],
+      "link": {
+        "to": "/matchday",
+        "label": "Spieltag-Ablauf"
+      }
+    },
+    {
+      "id": "cooldown",
+      "title": "Cool-down nach Training oder Spiel",
+      "minutes": 10,
+      "types": [
+        "s",
+        "m"
+      ],
+      "rule": "Erst 5 Minuten locker auslaufen, dann ruhig dehnen. Statisches Dehnen verbessert die Beweglichkeit; einen Schutz vor Verletzungen zeigte der Review dafür nicht eindeutig.",
+      "routine": [
+        "hamstring_stretch",
+        "quad_stretch",
+        "hip_flexor_stretch",
+        "calf_stretch_wall",
+        "childs_pose"
+      ],
+      "sources": [
+        "behm2016stretching"
+      ]
+    },
+    {
+      "id": "rest",
+      "title": "Ruhetag",
+      "minutes": 15,
+      "types": [
+        "m",
+        "f",
+        "s"
+      ],
+      "rule": "Zeit für Mobility und Rollen. Rollen kann Muskelschmerz-Empfinden etwas senken; die Effekte sind laut Meta-Analyse eher klein.",
+      "routine": [
+        "roll_calves",
+        "roll_quads",
+        "roll_hamstrings",
+        "hip_90_90",
+        "thoracic_rotation",
+        "adductor_rockback",
+        "cat_cow"
+      ],
+      "sources": [
+        "wiewelhove2019foam",
+        "behm2016stretching"
+      ]
+    },
+    {
+      "id": "general",
+      "title": "Allgemein (viel Sitzen, Lernen)",
+      "minutes": 5,
+      "types": [
+        "m",
+        "s"
+      ],
+      "rule": "Kurze Pause zwischendurch: Nacken, Brustwirbelsäule und Hüftbeuger. Das ist eine Planungsregel der App.",
+      "routine": [
+        "neck_mobility",
+        "thoracic_rotation",
+        "cat_cow",
+        "hip_flexor_stretch"
+      ],
+      "sources": [
+        "heuristic"
+      ]
+    }
+  ]
+}
