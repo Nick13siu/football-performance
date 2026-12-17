@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
 import type { EventType } from '../../db/types';
 import { planWeek } from '../../engine/weekPlan';
+import { PHASES, resolvePhase } from '../../engine/phase';
 import { assessReadiness, dateKey } from '../../engine/readiness';
 import { startWorkout } from '../../db/workouts';
 import { VerdictPill } from '../../ui/bits';
@@ -35,12 +36,14 @@ export default function Week() {
     if (plan) nav(`/training/workout/${await startWorkout({ plan, sessionKey })}`);
   };
   const total = days.reduce((n, d) => n + d.sessions.length, 0);
+  const ph = resolvePhase(prefs.phase, data.events, new Date(), data.ov);
   return (
     <>
       <TrainingTabs />
       <div className="card">
         <h2>Deine nächsten 7 Tage</h2>
         <p className="small" style={{ marginTop: 0 }}>{total} Zusatzeinheiten verteilt um Spiel und Vereinstraining. Ziel: {prefs.extraPerWeek} Einheiten + {prefs.runsPerWeek} Lauf pro Woche (<Link to="/settings" style={{ textDecoration: 'underline' }}>ändern</Link>).</p>
+        <p className="small" style={{ marginTop: 0 }}>Phase: <b>{PHASES[ph.phase].name}</b>{ph.auto ? ' (automatisch)' : ''} · <Link to="/progress" style={{ textDecoration: 'underline' }}>Phase und Ziele</Link></p>
         <p className="small muted" style={{ marginBottom: 0 }}>Die Ampel ist dieselbe wie bei der Tagesempfehlung. Reihenfolge und Abstände sind Planungsregeln der App. 1–2 Kraft-Einheiten pro Woche in der Saison stützen sich auf Silva 2015 (<Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link>). Der Plan rechnet sich bei jedem Öffnen neu, z. B. nach einem Check-in oder neuen Terminen.</p>
       </div>
       {days.map((d, i) => {

@@ -19,12 +19,12 @@ export function parseRange(text: string): Range | null {
   return one ? { min: Number(one[1]), max: Number(one[1]), unit } : null;
 }
 
-export type SuggestionKind = 'start' | 'increase' | 'hold' | 'reduce' | 'next';
+export type SuggestionKind = 'start' | 'increase' | 'hold' | 'reduce' | 'next' | 'maxed';
 export interface Suggestion { kind: SuggestionKind; weightKg?: number; target: string; text: string; sources: string[] }
 
 const fmtKg = (n: number) => `${String(Math.round(n * 10) / 10).replace('.', ',')} kg`;
 
-export function suggest(ex: Exercise, repsText: string, last: SetLog[], stepKg = 2, method?: string): Suggestion | null {
+export function suggest(ex: Exercise, repsText: string, last: SetLog[], stepKg = 2, method?: string, maxKg = Infinity): Suggestion | null {
   if (ex.unit === 'run' || ex.unit === 'distance') return null;
   const r = parseRange(repsText);
   if (!r) return null;
@@ -35,7 +35,7 @@ export function suggest(ex: Exercise, repsText: string, last: SetLog[], stepKg =
   const done = last.filter((l) => l.done);
   if (done.length === 0) {
     return usesWeight
-      ? { kind: 'start', target: span, sources: ['zourdos2016rir'], text: `Startgewicht finden: so wählen, dass du ${r.max} ${unitWord} mit noch 2–3 Wdh. Reserve schaffst. Das Gewicht trägst du ein, ab dann rechnet die App weiter.` }
+      ? { kind: 'start', target: span, sources: ['zourdos2016rir'], text: `Startgewicht finden: so wählen, dass du ${r.max} ${unitWord} mit noch 2–3 Wdh. Reserve schaffst${Number.isFinite(maxKg) ? ` (höchstens ${fmtKg(maxKg)})` : ''}. Das Gewicht trägst du ein, ab dann rechnet die App weiter.` }
       : { kind: 'start', target: span, sources: [], text: `Ziel: ${span} sauber. Danach schlägt die App die Steigerung vor.` };
   }
   const val = (l: SetLog) => (r.unit === 's' ? l.seconds : l.reps) ?? 0;
@@ -45,11 +45,18 @@ export function suggest(ex: Exercise, repsText: string, last: SetLog[], stepKg =
     const top = done.filter((l) => l.weightKg === w);
     const vals = top.map(val);
     if (explosive) return { kind: 'hold', weightKg: w, target: span, sources: [], text: `${fmtKg(w)}: Bei Schnellkraft zählt die Geschwindigkeit. Gewicht halten, solange jede Wdh. explosiv bleibt.` };
+    if (vals.every((v) => v >= r.max + 1) && w >= maxKg) {
+      // Höchstgewicht erreicht: über Wiederholungen, Volumen und Tempo weiter steigern.
+      const cap = Math.max(r.max + 4, 20);
+      const strength = method === 'i';
+      return { kind: 'maxed', weightKg: w, target: `${r.min}–${cap} ${unitWord}`, sources: ['schoenfeld2017load', 'schoenfeld2017volume'],
+        text: `Du bist bei deinem schwersten Gewicht (${fmtKg(w)}). Weiter geht es ohne mehr Gewicht: 1. mehr Wdh. bis ${cap}, jeder Satz bis 1–2 Wdh. vor der Ermüdung, 2. einen Satz mehr, 3. langsamer absenken (3–4 s) oder einbeinig/einarmig. Muskelaufbau ist mit leichteren Lasten ähnlich, wenn die Sätze nahe an die Ermüdung gehen (Schoenfeld 2017).${strength ? ` Für Maximalkraft sind schwere Lasten aber besser, mit ${fmtKg(w)} ist der Effekt hier begrenzt.` : ''} Obergrenze ${cap} und Tempo sind Planungsregeln der App.` };
+    }
     if (vals.every((v) => v >= r.max + 1)) {
-      const next = w + stepKg;
-      const pct = Math.round((stepKg / w) * 100);
+      const next = Math.min(w + stepKg, maxKg);
+      const pct = Math.round(((next - w) / w) * 100);
       const big = pct > 10 ? ` Der Sprung ist ${pct} % (mehr als 10 %), deshalb am unteren Ende der Spanne (${r.min}) starten.` : '';
-      return { kind: 'increase', weightKg: next, target: span, sources: ['acsm2009progression'], text: `Letztes Mal alle Sätze mit ${fmtKg(w)} über ${r.max} ${unitWord}: heute ${fmtKg(next)} (+${fmtKg(stepKg)}).${big}` };
+      return { kind: 'increase', weightKg: next, target: span, sources: ['acsm2009progression'], text: `Letztes Mal alle Sätze mit ${fmtKg(w)} über ${r.max} ${unitWord}: heute ${fmtKg(next)} (+${fmtKg(next - w)}).${big}${next >= maxKg ? ' Das ist dein schwerstes Gewicht.' : ''}` };
     }
     if (vals.some((v) => v < r.min - 1)) return { kind: 'reduce', weightKg: Math.max(0, w - stepKg), target: span, sources: [], text: `Letztes Mal deutlich unter ${r.min} ${unitWord} mit ${fmtKg(w)}: heute ${fmtKg(Math.max(0, w - stepKg))} und sauber in die Spanne kommen (Planungsregel der App).` };
     return { kind: 'hold', weightKg: w, target: span, sources: ['acsm2009progression'], text: `Gleiches Gewicht (${fmtKg(w)}), in jedem Satz 1 ${unitWord} mehr als letztes Mal. Ab ${r.max + 1} ${unitWord} in allen Sätzen geht es hoch.` };

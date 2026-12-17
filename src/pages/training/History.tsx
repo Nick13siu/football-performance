@@ -33,6 +33,10 @@ export default function History() {
   return (
     <>
       <TrainingTabs />
+      <Link to="/progress" className="card" style={{ display: 'block' }}>
+        <div className="row" style={{ justifyContent: 'space-between' }}><b>Tests &amp; Ziele</b><span className="small" style={{ textDecoration: 'underline' }}>öffnen</span></div>
+        <div className="small muted">Sprint, Sprung, Klimmzüge, 5 km und mehr mit Diagrammen, dazu Phase und Laufziel.</div>
+      </Link>
       <div className="card">
         <h2>Trainingshäufigkeit (Zusatzeinheiten pro Woche)</h2>
         <div className="row" style={{ alignItems: 'flex-end', height: 90, gap: 10 }}>

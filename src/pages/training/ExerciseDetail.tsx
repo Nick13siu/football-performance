@@ -2,6 +2,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
 import { exerciseStats, startWorkout } from '../../db/workouts';
+import LineChart from '../../ui/LineChart';
 import { EvidenceBadge, LOAD_LABEL, MediaPlaceholder, METHOD_LABEL } from '../../ui/bits';
 import ExerciseAnim from '../../ui/anim/ExerciseAnim';
 import { animFor } from '../../ui/anim/library';
@@ -81,7 +82,7 @@ export default function ExerciseDetail() {
       {Object.entries(ex.methods).map(([k, d]) => (
         <div className="card" key={k}>
           <h2>{METHOD_LABEL[k]}</h2>
-          {(() => { const sg = suggest(ex, d!.reps, last ?? [], prefs?.stepKg ?? 2, k); const f = frequency(ex, k); return (<>
+          {(() => { const sg = suggest(ex, d!.reps, last ?? [], prefs?.stepKg ?? 2, k, prefs?.maxKg); const f = frequency(ex, k); return (<>
           <div className="grid2 small">
             <div><span className="muted">Umfang</span><br /><b>{d!.sets} Sätze × {d!.reps}</b></div>
             <div><span className="muted">Pause (Dichte)</span><br /><b>{d!.rest}</b></div>
@@ -106,6 +107,13 @@ export default function ExerciseDetail() {
             {stats.bestReps != null && <span>Meiste Wdh.: <b>{stats.bestReps}</b></span>}
             {stats.bestSeconds != null && <span>Längste Zeit: <b>{stats.bestSeconds} s</b></span>}
           </div>
+          {(() => {
+            const hasW = stats.bestWeight != null;
+            const key = (l: { weightKg?: number; reps?: number; seconds?: number }) => (hasW ? l.weightKg : l.reps ?? l.seconds) ?? 0;
+            const pts = stats.sessions.map((s) => ({ date: s.date, value: Math.max(...s.sets.map(key)) })).filter((p) => p.value > 0);
+            const u = hasW ? 'kg' : stats.bestReps != null ? 'Wdh.' : 's';
+            return pts.length > 0 ? <><div className="small muted">{hasW ? 'Schwerstes Gewicht' : stats.bestReps != null ? 'Meiste Wiederholungen' : 'Längste Zeit'} je Training</div><LineChart points={pts} format={(v) => `${Math.round(v * 10) / 10} ${u}`} label={ex.name} height={130} /></> : null;
+          })()}
           <ul className="list small">{stats.sessions.slice(0, 8).map((s) => (
             <li key={s.workoutId}><span className="muted">{fmtDay(s.date)}</span><span>{s.sets.map((l) => `${l.reps ?? l.seconds ?? l.meters ?? '–'}${l.weightKg ? `×${l.weightKg}kg` : ''}`).join(' · ')} {unit}</span></li>
           ))}</ul>

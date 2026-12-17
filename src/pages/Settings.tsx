@@ -43,9 +43,13 @@ export default function Settings() {
             <div><label>Zusatzeinheiten pro Woche</label><input type="number" inputMode="numeric" min={0} max={5} value={prefs.extraPerWeek} onChange={(e) => setPrefs({ extraPerWeek: Math.max(0, Math.min(5, Number(e.target.value) || 0)) })} /></div>
             <div><label>Läufe pro Woche</label><input type="number" inputMode="numeric" min={0} max={4} value={prefs.runsPerWeek} onChange={(e) => setPrefs({ runsPerWeek: Math.max(0, Math.min(4, Number(e.target.value) || 0)) })} /></div>
           </div>
-          <label>Kleinster Gewichtssprung je Kurzhantel (kg)</label>
-          <input type="number" inputMode="decimal" step="0.5" min={0.5} value={prefs.stepKg} onChange={(e) => setPrefs({ stepKg: Number(e.target.value) > 0 ? Number(e.target.value) : 2 })} />
-          <p className="small muted" style={{ marginBottom: 0 }}>Die Wochenplanung verteilt so viele Einheiten um Vereinstraining und Spiel. Der Gewichtssprung bestimmt, um wie viel die App das Hantelgewicht erhöht.</p>
+          <div className="grid2">
+            <div><label>Gewichtssprung je Hantel (kg)</label>
+              <input type="number" inputMode="decimal" step="0.5" min={0.5} value={prefs.stepKg} onChange={(e) => setPrefs({ stepKg: Number(e.target.value) > 0 ? Number(e.target.value) : 2 })} /></div>
+            <div><label>Schwerste Hantel (kg)</label>
+              <input type="number" inputMode="decimal" step="0.5" min={1} value={prefs.maxKg} onChange={(e) => setPrefs({ maxKg: Number(e.target.value) > 0 ? Number(e.target.value) : 13 })} /></div>
+          </div>
+          <p className="small muted" style={{ marginBottom: 0 }}>Die Wochenplanung verteilt so viele Einheiten um Vereinstraining und Spiel. Die Werte passen zur Trainingsphase unter <Link to="/progress" style={{ textDecoration: 'underline' }}>Tests &amp; Ziele</Link>. Der Gewichtssprung bestimmt, um wie viel die App das Hantelgewicht erhöht. Über der schwersten Hantel schlägt sie mehr Wiederholungen, einen Satz mehr oder langsameres Tempo vor.</p>
         </div>
       )}
       {history && (

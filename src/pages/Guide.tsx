@@ -32,9 +32,10 @@ const SECTIONS: Sec[] = [
   { title: 'Training', to: '/training', items: [
     'Übungen: Körperregion → Muskel → Übung mit Animation (antippen zum Pausieren), Ausführungshinweise, häufige Fehler, Dosierung, Quellen.',
     'Woche: Vorschlag für die nächsten 7 Tage. Spieltag, Tag danach (Regeneration) und Tag davor (Aktivierung) sind fest, die Zusatzeinheiten werden mit Ampel verteilt. Anzahl pro Woche unter Einstellungen → Training.',
-    'Gewicht: Bei Kurzhantel-Übungen schlägt die App das Gewicht aus deinem letzten Training vor. Schaffst du in allen Sätzen 1–2 Wiederholungen mehr als das Ziel, geht es um einen Schritt hoch (Standard 2 kg, unter Einstellungen → Training änderbar).',
+    'Gewicht: Bei Kurzhantel-Übungen schlägt die App das Gewicht aus deinem letzten Training vor. Schaffst du in allen Sätzen 1–2 Wiederholungen mehr als das Ziel, geht es um einen Schritt hoch (Standard 2 kg, unter Einstellungen → Training änderbar). Über deiner schwersten Hantel (Standard 13 kg) schlägt sie mehr Wiederholungen, einen Satz mehr oder langsameres Absenken vor.',
     'Pläne: alle Programme, z. B. Unterkörper explosiv, Oberkörper, Core-Zirkel, Lauf-ABC, Laufkraft, Schnelligkeit S1–S3, Agility, Sprunggelenk 8 Wochen, Klimmzüge.',
-    'Laufen: Fußball-Laufplan und Halbmarathon (12 Wochen) mit deinen Pace-Zonen.',
+    'Laufen: Fußball-Laufplan, Halbmarathon (12 Wochen) und Marathon (16 Wochen) mit deinen Pace-Zonen.',
+    'Tests & Ziele (im Verlauf oder auf dem Cockpit): alle 4–6 Wochen testen, Ergebnisse eintragen, Ziele setzen und den Verlauf als Diagramm sehen. Dort stellst du auch die Trainingsphase und dein Laufziel ein.',
     'Videos: Sascha-Huber- und andere Videos, laden erst beim Antippen.',
     'Verlauf: alle Einheiten und Bestwerte.',
   ] },

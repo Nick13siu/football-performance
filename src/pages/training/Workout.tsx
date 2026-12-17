@@ -59,7 +59,7 @@ export default function Workout() {
         const target = item ? `${item.sets} × ${item.reps}` : Object.values(ex.methods)[0] ? `${Object.values(ex.methods)[0]!.sets} × ${Object.values(ex.methods)[0]!.reps}` : '';
         const rest = item?.rest ?? Object.values(ex.methods)[0]?.rest;
         const prev = previous?.get(eid);
-        const sug = suggest(ex, item?.reps ?? Object.values(ex.methods)[0]?.reps ?? '', prev ?? [], prefs?.stepKg ?? 2, Object.keys(ex.methods)[0]);
+        const sug = suggest(ex, item?.reps ?? Object.values(ex.methods)[0]?.reps ?? '', prev ?? [], prefs?.stepKg ?? 2, Object.keys(ex.methods)[0], prefs?.maxKg);
         const sugKg = sug?.weightKg;
         const isRun = ex.unit === 'run';
         const primaryField = ex.unit === 'time' || isRun ? 'seconds' : ex.unit === 'distance' ? 'meters' : 'reps';

@@ -161,3 +161,6 @@ export interface CheckIn {
   pain?: number;           // stärkster Schmerz 0–10
   savedAt: string;
 }
+
+/** Ergebnis eines Leistungstests (nur lokal). value: Sekunden, cm, Wdh. oder kg je nach Test. */
+export interface TestResult { id?: number; testId: string; date: string; value: number; note?: string }

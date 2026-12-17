@@ -1,0 +1,114 @@
+{
+  "general": [
+    "Alle 4–6 Wochen testen, damit sich Veränderungen zeigen können.",
+    "Ausgeruht testen: nicht am Tag vor oder nach einem Spiel und nicht nach einer harten Einheit.",
+    "Immer gleich: gleicher Untergrund, gleiche Schuhe, ähnliche Uhrzeit, gleiches Aufwärmen (10 Min locker plus Lauf-ABC).",
+    "Zeitabstand, Wiederholungsrhythmus und Ablauf sind Planungsregeln der App. Normwerte gibt es hier bewusst nicht: verglichen wird nur mit dir selbst."
+  ],
+  "items": [
+    {
+      "id": "sprint30",
+      "name": "Sprint 30 m",
+      "unit": "s",
+      "decimals": 2,
+      "better": "lower",
+      "area": "Schnelligkeit",
+      "equipment": "Maßband, Hütchen, Stoppuhr oder Handy, am besten ein Helfer",
+      "protocol": [
+        "30 m abmessen, Start aus dem Stand mit einem Fuß vorn.",
+        "Helfer stoppt von der ersten Bewegung bis zum Durchlaufen der Ziellinie.",
+        "3 Versuche, je 3 Min Pause, der beste zählt.",
+        "Immer mit derselben Methode messen (Handstoppung, App oder Lichtschranke). Handstoppung ergibt schnellere Zeiten als elektronische Messung."
+      ],
+      "sources": ["mann2015timing", "heuristic"]
+    },
+    {
+      "id": "slj",
+      "name": "Standweitsprung",
+      "unit": "cm",
+      "decimals": 0,
+      "better": "higher",
+      "area": "Sprungkraft",
+      "equipment": "Maßband, rutschfester Boden oder Rasen",
+      "protocol": [
+        "Beidbeinig aus dem Stand, Fußspitzen an der Linie, Armschwung erlaubt.",
+        "Landung auf beiden Füßen halten, ohne nach hinten zu greifen.",
+        "Gemessen wird von der Linie bis zur hinteren Ferse.",
+        "3 Versuche, je 1 Min Pause, der beste zählt."
+      ],
+      "sources": ["heuristic"]
+    },
+    {
+      "id": "pullups",
+      "name": "Klimmzüge am Stück",
+      "unit": "Wdh.",
+      "decimals": 0,
+      "better": "higher",
+      "area": "Oberkörper",
+      "equipment": "Klimmzugstange",
+      "protocol": [
+        "Aus dem ganzen Hang, Kinn über die Stange, ohne Schwung.",
+        "Ein Versuch bis keine saubere Wiederholung mehr gelingt.",
+        "Gleicher Griff wie im Klimmzug-Programm."
+      ],
+      "sources": ["ethier_pullup", "heuristic"]
+    },
+    {
+      "id": "pushups",
+      "name": "Liegestütze am Stück",
+      "unit": "Wdh.",
+      "decimals": 0,
+      "better": "higher",
+      "area": "Oberkörper",
+      "equipment": "keins",
+      "protocol": [
+        "Körper gerade, Brust bis eine Faust über dem Boden, Arme oben ganz strecken.",
+        "Ein Versuch bis keine saubere Wiederholung mehr gelingt."
+      ],
+      "sources": ["heuristic"]
+    },
+    {
+      "id": "plank",
+      "name": "Unterarmstütz",
+      "unit": "s",
+      "decimals": 0,
+      "better": "higher",
+      "area": "Core",
+      "equipment": "Matte",
+      "protocol": [
+        "Ellbogen unter den Schultern, Körper gerade, Po nicht hochschieben.",
+        "Abbruch, sobald die Hüfte absinkt oder hochgeht."
+      ],
+      "sources": ["heuristic"]
+    },
+    {
+      "id": "run5k",
+      "name": "5-km-Lauf",
+      "unit": "Zeit",
+      "decimals": 0,
+      "better": "lower",
+      "area": "Ausdauer",
+      "equipment": "Laufuhr oder Handy",
+      "protocol": [
+        "Flache Strecke oder Bahn, 10 Min einlaufen.",
+        "So schnell wie du gleichmäßig durchhalten kannst.",
+        "Zeit als mm:ss eintragen. Das Ergebnis kann direkt als Pace-Basis übernommen werden."
+      ],
+      "sources": ["daniels_vdot", "heuristic"]
+    },
+    {
+      "id": "bodyweight",
+      "name": "Körpergewicht",
+      "unit": "kg",
+      "decimals": 1,
+      "better": "none",
+      "area": "Körper",
+      "equipment": "Waage",
+      "protocol": [
+        "Morgens nach dem Aufstehen, vor dem Frühstück.",
+        "Der letzte Wert wird auch für die Trinkmengen am Spieltag benutzt."
+      ],
+      "sources": ["heuristic"]
+    }
+  ]
+}

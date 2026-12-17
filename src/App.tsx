@@ -21,6 +21,7 @@ import MuscleExercises from './pages/training/MuscleExercises';
 import ExerciseDetail from './pages/training/ExerciseDetail';
 import Plans from './pages/training/Plans';
 import Week from './pages/training/Week';
+import Progress from './pages/Progress';
 import PlanDetail from './pages/training/PlanDetail';
 import Workout from './pages/training/Workout';
 import History from './pages/training/History';
@@ -39,13 +40,13 @@ const TABS = [
   { to: '/matchday', label: 'Spieltag', icon: Icon.match, title: 'Spieltagsroutine', area: 'match' },
 ];
 /** Farbbereich zur aktuellen Seite: jede Rubrik hat ihre eigene Akzentfarbe. */
-export const areaOf = (p: string) => p === '/' ? 'home' : p.startsWith('/training') ? 'training' : p.startsWith('/nutrition') ? 'nutrition' : p.startsWith('/mobility') ? 'mobility' : p.startsWith('/health') ? 'health' : p.startsWith('/matchday') ? 'match' : 'other';
+export const areaOf = (p: string) => p === '/' ? 'home' : p.startsWith('/training') || p.startsWith('/progress') ? 'training' : p.startsWith('/nutrition') ? 'nutrition' : p.startsWith('/mobility') ? 'mobility' : p.startsWith('/health') ? 'health' : p.startsWith('/matchday') ? 'match' : 'other';
 function AreaColor() {
   const { pathname } = useLocation();
   useEffect(() => { document.documentElement.dataset.area = areaOf(pathname); }, [pathname]);
   return null;
 }
-const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/guide': 'So nutzt du ELEVENX', '/features': 'Funktionsübersicht', '/training/plans': 'Training', '/training/week': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
+const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/guide': 'So nutzt du ELEVENX', '/features': 'Funktionsübersicht', '/progress': 'Tests & Ziele', '/training/plans': 'Training', '/training/week': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
 const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : p.startsWith('/training/run/') ? 'Laufplan' : p.startsWith('/health/') ? 'Gesundheit' : p.startsWith('/nutrition/') ? 'Snack' : '');
 const TOP_LEVEL = ['/training/week', '/training/plans', '/training/history', '/training/run'];
 
@@ -81,6 +82,7 @@ export default function App() {
           <Route path="/training" element={<Regions />} />
           <Route path="/training/plans" element={<Plans />} />
           <Route path="/training/week" element={<Week />} />
+          <Route path="/progress" element={<Progress />} />
           <Route path="/training/history" element={<History />} />
           <Route path="/training/muscle/:id" element={<MuscleExercises />} />
           <Route path="/training/exercise/:id" element={<ExerciseDetail />} />

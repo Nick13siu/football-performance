@@ -9,6 +9,7 @@ import runPlans from '../../content/runPlans.json';
 import mobility from '../../content/mobility.json';
 import supplements from '../../content/supplements.json';
 import fuel from '../../content/fuel.json';
+import testsContent from '../../content/tests.json';
 
 /** Funktionsübersicht: was die App kann, mit Zahlen direkt aus den Inhalten. */
 export default function Features() {
@@ -23,10 +24,15 @@ export default function Features() {
     { title: 'Training', to: '/training', items: [
       `${c.ex} Übungen, jede mit Animation, Ausführungshinweisen, Fehlern, Dosierung und Quellen.`,
       `${c.plans} Pläne, z. B. Kraft, Core-Zirkel, Klimmzüge, Lauf-ABC, Laufkraft, Schnelligkeit S1–S3, Agility, Sprunggelenk, Blackroll.`,
-      `${runPlans.length} Laufplan (Halbmarathon 12 Wochen) plus Fußball-Laufplan, Pace-Zonen aus deiner Bestzeit.`,
+      `${runPlans.length} Laufpläne (Halbmarathon 12 Wochen, Marathon 16 Wochen) plus Fußball-Laufplan, Pace-Zonen aus deiner Bestzeit.`,
       'Wochenplanung: verteilt deine Zusatzeinheiten auf die nächsten 7 Tage um Spiel und Vereinstraining, mit Ampel je Tag.',
       'Belastungsgefüge je Übung (Umfang, Pause, Intensität, Gewicht, Tempo, Häufigkeit) und Gewichtsvorschlag aus deinem letzten Training (Steigerungsregel nach ACSM 2009).',
       `${videos.length} Videos, Trainingsprotokoll mit Verlauf und Bestwerten, Nachtragen von Läufen, FPRO und Peloton.`,
+    ] },
+    { title: 'Tests, Ziele und Phasen', to: '/progress', items: [
+      `${testsContent.items.length} Tests (Sprint, Standweitsprung, Klimmzüge, Liegestütze, Unterarmstütz, 5 km, Körpergewicht) mit Ablauf, Zielen und Diagrammen.`,
+      'Trainingsphase (Vorbereitung, Saison, Pause) automatisch aus dem Kalender oder von Hand, mit passenden Wochenwerten.',
+      'Laufziel mit Zielpace und Modellprognose aus deiner Pace-Basis. Gewichtsverlauf je Übung als Diagramm.',
     ] },
     { title: 'Ernährung', to: '/nutrition', items: [
       `Ein Snack pro Tag passend zum Tag, ${recipes.length} Rezepte mit Mengen und Nährwerten.`,
@@ -49,7 +55,6 @@ export default function Features() {
       'Nach unten ziehen lädt Termine und eine neue App-Version.',
     ] },
   ];
-  const planned = ['Tests und Diagramme', 'Ziele und Saisonphasen', 'Marathon-Plan'];
   return (
     <>
       {areas.map((a) => (
@@ -62,8 +67,8 @@ export default function Features() {
         </div>
       ))}
       <div className="card">
-        <h2>Geplant</h2>
-        <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>{planned.map((p) => <span key={p} className="pill">{p}</span>)}</div>
+        <h2>Stand</h2>
+        <p className="small" style={{ margin: 0 }}>Alle Punkte aus deinem ursprünglichen Auftrag sind eingebaut. Neue Wünsche kommen hier dazu.</p>
       </div>
     </>
   );

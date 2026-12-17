@@ -31,4 +31,15 @@ describe('Progression', () => {
   it('Schnellkraft: Gewicht halten', () => {
     expect(suggest(ex(), '3–5', sets([6, 6], 10), 2, 'e')!.kind).toBe('hold');
   });
+  it('Höchstgewicht: Steigerung wird auf das Maximum begrenzt', () => {
+    const s = suggest(ex(), '8–12', sets([13, 13, 13], 12), 2, 'h', 13)!;
+    expect(s.kind).toBe('increase');
+    expect(s.weightKg).toBe(13);
+  });
+  it('am Höchstgewicht: mehr Wdh. statt mehr Gewicht', () => {
+    const s = suggest(ex(), '8–12', sets([13, 14, 13], 13), 2, 'h', 13)!;
+    expect(s.kind).toBe('maxed');
+    expect(s.weightKg).toBe(13);
+    expect(s.target).toBe('8–20 Wdh.');
+  });
 });

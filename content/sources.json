@@ -590,5 +590,28 @@
     "type": "Positionspapier",
     "supports": "Last um 2–10 % erhöhen, wenn die aktuelle Last 1–2 Wdh. über dem Ziel geschafft wird. Trainingshäufigkeit: Einsteiger 2–3, Fortgeschrittene 3–4 Tage pro Woche.",
     "evidence": "moderat"
+  },
+  {
+    "id": "doherty2020marathon",
+    "authors": "Doherty C, Keogh A, Davenport J, Lawlor A, Smyth B, Caulfield B",
+    "title": "An evaluation of the training determinants of marathon performance: A meta-analysis with meta-regression",
+    "journal": "Journal of Science and Medicine in Sport 23(2):182–188",
+    "year": 2020,
+    "doi": "10.1016/j.jsams.2019.09.013",
+    "type": "Meta-Analyse mit Meta-Regression",
+    "supports": "85 Studien, 137 Läufergruppen: Wochenkilometer, Läufe pro Woche, längste Woche, Anzahl Läufe ab 32 km, Trainingstempo, längster Lauf und Laufstunden hängen jeweils mit schnelleren Marathonzeiten zusammen. Beobachtungsdaten, keine Ursache-Wirkung. Grundlage für den Aufbau des langen Laufs bis 32 km.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "mann2015timing",
+    "authors": "Mann JB, Ivey PJ, Brechue WF, Mayhew JL",
+    "title": "Validity and reliability of hand and electronic timing for 40-yd sprint in college football players",
+    "journal": "Journal of Strength and Conditioning Research 29(6):1509–1514",
+    "year": 2015,
+    "doi": "10.1519/JSC.0000000000000941",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25785707/",
+    "type": "Methodenstudie",
+    "supports": "Handstoppung war rund 0,22–0,26 s schneller als elektronische Messung, wiederholte Messungen waren aber sehr zuverlässig. Kleinste sinnvolle Veränderung bei Handstoppung 0,14 s. Deshalb Sprinttests immer mit derselben Methode vergleichen. American-Football-Spieler, 40 Yards.",
+    "evidence": "moderat"
   }
 ]

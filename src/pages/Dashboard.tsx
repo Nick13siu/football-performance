@@ -80,6 +80,16 @@ export default function Dashboard() {
           <div className="small">{ctx.matchdayTag === 'MD+1' ? 'Blackroll + Mobility (Regeneration)' : ctx.matchdayTag === 'MD' ? 'Kurz im Aufwärmen' : 'Nach dem Training 10–15 Min rollen'}</div>
         </Link>
       </div>
+      <div className="grid2">
+        <Link to="/training/week" className="card" style={{ display: 'block' }}>
+          <h2>Woche</h2>
+          <div className="small">Deine nächsten 7 Tage mit Ampel</div>
+        </Link>
+        <Link to="/progress" className="card" style={{ display: 'block' }}>
+          <h2>Tests &amp; Ziele</h2>
+          <div className="small">Phase, Laufziel, Tests mit Diagrammen</div>
+        </Link>
+      </div>
       <Link to="/health" className="card" style={{ display: 'block' }}>
         <h2>Gesundheitstipp</h2>
         <div className="small"><b>{tip.title}</b></div>
