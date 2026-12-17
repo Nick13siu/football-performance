@@ -7,12 +7,13 @@ import { db } from './db/db';
 import { syncSpielerPlus } from './calendar/sync';
 
 async function boot() {
-  await seed();
+  // Wenn die Datenbank nicht verfügbar ist (z. B. privater Modus), trotzdem starten statt eine leere Seite zu zeigen.
+  try { await seed(); } catch (e) { console.error('Datenbank konnte nicht vorbereitet werden', e); }
   navigator.storage?.persist?.().catch(() => {});
   createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
   // Beim Start im Hintergrund aktualisieren, wenn eine URL hinterlegt und der letzte Abruf > 30 Min her ist.
-  const s = await db.syncStatus.get('spielerplus');
-  const viaGitHub = await db.settings.get('calendarPassphrase');
+  const s = await db.syncStatus.get('spielerplus').catch(() => undefined);
+  const viaGitHub = await db.settings.get('calendarPassphrase').catch(() => undefined);
   if ((s?.url || viaGitHub?.value) && (!s?.lastAttempt || Date.now() - new Date(s.lastAttempt).getTime() > 30 * 60000)) syncSpielerPlus().catch(() => {});
 }
 boot();

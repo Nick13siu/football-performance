@@ -6,6 +6,8 @@ import { countdown, fmtDateTime, fmtTime, TYPE_LABEL } from '../ui/format';
 import { effectiveType } from '../engine/dayContext';
 import { recommendToday } from '../engine/rules';
 import { useLoadContext } from '../ui/useTraining';
+import snacks from '../../content/snacks.json';
+import { snackSituation } from '../engine/snack';
 
 const TAG_TEXT: Record<string, string> = {
   MD: 'Spieltag', 'MD-1': 'Tag vor dem Spiel', 'MD-2': '2 Tage vor dem Spiel', 'MD-3': '3 Tage vor dem Spiel',
@@ -19,6 +21,7 @@ export default function Dashboard() {
   if (!data || !lc) return null;
   const rec = recommendToday(lc.ctx, lc.weekWorkouts);
   const { ctx, overrides, events } = data;
+  const snack = snacks.situations.find((x) => x.id === snackSituation(ctx, overrides));
   const today = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
   return (
     <>
@@ -42,8 +45,9 @@ export default function Dashboard() {
       </div>
       {events.length === 0 && (
         <div className="card">
-          <h2>Start</h2>
-          <p className="small">Verbinde deinen SpielerPlus-Kalender oder trage Termine manuell ein. Die Trainingssteuerung braucht deine Woche.</p>
+          <h2>Kein Kalender auf diesem Gerät</h2>
+          <p className="small">Verbinde deinen SpielerPlus-Kalender (Kalender-Passwort eingeben) oder trage Termine manuell ein. Die Trainingssteuerung braucht deine Woche.</p>
+          <p className="small muted">Die App speichert alles nur in diesem Browser. Ein anderes Gerät oder ein anderer Browser startet leer. Auf dem iPhone haben Safari und die App auf dem Home-Bildschirm getrennte Speicher.</p>
           <div className="row"><Link className="btn primary" to="/settings/spielerplus">SpielerPlus verbinden</Link><Link className="btn" to="/calendar">Kalender</Link></div>
         </div>
       )}
@@ -54,6 +58,17 @@ export default function Dashboard() {
         <ul style={{ margin: '0 0 10px', paddingLeft: 18 }}>{rec.reasons.map((r, i) => <li key={i} className="small muted">{r}</li>)}</ul>
         {rec.planId && <Link className="btn primary" to={`/training/plan/${rec.planId}`}>Plan ansehen</Link>}
         <p className="small muted" style={{ marginBottom: 0 }}>Regelbasiert aus Kalender und deinen letzten Einheiten. Schlaf, Muskelkater und Beschwerden fließen ein, sobald der Gesundheitsbereich steht.</p>
+      </div>
+      <div className="grid2">
+        <Link to="/nutrition" className="card" style={{ display: 'block' }}>
+          <h2>Snack heute</h2>
+          <div className="small"><b>{snack?.title}</b></div>
+          <div className="small muted">{snack?.options.slice(0, 2).join(', ')}</div>
+        </Link>
+        <Link to="/mobility" className="card" style={{ display: 'block' }}>
+          <h2>Mobility heute</h2>
+          <div className="small">{ctx.matchdayTag === 'MD+1' ? 'Blackroll + Mobility (Regeneration)' : ctx.matchdayTag === 'MD' ? 'Kurz im Aufwärmen' : 'Nach dem Training 10–15 Min rollen'}</div>
+        </Link>
       </div>
     </>
   );

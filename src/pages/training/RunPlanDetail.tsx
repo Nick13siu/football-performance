@@ -60,7 +60,7 @@ export default function RunPlanDetail() {
           })}</ul>
         </div>
       ))}
-      {sources && <div className="card"><h2>Grundlage</h2>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}><b>{s!.authors} ({s!.year})</b>: {s!.supports}</p>)}
+      {sources && <div className="card"><h2>Grundlage</h2>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}><b>{s!.authors} ({s!.year || 'o. J.'})</b>: {s!.supports}</p>)}
         <p className="small muted">Der Wochenaufbau selbst ist ein praxisüblicher Plan, keine in Studien geprüfte Vorlage.</p></div>}
     </>
   );

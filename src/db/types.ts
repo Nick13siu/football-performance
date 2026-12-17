@@ -99,6 +99,8 @@ export interface Plan {
   recovery: string;
   sources: string[];
   sessions: PlanSession[];
+  /** Optionale Mitmach-Videos (YouTube-IDs aus content/videos.json). */
+  videos?: string[];
 }
 
 export interface Source {

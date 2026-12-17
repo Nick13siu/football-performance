@@ -85,7 +85,7 @@ export default function ExerciseDetail() {
         </div>
       )}
       {sources && sources.length > 0 && (
-        <div className="card"><h2>Quellen</h2>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}>{s!.authors} ({s!.year}): {s!.title}. <span className="muted">{s!.supports}</span></p>)}
+        <div className="card"><h2>Quellen</h2>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}>{s!.authors} ({s!.year || 'o. J.'}): {s!.title}. <span className="muted">{s!.supports}</span></p>)}
           <Link to="/sources" className="small" style={{ textDecoration: 'underline' }}>Alle Quellen</Link></div>
       )}
       {ex.sources.length === 0 && <p className="small muted">Für diese Übung ist keine eigene Studie hinterlegt. Dosierung folgt den allgemeinen Prinzipien der jeweiligen Methode (Evidenz: {ex.evidence}).</p>}

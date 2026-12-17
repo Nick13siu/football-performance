@@ -62,4 +62,12 @@ describe('Inhalte', () => {
   it('jede Übung hat Technik, Fehler und mindestens eine Methode', () => {
     for (const e of exercises) { expect(e.steps.length).toBeGreaterThan(1); expect(e.mistakes.length).toBeGreaterThan(0); expect(Object.keys(e.methods).length).toBeGreaterThan(0); }
   });
+  it('neue Pläne: Speed und Laufkraft nicht am Tag vor dem Spiel, Sprunggelenk und Mobility schon', () => {
+    const ctx = buildLoadContext(events, [], new Date('2026-12-19T10:00'));
+    const sp = plan('speed_stages');
+    for (const s of sp.sessions) expect(evaluate(sp, s, ctx).verdict, s.key).toBe('avoid');
+    expect(evaluate(plan('running_strength'), undefined, ctx).verdict).toBe('avoid');
+    expect(evaluate(plan('ankle_stability'), undefined, ctx).verdict).toBe('ok');
+    expect(evaluate(plan('mobility_flow'), undefined, ctx).verdict).toBe('ok');
+  });
 });

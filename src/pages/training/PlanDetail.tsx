@@ -10,6 +10,10 @@ import { paceText } from '../../engine/pace';
 import { useHistory } from '../../ui/useHistory';
 import { planNotes } from '../../engine/history';
 import HistoryNotes from '../../ui/HistoryNotes';
+import VideoEmbed from '../../ui/VideoEmbed';
+import videoLib from '../../../content/videos.json';
+
+const VIDEO_TITLES = new Map(videoLib.flatMap((c) => c.videos.map((v) => [v.id, v.title ?? 'Video'] as const)));
 
 export default function PlanDetail() {
   const { id = '' } = useParams();
@@ -55,7 +59,14 @@ export default function PlanDetail() {
           </div>
         );
       })}
-      {sources && <div className="card"><h2>Grundlage</h2>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}><b>{s!.authors} ({s!.year})</b>: {s!.supports}</p>)}</div>}
+      {plan.videos && plan.videos.length > 0 && (
+        <div className="card">
+          <h2>Zum Mitmachen (optional)</h2>
+          <p className="small muted" style={{ marginTop: 0 }}>Videos als Alternative oder Ergänzung. Sie sind keine Studie; die Hinweise zu Spieltag und Belastung oben gelten trotzdem.</p>
+          {plan.videos.map((v) => <VideoEmbed key={v} id={v} title={VIDEO_TITLES.get(v)} />)}
+        </div>
+      )}
+      {sources && <div className="card"><h2>Grundlage</h2>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}><b>{s!.authors} ({s!.year || 'o. J.'})</b>: {s!.supports}</p>)}</div>}
     </>
   );
 }
