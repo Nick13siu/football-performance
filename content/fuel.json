@@ -1,0 +1,71 @@
+{
+  "intro": "Das hier sind Routinen für Spiel und Lauf. Sie zählen nicht als dein Snack des Tages.",
+  "match": {
+    "title": "Während des Spiels",
+    "rule": "Der portugiesische Konsens nennt 30–60 g Kohlenhydrate während des Spiels; mehr als etwa 60 g pro Stunde braucht es im Fußball kaum. Er bezieht sich auf erwachsene Elite-Spieler. Übliche Formen: Getränke, Gels, Riegel, Fruchtprodukte. Getränke mit mehr als 8 % Zucker können den Magen langsamer leeren.",
+    "target": 30,
+    "targetNote": "Die App rechnet mit 30 g, dem unteren Ende der Spanne, für die Halbzeit. Planungsregel der App.",
+    "sources": [
+      "abreu2021nutrition",
+      "matvaretabellen"
+    ],
+    "items": [
+      {
+        "id": "dates",
+        "name": "Datteln (getrocknet)",
+        "food": "dates",
+        "when": "Halbzeit",
+        "note": "Kleine Menge, gut kauen und mit Wasser nachspülen."
+      },
+      {
+        "id": "gummies",
+        "name": "Gummibärchen / Fruchtgummi",
+        "food": "gummies",
+        "when": "Halbzeit",
+        "note": "Nährwert aus Matvaretabellen für Fruchtgummi; Gummibärchen auf der Packung prüfen."
+      },
+      {
+        "id": "iso",
+        "name": "Isotonisches Getränk (6–8 %)",
+        "grams": "500 ml mit 6 % enthalten 30 g Kohlenhydrate (500 × 0,06 = 30).",
+        "when": "Halbzeit und Trinkpausen",
+        "note": "Deine Gewohnheit, passt zum Konsens (6–8 % Kohlenhydrate)."
+      },
+      {
+        "id": "gel",
+        "name": "Energiegel",
+        "grams": "Kohlenhydrate pro Gel stehen auf der Packung.",
+        "when": "Halbzeit",
+        "note": "Mit Wasser nehmen. Gels, Getränke und Riegel sind laut Jeukendrup austauschbar."
+      }
+    ],
+    "before": {
+      "name": "Rote-Bete-Saft (Nitrat), optional vor dem Spiel",
+      "text": "Laut Konsens sind Shots mit etwa 400 mg Nitrat (6–8 mmol) im Fußball verbreitet, eingenommen 2–3 Stunden vor dem Anstoß. Ob das bei Trainierten etwas bringt, ist unsicher. Nebenwirkungen sind nicht bekannt, manche bekommen Magen-Darm-Probleme. Der Urin kann sich rot färben, dann taugt die Urinfarbe nicht als Trinkkontrolle. Nur nach Test im Training einsetzen.",
+      "sources": [
+        "abreu2021nutrition"
+      ]
+    }
+  },
+  "running": {
+    "title": "Beim Laufen",
+    "bands": [
+      {
+        "label": "bis etwa 1 Stunde",
+        "text": "Keine Kohlenhydrate nötig; kleine Mengen oder Mundspülen mit einem süßen Getränk können helfen."
+      },
+      {
+        "label": "2–3 Stunden",
+        "text": "Bis etwa 60 g Kohlenhydrate pro Stunde, z. B. Gels mit Wasser oder ein Sportgetränk."
+      },
+      {
+        "label": "länger als 2,5 Stunden",
+        "text": "Bis etwa 90 g pro Stunde, dann mit Gels aus mehreren Zuckerarten (Glukose und Fruktose)."
+      }
+    ],
+    "halfMarathon": "Halbmarathon: Mit deiner Pace-Basis liegst du zwischen 1 und 2 Stunden, also zwischen den ersten beiden Bereichen. Planungsregel der App: ein Gel um Kilometer 10–12, mit Wasser. Vorher in 2–3 langen Trainingsläufen testen, wie dein Magen es verträgt.",
+    "sources": [
+      "jeukendrup2014carb"
+    ]
+  }
+}

@@ -74,6 +74,11 @@
       "carb": 6.6,
       "protein": 21.2,
       "label": "Almonds"
+    },
+    "gummies": {
+      "name": "Fruchtgummi (Seigmenn als Stellvertreter für Gummibärchen)",
+      "carb": 65.5,
+      "label": "Geléfrukt, Seigmenn"
     }
   }
 }

@@ -73,3 +73,8 @@ ol.steps { padding-left: 20px; margin: 0; } ol.steps li { margin-bottom: 6px; fo
 .anim figcaption { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; }
 .video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; margin-bottom: 8px; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ptr { position: fixed; top: calc(env(safe-area-inset-top) + 4px); left: 50%; z-index: 50; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); box-shadow: 0 6px 20px rgba(0,0,0,.4); pointer-events: none; transition: transform .08s linear; }
+.ptr span { display: inline-block; font-size: 18px; color: var(--accent); }
+.ptr small { font-size: 13px; color: var(--muted); }
+.ptr-spin { animation: ptrspin .8s linear infinite; }
+@keyframes ptrspin { to { transform: rotate(360deg); } }

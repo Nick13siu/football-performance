@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { attachPoint, bounds, solve, timeline, type Anim, type Prop, type V } from './engine';
+import { attachPoint, bounds, framesOf, solve, timeline, type Anim, type Prop, type V } from './engine';
 
 const P = (v: V) => `${v[0].toFixed(1)},${(-v[1]).toFixed(1)}`;
 const line = (pts: V[]) => `M${pts.map(P).join(' L')}`;
@@ -45,7 +45,7 @@ function Dumbbell({ at }: { at: V }) {
   return <g fill="var(--anim-prop)"><rect x={at[0] - 9} y={-at[1] - 1.5} width={18} height={3} rx={1} /><rect x={at[0] - 11} y={-at[1] - 5} width={5} height={10} rx={1.5} /><rect x={at[0] + 6} y={-at[1] - 5} width={5} height={10} rx={1.5} /></g>;
 }
 
-export default function ExerciseAnim({ anim, height = 200, caption, still }: { anim: Anim; height?: number; caption?: string; still?: number }) {
+export default function ExerciseAnim({ anim, height = 200, caption, still, atMs }: { anim: Anim; height?: number; caption?: string; still?: number; atMs?: number }) {
   const tl = useMemo(() => timeline(anim), [anim]);
   const box = useMemo(() => bounds(anim), [anim]);
   const [t, setT] = useState(0);
@@ -56,7 +56,7 @@ export default function ExerciseAnim({ anim, height = 200, caption, still }: { a
   const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   useEffect(() => {
-    if (paused || reduce || still != null) return;
+    if (paused || reduce || still != null || atMs != null) return;
     start.current = null;
     const loop = (now: number) => {
       if (start.current == null) start.current = now - offset.current;
@@ -69,8 +69,8 @@ export default function ExerciseAnim({ anim, height = 200, caption, still }: { a
     return () => cancelAnimationFrame(raf.current);
   }, [paused, reduce, tl, still]);
 
-  const pose = still != null ? anim.frames[still] : tl.at(reduce ? 0 : t);
-  const s = solve(pose, anim.front);
+  const pose = still != null ? framesOf(anim)[still] : tl.at(reduce ? 0 : (atMs ?? t));
+  const s = solve(pose, anim.front, anim.ik === 'authored');
   const ground = box.y <= 0;
   const limb = (a: V, b: V, c: V) => line([a, b, c]);
   return (

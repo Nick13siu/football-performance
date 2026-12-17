@@ -12,6 +12,7 @@ import Health from './pages/Health';
 import SymptomDetail from './pages/SymptomDetail';
 import Matchday from './pages/Matchday';
 import Guide from './pages/Guide';
+import Features from './pages/Features';
 import SnackDetail from './pages/SnackDetail';
 import Regions from './pages/training/Regions';
 import MuscleExercises from './pages/training/MuscleExercises';
@@ -24,6 +25,7 @@ import Sources from './pages/Sources';
 import Running from './pages/training/Running';
 import RunPlanDetail from './pages/training/RunPlanDetail';
 import LogActivity from './pages/training/LogActivity';
+import PullToRefresh from './ui/PullToRefresh';
 
 const TABS = [
   { to: '/', label: 'Cockpit', icon: Icon.home, title: 'Cockpit' },
@@ -33,7 +35,7 @@ const TABS = [
   { to: '/health', label: 'Gesundheit', icon: Icon.health, title: 'Gesundheit & Regeneration' },
   { to: '/matchday', label: 'Spieltag', icon: Icon.match, title: 'Spieltagsroutine' },
 ];
-const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/guide': 'So nutzt du ELEVENX', '/training/plans': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
+const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/guide': 'So nutzt du ELEVENX', '/features': 'Funktionsübersicht', '/training/plans': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
 const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : p.startsWith('/training/run/') ? 'Laufplan' : p.startsWith('/health/') ? 'Gesundheit' : p.startsWith('/nutrition/') ? 'Snack' : '');
 const TOP_LEVEL = ['/training/plans', '/training/history', '/training/run'];
 
@@ -60,6 +62,7 @@ function Topbar() {
 export default function App() {
   return (
     <HashRouter>
+      <PullToRefresh />
       <div className="app">
         <Topbar />
         <Routes>
@@ -83,6 +86,7 @@ export default function App() {
           <Route path="/health/:id" element={<SymptomDetail />} />
           <Route path="/matchday" element={<Matchday />} />
           <Route path="/guide" element={<Guide />} />
+          <Route path="/features" element={<Features />} />
           <Route path="/nutrition/snack/:id" element={<SnackDetail />} />
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/settings" element={<Settings />} />

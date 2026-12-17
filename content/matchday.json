@@ -29,19 +29,6 @@
       ]
     },
     {
-      "id": "grass_short",
-      "label": "Rasen sehr kurz/glatt",
-      "boot": "TF (Tausendfüßler) oder MG",
-      "text": "Deine eigene Erfahrung: Tausendfüßler auf sehr kurzem, glitschigem Rasen. Eine Herstellerangabe genau für diesen Fall habe ich nicht gefunden. Turf-Sohlen sind laut adidas für Kunstrasen und harte Untergründe gedacht.",
-      "sources": [
-        "adidas_turf"
-      ],
-      "prefer": [
-        "boots_tf",
-        "boots_mg"
-      ]
-    },
-    {
       "id": "grass_deep",
       "label": "Rasen tief/schwer",
       "boot": "SG (Schraubstollen)",

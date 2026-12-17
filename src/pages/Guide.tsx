@@ -11,6 +11,14 @@ const SECTIONS: Sec[] = [
     'Training → Laufen → Pace-Basis: z. B. deinen Köhlbrandbrückenlauf eintragen, dann zeigt die App deine Tempobereiche.',
     'Einstellungen → „Dauerhaften Speicher anfordern“ und ab und zu „Backup exportieren“.',
   ] },
+  { title: 'Aktualisieren', items: [
+    'Auf einer Seite ganz oben nach unten ziehen und loslassen: Die App holt neue Termine, sucht eine neue App-Version und lädt neu. Während eines laufenden Trainings ist das abgeschaltet.',
+    'Am PC: Einstellungen → „Jetzt aktualisieren“.',
+  ] },
+  { title: 'Name und Icon auf dem Home-Bildschirm', items: [
+    'iOS übernimmt Name und Icon nur beim Hinzufügen. Ein Update ändert beides nicht.',
+    'So bekommst du den neuen Namen und das neue Icon: 1. In der App: Einstellungen → „Backup exportieren“. 2. App-Icon löschen (dabei löscht iOS die Daten dieser Home-Bildschirm-App). 3. Seite in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Den Namen kannst du dort auch selbst ändern. 4. Neue App öffnen → Einstellungen → „Backup laden“ und Kalender-Passwort eingeben.',
+  ] },
   { title: '2. Jeden Tag (1–2 Minuten)', to: '/health', items: [
     'Morgens: Gesundheit → Check-in (Schlaf, Müdigkeit, Muskelkater, Wohlbefinden, Belastung gestern, Krankheitszeichen, Beschwerden).',
     'Cockpit: zeigt Regenerationsstatus, nächstes Spiel und Training, die empfohlene Zusatzeinheit, Snack, Mobility und den Gesundheitstipp.',
@@ -31,6 +39,7 @@ const SECTIONS: Sec[] = [
   { title: 'Ernährung', to: '/nutrition', items: [
     'Genau ein Snack pro Tag, passend zum Tag (Spieltag, Tag davor, Trainingstag, Ruhetag). Rezepte antippen für Zutaten, Mengen, Nährwerte, Zubereitung und Alternativen.',
     'Deine Routinen (Shake, isotonisches Getränk) und eine Einordnung deiner Nahrungsergänzung mit Höchstmengen.',
+    'Während Spiel und Lauf: Mengen für Datteln, Gummibärchen, Gel oder isotonisches Getränk in der Halbzeit, Rote-Bete-Saft vor dem Spiel, Gels beim Laufen. Zählt nicht als Snack des Tages.',
   ] },
   { title: 'Mobility', to: '/mobility', items: ['Nach Situation: vor dem Training, Aktivierung vor dem Spiel, Cool-down, Ruhetag, allgemein (viel Sitzen). Die App wählt die passende automatisch.', 'Nach Körperregion: Nacken bis Ganzkörper, jede Übung als dynamisch, statisch, Mobility, Aktivierung, neuromuskulär oder Rollen markiert.', 'Dazu Blackroll, Massagepistole und die Sprunggelenk-Programme.'] },
   { title: 'Gesundheit', to: '/health', items: [
@@ -46,10 +55,12 @@ const SECTIONS: Sec[] = [
   { title: 'Kalender', to: '/calendar', items: [
     'Kalender-Symbol oben rechts. Termine aus SpielerPlus siehst du hier. Wenn ein Termin falsch erkannt wurde (z. B. Spiel statt Training), den Typ direkt ändern.',
     'Eigene Termine (z. B. Läufe) mit „Termin hinzufügen“.',
+    'GitHub schaltet die automatische Kalender-Aktualisierung in öffentlichen Repos ab, wenn 60 Tage lang nichts am Repo passiert. Solange ich an der App arbeite, passiert das nicht. Falls neue Termine einmal ausbleiben: GitHub → Repo → Actions → Workflow wieder aktivieren.',
   ] },
   { title: 'Daten und Quellen', to: '/sources', items: [
     'Alles bleibt auf deinem Gerät. Ein neues Gerät oder ein anderer Browser startet leer: dort das Backup laden und das Kalender-Passwort eingeben.',
     'Alle Studien und Quellen mit Evidenzstufe findest du unter Quellen. „Planungsregel der App“ bedeutet: eigene Festlegung ohne direkte Studie.',
+    'Alle Funktionen auf einen Blick: Einstellungen → Funktionsübersicht.',
   ] },
 ];
 

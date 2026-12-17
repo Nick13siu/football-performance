@@ -46,7 +46,7 @@ export function buildTimeline(input: MatchInput, base = new Date()): Step[] {
   s('activate', add(ko, -45), 'Eigene Aktivierung (5 Min)', 'Locker einlaufen und ein paar Übungen aus dem Lauf-ABC (Skippings, Anfersen), dazu Hüftmobilität. Danach Team-Aufwärmen.', ['heuristic'], { to: '/training/plan/running_technique', label: 'Lauf-ABC' });
   s('warmup', add(ko, -35), 'Aufwärmen: FIFA 11+ Teil 1 und 3', 'Vor Spielen laut Handbuch nur die Laufübungen: Teil 1 (ca. 8 Min) zu Beginn, Teil 3 (ca. 2 Min) am Ende. Wenn das Team ein eigenes Programm hat, gilt das.', ['fifa11_manual']);
   s('kickoff', ko, 'Anstoß', 'Im Spiel: isotonisches Getränk. Der Konsens nennt 30–60 g Kohlenhydrate im Spiel und Getränke mit 6–8 % Kohlenhydraten.', ['abreu2021nutrition']);
-  s('half', add(ko, 45), 'Halbzeit', 'Wasser oder isotonisches Getränk. Bei Kälte Jacke an.', ['abreu2021nutrition']);
+  s('half', add(ko, 45), 'Halbzeit', 'Wasser oder isotonisches Getränk. Wenn du magst, etwa 30 g Kohlenhydrate, z. B. ein paar Datteln, Gummibärchen oder ein Gel (Mengen unter Ernährung → Während Spiel und Lauf). Bei Kälte Jacke an.', ['abreu2021nutrition']);
   const end = add(ko, 105);
   s('cooldown', end, 'Abpfiff: Auslaufen', '5–10 Min locker auslaufen und leichte Mobility. Blackroll lieber am Abend oder am Tag danach.', ['heuristic'], { to: '/mobility', label: 'Mobility' });
   s('shake', add(end, 15), 'Proteinshake und Kohlenhydrate', `Der Konsens nennt 20–40 g Protein bis 2–4 h nach dem Spiel und in den ersten Stunden 1–1,5 g Kohlenhydrate pro kg und Stunde.${w ? ` Bei ${w} kg sind das ${round5(w)}–${round5(1.5 * w)} g pro Stunde.` : ''}`, ['abreu2021nutrition']);

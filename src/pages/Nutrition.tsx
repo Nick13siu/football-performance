@@ -7,6 +7,7 @@ import { recipesFor, recipeTotals } from '../engine/snackRecipe';
 import { useCalendar } from '../ui/useCalendar';
 import { snackSituation } from '../engine/snack';
 import { EvidenceBadge } from '../ui/bits';
+import FuelCard from '../ui/FuelCard';
 import type { Evidence } from '../db/types';
 
 type Situation = { id: string; title: string; target: string; why: string; options: string[]; sources: string[]; evidence: string };
@@ -46,6 +47,7 @@ export default function Nutrition() {
           <li key={r.id}><span><b>{r.title}</b> <span className="pill ok">{r.verdict}</span><br /><span className="muted">{r.text}</span><br /><span className="muted">{r.sources.map(srcName).join(' · ')}</span></span></li>
         ))}</ul>
       </div>
+      <FuelCard srcName={srcName} />
       <div className="card">
         <h2>Nahrungsergänzung: Einordnung</h2>
         <p className="small muted" style={{ marginTop: 0 }}>{supplements.note}</p>

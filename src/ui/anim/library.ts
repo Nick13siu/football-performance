@@ -15,6 +15,7 @@ const mirror = (p: Pose): Pose => ({
   elbow: [flipB(p.elbow?.[0] ?? 'b'), flipB(p.elbow?.[1] ?? 'b')],
   knee: [flipB(p.knee?.[0] ?? 'f'), flipB(p.knee?.[1] ?? 'f')],
   ball: p.ball ? [-p.ball[0], p.ball[1]] : undefined,
+  face: p.face === -1 ? 1 : -1,
 });
 /** Seiten tauschen (nah ↔ fern), z. B. für Laufzyklen. */
 const swap = (p: Pose): Pose => ({
@@ -125,7 +126,7 @@ export const ANIMS: Record<string, Anim> = {
   db_shoulder_press: {
     db: ['h0', 'h1'],
     frames: [
-      lab(stand({ hands: [[12, 146], [8, 146]], elbow: ['d', 'd'] }), 'Hanteln auf Schulterhöhe', 300, 900),
+      lab(stand({ hands: [[14, 150], [10, 150]], elbow: ['d', 'd'] }), 'Hanteln auf Schulterhöhe', 300, 900),
       lab(stand({ hands: [[3, 196], [-1, 196]] }), 'Nach oben drücken, Bauch fest', 300, 1300),
     ],
   },
@@ -133,8 +134,8 @@ export const ANIMS: Record<string, Anim> = {
     db: ['h0', 'h1'],
     cycle: true,
     frames: [
-      lab(stand({ hands: [[12, 146], [8, 146]], elbow: ['d', 'd'] }), 'Start', 400, 350),
-      lab(stand({ hip: [-4, 80], hands: [[8, 134], [4, 134]], elbow: ['d', 'd'], feet: [[3, 5], [-3, 5]] }), 'Kurzer Dip', 0, 250),
+      lab(stand({ hands: [[14, 150], [10, 150]], elbow: ['d', 'd'] }), 'Start', 400, 350),
+      lab(stand({ hip: [-4, 80], hands: [[10, 138], [6, 138]], elbow: ['d', 'd'], feet: [[3, 5], [-3, 5]] }), 'Kurzer Dip', 0, 250),
       lab(stand({ hip: [0, 97], hands: [[3, 200], [-1, 200]], toe: [-30, -30], feet: [[1, 10], [-5, 10]] }), 'Explosiv strecken und stoßen', 300, 1000),
     ],
   },
@@ -147,8 +148,8 @@ export const ANIMS: Record<string, Anim> = {
   db_lateral_raise: {
     front: true, db: ['h0', 'h1'],
     frames: [
-      lab(stand({ hands: [[19, 88], [-19, 88]], feet: [[10, 5], [-10, 5]] }), 'Arme leicht gebeugt', 300, 1000),
-      lab(stand({ hands: [[68, 138], [-68, 138]], elbow: ['d', 'd'], feet: [[10, 5], [-10, 5]] }), 'Bis Schulterhöhe, nicht höher', 300, 1400),
+      lab(stand({ hands: [[19, 88], [-19, 88]], elbow: ['u', 'u'], feet: [[10, 5], [-10, 5]] }), 'Arme leicht gebeugt', 300, 1000),
+      lab(stand({ hands: [[68, 138], [-68, 138]], elbow: ['u', 'u'], feet: [[10, 5], [-10, 5]] }), 'Bis Schulterhöhe, nicht höher', 300, 1400),
     ],
   },
   db_curl: {
@@ -180,15 +181,17 @@ export const ANIMS: Record<string, Anim> = {
     ],
   },
   side_plank: {
+    ik: 'authored',
     frames: [
       lab({ hip: [6, 8], torso: 66, hands: [[80, 5], [22, 32]], elbow: ['d', 'u'], feet: [[-81, 6], [-81, 10]], toe: [10, 10] }, 'Seitlich auf dem Unterarm', 300, 1000),
       lab({ hip: [4.9, 24.1], torso: 80.8, hands: [[81, 5], [56, 87]], elbow: ['d', 'b'], feet: [[-82, 6], [-82, 10]], toe: [10, 10] }, 'Hüfte hoch, Körper in Linie', 1200, 1000),
     ],
   },
   side_plank_crunch: {
+    ik: 'authored',
     frames: [
-      lab({ hip: [4.9, 24.1], torso: 80.8, hands: [[81, 5], [66, 52]], elbow: ['d', 'u'], feet: [[-82, 6], [-82, 10]], toe: [10, 10] }, 'Seitstütz, obere Hand am Kopf', 200, 900),
-      lab({ hip: [4.9, 24.1], torso: 78, hands: [[81, 5], [18, 42]], elbow: ['d', 'u'], feet: [[-82, 6], [-34, 40]], knee: ['f', 'u'], toe: [10, 10] }, 'Oberer Ellbogen und Knie zusammen', 200, 900),
+      lab({ hip: [4.9, 24.1], torso: 80.8, hands: [[81, 5], [62, 46]], elbow: ['d', 'b'], feet: [[-82, 6], [-82, 10]], knee: ['f', 'u'], toe: [10, 10] }, 'Seitstütz, obere Hand am Kopf', 200, 900),
+      lab({ hip: [4.9, 24.1], torso: 78, hands: [[81, 5], [58, 44]], elbow: ['d', 'b'], feet: [[-82, 6], [-8, 30]], knee: ['f', 'u'], toe: [10, 10] }, 'Oberer Ellbogen und Knie zusammen', 200, 900),
     ],
   },
   dead_bug: {
@@ -217,10 +220,11 @@ export const ANIMS: Record<string, Anim> = {
     ],
   },
   copenhagen: {
+    ik: 'authored',
     props: [{ t: 'table', x: -112, y: 42, w: 50 }],
     frames: [
-      lab({ hip: [-2, 16], torso: 82, hands: [[74, 5], [8, 42]], elbow: ['d', 'u'], feet: [[-85, 47], [-80, 6]], toe: [90, 90] }, 'Oberes Bein auf der Box', 300, 1100),
-      lab({ hip: [2.5, 37.5], torso: 96.2, hands: [[80, 5], [8, 52]], elbow: ['d', 'u'], feet: [[-85, 47], [-84, 33]], toe: [90, 90] }, 'Hüfte hoch, unteres Bein zur Box', 900, 1100),
+      lab({ hip: [-2, 16], torso: 82, hands: [[74, 5], [8, 42]], elbow: ['d', 'u'], feet: [[-85, 47], [-80, 6]], toe: [90, 90], fore: { legs: [false, true] } }, 'Oberes Bein auf der Box', 300, 1100),
+      lab({ hip: [2.5, 37.5], torso: 96.2, hands: [[80, 5], [8, 52]], elbow: ['d', 'u'], feet: [[-85, 47], [-84, 33]], toe: [90, 90], fore: { legs: [false, true] } }, 'Hüfte hoch, unteres Bein zur Box', 900, 1100),
     ],
   },
   bss: {
@@ -281,10 +285,10 @@ export const ANIMS: Record<string, Anim> = {
     ],
   },
   sl_calf_raise: {
-    props: [{ t: 'box', x: -10, y: 0, w: 40, h: 35 }, { t: 'wall', x: 44, h: 170 }],
+    props: [{ t: 'box', x: -10, y: 0, w: 40, h: 35 }, { t: 'wall', x: 34, h: 170 }],
     frames: [
-      lab({ hip: [-17, 114], torso: 0, hands: [[40, 135], [-14, 112]], feet: [[-16, 29], [-38, 70]], knee: ['f', 'f'], toe: [30, 0] }, 'Ferse tief', 300, 1100),
-      lab({ hip: [-15, 129], torso: 0, hands: [[40, 145], [-12, 127]], feet: [[-13.9, 44.7], [-36, 85]], knee: ['f', 'f'], toe: [-45, 0] }, 'Ganz hoch auf den Ballen, oben halten', 600, 1400),
+      lab({ hip: [-17, 114], torso: 0, hands: [[32, 140], [-14, 112]], feet: [[-16, 29], [-38, 70]], knee: ['f', 'f'], toe: [30, 0] }, 'Ferse tief', 300, 1100),
+      lab({ hip: [-15, 129], torso: 0, hands: [[32, 154], [-12, 127]], feet: [[-13.9, 44.7], [-36, 85]], knee: ['f', 'f'], toe: [-45, 0] }, 'Ganz hoch auf den Ballen, oben halten', 600, 1400),
     ],
   },
   box_jump: {
@@ -371,7 +375,7 @@ export const ANIMS: Record<string, Anim> = {
     props: [{ t: 'cone', x: 64 }],
     frames: [
       { ...sprintA, hip: [-10, 91], hands: [[-24, 108], [38, 116]], feet: [[22, 50], [-56, 12]], label: '5 m antreten', hold: 0, ms: 500 },
-      lab({ hip: [34, 62], torso: -12, hands: [[50, 90], [20, 95]], elbow: ['d', 'd'], feet: [[66, 5], [16, 5]], toe: [0, 0] }, 'Tief abbremsen', 250, 400),
+      lab({ hip: [34, 62], torso: -12, hands: [[50, 90], [20, 95]], elbow: ['d', 'd'], feet: [[66, 5], [16, 5]], toe: [0, 0] }, 'Tief abbremsen', 250, 260),
       { ...mirror({ ...sprintA, hip: [-30, 91], feet: [[2, 50], [-76, 12]], hands: [[-44, 108], [18, 116]] }), label: '180° wenden, zurück beschleunigen', hold: 300, ms: 500 },
     ],
     cycle: true,
@@ -411,8 +415,9 @@ export const ANIMS: Record<string, Anim> = {
   inverted_row: {
     props: [{ t: 'table', x: 8, y: 75, w: 70 }],
     frames: [
-      lab({ hip: [-9.5, 14.5], torso: 83.8, hands: [[40, 73], [38, 73]], feet: [[-97, 5], [-97, 5]], toe: [90, 90] }, 'Körper gerade, Arme lang', 300, 1300),
-      lab({ hip: [-16.3, 40.1], torso: 66.5, hands: [[40, 73], [38, 73]], elbow: ['d', 'd'], feet: [[-97, 5], [-97, 5]], toe: [90, 90] }, 'Brust zur Tischkante ziehen', 500, 1100),
+      // Rückenlage, Kopf nach +x: Blick nach oben = gespiegelte Seite (face -1). Griff an der Tischkante (x = 78).
+      lab({ hip: [48.4, 15.7], torso: 82.8, hands: [[78, 73], [76, 73]], feet: [[-36, 5], [-36, 5]], toe: [90, 90], face: -1 }, 'Körper gerade, Arme lang', 300, 1300),
+      lab({ hip: [46.1, 40.2], torso: 66.7, hands: [[78, 73], [76, 73]], feet: [[-36, 5], [-36, 5]], toe: [90, 90], face: -1 }, 'Brust zur Tischkante ziehen', 500, 1100),
     ],
   },
   tuck_jump: {
@@ -428,8 +433,8 @@ export const ANIMS: Record<string, Anim> = {
     front: true,
     band: [['h0', 'h1']],
     frames: [
-      lab(stand({ hands: [[10, 138], [-10, 138]], elbow: ['d', 'd'], feet: [[10, 5], [-10, 5]] }), 'Arme vor der Brust, Band leicht gespannt', 300, 1000),
-      lab(stand({ hands: [[72, 140], [-72, 140]], elbow: ['d', 'd'], feet: [[10, 5], [-10, 5]] }), 'Auseinanderziehen, Schulterblätter zusammen', 600, 1100),
+      lab(stand({ hands: [[22, 136], [-22, 136]], fore: { arms: [true, true] }, feet: [[10, 5], [-10, 5]] }), 'Arme vor der Brust, Band leicht gespannt', 300, 1000),
+      lab(stand({ hands: [[69, 140], [-69, 140]], fore: { arms: [true, true] }, feet: [[10, 5], [-10, 5]] }), 'Auseinanderziehen, Schulterblätter zusammen', 600, 1100),
     ],
   },
   band_face_pull: {
@@ -485,7 +490,7 @@ export const ANIMS: Record<string, Anim> = {
     return { cycle: true, frames: [lab(a, 'Knie schnell bis Hüfthöhe', 0, 200), lab(swap(a), 'Kurze Kontakte, Arme kräftig', 0, 200)] };
   })(),
   wall_drill: (() => {
-    const b: Pose = { hip: [60, 68], torso: 45, hands: [[139, 116], [139, 120]], feet: [[72, 34], [0, 6]], knee: ['f', 'f'], toe: [-20, -45] };
+    const b: Pose = { hip: [60, 68], torso: 45, hands: [[139, 116], [139, 120]], feet: [[72, 34], [0, 10]], knee: ['f', 'f'], toe: [-20, -45] };
     return { props: [{ t: 'wall', x: 140, h: 170 }], cycle: true, frames: [lab(b, 'Körper schräg in einer Linie, Knie nach vorne-oben', 250, 260), lab(swap(b), 'Beine explosiv wechseln', 250, 260)] };
   })(),
   // ---- Laufkraft ----
@@ -627,9 +632,9 @@ export const ANIMS: Record<string, Anim> = {
     props: [{ t: 'mat', x: -80, w: 150 }],
     cycle: true,
     frames: [
-      lab({ hip: [0, 36], torso: 65, hands: [[46, 5], [50, 5]], feet: [[40, 5], [-62, 6]], knee: ['f', 'd'], toe: [0, -60] }, 'Ausfallschritt, Hände am Boden', 700, 1000),
-      lab({ hip: [0, 36], torso: 65, hands: [[46, 5], [50, 108]], feet: [[40, 5], [-62, 6]], knee: ['f', 'd'], toe: [0, -60] }, 'Arm zur Decke drehen, Blick folgt', 1200, 1000),
-      lab({ hip: [-14, 54], torso: 85, hands: [[44, 5], [48, 5]], feet: [[40, 5], [-62, 6]], knee: ['f', 'd'], toe: [40, -60] }, 'Hüfte zurück, vorderes Bein strecken', 1200, 1000),
+      lab({ hip: [0, 36], torso: 65, hands: [[46, 5], [50, 5]], feet: [[40, 5], [-80, 11]], knee: ['f', 'd'], toe: [0, -50] }, 'Ausfallschritt, Hände am Boden', 700, 1000),
+      lab({ hip: [0, 36], torso: 65, hands: [[46, 5], [50, 108]], feet: [[40, 5], [-80, 11]], knee: ['f', 'd'], toe: [0, -50] }, 'Arm zur Decke drehen, Blick folgt', 1200, 1000),
+      lab({ hip: [-30, 60], torso: 100, hands: [[44, 5], [46, 5]], feet: [[40, 5], [-80, 11]], knee: ['f', 'd'], toe: [40, -50] }, 'Hüfte zurück, vorderes Bein strecken', 1200, 1000),
     ],
   },
   hip_90_90: {
@@ -681,7 +686,7 @@ export const ANIMS: Record<string, Anim> = {
     props: [{ t: 'mat', x: -70, w: 150 }],
     frames: [
       lab({ hip: [-6, 54], torso: 86, head: 10, hands: [[44, 5], [44, 5]], feet: [[-50, 5], [-50, 5]], knee: ['d', 'd'], toe: [180, 180] }, 'Vierfüßler, Knie etwas auseinander', 300, 1400),
-      lab({ hip: [-36, 22], torso: 102, head: 10, hands: [[56, 4], [52, 4]], feet: [[-38, 4], [-38, 4]], knee: ['f', 'f'], toe: [180, 180] }, 'Gesäß zu den Fersen, lang nach vorne greifen', 2000, 1600),
+      lab({ hip: [-36, 22], torso: 98, head: 0, hands: [[66, 6], [64, 6]], feet: [[-38, 4], [-38, 4]], knee: ['f', 'f'], toe: [180, 180] }, 'Gesäß zu den Fersen, lang nach vorne greifen', 2000, 1600),
     ],
   },
   leg_swing_front: {
@@ -708,22 +713,22 @@ export const ANIMS: Record<string, Anim> = {
   hamstring_stretch: {
     props: [{ t: 'box', x: 40, y: 0, w: 34, h: 34 }],
     frames: [
-      lab({ hip: [-6, 92], torso: 6, hands: [[14, 70], [10, 70]], feet: [[58, 38], [-10, 5]], toe: [90, 0] }, 'Ferse auf die Erhöhung, Zehen hoch', 300, 1100),
-      lab({ hip: [-12, 90], torso: 42, hands: [[36, 62], [32, 62]], feet: [[58, 38], [-10, 5]], toe: [90, 0] }, 'Gerader Rücken, aus der Hüfte nach vorne', 2000, 1300),
+      lab({ hip: [-6, 92], torso: 6, hands: [[6, 92], [2, 92]], feet: [[58, 38], [-10, 5]], toe: [90, 0] }, 'Ferse auf die Erhöhung, Zehen hoch', 300, 1100),
+      lab({ hip: [-12, 90], torso: 55, hands: [[30, 66], [28, 66]], feet: [[58, 38], [-10, 5]], toe: [90, 0] }, 'Gerader Rücken, aus der Hüfte nach vorne', 2000, 1300),
     ],
   },
   calf_stretch_wall: {
     props: [{ t: 'wall', x: 64, h: 160 }],
     frames: [
-      lab({ hip: [-4, 90], torso: 12, hands: [[62, 122], [62, 122]], feet: [[22, 5], [-42, 5]], knee: ['f', 'f'], toe: [0, 0] }, 'Hände an die Wand, Bein weit zurück', 300, 1100),
-      lab({ hip: [8, 86], torso: 24, hands: [[62, 120], [62, 120]], feet: [[22, 5], [-42, 5]], knee: ['f', 'f'], toe: [0, 0] }, 'Hüfte zur Wand, hintere Ferse bleibt unten', 2000, 1200),
+      lab({ hip: [-4, 86], torso: 14, hands: [[62, 122], [62, 122]], feet: [[22, 5], [-30, 5]], knee: ['f', 'f'], toe: [0, 0] }, 'Hände an die Wand, Bein weit zurück', 300, 1100),
+      lab({ hip: [6, 84], torso: 24, hands: [[62, 120], [62, 120]], feet: [[22, 5], [-30, 5]], knee: ['f', 'f'], toe: [0, 0] }, 'Hüfte zur Wand, hintere Ferse bleibt unten', 2000, 1200),
     ],
   },
   adductor_rockback: {
     props: [{ t: 'mat', x: -80, w: 150 }],
     frames: [
-      lab({ hip: [-4, 54], torso: 86, head: 10, hands: [[46, 5], [46, 5]], feet: [[-52, 5], [-4, 5]], knee: ['d', 'f'], toe: [180, 0] }, 'Vierfüßler, ein Bein seitlich gestreckt', 300, 1200),
-      lab({ hip: [-30, 34], torso: 64, head: 10, hands: [[46, 5], [46, 5]], feet: [[-52, 5], [-4, 5]], knee: ['d', 'f'], toe: [180, 0] }, 'Gesäß nach hinten schieben, Rücken lang', 1000, 1300),
+      lab({ hip: [-4, 54], torso: 86, head: 10, hands: [[46, 5], [46, 5]], feet: [[-52, 5], [2, 5]], knee: ['d', 'f'], toe: [180, 0], fore: { legs: [false, true] } }, 'Vierfüßler, ein Bein seitlich gestreckt', 300, 1200),
+      lab({ hip: [-26, 40], torso: 76, head: 10, hands: [[46, 5], [46, 5]], feet: [[-52, 5], [2, 5]], knee: ['d', 'f'], toe: [180, 0], fore: { legs: [false, true] } }, 'Gesäß nach hinten schieben, Rücken lang', 1000, 1300),
     ],
   },
   band_dislocate: {

@@ -566,5 +566,17 @@
     "type": "Systematischer Review",
     "supports": "Direkt nach dem Dehnen: statisch −3,7 %, PNF −4,4 %, dynamisch +1,3 % Leistung; statisch ≥60 s pro Muskelgruppe −4,6 %. Mit dynamischen Übungen nach dem Dehnen kein klarer Leistungseffekt. Alle Formen verbessern die Beweglichkeit. Statisch/PNF: kein klarer Effekt auf Verletzungen insgesamt oder Überlastungen. Empfehlung: Dehnen im Aufwärmen mit anschließender dynamischer Aktivität.",
     "evidence": "gut"
+  },
+  {
+    "id": "jeukendrup2014carb",
+    "authors": "Jeukendrup A",
+    "title": "A step towards personalized sports nutrition: carbohydrate intake during exercise",
+    "journal": "Sports Medicine 44(Suppl 1):S25–S33",
+    "year": 2014,
+    "doi": "10.1007/s40279-014-0148-z",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4008807",
+    "type": "Übersichtsarbeit",
+    "supports": "Bei rund 1 h Belastung reichen kleine Mengen oder Mundspülen; bei 2–3 h bis etwa 60 g Kohlenhydrate pro Stunde; darüber mehrere Zuckerarten (Glukose + Fruktose) bis etwa 90 g/h. Getränke, Gels und fettarme Riegel sind austauschbar. Die Strategie im Training üben, um Magen-Darm-Probleme zu verringern.",
+    "evidence": "moderat"
   }
 ]

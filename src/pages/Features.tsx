@@ -1,0 +1,68 @@
+import { Link } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../db/db';
+import symptoms from '../../content/symptoms.json';
+import tips from '../../content/tips.json';
+import recipes from '../../content/snackRecipes.json';
+import videos from '../../content/videos.json';
+import runPlans from '../../content/runPlans.json';
+import mobility from '../../content/mobility.json';
+import supplements from '../../content/supplements.json';
+import fuel from '../../content/fuel.json';
+
+/** Funktionsübersicht: was die App kann, mit Zahlen direkt aus den Inhalten. */
+export default function Features() {
+  const c = useLiveQuery(async () => ({ ex: await db.exercises.count(), plans: await db.plans.count(), src: await db.sources.count() }));
+  if (!c) return null;
+  const areas: { title: string; to: string; items: string[] }[] = [
+    { title: 'Kalender und Steuerung', to: '/calendar', items: [
+      'SpielerPlus-Termine automatisch über GitHub (verschlüsselt, etwa alle 2 Stunden), ICS-Datei-Import, eigene Termine.',
+      'Spieltag-Logik MD-4 bis MD+2: Ampel für jeden Plan mit Begründung, Empfehlung für heute.',
+      'Täglicher Check-in fließt in die Empfehlung ein (grün, gelb, rot, krank).',
+    ] },
+    { title: 'Training', to: '/training', items: [
+      `${c.ex} Übungen, jede mit Animation, Ausführungshinweisen, Fehlern, Dosierung und Quellen.`,
+      `${c.plans} Pläne, z. B. Kraft, Core-Zirkel, Klimmzüge, Lauf-ABC, Laufkraft, Schnelligkeit S1–S3, Agility, Sprunggelenk, Blackroll.`,
+      `${runPlans.length} Laufplan (Halbmarathon 12 Wochen) plus Fußball-Laufplan, Pace-Zonen aus deiner Bestzeit.`,
+      `${videos.length} Videos, Trainingsprotokoll mit Verlauf und Bestwerten, Nachtragen von Läufen, FPRO und Peloton.`,
+    ] },
+    { title: 'Ernährung', to: '/nutrition', items: [
+      `Ein Snack pro Tag passend zum Tag, ${recipes.length} Rezepte mit Mengen und Nährwerten.`,
+      `Während Spiel und Lauf: ${fuel.match.items.length} Optionen für die Halbzeit, Rote-Bete-Saft vor dem Spiel, Gels beim Laufen.`,
+      `Routinen (Shake, isotonisches Getränk) und ${supplements.items.length} Einordnungen zur Nahrungsergänzung.`,
+    ] },
+    { title: 'Mobility', to: '/mobility', items: [
+      `${mobility.situations.length} Situationen (vor Training, vor Spiel, Cool-down, Ruhetag, allgemein) und ${mobility.regions.length} Körperregionen.`,
+    ] },
+    { title: 'Gesundheit', to: '/health', items: [
+      'Check-in, Regenerationsstatus mit Gründen, 7-Tage-Verlauf.',
+      `${symptoms.items.length} Beschwerden-Themen mit Warnzeichen, rezeptfreien Mitteln laut Quelle und wann zum Arzt.`,
+      `${tips.tips.length} Tagestipps nach Jahreszeit. Vorbelastungen nur lokal im Hintergrund.`,
+    ] },
+    { title: 'Spieltag', to: '/matchday', items: [
+      'Ablauf ab Anstoß mit Uhrzeiten, Mengen nach Körpergewicht, FIFA 11+, Platz und passende Schuhe, Wetter.',
+    ] },
+    { title: 'Daten', to: '/sources', items: [
+      `${c.src} geprüfte Quellen mit Evidenzstufe. Alle persönlichen Daten bleiben auf dem Gerät, Backup als Datei.`,
+      'Nach unten ziehen lädt Termine und eine neue App-Version.',
+    ] },
+  ];
+  const planned = ['Wochenplanung', 'Automatische Steigerung (Progression)', 'Tests und Diagramme', 'Ziele und Saisonphasen', 'Marathon-Plan'];
+  return (
+    <>
+      {areas.map((a) => (
+        <div className="card" key={a.title}>
+          <div className="row" style={{ justifyContent: 'space-between' }}>
+            <h2 style={{ margin: 0 }}>{a.title}</h2>
+            <Link to={a.to} className="small" style={{ textDecoration: 'underline' }}>öffnen</Link>
+          </div>
+          <ul style={{ margin: '8px 0 0', paddingLeft: 18 }}>{a.items.map((x) => <li key={x} className="small" style={{ marginBottom: 4 }}>{x}</li>)}</ul>
+        </div>
+      ))}
+      <div className="card">
+        <h2>Geplant</h2>
+        <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>{planned.map((p) => <span key={p} className="pill">{p}</span>)}</div>
+      </div>
+    </>
+  );
+}

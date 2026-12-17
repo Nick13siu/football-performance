@@ -1,3 +1,4 @@
+import { refreshEverything } from '../ui/PullToRefresh';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
@@ -55,6 +56,8 @@ export default function Settings() {
         ))}</ul>
       </div>
       <Link className="btn block" style={{ marginBottom: 12 }} to="/guide">Anleitung: So nutzt du ELEVENX</Link>
+      <Link className="btn block" style={{ marginBottom: 12 }} to="/features">Funktionsübersicht</Link>
+      <button className="btn block" style={{ marginBottom: 12 }} onClick={() => { setMsg('Aktualisiere …'); refreshEverything(); }}>Jetzt aktualisieren (Termine und App-Version)</button>
       <div className="card">
         <h2>Daten & Datenschutz</h2>
         <p className="small muted">Alle Daten liegen nur lokal auf diesem Gerät. Es gibt keinen Server und kein Konto. Gesundheitsangaben (Check-ins, Vorbelastungen) verlassen das Gerät nur, wenn du selbst ein Backup exportierst.</p>
