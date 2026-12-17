@@ -1,0 +1,112 @@
+import { Link } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../db/db';
+import md from '../../content/matchday.json';
+import { buildTimeline, type MatchInput } from '../engine/matchday';
+import { dateKey, COMPLAINT_LABEL } from '../engine/readiness';
+import { useLoadContext } from '../ui/useTraining';
+import SourceLine from '../ui/SourceLine';
+import { EmergencyCard } from './Health';
+
+const KEY = 'matchdayInput';
+const hhmm = (d: Date) => d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+
+export default function Matchday() {
+  const saved = useLiveQuery(async () => (await db.settings.get(KEY))?.value as MatchInput | undefined ?? null, []);
+  const lc = useLoadContext();
+  if (saved === undefined || !lc) return null;
+  const next = lc.ctx.day.nextMatch;
+  const nextDate = next ? dateKey(new Date(next.start)) : undefined;
+  // Vorbelegung aus dem Kalender, solange für dieses Spiel noch nichts gespeichert ist.
+  const fromCal: MatchInput | undefined = next ? { kickoff: hhmm(new Date(next.start)), date: nextDate } : undefined;
+  const input: MatchInput = saved && (!nextDate || saved.date === nextDate || (saved.date ?? '') > dateKey())
+    ? saved
+    : { ...(saved ?? {}), meet: undefined, ...(fromCal ?? { kickoff: '15:00', date: dateKey() }) };
+  const set = (p: Partial<MatchInput>) => db.settings.put({ key: KEY, value: { ...input, ...p } });
+  const steps = buildTimeline(input);
+  const surface = md.surfaces.find((s) => s.id === input.surface);
+  const weather = md.weather.find((w) => w.id === (input.weather ?? 'normal'));
+  const isToday = input.date === dateKey();
+  const rd = isToday ? lc.readiness : undefined;
+
+  return (
+    <>
+      <div className="card">
+        <h2>Dein Spiel</h2>
+        {next && <p className="small muted" style={{ marginTop: 0 }}>Aus dem Kalender: {next.title}, {new Date(next.start).toLocaleString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>}
+        <div className="grid2">
+          <div><label>Datum</label><input type="date" value={input.date ?? ''} onChange={(e) => set({ date: e.target.value })} /></div>
+          <div><label>Anstoß</label><input type="time" value={input.kickoff} onChange={(e) => set({ kickoff: e.target.value || '15:00' })} /></div>
+          <div><label>Treffpunkt (optional)</label><input type="time" value={input.meet ?? ''} onChange={(e) => set({ meet: e.target.value || undefined })} /></div>
+          <div><label>Anfahrt (Min)</label><input type="number" inputMode="numeric" min={0} value={input.travelMin ?? ''} onChange={(e) => set({ travelMin: e.target.value ? Number(e.target.value) : undefined })} /></div>
+        </div>
+        <label>Spielort</label>
+        <div className="seg"><button className={input.home ? 'active' : ''} onClick={() => set({ home: true })}>Heim</button><button className={input.home === false ? 'active' : ''} onClick={() => set({ home: false })}>Auswärts</button></div>
+        <label>Platz</label>
+        <div className="chips" style={{ flexWrap: 'wrap' }}>{md.surfaces.map((s) => <button key={s.id} className={`chip ${input.surface === s.id ? 'on' : ''}`} onClick={() => set({ surface: s.id })}>{s.label}</button>)}</div>
+        <label>Wetter</label>
+        <div className="seg">{md.weather.map((w) => <button key={w.id} className={(input.weather ?? 'normal') === w.id ? 'active' : ''} onClick={() => set({ weather: w.id as MatchInput['weather'] })}>{w.label}</button>)}</div>
+        <label>Energielevel (1 leer, 5 voll)</label>
+        <div className="seg">{[1, 2, 3, 4, 5].map((n) => <button key={n} className={input.energy === n ? 'active' : ''} onClick={() => set({ energy: n })}>{n}</button>)}</div>
+        <label>Körpergewicht in kg (optional, nur für Gramm-Angaben, bleibt auf dem Gerät)</label>
+        <input type="number" inputMode="decimal" min={30} max={150} value={input.weightKg ?? ''} onChange={(e) => set({ weightKg: e.target.value ? Number(e.target.value) : undefined })} />
+      </div>
+
+      <div className="card">
+        <h2>Beschwerden-Check vor dem Spiel</h2>
+        {rd?.noTraining && <div className="notice error" style={{ marginBottom: 10 }}><b>Laut Check-in krank: nicht spielen.</b> Gib dem Trainer früh Bescheid. Gesundheit geht vor.</div>}
+        {rd && rd.complaints.length > 0 && <div className="notice" style={{ marginBottom: 10 }}>Beschwerden laut Check-in: {rd.complaints.map((c) => COMPLAINT_LABEL[c]).join(', ')}. Lass dich nicht „fit machen“, wenn eine Verletzung dahinterstecken kann. Im Zweifel ärztlich oder physiotherapeutisch abklären.</div>}
+        {isToday && !rd && <p className="small" style={{ marginTop: 0 }}><Link to="/health" style={{ textDecoration: 'underline' }}>Check-in für heute machen</Link>, dann berücksichtigt die App Schlaf, Krankheitszeichen und Beschwerden.</p>}
+        <p className="small" style={{ margin: '0 0 6px' }}>Nur wenn du alles mit Ja beantworten kannst, spielen:</p>
+        <ol className="steps">{md.readyCheck.map((q, i) => <li key={i}>{q}</li>)}</ol>
+        <p className="small muted" style={{ marginBottom: 0 }}>Bei einem Nein: dem Trainer sagen, nicht spielen und die Beschwerde im Gesundheitsbereich nachlesen. Diese Prüffragen sind eine Regel der App, keine Untersuchung.</p>
+        <Link className="btn" style={{ marginTop: 10 }} to="/health">Beschwerden und Warnzeichen</Link>
+      </div>
+
+      <div className="card">
+        <h2>Ablauf {input.date ? new Date(input.date + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) : ''}</h2>
+        {input.energy !== undefined && input.energy <= 2 && <div className="notice" style={{ marginBottom: 10 }}>Energielevel niedrig. Prüf, ob du am Vortag genug Kohlenhydrate gegessen und genug geschlafen hast. Fühlst du dich krank, mach den Check-in.</div>}
+        <ul className="list">{steps.map((st) => (
+          <li key={st.key} style={{ alignItems: 'flex-start' }}>
+            <b style={{ width: 52, flexShrink: 0, color: st.key === 'kickoff' ? 'var(--accent)' : undefined }}>{hhmm(st.at)}</b>
+            <div style={{ flex: 1 }}>
+              <b className="small">{st.title}</b>
+              <div className="small muted">{st.text}</div>
+              {st.link && <Link to={st.link.to} className="small" style={{ textDecoration: 'underline' }}>{st.link.label}</Link>}
+            </div>
+          </li>
+        ))}</ul>
+        <SourceLine ids={[...new Set(steps.flatMap((s) => s.sources))]} />
+      </div>
+
+      <div className="card">
+        <h2>Platz und Schuhe</h2>
+        {surface
+          ? <><b>{surface.boot}</b><p className="small" style={{ margin: '4px 0 0' }}>{surface.text}</p><SourceLine ids={surface.sources} /></>
+          : <p className="small muted" style={{ margin: 0 }}>Wähle oben den Platz, dann zeigt die App die passende Sohle laut Herstellerangaben.</p>}
+      </div>
+
+      {weather && weather.tips.length > 0 && (
+        <div className="card">
+          <h2>Wetter: {weather.label}</h2>
+          <ul style={{ margin: 0, paddingLeft: 18 }}>{weather.tips.map((t, i) => <li key={i} className="small">{t}</li>)}</ul>
+          <SourceLine ids={weather.sources} />
+        </div>
+      )}
+
+      <div className="card">
+        <h2>FIFA 11+ vor dem Spiel</h2>
+        <p className="small" style={{ marginTop: 0 }}>{md.fifa.note}</p>
+        {md.fifa.parts.map((p) => (
+          <div key={p.title} style={{ marginBottom: 10 }}>
+            <b className="small">{p.title} (ca. {p.minutes} Min)</b> <span className="small muted">{p.dose}</span>
+            <ol className="steps" style={{ marginTop: 4 }}>{p.items.map((x) => <li key={x}>{x}</li>)}</ol>
+          </div>
+        ))}
+        <p className="small muted" style={{ margin: 0 }}>Der Effekt ist für das ganze Programm mit Teil 2 an Trainingstagen belegt (Verletzungen etwa −30 bis −39 %). Für die verkürzte Spieltagsversion allein gibt es diesen Nachweis nicht.</p>
+        <SourceLine ids={md.fifa.sources.concat(['sadigursky2017fifa'])} />
+      </div>
+      <EmergencyCard />
+    </>
+  );
+}

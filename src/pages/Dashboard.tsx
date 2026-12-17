@@ -66,6 +66,7 @@ export default function Dashboard() {
         <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 6 }}>{rec.title}</div>
         <ul style={{ margin: '0 0 10px', paddingLeft: 18 }}>{rec.reasons.map((r, i) => <li key={i} className="small muted">{r}</li>)}</ul>
         {rec.planId && <Link className="btn primary" to={`/training/plan/${rec.planId}`}>Plan ansehen</Link>}
+        {ctx.matchdayTag === 'MD' && <Link className="btn primary" to="/matchday">Spieltag-Ablauf</Link>}
         <p className="small muted" style={{ marginBottom: 0 }}>Regelbasiert aus Kalender, deinen letzten Einheiten{lc.readiness ? ' und deinem Check-in' : '. Mit Check-in fließen auch Schlaf, Muskelkater und Beschwerden ein'}.</p>
       </div>
       <div className="grid2">

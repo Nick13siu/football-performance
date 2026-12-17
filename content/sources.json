@@ -445,5 +445,71 @@
     "type": "Offizielle Information",
     "supports": "116117: ärztlicher Bereitschaftsdienst außerhalb der Sprechzeiten, kostenlos, rund um die Uhr. In lebensbedrohlichen Fällen Rettungsdienst über 112.",
     "evidence": "gut"
+  },
+  {
+    "id": "fifa11_manual",
+    "authors": "FIFA Medical Assessment and Research Centre (F-MARC)",
+    "title": "The 11+ – A complete warm-up programme to prevent injuries (Manual)",
+    "journal": "FIFA (geprüft über eine öffentliche Kopie des Handbuchs)",
+    "year": 0,
+    "url": "https://www.slideshare.net/slideshow/fifa-11-warmup-to-prevent-injuries/29681832",
+    "type": "Programmhandbuch",
+    "supports": "Drei Teile: Laufübungen (ca. 8 Min), Kraft/Plyometrie/Balance (ca. 10 Min, je 3 Stufen), Laufübungen (ca. 2 Min); zu Trainingsbeginn mindestens 2× pro Woche. Vor Spielen nur die Laufübungen (Teile 1 und 3).",
+    "evidence": "gut"
+  },
+  {
+    "id": "sadigursky_table",
+    "authors": "Sadigursky D et al.",
+    "title": "The FIFA 11+ injury prevention program for soccer players: a systematic review – Tabelle 1 (Aufbau des Programms)",
+    "journal": "BMC Sports Sci Med Rehabil 9:18",
+    "year": 2017,
+    "doi": "10.1186/s13102-017-0083-z",
+    "type": "Programmbeschreibung",
+    "supports": "Teil 1: geradeaus laufen, Hüfte öffnen/schließen, Partner umkreisen, Schulterkontakt, schnell vor und zurück. Teil 2: Bank vorne/seitlich, Hamstrings, Einbeinstand, Kniebeugen, Sprünge (je 3 Stufen). Teil 3: über den Platz laufen, Sprungläufe, Stoppen und Richtungswechsel.",
+    "evidence": "gut"
+  },
+  {
+    "id": "adidas_fg",
+    "authors": "adidas",
+    "title": "How to choose firm ground football boots",
+    "journal": "adidas.co.uk Blog",
+    "year": 0,
+    "url": "https://www.adidas.co.uk/blog/how-to-choose-firm-ground-football-boots",
+    "type": "Herstellerinformation",
+    "supports": "FG (10–14 feste Kunststoffnocken) am besten auf trockenem, hartem Naturrasen; Soft-Ground-Schuhe für rutschige, nasse Bedingungen.",
+    "evidence": "begrenzt"
+  },
+  {
+    "id": "adidas_turf",
+    "authors": "adidas",
+    "title": "How to choose turf boots for football",
+    "journal": "adidas.co.uk Blog",
+    "year": 0,
+    "url": "https://www.adidas.co.uk/blog/how-to-choose-turf-boots-for-football",
+    "type": "Herstellerinformation",
+    "supports": "Turf-Schuhe (Gumminoppen) für Kunstrasen und harte, städtische Untergründe. Warnung: auf Kunstrasen keine Klingen oder Stollen tragen, sie können sich in den Fasern verfangen.",
+    "evidence": "begrenzt"
+  },
+  {
+    "id": "adidas_surfaces",
+    "authors": "adidas",
+    "title": "How to buy football boots: fit, features and field surface",
+    "journal": "adidas.com.au Blog",
+    "year": 0,
+    "url": "https://www.adidas.com.au/blog/867677-how-to-buy-football-studs-fit-features-field-surface",
+    "type": "Herstellerinformation",
+    "supports": "Firm Ground für Naturrasen draußen; Artificial Ground für langfaserigen Kunstrasen; Turf für kurzfaserigen Kunstrasen; Indoor mit glatter Gummisohle für die Halle.",
+    "evidence": "begrenzt"
+  },
+  {
+    "id": "adidas_mg",
+    "authors": "adidas",
+    "title": "Football surface type: multi ground",
+    "journal": "adidas.co.uk Blog",
+    "year": 0,
+    "url": "https://www.adidas.co.uk/blog/374257-football-surface-type-multi-ground",
+    "type": "Herstellerinformation",
+    "supports": "MG für Kunstrasen, Hybridrasen sowie trockenen, kurzen Rasen und harten Boden; auf weichem/nassem Rasen weniger Halt.",
+    "evidence": "begrenzt"
   }
 ]
