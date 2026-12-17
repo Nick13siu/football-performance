@@ -1,0 +1,50 @@
+import { Link } from 'react-router-dom';
+import { useCalendar } from '../ui/useCalendar';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../db/db';
+import { countdown, fmtDateTime, fmtTime, TYPE_LABEL } from '../ui/format';
+import { effectiveType } from '../engine/dayContext';
+
+const TAG_TEXT: Record<string, string> = {
+  MD: 'Spieltag', 'MD-1': 'Tag vor dem Spiel', 'MD-2': '2 Tage vor dem Spiel', 'MD-3': '3 Tage vor dem Spiel',
+  'MD-4': '4 Tage vor dem Spiel', 'MD+1': 'Tag nach dem Spiel', 'MD+2': '2 Tage nach dem Spiel',
+};
+
+export default function Dashboard() {
+  const data = useCalendar();
+  const sync = useLiveQuery(() => db.syncStatus.get('spielerplus'));
+  if (!data) return null;
+  const { ctx, overrides, events } = data;
+  const today = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+  return (
+    <>
+      <div className="card">
+        <h2>Heute</h2>
+        <div className="big" style={{ textTransform: 'capitalize' }}>{today}</div>
+        {ctx.matchdayTag && <div style={{ marginTop: 8 }}><span className="pill accent">{ctx.matchdayTag}</span> <span className="muted small">{TAG_TEXT[ctx.matchdayTag]}</span></div>}
+        {ctx.eventsToday.length === 0
+          ? <p className="muted small">Keine Termine heute.</p>
+          : <ul className="list">{ctx.eventsToday.map((e) => <li key={e.id}><span>{e.title}</span><span className="muted small">{fmtTime(e.start)} · {TYPE_LABEL[effectiveType(e, overrides)]}</span></li>)}</ul>}
+      </div>
+      <div className="grid2">
+        <div className="card">
+          <h2>Nächstes Spiel</h2>
+          {ctx.nextMatch ? <><div className="big">{countdown(ctx.nextMatch.start)}</div><div className="muted small">{ctx.nextMatch.title}<br />{fmtDateTime(ctx.nextMatch.start)}</div></> : <div className="muted small">Kein Spiel eingetragen</div>}
+        </div>
+        <div className="card">
+          <h2>Nächstes Training</h2>
+          {ctx.nextTraining ? <><div className="big">{fmtTime(ctx.nextTraining.start)}</div><div className="muted small">{fmtDateTime(ctx.nextTraining.start)}</div></> : <div className="muted small">Kein Training eingetragen</div>}
+        </div>
+      </div>
+      {events.length === 0 && (
+        <div className="card">
+          <h2>Start</h2>
+          <p className="small">Verbinde deinen SpielerPlus-Kalender oder trage Termine manuell ein. Die Trainingssteuerung braucht deine Woche.</p>
+          <div className="row"><Link className="btn primary" to="/settings/spielerplus">SpielerPlus verbinden</Link><Link className="btn" to="/calendar">Kalender</Link></div>
+        </div>
+      )}
+      {sync?.lastError && <div className="notice error small">SpielerPlus-Sync fehlgeschlagen: {sync.lastError}</div>}
+      <div className="card"><h2>Empfohlene Einheit</h2><p className="muted small">Kommt mit der Trainingsdatenbank und Regel-Engine (nächster Schritt).</p></div>
+    </>
+  );
+}

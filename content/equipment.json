@@ -1,0 +1,9 @@
+[
+  { "id": "bodyweight", "name": "Eigenes Körpergewicht", "available": true },
+  { "id": "dumbbells", "name": "Kurzhanteln", "available": true },
+  { "id": "pullup_bar", "name": "Klimmzugstange", "available": true },
+  { "id": "plyobox", "name": "Plyobox", "available": true },
+  { "id": "rebounder", "name": "Rebounder", "available": true },
+  { "id": "peloton", "name": "Peloton Bike", "available": true },
+  { "id": "pitch", "name": "Fußballplatz im Garten", "available": true }
+]

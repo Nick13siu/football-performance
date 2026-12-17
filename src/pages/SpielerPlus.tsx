@@ -1,0 +1,63 @@
+import { useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../db/db';
+import { importIcsFile, syncSpielerPlus, type SyncResult } from '../calendar/sync';
+import { useCalendar } from '../ui/useCalendar';
+import { fmtDateTime } from '../ui/format';
+
+export default function SpielerPlus() {
+  const status = useLiveQuery(() => db.syncStatus.get('spielerplus'));
+  const team = useLiveQuery(async () => ((await db.settings.get('teamName'))?.value as string) ?? '');
+  const proxy = useLiveQuery(async () => ((await db.settings.get('icsProxy'))?.value as string) ?? '');
+  const cal = useCalendar();
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<string>('');
+  const report = (r: SyncResult) => setResult(`${r.added} neu, ${r.updated} geändert, ${r.removed} entfernt, ${r.unchanged} unverändert.`);
+  if (!status) return null;
+  const connected = !!status.lastSuccess && !status.lastError;
+  return (
+    <>
+      <div className="card">
+        <h2>Status</h2>
+        <div className="row" style={{ justifyContent: 'space-between' }}>
+          <span>{status.url ? (connected ? 'Verbunden' : status.lastError ? 'Fehler' : 'Noch nicht abgerufen') : 'Nicht eingerichtet'}</span>
+          <span className={`pill ${connected ? 'ok' : status.lastError ? 'danger' : ''}`}>{connected ? 'OK' : status.lastError ? 'Fehler' : '–'}</span>
+        </div>
+        <ul className="list small">
+          <li><span className="muted">Letzte Aktualisierung</span><span>{status.lastSuccess ? fmtDateTime(status.lastSuccess) : '–'}</span></li>
+          <li><span className="muted">Importierte Termine</span><span>{cal ? cal.events.filter((e) => e.source !== 'manual' && !e.cancelled).length : status.importedCount}</span></li>
+          <li><span className="muted">Nächstes Training</span><span>{cal?.ctx.nextTraining ? fmtDateTime(cal.ctx.nextTraining.start) : '–'}</span></li>
+          <li><span className="muted">Nächstes Spiel</span><span>{cal?.ctx.nextMatch ? fmtDateTime(cal.ctx.nextMatch.start) : '–'}</span></li>
+        </ul>
+        {status.lastError && <div className="notice error">{status.lastError}</div>}
+        {result && <div className="notice" style={{ marginTop: 8 }}>{result}</div>}
+      </div>
+      <div className="card">
+        <h2>Kalender-URL</h2>
+        <p className="small muted">In SpielerPlus: Termine → Kalender abonnieren → Link kopieren (laut SpielerPlus eine Premium-Funktion). Der Link enthält persönliche Zugangsdaten und bleibt nur auf diesem Gerät.</p>
+        <input type="url" placeholder="webcal://…" value={status.url ?? ''} onChange={(e) => db.syncStatus.update('spielerplus', { url: e.target.value })} />
+        <label>Dein Teamname im Kalender (für Heim/Auswärts)</label>
+        <input value={team ?? ''} placeholder="z. B. FC Heim" onChange={(e) => db.settings.put({ key: 'teamName', value: e.target.value })} />
+        <button className="btn primary block" style={{ marginTop: 12 }} disabled={busy || !status.url} onClick={async () => {
+          setBusy(true); setResult('');
+          try { report(await syncSpielerPlus()); } catch { /* Fehler steht im Status */ } finally { setBusy(false); }
+        }}>{busy ? 'Aktualisiere…' : 'Jetzt aktualisieren'}</button>
+      </div>
+      <div className="card">
+        <h2>Alternative: ICS-Datei</h2>
+        <p className="small muted">Falls kein Abo-Link verfügbar ist oder der Abruf blockiert wird: Kalenderdatei (.ics) importieren. Erneuter Import aktualisiert statt zu duplizieren.</p>
+        <label className="btn block" style={{ display: 'grid', placeItems: 'center', color: 'var(--text)' }}>
+          ICS-Datei wählen<input type="file" accept=".ics,text/calendar" hidden onChange={async (e) => {
+            const f = e.target.files?.[0]; if (!f) return;
+            try { report(await importIcsFile(await f.text())); } catch (err) { setResult(`Import fehlgeschlagen: ${(err as Error).message}`); }
+          }} />
+        </label>
+      </div>
+      <details className="card">
+        <summary className="small muted">Erweitert: eigener Proxy</summary>
+        <p className="small muted">Nur nötig, wenn der Browser den Abruf blockiert. Präfix, an das die URL kodiert angehängt wird. Nur einen selbst betriebenen Dienst verwenden.</p>
+        <input value={proxy ?? ''} placeholder="https://mein-worker.example/?url=" onChange={(e) => db.settings.put({ key: 'icsProxy', value: e.target.value })} />
+      </details>
+    </>
+  );
+}

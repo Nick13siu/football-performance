@@ -1,0 +1,48 @@
+import { Link } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../db/db';
+import { exportBackup, importBackup } from '../db/backup';
+import { useState } from 'react';
+
+export default function Settings() {
+  const equipment = useLiveQuery(() => db.equipment.toArray());
+  const profile = useLiveQuery(() => db.profile.get('me'));
+  const [persisted, setPersisted] = useState<boolean | null>(null);
+  const [msg, setMsg] = useState('');
+  useLiveQuery(async () => setPersisted(navigator.storage?.persisted ? await navigator.storage.persisted() : null));
+  return (
+    <>
+      <Link to="/settings/spielerplus" className="card" style={{ display: 'block' }}>
+        <h2>SpielerPlus</h2><div className="row" style={{ justifyContent: 'space-between' }}><span>Kalender-Verbindung</span><span className="muted">›</span></div>
+      </Link>
+      {profile && (
+        <div className="card">
+          <h2>Athletenprofil</h2>
+          <label>Name</label><input value={profile.name} onChange={(e) => db.profile.update('me', { name: e.target.value })} />
+          <label>Spielniveau</label><input value={profile.level} onChange={(e) => db.profile.update('me', { level: e.target.value })} />
+          <label>Position</label><input value={profile.position ?? ''} placeholder="z. B. Innenverteidiger" onChange={(e) => db.profile.update('me', { position: e.target.value })} />
+        </div>
+      )}
+      <div className="card">
+        <h2>Equipment</h2>
+        <ul className="list">{equipment?.map((e) => (
+          <li key={e.id}><span>{e.name}</span>
+            <button aria-label={`${e.name} verfügbar`} className={`switch ${e.available ? 'on' : ''}`} onClick={() => db.equipment.update(e.id, { available: !e.available })} /></li>
+        ))}</ul>
+      </div>
+      <div className="card">
+        <h2>Daten & Datenschutz</h2>
+        <p className="small muted">Alle Daten liegen nur lokal auf diesem Gerät. Es gibt keinen Server und kein Konto.</p>
+        <p className="small">Dauerhafter Speicher: {persisted === null ? 'unbekannt' : persisted ? <span className="pill ok">aktiv</span> : <span className="pill warn">nicht garantiert</span>}</p>
+        {!persisted && <button className="btn block" onClick={async () => setPersisted(await navigator.storage?.persist?.())}>Dauerhaften Speicher anfordern</button>}
+        <div className="grid2" style={{ marginTop: 12 }}>
+          <button className="btn" onClick={exportBackup}>Backup exportieren</button>
+          <label className="btn" style={{ display: 'grid', placeItems: 'center', margin: 0, color: 'var(--text)' }}>
+            Backup laden<input type="file" accept="application/json" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) { await importBackup(await f.text()); setMsg('Backup geladen.'); } }} />
+          </label>
+        </div>
+        {msg && <p className="small">{msg}</p>}
+      </div>
+    </>
+  );
+}

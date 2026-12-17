@@ -1,0 +1,17 @@
+[
+  { "id": "chest", "name": "Brust", "region": "upper" },
+  { "id": "back", "name": "Rücken", "region": "upper" },
+  { "id": "shoulders", "name": "Schultern", "region": "upper" },
+  { "id": "biceps", "name": "Bizeps", "region": "upper" },
+  { "id": "triceps", "name": "Trizeps", "region": "upper" },
+  { "id": "forearms", "name": "Unterarme", "region": "upper" },
+  { "id": "abs", "name": "Bauch", "region": "core" },
+  { "id": "core", "name": "Rumpf/Core", "region": "core" },
+  { "id": "glutes", "name": "Gesäß", "region": "lower" },
+  { "id": "quads", "name": "Quadrizeps", "region": "lower" },
+  { "id": "hamstrings", "name": "Beinbeuger", "region": "lower" },
+  { "id": "calves", "name": "Waden", "region": "lower" },
+  { "id": "adductors", "name": "Adduktoren", "region": "lower" },
+  { "id": "hip_flexors", "name": "Hüftbeuger", "region": "lower" },
+  { "id": "legs", "name": "Gesamte Beine", "region": "lower" }
+]
