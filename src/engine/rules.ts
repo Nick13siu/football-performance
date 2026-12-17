@@ -1,5 +1,6 @@
 import type { CalendarEvent, EventType, Load, Plan, PlanSession, Workout } from '../db/types';
 import { buildDayContext, effectiveType, type DayContext } from './dayContext';
+import type { Readiness } from './readiness';
 
 /**
  * Regelbasierte Trainingssteuerung. Läuft komplett lokal, ohne KI.
@@ -15,13 +16,14 @@ export interface LoadContext {
   clubTrainingTomorrow: boolean;
   recentWorkouts: Workout[];  // abgeschlossene Einheiten der letzten 72 h
   now: Date;
+  readiness?: Readiness;  // aus dem heutigen Check-in, falls vorhanden
 }
 
 const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
 const rank: Record<Verdict, number> = { ok: 0, caution: 1, avoid: 2 };
 const isHeavyLegs = (l: Load) => l === 'high';
 
-export function buildLoadContext(events: CalendarEvent[], workouts: Workout[], now = new Date(), overrides?: Map<number, EventType>): LoadContext {
+export function buildLoadContext(events: CalendarEvent[], workouts: Workout[], now = new Date(), overrides?: Map<number, EventType>, readiness?: Readiness): LoadContext {
   const tomorrow = new Date(now); tomorrow.setDate(now.getDate() + 1);
   const active = events.filter((e) => !e.cancelled);
   const isTraining = (e: CalendarEvent) => effectiveType(e, overrides) === 'club_training';
@@ -31,6 +33,7 @@ export function buildLoadContext(events: CalendarEvent[], workouts: Workout[], n
     clubTrainingTomorrow: active.some((e) => isTraining(e) && sameDay(new Date(e.start), tomorrow)),
     recentWorkouts: workouts.filter((w) => w.finishedAt && now.getTime() - new Date(w.finishedAt).getTime() < 72 * 3600000),
     now,
+    readiness,
   };
 }
 
@@ -67,8 +70,21 @@ export function evaluate(plan: Plan, session: PlanSession | undefined, ctx: Load
   const impactRecent = ctx.recentWorkouts.find((w) => w.impact === 'high' && ctx.now.getTime() - new Date(w.finishedAt!).getTime() < 48 * 3600000);
   if (impactRecent && impact === 'high') add('caution', `Sprungbelastung vor weniger als 48 h („${impactRecent.title}“). Sehnen brauchen Erholung.`);
 
+  const rd = ctx.readiness;
+  if (rd) {
+    const hard = rd.level === 'red' ? 'avoid' : 'caution';
+    if (rd.noTraining) add('avoid', 'Laut Check-in krank (Fieber oder Beschwerden unterhalb des Halses): heute kein Training.', ['mayo_illness', 'nhs_fever']);
+    else {
+      const order = { niedrig: 0, mittel: 1, hoch: 2 } as const;
+      if (order[intensity] > order[rd.maxIntensity]) add(hard, `Check-in: heute höchstens ${rd.maxIntensity === 'niedrig' ? 'leichte' : 'mittlere'} Intensität.`, ['heuristic']);
+      if (rd.avoidLegHeavy && isHeavyLegs(legLoad)) add(hard, 'Check-in (Muskelkater, Beschwerden oder hohe Belastung): heute keine schwere Beineinheit.', ['cheung2003doms', 'heuristic']);
+      if (rd.avoidImpact && impact === 'high') add(hard, 'Check-in: heute keine Sprung- oder Sprintserien.', ['heuristic']);
+      if (rd.complaints.length && !lowKey && (legLoad !== 'none' || impact !== 'none')) add('caution', 'Du hast Beschwerden angegeben: Übungen, die schmerzen, weglassen.', ['heuristic']);
+    }
+  }
+
   const verdict = reasons.reduce<Verdict>((v, r) => (rank[r.severity] > rank[v] ? r.severity : v), 'ok');
-  if (verdict === 'ok') add('ok', 'Kein Konflikt mit Spielen, Vereinstraining oder letzten Einheiten erkannt.');
+  if (verdict === 'ok') add('ok', rd ? 'Kein Konflikt mit Spielen, Vereinstraining, letzten Einheiten oder deinem Check-in erkannt.' : 'Kein Konflikt mit Spielen, Vereinstraining oder letzten Einheiten erkannt.');
   return { verdict, reasons };
 }
 
@@ -76,6 +92,25 @@ export interface Recommendation { title: string; planId?: string; sessionKey?: s
 
 /** Tagesempfehlung. Bewusst einfach und erklärbar; die automatische Wochenplanung folgt in Version 2. */
 export function recommendToday(ctx: LoadContext, weekWorkouts: Workout[]): Recommendation {
+  const base = recommendByCalendar(ctx, weekWorkouts);
+  const rd = ctx.readiness;
+  if (!rd) return base;
+  if (rd.noTraining) {
+    return ctx.day.daysToMatch === 0
+      ? { title: 'Krank: nicht spielen', reasons: ['Mit Fieber oder Beschwerden unterhalb des Halses nicht spielen. Gib dem Trainer früh Bescheid. Gesundheit geht vor.'], sources: ['mayo_illness', 'nhs_fever'] }
+      : { title: 'Auskurieren: kein Training', reasons: ['Laut Check-in krank. Ausruhen, viel trinken, Kontakt zu anderen meiden.', 'Danach schrittweise einsteigen.'], sources: ['mayo_illness', 'nhs_fever'] };
+  }
+  if (ctx.day.daysToMatch === 0) return rd.complaints.length ? { ...base, reasons: [...base.reasons, 'Du hast Beschwerden angegeben: vor dem Spiel im Bereich Spieltag die Beschwerden-Prüfung machen.'] } : base;
+  if (rd.level === 'red') return { title: rd.complaints.length ? 'Regeneration und schmerzfreie Mobility' : 'Nur Regeneration oder lockere Bewegung', planId: 'mobility_flow', sessionKey: 'A', reasons: ['Dein Check-in zeigt deutliche Warnsignale (Details unter Regenerationsstatus). Heute nur lockere, schmerzfreie Bewegung.'], sources: ['heuristic'] };
+  const legPlan = base.planId === 'lower_explosive' || (base.planId === 'upper_lower' && base.sessionKey === 'L');
+  if ((rd.avoidLegHeavy || rd.avoidImpact || rd.maxIntensity !== 'hoch') && legPlan) {
+    return { title: 'Oberkörper Physis (statt Beine)', planId: 'upper_physis', sessionKey: 'A', reasons: ['Laut Kalender wäre heute eine Beineinheit dran, dein Check-in spricht dagegen (Details unter Regenerationsstatus).'], sources: ['heuristic'] };
+  }
+  if (rd.level === 'yellow') return { ...base, reasons: [...base.reasons, 'Check-in mit Einschränkungen: Umfang reduzieren und nicht bis zur Ausbelastung.'] };
+  return base;
+}
+
+function recommendByCalendar(ctx: LoadContext, weekWorkouts: Workout[]): Recommendation {
   const { daysToMatch, daysSinceMatch } = ctx.day;
   if (daysToMatch === 0) return { title: 'Spieltag: Aktivierung statt Training', reasons: ['Heute ist Spiel. Energie für das Spiel sparen.'], sources: ['heuristic'] };
   if (daysSinceMatch === 1) return { title: 'Regeneration', planId: 'recovery', sessionKey: 'A', reasons: ['Gestern war Spiel. Lockere Bewegung statt Belastung.'], sources: ['heuristic'] };

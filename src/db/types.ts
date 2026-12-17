@@ -142,3 +142,20 @@ export interface RunPlan {
   sources: string[]; evidence: Evidence;
   weeks: { n: number; focus: string; runs: RunItem[] }[];
 }
+
+/** Täglicher Check-in. Bleibt nur auf dem Gerät (IndexedDB), geht nie ins Repo. */
+export type Illness = 'none' | 'above' | 'below' | 'fever';
+export type Complaint = 'back' | 'knee' | 'ankle' | 'groin' | 'hamstring' | 'other';
+export interface CheckIn {
+  date: string;            // lokales Datum YYYY-MM-DD
+  sleepHours?: number;
+  sleepQuality?: number;   // 1 sehr schlecht … 5 sehr gut
+  fatigue?: number;        // 1 frisch … 5 sehr müde
+  soreness?: number;       // 1 kein … 5 starker Muskelkater
+  wellbeing?: number;      // 1 schlecht … 5 sehr gut
+  load?: number;           // Belastung gestern: 1 keine … 5 sehr hoch
+  illness: Illness;
+  complaints: Complaint[];
+  pain?: number;           // stärkster Schmerz 0–10
+  savedAt: string;
+}

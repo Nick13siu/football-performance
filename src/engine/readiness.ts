@@ -1,0 +1,93 @@
+import type { CheckIn, Complaint } from '../db/types';
+
+/**
+ * Regenerationsstatus aus dem täglichen Check-in. Läuft lokal, transparent, ohne Diagnose.
+ * Quellen: Krankheitsregel (mayo_illness, nhs_fever), Schlaf (walsh2021sleep), Selbstangaben (saw2016monitoring),
+ * Muskelkater (cheung2003doms). Die Schwellen (z. B. „ab 4 von 5“) sind eigene Festlegungen (heuristic).
+ */
+export type ReadinessLevel = 'green' | 'yellow' | 'red' | 'sick';
+export interface ReadinessFactor { text: string; effect: 'ok' | 'caution' | 'avoid'; sources: string[]; }
+export interface Readiness {
+  level: ReadinessLevel;
+  factors: ReadinessFactor[];
+  noTraining: boolean;
+  maxIntensity: 'hoch' | 'mittel' | 'niedrig';
+  avoidLegHeavy: boolean;
+  avoidImpact: boolean;
+  returnAfterIllness: boolean;
+  complaints: Complaint[];
+}
+
+export const LEVEL_LABEL: Record<ReadinessLevel, string> = { green: 'Bereit', yellow: 'Eingeschränkt', red: 'Nur leicht', sick: 'Krank: Pause' };
+export const COMPLAINT_LABEL: Record<Complaint, string> = { back: 'Rücken', knee: 'Knie', ankle: 'Sprunggelenk', groin: 'Leiste/Adduktoren', hamstring: 'Oberschenkel hinten', other: 'Sonstiges' };
+const LOWER: Complaint[] = ['knee', 'ankle', 'groin', 'hamstring'];
+
+export function dateKey(d = new Date()) {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+const isSick = (c?: CheckIn) => !!c && (c.illness === 'fever' || c.illness === 'below');
+
+/** @param today Check-in von heute  @param previous Check-ins der letzten Tage (ohne heute) */
+export function assessReadiness(today: CheckIn | undefined, previous: CheckIn[] = []): Readiness | undefined {
+  if (!today) return undefined;
+  const f: ReadinessFactor[] = [];
+  const r: Readiness = { level: 'green', factors: f, noTraining: false, maxIntensity: 'hoch', avoidLegHeavy: false, avoidImpact: false, returnAfterIllness: false, complaints: today.complaints };
+  const cap = (m: 'mittel' | 'niedrig') => { if (m === 'niedrig' || r.maxIntensity === 'hoch') r.maxIntensity = m; };
+
+  if (isSick(today)) {
+    r.noTraining = true;
+    f.push({ effect: 'avoid', text: today.illness === 'fever'
+      ? 'Fieber oder Frieren/Schüttelfrost: heute kein Training und kein Spiel. Ausruhen und viel trinken.'
+      : 'Beschwerden unterhalb des Halses (Brust, starker Husten, Magen-Darm, Gliederschmerzen): heute kein Training.', sources: ['mayo_illness', 'nhs_fever'] });
+  } else if (today.illness === 'above') {
+    cap('niedrig'); r.avoidImpact = true;
+    f.push({ effect: 'caution', text: 'Nur Beschwerden oberhalb des Halses ohne Fieber: höchstens locker, Intensität und Dauer senken.', sources: ['mayo_illness'] });
+  } else if (previous.some(isSick)) {
+    r.returnAfterIllness = true; cap('mittel');
+    f.push({ effect: 'caution', text: 'In den letzten Tagen krank: schrittweise einsteigen, noch keine hochintensive Einheit. Die Dauer der Stufen ist eine Planungsregel der App.', sources: ['mayo_illness', 'heuristic'] });
+  }
+
+  if (today.sleepHours !== undefined && today.sleepHours < 7) {
+    cap('mittel');
+    f.push({ effect: 'caution', text: `${today.sleepHours} h Schlaf. Weniger als 7 h gilt (gewohnheitsmäßig) als Risikofaktor. Heute keine Ausbelastung.`, sources: ['walsh2021sleep', 'heuristic'] });
+  }
+  if (today.sleepQuality !== undefined && today.sleepQuality <= 2) {
+    cap('mittel');
+    f.push({ effect: 'caution', text: 'Schlecht geschlafen: hohe Intensität heute vorsichtig dosieren.', sources: ['walsh2021sleep', 'heuristic'] });
+  }
+  if (today.fatigue !== undefined && today.fatigue >= 4) {
+    cap('mittel');
+    f.push({ effect: 'caution', text: 'Hohe Müdigkeit angegeben. Selbstangaben bilden die Trainingsreaktion gut ab.', sources: ['saw2016monitoring', 'heuristic'] });
+  }
+  if (today.wellbeing !== undefined && today.wellbeing <= 2) {
+    cap('mittel');
+    f.push({ effect: 'caution', text: 'Wohlbefinden niedrig: Belastung heute eher senken.', sources: ['saw2016monitoring', 'heuristic'] });
+  }
+  if (today.soreness !== undefined && today.soreness >= 4) {
+    r.avoidLegHeavy = true; r.avoidImpact = true; cap('mittel');
+    f.push({ effect: 'caution', text: 'Starker Muskelkater: 1–2 Tage Intensität und Dauer senken oder andere Körperteile trainieren. Keine schweren Bein- oder Sprungeinheiten.', sources: ['cheung2003doms'] });
+  }
+  if (today.load !== undefined && today.load >= 5) {
+    r.avoidLegHeavy = true;
+    f.push({ effect: 'caution', text: 'Gestern sehr hohe Belastung: heute keine schwere Beineinheit.', sources: ['heuristic'] });
+  }
+  const pain = today.pain ?? 0;
+  if (today.complaints.length) {
+    const names = today.complaints.map((c) => COMPLAINT_LABEL[c]).join(', ');
+    const lower = today.complaints.some((c) => LOWER.includes(c));
+    if (lower) { r.avoidImpact = true; if (pain >= 4) r.avoidLegHeavy = true; }
+    if (today.complaints.includes('back')) r.avoidLegHeavy = true;
+    f.push({ effect: pain >= 6 ? 'avoid' : 'caution', text: `Beschwerden: ${names}${pain ? ` (Schmerz ${pain}/10)` : ''}. Übungen, die schmerzen, weglassen. Warnzeichen im Bereich Beschwerden prüfen.`, sources: ['heuristic'] });
+    if (pain >= 6) cap('niedrig');
+  }
+
+  const cautions = f.filter((x) => x.effect !== 'ok').length;
+  if (r.noTraining) r.level = 'sick';
+  else if (pain >= 6 || today.illness === 'above' || cautions >= 3) { r.level = 'red'; cap('niedrig'); r.avoidLegHeavy = true; r.avoidImpact = true; }
+  else if (cautions >= 1) r.level = 'yellow';
+  if (r.level === 'red' && cautions >= 3 && !f.some((x) => x.text.startsWith('Mehrere'))) f.push({ effect: 'caution', text: 'Mehrere Warnsignale zusammen: heute nur Regeneration oder lockere Bewegung.', sources: ['heuristic'] });
+  if (!f.length) f.push({ effect: 'ok', text: 'Keine Einschränkung aus deinem Check-in.', sources: [] });
+  return r;
+}

@@ -2,15 +2,19 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import type { EventType } from '../db/types';
 import { buildLoadContext } from '../engine/rules';
+import { assessReadiness, dateKey } from '../engine/readiness';
 
 export function useLoadContext() {
   return useLiveQuery(async () => {
-    const [events, overrides, workouts] = await Promise.all([db.events.toArray(), db.eventOverrides.toArray(), db.workouts.toArray()]);
+    const now = new Date();
+    const from = new Date(now); from.setDate(now.getDate() - 3);
+    const [events, overrides, workouts, checkins] = await Promise.all([db.events.toArray(), db.eventOverrides.toArray(), db.workouts.toArray(), db.checkins.where('date').between(dateKey(from), dateKey(now), true, true).toArray()]);
+    const todayKey = dateKey(now);
+    const readiness = assessReadiness(checkins.find((c) => c.date === todayKey), checkins.filter((c) => c.date !== todayKey));
     const ov = new Map<number, EventType>();
     overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));
-    const now = new Date();
     const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
-    return { ctx: buildLoadContext(events, workouts, now, ov), weekWorkouts: workouts.filter((w) => new Date(w.startedAt) >= monday) };
+    return { ctx: buildLoadContext(events, workouts, now, ov, readiness), weekWorkouts: workouts.filter((w) => new Date(w.startedAt) >= monday), readiness };
   }, []);
 }
 

@@ -1,0 +1,156 @@
+{
+  "seasons": {
+    "winter": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ],
+    "summer": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "tips": [
+    {
+      "id": "w_hands",
+      "season": "winter",
+      "title": "Hände waschen",
+      "text": "Hände regelmäßig mit Seife waschen, besonders vor dem Essen und nach dem Training. Eine der Maßnahmen, die der IOC-Konsens zur Infektvorbeugung nennt.",
+      "sources": [
+        "schwellnus2016illness"
+      ]
+    },
+    {
+      "id": "w_bottle",
+      "season": "winter",
+      "title": "Eigene Trinkflasche",
+      "text": "Trinkflasche, Becher und Handtuch in der Kabine nicht teilen. Erkältungserreger halten sich auf Händen und Oberflächen bis zu 24 Stunden.",
+      "sources": [
+        "nhs_cold"
+      ]
+    },
+    {
+      "id": "w_distance",
+      "season": "winter",
+      "title": "Abstand zu Erkälteten",
+      "text": "Zu Leuten mit Husten, Niesen oder Schnupfen Abstand halten. Wer selbst erkältet ist, gibt dem Trainer Bescheid.",
+      "sources": [
+        "schwellnus2016illness"
+      ]
+    },
+    {
+      "id": "w_neck",
+      "season": "winter",
+      "title": "Hals-Regel bei Erkältung",
+      "text": "Nur Schnupfen oder leichtes Halskratzen ohne Fieber: höchstens locker trainieren. Fieber, Gliederschmerzen oder Husten aus der Brust: Pause. Trag es im Check-in ein, dann passt die App die Empfehlung an.",
+      "sources": [
+        "mayo_illness"
+      ]
+    },
+    {
+      "id": "w_early",
+      "season": "winter",
+      "title": "Frühe Anzeichen ernst nehmen",
+      "text": "Halskratzen oder ungewohnte Müdigkeit sind frühe Signale. An solchen Tagen die Belastung senken statt durchziehen.",
+      "sources": [
+        "schwellnus2016illness"
+      ]
+    },
+    {
+      "id": "w_stress",
+      "season": "winter",
+      "title": "Stressphasen",
+      "text": "In stressigen Phasen, etwa vor Klausuren, empfiehlt der IOC-Konsens zur Infektvorbeugung, die Trainingsbelastung anzupassen.",
+      "sources": [
+        "schwellnus2016illness"
+      ]
+    },
+    {
+      "id": "s_sun",
+      "season": "summer",
+      "title": "Sonnenschutz",
+      "text": "Mindestens LSF 30 mit UVA-Schutz, 30 Minuten vorher auftragen und etwa alle 2 Stunden sowie nach starkem Schwitzen erneuern. Zwischen 11 und 15 Uhr möglichst Schatten.",
+      "sources": [
+        "nhs_sun"
+      ]
+    },
+    {
+      "id": "s_acclim",
+      "season": "summer",
+      "title": "An Hitze gewöhnen",
+      "text": "Der Körper passt sich über 1–2 Wochen an Hitze an. In den ersten heißen Tagen deshalb vorsichtig dosieren (eigene Einschätzung der App).",
+      "sources": [
+        "racinais2015heat"
+      ]
+    },
+    {
+      "id": "s_hydrate",
+      "season": "summer",
+      "title": "Trinken bei Hitze",
+      "text": "Gut getrunken ins Training starten. Durst allein reicht nicht immer. Schon etwa 2 % Gewichtsverlust durch Schweiß verschlechtern die Leistung in der Hitze. Tipp: vor und nach dem Training wiegen; nach der Einheit etwa 100–150 % des Verlusts trinken.",
+      "sources": [
+        "racinais2015heat"
+      ]
+    },
+    {
+      "id": "s_heatsigns",
+      "season": "summer",
+      "title": "Warnzeichen Hitze",
+      "text": "Schwindel, Kopfschmerz, Übelkeit, Krämpfe, starker Durst: sofort in den Schatten, abkühlen, trinken. Verwirrtheit, heiße trockene Haut oder keine Besserung nach 30 Minuten: Notruf 112.",
+      "sources": [
+        "nhs_heat",
+        "kbv_116117"
+      ]
+    },
+    {
+      "id": "s_ill",
+      "season": "summer",
+      "title": "Krank in die Hitze?",
+      "text": "Wer krank ist oder Durchfall hat, ist bei Hitze stärker gefährdet. An solchen Tagen nicht in der Hitze trainieren.",
+      "sources": [
+        "racinais2015heat"
+      ]
+    },
+    {
+      "id": "a_sleep",
+      "season": "all",
+      "title": "Schlaf",
+      "text": "Wie viel Schlaf du brauchst, ist individuell. Gewohnheitsmäßig weniger als 7 Stunden gilt bei Sportlern als Risikofaktor.",
+      "sources": [
+        "walsh2021sleep"
+      ]
+    },
+    {
+      "id": "a_checkin",
+      "season": "all",
+      "title": "Kurzer Check-in",
+      "text": "Selbstangaben wie Müdigkeit und Wohlbefinden zeigen die Reaktion auf Training mindestens so gut wie gängige Messwerte. 30 Sekunden Check-in pro Tag reichen.",
+      "sources": [
+        "saw2016monitoring"
+      ]
+    },
+    {
+      "id": "a_new",
+      "season": "all",
+      "title": "Neue Übungen langsam steigern",
+      "text": "Neue oder bremsende (exzentrische) Übungen über 1–2 Wochen steigern. So bleibt der Muskelkater klein.",
+      "sources": [
+        "cheung2003doms"
+      ]
+    },
+    {
+      "id": "a_hands",
+      "season": "all",
+      "title": "Hygiene in der Kabine",
+      "text": "Hände waschen vor dem Essen und nach dem Training hilft das ganze Jahr.",
+      "sources": [
+        "schwellnus2016illness"
+      ]
+    }
+  ]
+}

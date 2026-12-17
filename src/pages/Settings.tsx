@@ -11,6 +11,7 @@ export default function Settings() {
   const profile = useLiveQuery(() => db.profile.get('me'));
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const [msg, setMsg] = useState('');
+  const [confirmDel, setConfirmDel] = useState(false);
   const history = useHistory();
   useLiveQuery(async () => setPersisted(navigator.storage?.persisted ? await navigator.storage.persisted() : null));
   return (
@@ -47,7 +48,7 @@ export default function Settings() {
       </div>
       <div className="card">
         <h2>Daten & Datenschutz</h2>
-        <p className="small muted">Alle Daten liegen nur lokal auf diesem Gerät. Es gibt keinen Server und kein Konto.</p>
+        <p className="small muted">Alle Daten liegen nur lokal auf diesem Gerät. Es gibt keinen Server und kein Konto. Gesundheitsangaben (Check-ins, Vorbelastungen) verlassen das Gerät nur, wenn du selbst ein Backup exportierst.</p>
         <p className="small">Dauerhafter Speicher: {persisted === null ? 'unbekannt' : persisted ? <span className="pill ok">aktiv</span> : <span className="pill warn">nicht garantiert</span>}</p>
         {!persisted && <button className="btn block" onClick={async () => setPersisted(await navigator.storage?.persist?.())}>Dauerhaften Speicher anfordern</button>}
         <div className="grid2" style={{ marginTop: 12 }}>
@@ -56,6 +57,10 @@ export default function Settings() {
             Backup laden<input type="file" accept="application/json" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) { await importBackup(await f.text()); setMsg('Backup geladen.'); } }} />
           </label>
         </div>
+        <button className="btn block" style={{ marginTop: 12 }} onClick={async () => {
+          if (!confirmDel) { setConfirmDel(true); return; }
+          await db.checkins.clear(); setConfirmDel(false); setMsg('Alle Check-ins gelöscht.');
+        }}>{confirmDel ? 'Wirklich alle Check-ins löschen? Nochmal tippen' : 'Check-ins löschen'}</button>
         {msg && <p className="small">{msg}</p>}
       </div>
     </>

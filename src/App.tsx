@@ -9,6 +9,8 @@ import Calendar from './pages/Calendar';
 import Settings from './pages/Settings';
 import SpielerPlus from './pages/SpielerPlus';
 import Placeholder from './pages/Placeholder';
+import Health from './pages/Health';
+import SymptomDetail from './pages/SymptomDetail';
 import Regions from './pages/training/Regions';
 import MuscleExercises from './pages/training/MuscleExercises';
 import ExerciseDetail from './pages/training/ExerciseDetail';
@@ -75,7 +77,8 @@ export default function App() {
           <Route path="/training/videos" element={<Videos />} />
           <Route path="/nutrition" element={<Nutrition />} />
           <Route path="/mobility" element={<Mobility />} />
-          <Route path="/health" element={<Placeholder title="Gesundheit" step="Schritt 6" />} />
+          <Route path="/health" element={<Health />} />
+          <Route path="/health/:id" element={<SymptomDetail />} />
           <Route path="/matchday" element={<Placeholder title="Spieltag" step="Schritt 6" />} />
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/settings" element={<Settings />} />

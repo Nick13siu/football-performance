@@ -1,0 +1,346 @@
+{
+  "disclaimer": "Allgemeine Informationen, keine Diagnose und kein Ersatz für eine ärztliche Untersuchung. Die App kann nicht feststellen, was du hast. Medikamente und Nahrungsergänzung empfiehlt sie bewusst nicht.",
+  "emergency": [
+    {
+      "number": "112",
+      "label": "Rettungsdienst / Notarzt",
+      "when": "Lebensbedrohliche Lage, z. B. Atemnot, Bewusstlosigkeit, Brustschmerz.",
+      "sources": [
+        "kbv_116117"
+      ]
+    },
+    {
+      "number": "116117",
+      "label": "Ärztlicher Bereitschaftsdienst",
+      "when": "Außerhalb der Sprechzeiten, wenn es nicht bis zum nächsten Werktag warten kann, aber nicht lebensbedrohlich ist. Kostenlos, rund um die Uhr.",
+      "sources": [
+        "kbv_116117"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "fever",
+      "kind": "illness",
+      "title": "Fieber / Grippegefühl",
+      "causes": "Fieber bedeutet meist 38 °C oder mehr; auch Frieren und Schüttelfrost können darauf hinweisen. Häufig steckt eine Infektion dahinter. Welche, kann die App nicht feststellen.",
+      "everyday": [
+        "Zu Hause bleiben und Kontakt zu anderen meiden, bis das Fieber weg ist.",
+        "Viel trinken, vor allem Wasser. Ziel: heller, klarer Urin."
+      ],
+      "recovery": [
+        "Viel ausruhen und schlafen."
+      ],
+      "training": {
+        "status": "pause",
+        "text": "Kein Training und kein Spiel. Erst wieder einsteigen, wenn das Fieber weg ist und du dich normal fühlst, dann schrittweise: zuerst locker, die Intensität über einige Tage steigern."
+      },
+      "doctor": [
+        "Fieber über 3 Tage.",
+        "Es wird nicht besser oder schlimmer.",
+        "Du hast eine Vorerkrankung oder ein geschwächtes Immunsystem."
+      ],
+      "urgent": [
+        "Atemnot oder Brustschmerz.",
+        "Du fühlst dich sehr krank oder es wird schnell schlimmer."
+      ],
+      "sources": [
+        "nhs_fever",
+        "nhs_cold",
+        "nhs_cough",
+        "mayo_illness"
+      ]
+    },
+    {
+      "id": "cold",
+      "kind": "illness",
+      "title": "Erkältung / Schnupfen",
+      "causes": "Erkältungsviren. Die Beschwerden entwickeln sich meist über 2–3 Tage: Schnupfen, Niesen, Halskratzen, Heiserkeit, Husten, Müdigkeit. Meist besser nach 1–2 Wochen.",
+      "everyday": [
+        "Hände oft mit Seife waschen.",
+        "In ein Taschentuch husten und niesen, es gleich wegwerfen.",
+        "Trinkflasche, Becher und Handtuch nicht teilen.",
+        "Du bist ansteckend, bis die Beschwerden weg sind: Trainer Bescheid geben."
+      ],
+      "recovery": [
+        "Ausruhen und viel trinken.",
+        "Ausreichend schlafen."
+      ],
+      "training": {
+        "status": "reduce",
+        "text": "Nur Beschwerden oberhalb des Halses (Nase, Niesen, leichtes Halskratzen) und kein Fieber: leichte bis mittlere Bewegung ist meist möglich. Intensität und Dauer senken, z. B. lockerer Lauf statt Intervalle. Bei Fieber, Gliederschmerzen, Erschöpfung oder Beschwerden unterhalb des Halses: Pause."
+      },
+      "doctor": [
+        "Fieber über 3 Tage.",
+        "Die Beschwerden werden schlimmer.",
+        "Keine Besserung nach 10 Tagen.",
+        "Husten länger als 3 Wochen."
+      ],
+      "urgent": [
+        "Atemnot oder Brustschmerz."
+      ],
+      "sources": [
+        "nhs_cold",
+        "mayo_illness",
+        "schwellnus2016illness"
+      ]
+    },
+    {
+      "id": "sore_throat",
+      "kind": "illness",
+      "title": "Halsschmerzen",
+      "causes": "Oft Teil einer Erkältung. Halsschmerzen bessern sich meist von selbst innerhalb einer Woche.",
+      "everyday": [
+        "Mit warmem Salzwasser gurgeln (½ TL Salz auf ein Glas Wasser, ausspucken).",
+        "Viel Wasser trinken, kühle oder weiche Speisen essen.",
+        "Rauch und verrauchte Räume meiden."
+      ],
+      "recovery": [
+        "Ausruhen."
+      ],
+      "training": {
+        "status": "reduce",
+        "text": "Leichte Halsschmerzen ohne Fieber zählen zu den Beschwerden oberhalb des Halses: höchstens locker trainieren. Mit Fieber oder Krankheitsgefühl: Pause."
+      },
+      "doctor": [
+        "Keine Besserung nach einer Woche.",
+        "Du hast sehr oft Halsschmerzen.",
+        "Ein Knoten im Hals oder Mund, oder ein Geschwür im Mund länger als 3 Wochen.",
+        "Sehr hohes Fieber, Frieren oder Schüttelfrost.",
+        "Zeichen von Flüssigkeitsmangel: wenig und dunkler, stark riechender Urin."
+      ],
+      "urgent": [
+        "Atemnot.",
+        "Du kannst nicht schlucken oder sabberst.",
+        "Pfeifendes, hohes Geräusch beim Atmen.",
+        "Die Beschwerden sind stark und werden schnell schlimmer."
+      ],
+      "sources": [
+        "nhs_sorethroat",
+        "mayo_illness"
+      ]
+    },
+    {
+      "id": "cough",
+      "kind": "illness",
+      "title": "Husten",
+      "causes": "Meist nach einer Erkältung oder einem anderen Infekt. Husten klingt oft erst nach 3–4 Wochen ganz ab.",
+      "everyday": [
+        "Viel trinken.",
+        "Mit Fieber oder Krankheitsgefühl zu Hause bleiben und Kontakt meiden."
+      ],
+      "recovery": [
+        "Ausruhen."
+      ],
+      "training": {
+        "status": "pause",
+        "text": "Husten aus der Brust, Brustenge oder starker Hustenreiz gelten als Beschwerden unterhalb des Halses: kein Training. Ein leichter Resthusten nach überstandener Erkältung bei sonst gutem Befinden: wie Erkältung behandeln, also nur locker und schrittweise steigern."
+      },
+      "doctor": [
+        "Husten länger als 3 Wochen.",
+        "Ungewollter Gewichtsverlust."
+      ],
+      "urgent": [
+        "Brustschmerz oder Atemnot.",
+        "Blut beim Husten.",
+        "Sehr starker oder schnell schlimmer werdender Husten, du fühlst dich sehr krank.",
+        "Schmerzhafte Schwellung seitlich am Hals."
+      ],
+      "sources": [
+        "nhs_cough",
+        "mayo_illness"
+      ]
+    },
+    {
+      "id": "back",
+      "kind": "complaint",
+      "title": "Rückenschmerzen",
+      "causes": "Rückenschmerzen haben viele mögliche Ursachen, die die App nicht unterscheiden kann. Sie bessern sich meist innerhalb weniger Wochen, können aber wiederkommen.",
+      "everyday": [
+        "Aktiv bleiben und den Alltag möglichst normal weiterführen. Langes Liegen vermeiden.",
+        "Wärme oder Kälte (in ein Tuch gewickelt) kann helfen."
+      ],
+      "recovery": [
+        "Sanfte Bewegung und Dehnung, Spazierengehen.",
+        "Mobility-Flow aus der App, soweit schmerzfrei."
+      ],
+      "training": {
+        "status": "adapt",
+        "text": "Übungen, die den Schmerz deutlich verstärken, weglassen, vor allem schwere Kniebeugen, Kreuzheben und Sprünge. Lockere Bewegung ist ausdrücklich erwünscht. Welche Übungen die App vorsichtig markiert, ist eine eigene Planungsregel."
+      },
+      "doctor": [
+        "Keine Besserung nach einigen Wochen.",
+        "Du kannst deinen Alltag nicht mehr normal bewältigen.",
+        "Ungewollter Gewichtsverlust, eine Schwellung oder Formveränderung am Rücken.",
+        "Der Schmerz wird in Ruhe nicht besser oder nachts schlimmer.",
+        "Er wird beim Niesen oder Husten schlimmer.",
+        "Schmerz zwischen den Schulterblättern.",
+        "Zeitnah: Fieber, Frieren oder allgemeines Krankheitsgefühl; plötzlicher sehr starker oder schnell zunehmender Schmerz."
+      ],
+      "urgent": [
+        "Schmerz, Kribbeln, Schwäche oder Taubheit in beiden Beinen.",
+        "Taubheitsgefühl im Genital- oder Analbereich.",
+        "Probleme beim Wasserlassen oder Stuhlgang, z. B. Kontrollverlust.",
+        "Brustschmerz.",
+        "Rückenschmerz nach einem schweren Unfall."
+      ],
+      "sources": [
+        "nhs_back"
+      ]
+    },
+    {
+      "id": "knee",
+      "kind": "complaint",
+      "title": "Knieschmerzen",
+      "causes": "Nach einem Zweikampf, Verdrehen oder Sturz können Bänder, Sehnen, Meniskus oder Kniescheibe betroffen sein. Ohne Verletzung gibt es andere mögliche Ursachen, z. B. Überlastung oder bei Jugendlichen und jungen Erwachsenen Morbus Osgood-Schlatter. Was es ist, kann nur eine Untersuchung klären.",
+      "everyday": [
+        "Das Knie möglichst wenig belasten.",
+        "Kühlen: bis 20 Minuten alle 2–3 Stunden (Kühlpack in ein Tuch gewickelt)."
+      ],
+      "recovery": [
+        "Der Schmerz sollte sich nach einigen Tagen bessern."
+      ],
+      "training": {
+        "status": "adapt",
+        "text": "Solange es schmerzt: keine Sprünge, Sprints, Richtungswechsel und tiefen Kniebeugen. Oberkörper und Core gehen meist. Diese Auswahl ist eine Planungsregel der App, keine Studie."
+      },
+      "doctor": [
+        "Keine Besserung nach einigen Wochen (auch Physiotherapie möglich).",
+        "Zeitnah (Praxis, außerhalb der Sprechzeiten 116117): sehr starker Schmerz; du kannst das Knie nicht bewegen oder belasten; starke Schwellung oder Formveränderung; das Knie blockiert, knickt weg oder klickt schmerzhaft; Fieber mit Rötung oder Überwärmung am Knie."
+      ],
+      "urgent": [
+        "Knacken beim Unfall gehört und das Knie steht schief oder sieht verformt aus.",
+        "Taubheit, Kribbeln oder blasse, kalte Haut unterhalb der Verletzung."
+      ],
+      "sources": [
+        "nhs_knee",
+        "nhs_sprains"
+      ]
+    },
+    {
+      "id": "ankle",
+      "kind": "complaint",
+      "title": "Sprunggelenk / Umknicken",
+      "causes": "Beim Umknicken werden oft die Außenbänder überdehnt. Ob etwas gerissen oder gebrochen ist, kann nur eine Untersuchung klären.",
+      "everyday": [
+        "Erste 2–3 Tage: schonen, kühlen (bis 20 Min alle 2–3 h), mit Bandage komprimieren, hochlegen.",
+        "In den ersten Tagen keine Wärme, kein Alkohol, keine Massage.",
+        "Sobald es der Schmerz zulässt, das Gelenk bewegen, damit es nicht steif wird."
+      ],
+      "recovery": [
+        "Meist Besserung nach etwa 2 Wochen; schwere Verletzungen brauchen Monate.",
+        "Danach: Sprunggelenk-Programm aus der App (8 Wochen). In einer Studie senkte so ein Heimprogramm erneutes Umknicken von 33 % auf 22 %."
+      ],
+      "training": {
+        "status": "pause",
+        "text": "Kein Fußball, keine Sprünge und Sprints mit dem Bein, solange Belastung schmerzt. Laut NHS intensive Belastung wie Laufen bis zu 8 Wochen meiden. Oberkörper und Core sind meist möglich."
+      },
+      "doctor": [
+        "Sehr schmerzhaft oder schlimmer werdend.",
+        "Starke oder zunehmende Schwellung oder Bluterguss.",
+        "Du kannst nicht auftreten oder nur wenige Schritte gehen.",
+        "Sehr steif oder schwer beweglich.",
+        "Keine Besserung trotz Schonung."
+      ],
+      "urgent": [
+        "Knacken beim Umknicken gehört.",
+        "Fehlstellung: das Gelenk steht schief.",
+        "Taubheit oder Kribbeln.",
+        "Haut blau, grau oder kalt."
+      ],
+      "plan": "ankle_stability",
+      "sources": [
+        "nhs_sprains",
+        "hupperets2009ankle"
+      ]
+    },
+    {
+      "id": "groin",
+      "kind": "complaint",
+      "title": "Adduktoren / Leiste",
+      "causes": "Leistenschmerzen sind bei Fußballern häufig, z. B. durch Überlastung oder eine Zerrung der Adduktoren nach Schuss oder Spreizbewegung. Es gibt mehrere andere mögliche Ursachen, die die App nicht unterscheiden kann.",
+      "everyday": [
+        "Nach einer frischen Zerrung erste 2–3 Tage: schonen, kühlen, hochlegen; keine Wärme und Massage.",
+        "Danach bewegen, soweit der Schmerz es zulässt."
+      ],
+      "recovery": [
+        "Später Kräftigung der Adduktoren schrittweise aufbauen (Copenhagen-Übung erst, wenn schmerzfrei)."
+      ],
+      "training": {
+        "status": "adapt",
+        "text": "Keine Schüsse, langen Pässe, Sprints und schnellen Richtungswechsel, solange es schmerzt. Zur Vorbeugung senkte ein Adduktoren-Programm Leistenprobleme in einer Studie mit Fußballern deutlich, das gilt aber nicht für die Behandlung einer frischen Verletzung."
+      },
+      "doctor": [
+        "Sehr schmerzhaft oder schlimmer werdend.",
+        "Starke oder zunehmende Schwellung oder Bluterguss.",
+        "Gehen tut deutlich weh.",
+        "Keine Besserung trotz Schonung, oder die Beschwerden kommen immer wieder.",
+        "Fieber oder Frieren zusammen mit Leistenschmerz."
+      ],
+      "urgent": [
+        "Taubheit oder Kribbeln."
+      ],
+      "sources": [
+        "nhs_sprains",
+        "haroy2019adductor"
+      ]
+    },
+    {
+      "id": "hamstring",
+      "kind": "complaint",
+      "title": "Oberschenkel hinten (Zerrung)",
+      "causes": "Typisch beim Sprint: plötzlicher stechender Schmerz hinten am Oberschenkel, manchmal mit ‚Plopp‘-Gefühl, später Schwellung und Bluterguss. Eine frühere Verletzung dort erhöht das Risiko für eine neue deutlich.",
+      "everyday": [
+        "Erste 2–3 Tage: schonen, kühlen (bis 20 Min alle 2–3 h), elastische Bandage (nicht zu fest), hochlegen.",
+        "Erste 3 Tage keine Wärme, keine Massage, kein Alkohol.",
+        "Sobald der Schmerz es zulässt, das Bein bewegen."
+      ],
+      "recovery": [
+        "Leichte Zerrungen bessern sich in einigen Tagen, schwere brauchen Wochen bis Monate.",
+        "Später: Nordic Hamstring Curls zur Vorbeugung, langsam steigern."
+      ],
+      "training": {
+        "status": "pause",
+        "text": "Keine Sprints und keine schnellen Schüsse, solange Gehen, Joggen oder Dehnen schmerzt. Dann schrittweise steigern. Diese Stufen sind eine Planungsregel der App; bei Unsicherheit Physiotherapie fragen."
+      },
+      "doctor": [
+        "Sehr schmerzhaft oder schlimmer werdend.",
+        "Starke oder zunehmende Schwellung oder Bluterguss.",
+        "Gehen oder Stehen tut weh.",
+        "Keine Besserung trotz Schonung, oder du hattest dort schon Verletzungen (Physiotherapie fragen)."
+      ],
+      "urgent": [
+        "Fieber oder Frieren zusammen mit der Verletzung."
+      ],
+      "sources": [
+        "nhs_hamstring",
+        "green2020hamstring",
+        "vanderhorst2015nordic"
+      ]
+    },
+    {
+      "id": "doms",
+      "kind": "complaint",
+      "title": "Muskelkater",
+      "causes": "Tritt nach ungewohnter oder vor allem bremsender (exzentrischer) Belastung auf, besonders zu Saisonbeginn oder nach neuen Übungen. Er kann Beweglichkeit, Stoßdämpfung und Kraft vorübergehend senken.",
+      "everyday": [
+        "Bewegung lindert den Schmerz, aber nur vorübergehend."
+      ],
+      "recovery": [
+        "Lockere Bewegung, Blackroll und Mobility aus der App.",
+        "Neue oder exzentrische Übungen über 1–2 Wochen steigern, dann wird der Muskelkater kleiner."
+      ],
+      "training": {
+        "status": "adapt",
+        "text": "Nach starkem Muskelkater 1–2 Tage Intensität und Dauer senken oder Körperteile trainieren, die weniger betroffen sind. Wer zu früh voll belastet, riskiert laut Review eine Überlastung von Bändern und Sehnen."
+      },
+      "doctor": [
+        "App-Regel, keine Studie: Wenn der Schmerz nach einer Woche nicht nachlässt, sehr stark ist oder ein Muskel stark anschwillt, ärztlich abklären."
+      ],
+      "urgent": [],
+      "sources": [
+        "cheung2003doms"
+      ]
+    }
+  ]
+}

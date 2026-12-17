@@ -258,5 +258,192 @@
     "type": "Praxisvideo",
     "supports": "Übungsauswahl und teils Satz-/Wiederholungszahlen (z. B. Pogos 3×10, Hops 3×5 je Bein, Triple Broad Jumps 2×4, Low Lunge Switches 3×6, Hurdle Jumps to Sprint 4×20–30 yds). Der Ton wurde nicht ausgewertet, nur die eingeblendeten Übungsnamen. Der Salto-Teil am Ende wurde bewusst nicht übernommen.",
     "evidence": "begrenzt"
+  },
+  {
+    "id": "schwellnus2016illness",
+    "authors": "Schwellnus M, Soligard T, Alonso JM et al.",
+    "title": "How much is too much? (Part 2) International Olympic Committee consensus statement on load in sport and risk of illness",
+    "journal": "Br J Sports Med 50(17):1043–1052",
+    "year": 2016,
+    "doi": "10.1136/bjsports-2016-096572",
+    "type": "Konsens (IOC)",
+    "supports": "Box 1 zur Infektvorbeugung: Hände regelmäßig mit Seife waschen, besonders vor dem Essen; Kontakt zu Erkrankten und Abstand zu Hustenden/Niesenden; guter Schlaf (auch Nickerchen); frühe Symptome beobachten; Belastung in Stressphasen anpassen.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "saw2016monitoring",
+    "authors": "Saw AE, Main LC, Gastin PB",
+    "title": "Monitoring the athlete training response: subjective self-reported measures trump commonly used objective measures: a systematic review",
+    "journal": "Br J Sports Med 50(5):281–291",
+    "year": 2016,
+    "url": "https://bjsm.bmj.com/content/50/5/281",
+    "type": "Systematischer Review",
+    "supports": "Selbstberichtete Befindensangaben (z. B. Müdigkeit, Wohlbefinden) bilden die Reaktion auf Training laut Review mindestens so gut ab wie gängige objektive Messungen. Grundlage dafür, dass der tägliche Check-in subjektive Angaben nutzt. Die Schwellen der App (z. B. ab 4 von 5) sind eigene Festlegungen.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "walsh2021sleep",
+    "authors": "Walsh NP, Halson SL, Sargent C et al.",
+    "title": "Sleep and the athlete: narrative review and 2021 expert consensus recommendations",
+    "journal": "Br J Sports Med 55(7):356–368",
+    "year": 2021,
+    "doi": "10.1136/bjsports-2020-102025",
+    "type": "Konsens / narrativer Review",
+    "supports": "Eine feste Schlafmenge für alle (7–9 h) ist für Sportler wahrscheinlich nicht ideal, der Bedarf ist individuell. Gewohnheitsmäßig weniger als 7 h Schlaf gilt als Risikofaktor.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "racinais2015heat",
+    "authors": "Racinais S, Alonso JM, Coutts AJ et al.",
+    "title": "Consensus Recommendations on Training and Competing in the Heat",
+    "journal": "Sports Med 45(7):925–938",
+    "year": 2015,
+    "doi": "10.1007/s40279-015-0343-6",
+    "type": "Konsens",
+    "supports": "Hitzeanpassung über mindestens 1 Woche (optimal 2 Wochen, ≥60 Min/Tag); gut hydriert starten; etwa 2 % Körpergewichtsverlust durch Schweiß verschlechtert die Leistung in der Hitze; Durst allein reicht nicht immer; nach der Belastung 100–150 % des Gewichtsverlusts trinken; Vorkühlen hilft im Teamsport; wer krank ist oder Durchfall hat, ist stärker gefährdet.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "cheung2003doms",
+    "authors": "Cheung K, Hume PA, Maxwell L",
+    "title": "Delayed onset muscle soreness: treatment strategies and performance factors",
+    "journal": "Sports Med 33(2):145–164",
+    "year": 2003,
+    "doi": "10.2165/00007256-200333020-00005",
+    "type": "Review",
+    "supports": "Muskelkater kann Beweglichkeit, Stoßdämpfung und Maximalkraft senken. Bewegung lindert den Schmerz nur vorübergehend. Nach stark muskelkaterauslösenden Einheiten Intensität und Dauer 1–2 Tage reduzieren oder weniger betroffene Körperteile trainieren; ungewohnte/exzentrische Übungen über 1–2 Wochen steigern.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "mayo_illness",
+    "authors": "Mayo Clinic Staff",
+    "title": "Exercise and illness: Work out with a cold?",
+    "journal": "mayoclinic.org (Stand 18.11.2023)",
+    "year": 2023,
+    "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/expert-answers/exercise/faq-20058494",
+    "type": "Patienteninformation",
+    "supports": "Symptome oberhalb des Halses (laufende/verstopfte Nase, Niesen, leichte Halsschmerzen) ohne Fieber: leichte bis mittlere Bewegung meist möglich, Intensität und Dauer senken. Symptome unterhalb des Halses (Brustenge, starker Husten, Magen-Darm), Fieber, Erschöpfung oder Gliederschmerzen: nicht trainieren. Nach Genesung schrittweise zurück.",
+    "evidence": "begrenzt"
+  },
+  {
+    "id": "nhs_cold",
+    "authors": "NHS",
+    "title": "Common cold",
+    "journal": "nhs.uk",
+    "year": 0,
+    "url": "https://www.nhs.uk/conditions/common-cold/",
+    "type": "Patienteninformation",
+    "supports": "Erkältung bessert sich meist in 1–2 Wochen; ausruhen, viel trinken; Hände oft mit Seife waschen. Ärztlich abklären u. a. bei Fieber über 3 Tage, Verschlechterung, Atemnot oder Brustschmerz, keine Besserung nach 10 Tagen, Husten über 3 Wochen.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "nhs_sorethroat",
+    "authors": "NHS",
+    "title": "Sore throat",
+    "journal": "nhs.uk",
+    "year": 0,
+    "url": "https://www.nhs.uk/conditions/sore-throat/",
+    "type": "Patienteninformation",
+    "supports": "Meist besser innerhalb einer Woche. Notfall bei Atemnot, nicht schlucken können, Sabbern, pfeifendem Atemgeräusch oder rasch schlimmer werdenden Symptomen.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "nhs_cough",
+    "authors": "NHS",
+    "title": "Cough",
+    "journal": "nhs.uk",
+    "year": 0,
+    "url": "https://www.nhs.uk/conditions/cough/",
+    "type": "Patienteninformation",
+    "supports": "Husten klingt meist in 3–4 Wochen ab. Ärztlich abklären bei Husten über 3 Wochen; dringend bei Brustschmerz, Atemnot, Bluthusten, sehr starkem oder rasch schlimmer werdendem Husten.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "nhs_fever",
+    "authors": "NHS",
+    "title": "High temperature (fever) in adults",
+    "journal": "nhs.uk",
+    "year": 0,
+    "url": "https://www.nhs.uk/conditions/fever-in-adults/",
+    "type": "Patienteninformation",
+    "supports": "Fieber ist meist 38 °C oder mehr. Ausruhen, viel trinken, zu Hause bleiben, bis das Fieber weg ist; ärztlich abklären, wenn es nicht besser oder schlimmer wird.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "nhs_sprains",
+    "authors": "NHS",
+    "title": "Sprains and strains",
+    "journal": "nhs.uk",
+    "year": 0,
+    "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+    "type": "Patienteninformation",
+    "supports": "Erste 2–3 Tage: schonen, kühlen (bis 20 Min alle 2–3 h), Kompression, hochlegen; keine Wärme, kein Alkohol, keine Massage. Meist Besserung in etwa 2 Wochen; intensive Belastung wie Laufen bis zu 8 Wochen meiden. Notfall bei Knackgeräusch, Fehlstellung, Taubheit/Kribbeln, blauer oder kalter Haut.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "nhs_hamstring",
+    "authors": "NHS",
+    "title": "Hamstring injuries",
+    "journal": "nhs.uk",
+    "year": 0,
+    "url": "https://www.nhs.uk/conditions/hamstring-injury/",
+    "type": "Patienteninformation",
+    "supports": "Typisch: plötzlicher stechender Schmerz hinten am Oberschenkel, evtl. ‚Plopp‘, später Schwellung/Bluterguss. Erste Tage PRICE, keine Wärme/Massage. Leichte Verletzungen bessern sich in Tagen, schwere brauchen Wochen bis Monate.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "nhs_back",
+    "authors": "NHS",
+    "title": "Back pain",
+    "journal": "nhs.uk",
+    "year": 0,
+    "url": "https://www.nhs.uk/conditions/back-pain/",
+    "type": "Patienteninformation",
+    "supports": "Aktiv bleiben, langes Liegen vermeiden; meist Besserung in wenigen Wochen. Notfall bei Schmerz/Taubheit/Schwäche in beiden Beinen, Taubheit im Genital-/Analbereich, Blasen- oder Darmstörung, Brustschmerz oder nach schwerem Unfall.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "nhs_knee",
+    "authors": "NHS",
+    "title": "Knee pain",
+    "journal": "nhs.uk",
+    "year": 0,
+    "url": "https://www.nhs.uk/conditions/knee-pain/",
+    "type": "Patienteninformation",
+    "supports": "Mögliche Ursachen nach Verletzung (Zerrung, Sehne, Band, Meniskus, Kniescheibe) oder ohne Verletzung. Dringend abklären bei starkem Schmerz, keine Belastung/Bewegung möglich, starker Schwellung oder Formveränderung, Blockieren/Wegknicken/schmerzhaftem Klicken, Fieber mit Rötung/Überwärmung.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "nhs_heat",
+    "authors": "NHS",
+    "title": "Heat exhaustion and heatstroke",
+    "journal": "nhs.uk",
+    "year": 0,
+    "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/",
+    "type": "Patienteninformation",
+    "supports": "Zeichen der Hitzeerschöpfung u. a. Schwindel, Kopfschmerz, Übelkeit, starkes Schwitzen, Krämpfe, starker Durst. Abkühlen und trinken, Besserung innerhalb von 30 Min. Notruf bei Verwirrtheit, heißer trockener Haut, schnellem Puls/Atmen, Krampfanfall, Bewusstlosigkeit oder keiner Besserung nach 30 Min.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "nhs_sun",
+    "authors": "NHS",
+    "title": "Sunscreen and sun safety",
+    "journal": "nhs.uk",
+    "year": 0,
+    "url": "https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/",
+    "type": "Patienteninformation",
+    "supports": "Mindestens LSF 30 mit UVA-Schutz, etwa alle 2 h und nach Schwitzen/Abtrocknen neu auftragen; zwischen 11 und 15 Uhr Schatten suchen; ab UV-Index 3 schützen.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "kbv_116117",
+    "authors": "Kassenärztliche Bundesvereinigung",
+    "title": "116117 – Der Patientenservice",
+    "journal": "116117.de",
+    "year": 0,
+    "url": "https://www.116117.de/",
+    "type": "Offizielle Information",
+    "supports": "116117: ärztlicher Bereitschaftsdienst außerhalb der Sprechzeiten, kostenlos, rund um die Uhr. In lebensbedrohlichen Fällen Rettungsdienst über 112.",
+    "evidence": "gut"
   }
 ]

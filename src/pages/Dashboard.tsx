@@ -8,6 +8,8 @@ import { recommendToday } from '../engine/rules';
 import { useLoadContext } from '../ui/useTraining';
 import snacks from '../../content/snacks.json';
 import { snackSituation } from '../engine/snack';
+import { ReadinessCard } from './Health';
+import { dailyTip } from '../engine/tips';
 
 const TAG_TEXT: Record<string, string> = {
   MD: 'Spieltag', 'MD-1': 'Tag vor dem Spiel', 'MD-2': '2 Tage vor dem Spiel', 'MD-3': '3 Tage vor dem Spiel',
@@ -23,6 +25,7 @@ export default function Dashboard() {
   const { ctx, overrides, events } = data;
   const snack = snacks.situations.find((x) => x.id === snackSituation(ctx, overrides));
   const today = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+  const tip = dailyTip();
   return (
     <>
       <div className="card">
@@ -53,11 +56,17 @@ export default function Dashboard() {
       )}
       {sync?.lastError && <div className="notice error small">SpielerPlus-Sync fehlgeschlagen: {sync.lastError}</div>}
       <div className="card">
+        <h2>Regenerationsstatus</h2>
+        {lc.readiness
+          ? <><ReadinessCard r={lc.readiness} compact /><Link className="small" style={{ textDecoration: 'underline', display: 'inline-block', marginTop: 6 }} to="/health">Details und Quellen</Link></>
+          : <><p className="small" style={{ marginTop: 0 }}>Noch kein Check-in heute. 30 Sekunden: Schlaf, Müdigkeit, Muskelkater, Beschwerden.</p><Link className="btn primary" to="/health">Check-in machen</Link></>}
+      </div>
+      <div className="card">
         <h2>Empfohlene Zusatzeinheit</h2>
         <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 6 }}>{rec.title}</div>
         <ul style={{ margin: '0 0 10px', paddingLeft: 18 }}>{rec.reasons.map((r, i) => <li key={i} className="small muted">{r}</li>)}</ul>
         {rec.planId && <Link className="btn primary" to={`/training/plan/${rec.planId}`}>Plan ansehen</Link>}
-        <p className="small muted" style={{ marginBottom: 0 }}>Regelbasiert aus Kalender und deinen letzten Einheiten. Schlaf, Muskelkater und Beschwerden fließen ein, sobald der Gesundheitsbereich steht.</p>
+        <p className="small muted" style={{ marginBottom: 0 }}>Regelbasiert aus Kalender, deinen letzten Einheiten{lc.readiness ? ' und deinem Check-in' : '. Mit Check-in fließen auch Schlaf, Muskelkater und Beschwerden ein'}.</p>
       </div>
       <div className="grid2">
         <Link to="/nutrition" className="card" style={{ display: 'block' }}>
@@ -70,6 +79,11 @@ export default function Dashboard() {
           <div className="small">{ctx.matchdayTag === 'MD+1' ? 'Blackroll + Mobility (Regeneration)' : ctx.matchdayTag === 'MD' ? 'Kurz im Aufwärmen' : 'Nach dem Training 10–15 Min rollen'}</div>
         </Link>
       </div>
+      <Link to="/health" className="card" style={{ display: 'block' }}>
+        <h2>Gesundheitstipp</h2>
+        <div className="small"><b>{tip.title}</b></div>
+        <div className="small muted">{tip.text}</div>
+      </Link>
     </>
   );
 }
