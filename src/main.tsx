@@ -12,6 +12,7 @@ async function boot() {
   createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
   // Beim Start im Hintergrund aktualisieren, wenn eine URL hinterlegt und der letzte Abruf > 30 Min her ist.
   const s = await db.syncStatus.get('spielerplus');
-  if (s?.url && (!s.lastAttempt || Date.now() - new Date(s.lastAttempt).getTime() > 30 * 60000)) syncSpielerPlus().catch(() => {});
+  const viaGitHub = await db.settings.get('calendarPassphrase');
+  if ((s?.url || viaGitHub?.value) && (!s?.lastAttempt || Date.now() - new Date(s.lastAttempt).getTime() > 30 * 60000)) syncSpielerPlus().catch(() => {});
 }
 boot();

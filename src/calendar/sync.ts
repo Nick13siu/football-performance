@@ -1,6 +1,7 @@
 import { db as defaultDb, type PerformanceDB } from '../db/db';
 import type { CalendarEvent, EventSource } from '../db/types';
 import { parseIcs, toHttps } from './ics';
+import { decryptCalendar, type EncryptedCalendar } from '../crypto/calendarCrypto';
 
 export interface SyncResult { added: number; updated: number; removed: number; unchanged: number; }
 
@@ -37,28 +38,48 @@ export async function mergeEvents(incoming: CalendarEvent[], source: EventSource
   return result;
 }
 
+/** Liest den Kalender, den GitHub Actions verschlüsselt neben der App ablegt (gleiche Domain, kein CORS-Problem). */
+async function fetchViaGitHub(passphrase: string): Promise<{ text: string; dataTime: string }> {
+  const res = await fetch(`./calendar.enc.json?t=${Date.now()}`, { cache: 'no-store' });
+  if (res.status === 404) throw new Error('Noch keine Kalenderdaten auf GitHub. Sind die beiden Secrets eingetragen und ist der Workflow gelaufen?');
+  if (!res.ok) throw new Error(`Kalenderdatei nicht abrufbar (HTTP ${res.status}).`);
+  let payload: EncryptedCalendar;
+  try { payload = JSON.parse(await res.text()); } catch { payload = {} as EncryptedCalendar; }
+  if (payload.v !== 1) throw new Error('Noch keine Kalenderdaten auf GitHub. Sind die beiden Secrets eingetragen und ist der Workflow gelaufen?');
+  return { text: await decryptCalendar(payload, passphrase), dataTime: payload.createdAt };
+}
+
+async function fetchDirect(url: string, db: PerformanceDB): Promise<string> {
+  const proxy = (await db.settings.get('icsProxy'))?.value as string | undefined;
+  const target = toHttps(url);
+  try {
+    const res = await fetch(proxy ? `${proxy}${encodeURIComponent(target)}` : target, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`Server antwortet mit HTTP ${res.status}.`);
+    return await res.text();
+  } catch (e) {
+    if (e instanceof TypeError) throw new Error('Abruf vom Browser blockiert (CORS). Nutze den Weg über GitHub oder den ICS-Datei-Import.');
+    throw e;
+  }
+}
+
 export async function syncSpielerPlus(db: PerformanceDB = defaultDb): Promise<SyncResult> {
   const status = (await db.syncStatus.get('spielerplus')) ?? { id: 'spielerplus' as const, importedCount: 0 };
   const now = new Date().toISOString();
-  if (!status.url) throw new Error('Keine SpielerPlus-Kalender-URL hinterlegt.');
-  const proxy = (await db.settings.get('icsProxy'))?.value as string | undefined;
-  const target = toHttps(status.url);
-  const fetchUrl = proxy ? `${proxy}${encodeURIComponent(target)}` : target;
+  const passphrase = (await db.settings.get('calendarPassphrase'))?.value as string | undefined;
   try {
-    const res = await fetch(fetchUrl, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`Server antwortet mit HTTP ${res.status}.`);
-    const text = await res.text();
+    let text: string;
+    let dataTime: string | undefined;
+    if (passphrase) ({ text, dataTime } = await fetchViaGitHub(passphrase));
+    else if (status.url) text = await fetchDirect(status.url, db);
+    else throw new Error('Weder GitHub-Passwort noch Kalender-URL hinterlegt.');
     if (!text.includes('BEGIN:VCALENDAR')) throw new Error('Antwort ist keine Kalenderdatei (ICS).');
     const team = (await db.settings.get('teamName'))?.value as string | undefined;
     const r = await mergeEvents(parseIcs(text, 'spielerplus', team), 'spielerplus', db);
     const count = await db.events.where('source').equals('spielerplus').count();
-    await db.syncStatus.put({ ...status, lastAttempt: now, lastSuccess: now, lastError: undefined, importedCount: count });
+    await db.syncStatus.put({ ...status, lastAttempt: now, lastSuccess: now, lastError: undefined, importedCount: count, dataTime });
     return r;
   } catch (e) {
-    let msg = e instanceof Error ? e.message : String(e);
-    if (e instanceof TypeError) {
-      msg = 'Abruf vom Browser blockiert (vermutlich CORS oder offline). Nutze den ICS-Datei-Import oder einen eigenen Proxy (Einstellungen).';
-    }
+    const msg = e instanceof Error ? e.message : String(e);
     await db.syncStatus.put({ ...status, lastAttempt: now, lastError: msg });
     throw new Error(msg);
   }

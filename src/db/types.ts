@@ -48,6 +48,8 @@ export interface SyncStatus {
   lastSuccess?: string;
   lastError?: string;
   importedCount: number;
+  /** Zeitpunkt, zu dem GitHub die Daten bei SpielerPlus abgeholt hat. */
+  dataTime?: string;
 }
 
 export interface Setting { key: string; value: unknown; }
