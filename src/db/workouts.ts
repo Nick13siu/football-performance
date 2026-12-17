@@ -1,17 +1,17 @@
 import { db } from './db';
 import type { Exercise, Plan, PlanItem, SetLog, Workout } from './types';
 
-export async function startWorkout(opts: { plan?: Plan; sessionKey?: string; exercise?: Exercise }): Promise<number> {
+export async function startWorkout(opts: { plan?: Plan; sessionKey?: string; exercise?: Exercise; title?: string; planId?: string; sets?: number; reps?: string; target?: string }): Promise<number> {
   const { plan, sessionKey, exercise } = opts;
   const session = plan?.sessions.find((s) => s.key === sessionKey) ?? plan?.sessions[0];
-  const items: PlanItem[] = session?.items ?? (exercise ? [{ exerciseId: exercise.id, sets: 3, reps: Object.values(exercise.methods)[0]?.reps ?? '', rest: Object.values(exercise.methods)[0]?.rest ?? '' }] : []);
+  const items: PlanItem[] = session?.items ?? (exercise ? [{ exerciseId: exercise.id, sets: opts.sets ?? (exercise.unit === 'run' ? 1 : 3), reps: opts.reps ?? Object.values(exercise.methods)[0]?.reps ?? '', rest: Object.values(exercise.methods)[0]?.rest ?? '' }] : []);
   const exList = await db.exercises.bulkGet(items.map((i) => i.exerciseId));
   const legOrder = { none: 0, low: 1, medium: 2, high: 3 } as const;
   const legLoad = plan ? (session?.legLoad ?? plan.legLoad) : exList.reduce<Workout['legLoad']>((m, e) => (e && legOrder[e.legLoad] > legOrder[m] ? e.legLoad : m), 'none');
   const impact = plan ? (session?.legLoad === 'none' ? 'none' : plan.impact) : exList.some((e) => e?.impact === 'high') ? 'high' : 'none';
-  const title = plan ? (plan.sessions.length > 1 ? `${plan.name}: ${session!.name}` : plan.name) : exercise!.name;
+  const title = opts.title ?? (plan ? (plan.sessions.length > 1 ? `${plan.name}: ${session!.name}` : plan.name) : exercise!.name);
   return db.transaction('rw', db.workouts, db.setLogs, async () => {
-    const workoutId = await db.workouts.add({ planId: plan?.id, sessionKey: session?.key, title, startedAt: new Date().toISOString(), legLoad, impact });
+    const workoutId = await db.workouts.add({ planId: plan?.id ?? opts.planId, sessionKey: session?.key ?? sessionKey, title, target: opts.target, startedAt: new Date().toISOString(), legLoad, impact });
     const logs: SetLog[] = [];
     items.forEach((it) => { for (let s = 0; s < it.sets; s++) logs.push({ workoutId, exerciseId: it.exerciseId, setIndex: s, done: false }); });
     await db.setLogs.bulkAdd(logs);
@@ -56,4 +56,19 @@ export async function exerciseStats(exerciseId: string): Promise<ExerciseStats> 
     bestRepsAtBestWeight: bestWeight != null ? max(logs.filter((l) => l.weightKg === bestWeight).map((l) => l.reps)) : undefined,
     bestSeconds: max(logs.map((l) => l.seconds)),
   };
+}
+
+/** Nachträglich eingetragene Einheit, z. B. FPRO-Technik, Lauf oder Peloton. */
+export async function logManual(opts: { exercise: Exercise; date: string; minutes: number; km?: number; rpe?: number; notes?: string; planId?: string; sessionKey?: string; title?: string }) {
+  const start = new Date(opts.date);
+  const end = new Date(start.getTime() + opts.minutes * 60000);
+  return db.transaction('rw', db.workouts, db.setLogs, async () => {
+    const workoutId = await db.workouts.add({
+      title: opts.title ?? opts.exercise.name, planId: opts.planId, sessionKey: opts.sessionKey,
+      startedAt: start.toISOString(), finishedAt: end.toISOString(), durationMin: opts.minutes, rpe: opts.rpe, notes: opts.notes,
+      legLoad: opts.exercise.legLoad, impact: opts.exercise.impact,
+    });
+    await db.setLogs.add({ workoutId, exerciseId: opts.exercise.id, setIndex: 0, seconds: opts.minutes * 60, meters: opts.km != null ? Math.round(opts.km * 1000) : undefined, done: true });
+    return workoutId;
+  });
 }

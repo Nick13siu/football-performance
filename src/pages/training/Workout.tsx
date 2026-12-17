@@ -44,7 +44,7 @@ export default function Workout() {
   return (
     <>
       <div className="row" style={{ justifyContent: 'space-between', marginBottom: 12 }}>
-        <div><b>{workout.title}</b><div className="small muted">{doneCount}/{logs.length} Sätze{finished ? ` · abgeschlossen, ${workout.durationMin} Min, RPE ${workout.rpe ?? '–'}` : ''}</div></div>
+        <div><b>{workout.title}</b>{workout.target && <div className="small">Vorgabe: {workout.target}</div>}<div className="small muted">{doneCount}/{logs.length} Sätze{finished ? ` · abgeschlossen, ${workout.durationMin} Min, RPE ${workout.rpe ?? '–'}` : ''}</div></div>
       </div>
       {order.map((eid) => {
         const ex = exercises.find((e) => e.id === eid);
@@ -53,27 +53,32 @@ export default function Workout() {
         const target = item ? `${item.sets} × ${item.reps}` : Object.values(ex.methods)[0] ? `${Object.values(ex.methods)[0]!.sets} × ${Object.values(ex.methods)[0]!.reps}` : '';
         const rest = item?.rest ?? Object.values(ex.methods)[0]?.rest;
         const prev = previous?.get(eid);
-        const primaryField = ex.unit === 'time' ? 'seconds' : ex.unit === 'distance' ? 'meters' : 'reps';
-        const primaryLabel = ex.unit === 'time' ? 'Sek.' : ex.unit === 'distance' ? 'Meter' : 'Wdh.';
+        const isRun = ex.unit === 'run';
+        const primaryField = ex.unit === 'time' || isRun ? 'seconds' : ex.unit === 'distance' ? 'meters' : 'reps';
+        const primaryLabel = isRun ? 'Minuten' : ex.unit === 'time' ? 'Sek.' : ex.unit === 'distance' ? 'Meter' : 'Wdh.';
+        const toInput = (v?: number) => (v == null ? '' : isRun ? Math.round(v / 60) : v);
+        const fromInput = (v: string) => (v === '' ? undefined : isRun ? Number(v) * 60 : Number(v));
         return (
           <div className="card" key={eid}>
             <div className="row" style={{ justifyContent: 'space-between' }}><Link to={`/training/exercise/${eid}`}><b>{ex.name}</b></Link><span className="small muted">Pause {rest}</span></div>
-            <div className="small muted" style={{ margin: '4px 0 10px' }}>Ziel: {target}{item?.note ? ` · ${item.note}` : ''}{prev ? ` · Letztes Mal: ${prev.map((l) => `${l[primaryField] ?? '–'}${l.weightKg ? `×${l.weightKg}kg` : ''}`).join(', ')}` : ''}</div>
-            <div className="setrow small muted"><span>#</span><span>{primaryLabel}</span><span>kg (opt.)</span><span /></div>
+            <div className="small muted" style={{ margin: '4px 0 10px' }}>Ziel: {target}{item?.note ? ` · ${item.note}` : ''}{prev ? ` · Letztes Mal: ${prev.map((l) => `${toInput(l[primaryField] as number | undefined) || '–'}${l.weightKg ? `×${l.weightKg}kg` : ''}${l.meters && isRun ? ` (${l.meters / 1000} km)` : ''}`).join(', ')}` : ''}</div>
+            <div className="setrow small muted"><span>#</span><span>{primaryLabel}</span><span>{isRun ? 'km (opt.)' : 'kg (opt.)'}</span><span /></div>
             {logs.filter((l) => l.exerciseId === eid).sort((a, b) => a.setIndex - b.setIndex).map((l) => (
               <div className="setrow" key={l.id}>
                 <span className="small muted">{l.setIndex + 1}</span>
-                <input type="number" inputMode="numeric" disabled={finished} value={(l[primaryField] as number | undefined) ?? ''} placeholder={String(prev?.[l.setIndex]?.[primaryField] ?? '')}
-                  onChange={(e) => db.setLogs.update(l.id!, { [primaryField]: e.target.value === '' ? undefined : Number(e.target.value) })} />
-                <input type="number" inputMode="decimal" step="0.5" disabled={finished} value={l.weightKg ?? ''} placeholder={String(prev?.[l.setIndex]?.weightKg ?? '')}
-                  onChange={(e) => db.setLogs.update(l.id!, { weightKg: e.target.value === '' ? undefined : Number(e.target.value) })} />
+                <input type="number" inputMode="numeric" disabled={finished} value={toInput(l[primaryField] as number | undefined)} placeholder={String(toInput(prev?.[l.setIndex]?.[primaryField] as number | undefined))}
+                  onChange={(e) => db.setLogs.update(l.id!, { [primaryField]: fromInput(e.target.value) })} />
+                {isRun
+                  ? <input type="number" inputMode="decimal" step="0.1" disabled={finished} value={l.meters != null ? l.meters / 1000 : ''} onChange={(e) => db.setLogs.update(l.id!, { meters: e.target.value === '' ? undefined : Math.round(Number(e.target.value) * 1000) })} />
+                  : <input type="number" inputMode="decimal" step="0.5" disabled={finished} value={l.weightKg ?? ''} placeholder={String(prev?.[l.setIndex]?.weightKg ?? '')}
+                  onChange={(e) => db.setLogs.update(l.id!, { weightKg: e.target.value === '' ? undefined : Number(e.target.value) })} />}
                 <button className={`check ${l.done ? 'on' : ''}`} disabled={finished} aria-label="Satz erledigt" onClick={async () => {
                   const patch: Partial<SetLog> = { done: !l.done };
                   // Leeres Feld beim Abhaken: Wert vom letzten Mal übernehmen
                   if (!l.done && l[primaryField] == null && prev?.[l.setIndex]?.[primaryField] != null) patch[primaryField] = prev[l.setIndex][primaryField] as number;
                   if (!l.done && l.weightKg == null && prev?.[l.setIndex]?.weightKg != null) patch.weightKg = prev[l.setIndex].weightKg;
                   await db.setLogs.update(l.id!, patch);
-                  if (!l.done) setTimer(parseRest(rest));
+                  if (!l.done && !isRun) setTimer(parseRest(rest));
                 }}>✓</button>
               </div>
             ))}

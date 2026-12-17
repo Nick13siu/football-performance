@@ -77,7 +77,7 @@ export interface Exercise {
   progression: string[];
   sources: string[];
   evidence: Evidence;
-  unit: 'reps' | 'time' | 'distance';
+  unit: 'reps' | 'time' | 'distance' | 'run';
   media?: { type: 'image' | 'video'; src: string };
 }
 
@@ -86,7 +86,7 @@ export interface PlanSession { key: string; name: string; legLoad?: Load; items:
 export interface Plan {
   id: string;
   name: string;
-  method: 'hypertrophy' | 'explosive' | 'core' | 'recovery';
+  method: 'hypertrophy' | 'explosive' | 'core' | 'recovery' | 'endurance';
   goal: string;
   durationMin: number;
   intensity: 'niedrig' | 'mittel' | 'hoch';
@@ -107,6 +107,7 @@ export interface Workout {
   planId?: string;
   sessionKey?: string;
   title: string;
+  target?: string;      // Vorgabe, z. B. aus dem Laufplan
   startedAt: string;
   finishedAt?: string;
   durationMin?: number;
@@ -127,4 +128,11 @@ export interface SetLog {
   meters?: number;
   rir?: number;
   done: boolean;
+}
+
+export interface RunItem { exerciseId: string; label: string; amount: string; intensity: string; note?: string; }
+export interface RunPlan {
+  id: string; name: string; prerequisites: string; principles: string[];
+  sources: string[]; evidence: Evidence;
+  weeks: { n: number; focus: string; runs: RunItem[] }[];
 }

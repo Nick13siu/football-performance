@@ -13,6 +13,9 @@ import PlanDetail from './pages/training/PlanDetail';
 import Workout from './pages/training/Workout';
 import History from './pages/training/History';
 import Sources from './pages/Sources';
+import Running from './pages/training/Running';
+import RunPlanDetail from './pages/training/RunPlanDetail';
+import LogActivity from './pages/training/LogActivity';
 
 const TABS = [
   { to: '/', label: 'Cockpit', icon: Icon.home, title: 'Performance-Cockpit' },
@@ -22,9 +25,9 @@ const TABS = [
   { to: '/health', label: 'Gesundheit', icon: Icon.health, title: 'Gesundheit & Regeneration' },
   { to: '/matchday', label: 'Spieltag', icon: Icon.match, title: 'Spieltagsroutine' },
 ];
-const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/training/plans': 'Training', '/training/history': 'Training' };
-const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : '');
-const TOP_LEVEL = ['/training/plans', '/training/history'];
+const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/training/plans': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
+const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : p.startsWith('/training/run/') ? 'Laufplan' : '');
+const TOP_LEVEL = ['/training/plans', '/training/history', '/training/run'];
 
 function Topbar() {
   const { pathname } = useLocation();
@@ -61,6 +64,9 @@ export default function App() {
           <Route path="/training/plan/:id" element={<PlanDetail />} />
           <Route path="/training/workout/:id" element={<Workout />} />
           <Route path="/sources" element={<Sources />} />
+          <Route path="/training/run" element={<Running />} />
+          <Route path="/training/run/:id" element={<RunPlanDetail />} />
+          <Route path="/training/log" element={<LogActivity />} />
           <Route path="/nutrition" element={<Placeholder title="Ernährung" step="Schritt 6" />} />
           <Route path="/mobility" element={<Placeholder title="Mobility" step="Schritt 6" />} />
           <Route path="/health" element={<Placeholder title="Gesundheit" step="Schritt 6" />} />

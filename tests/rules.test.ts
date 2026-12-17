@@ -3,6 +3,7 @@ import plans from '../content/plans.json';
 import exercises from '../content/exercises.json';
 import equipment from '../content/equipment.json';
 import sources from '../content/sources.json';
+import runPlans from '../content/runPlans.json';
 import type { CalendarEvent, Plan, Workout } from '../src/db/types';
 import { buildLoadContext, evaluate, recommendToday } from '../src/engine/rules';
 
@@ -47,6 +48,16 @@ describe('Inhalte', () => {
   it('alle Quellenverweise existieren', () => {
     for (const e of exercises) for (const s of e.sources) expect(src.has(s), `${e.id}:${s}`).toBe(true);
     for (const p of P) for (const s of p.sources) expect(src.has(s), `${p.id}:${s}`).toBe(true);
+  });
+  it('Laufpläne und Pläne verweisen nur auf vorhandene Übungen', () => {
+    const ids = new Set(exercises.map((e) => e.id));
+    for (const p of P) for (const s of p.sessions) for (const i of s.items) expect(ids.has(i.exerciseId), `${p.id}:${i.exerciseId}`).toBe(true);
+    for (const rp of runPlans) { for (const w of rp.weeks) for (const r of w.runs) expect(ids.has(r.exerciseId)).toBe(true); for (const s of rp.sources) expect(src.has(s)).toBe(true); }
+  });
+  it('jede Übung hat mindestens 3 Technik-Hinweise', () => { for (const e of exercises) expect(e.cues.length, e.id).toBeGreaterThanOrEqual(3); });
+  it('Halbmarathon-Plan: langer Lauf steigt höchstens ~25 % pro Woche', () => {
+    const longs = runPlans[0].weeks.map((w) => parseFloat(w.runs.find((r) => r.exerciseId === 'long_run')!.amount));
+    for (let i = 1; i < longs.length - 1; i++) expect(longs[i] / Math.max(...longs.slice(0, i))).toBeLessThanOrEqual(1.25);
   });
   it('jede Übung hat Technik, Fehler und mindestens eine Methode', () => {
     for (const e of exercises) { expect(e.steps.length).toBeGreaterThan(1); expect(e.mistakes.length).toBeGreaterThan(0); expect(Object.keys(e.methods).length).toBeGreaterThan(0); }

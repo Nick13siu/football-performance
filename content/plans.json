@@ -747,5 +747,329 @@
     ]
    }
   ]
+ },
+ {
+  "id": "pullup_program",
+  "name": "Klimmzug-Programm (3 Level)",
+  "method": "hypertrophy",
+  "goal": "Mehr Klimmzüge am Stück. Nach deinem Guide aufgebaut, an dein Equipment angepasst: Kurzhantel-Rudern statt invertiertem Rudern (keine tiefe Stange), Negative statt Band-Klimmzüge (kein Band). Level nach deinem Maximaltest wählen: 0–4 Wdh. Level 1, 5–7 Level 2, 8–9 Level 3. Einmal pro Woche, alle 3–4 Wochen neu testen.",
+  "durationMin": 40,
+  "intensity": "mittel",
+  "legLoad": "none",
+  "impact": "none",
+  "recovery": "Beinneutral, deshalb auch an MD-2 möglich. Nicht am selben Tag wie eine andere schwere Zieh-Einheit.",
+  "sources": [
+   "ethier_pullup",
+   "zourdos2016rir",
+   "schoenfeld2017volume"
+  ],
+  "sessions": [
+   {
+    "key": "L1",
+    "name": "Level 1 (0–4 Klimmzüge)",
+    "items": [
+     {
+      "exerciseId": "db_row",
+      "sets": 4,
+      "reps": "8–12 je Arm",
+      "rest": "1,5 Min",
+      "note": "statt invertiertem Rudern"
+     },
+     {
+      "exerciseId": "negative_pullup",
+      "sets": 5,
+      "reps": "5",
+      "rest": "2 Min",
+      "note": "Ziel: 5 s absenken"
+     },
+     {
+      "exerciseId": "long_lever_plank",
+      "sets": 3,
+      "reps": "60–120 s",
+      "rest": "1 Min"
+     },
+     {
+      "exerciseId": "scapular_pullup",
+      "sets": 3,
+      "reps": "8–15",
+      "rest": "1 Min",
+      "note": "2 s oben halten"
+     }
+    ]
+   },
+   {
+    "key": "L2",
+    "name": "Level 2 (5–7 Klimmzüge)",
+    "items": [
+     {
+      "exerciseId": "cluster_pullup",
+      "sets": 8,
+      "reps": "2–5 (20–30 gesamt)",
+      "rest": "30–90 s",
+      "note": "2 Wdh. vor Versagen aufhören; Mini-Sätze nach Bedarf hinzufügen"
+     },
+     {
+      "exerciseId": "negative_pullup",
+      "sets": 3,
+      "reps": "6–8",
+      "rest": "2 Min",
+      "note": "statt Band-Klimmzügen"
+     },
+     {
+      "exerciseId": "db_row",
+      "sets": 3,
+      "reps": "8–12 je Arm",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "long_lever_plank",
+      "sets": 3,
+      "reps": "60–120 s",
+      "rest": "1 Min"
+     },
+     {
+      "exerciseId": "scapular_pullup",
+      "sets": 3,
+      "reps": "8–15",
+      "rest": "1 Min"
+     }
+    ]
+   },
+   {
+    "key": "L3",
+    "name": "Level 3 (8–9 Klimmzüge)",
+    "items": [
+     {
+      "exerciseId": "cluster_pullup",
+      "sets": 8,
+      "reps": "2–5 (20–30 gesamt)",
+      "rest": "30–90 s",
+      "note": "mit 2,5 kg Kurzhantel zwischen den Füßen"
+     },
+     {
+      "exerciseId": "negative_pullup",
+      "sets": 3,
+      "reps": "5",
+      "rest": "2 Min",
+      "note": "langsamer als in Level 2"
+     },
+     {
+      "exerciseId": "db_row",
+      "sets": 3,
+      "reps": "8–12 je Arm",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "long_lever_plank",
+      "sets": 3,
+      "reps": "60–120 s",
+      "rest": "1 Min"
+     },
+     {
+      "exerciseId": "scapular_pullup",
+      "sets": 3,
+      "reps": "8–15",
+      "rest": "1 Min"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "speed_pre_training",
+  "name": "Schnelligkeit vor dem Teamtraining",
+  "method": "explosive",
+  "goal": "Aus deinem Speed-PDF übernommen: kurze Sprung- und Antrittsblöcke, 1× pro Woche ca. 30 Min vor dem Teamtraining, nach 10–15 Min Aufwärmen.",
+  "durationMin": 30,
+  "intensity": "hoch",
+  "legLoad": "medium",
+  "impact": "high",
+  "recovery": "Zählt als Sprungbelastung. Nicht an MD-1 und nicht zusätzlich zu einer anderen Sprungeinheit innerhalb von 48 h.",
+  "sources": [
+   "upload_speed",
+   "ramirez2020pjt",
+   "heuristic"
+  ],
+  "sessions": [
+   {
+    "key": "A",
+    "name": "Speed-Session",
+    "items": [
+     {
+      "exerciseId": "tuck_jump",
+      "sets": 1,
+      "reps": "6",
+      "rest": "–",
+      "note": "Block A"
+     },
+     {
+      "exerciseId": "bounds",
+      "sets": 1,
+      "reps": "6 Kontakte",
+      "rest": "3 Min nach Block A",
+      "note": "Block A"
+     },
+     {
+      "exerciseId": "half_kneeling_start",
+      "sets": 1,
+      "reps": "15 m je Bein",
+      "rest": "–",
+      "note": "Block B"
+     },
+     {
+      "exerciseId": "sl_hops",
+      "sets": 1,
+      "reps": "7–10 m je Bein",
+      "rest": "–",
+      "note": "Block B"
+     },
+     {
+      "exerciseId": "broad_jump",
+      "sets": 3,
+      "reps": "2 Sprünge in Folge",
+      "rest": "3 Min nach Block B",
+      "note": "Block B"
+     },
+     {
+      "exerciseId": "lunge_start",
+      "sets": 1,
+      "reps": "7 m je Seite",
+      "rest": "2 Min",
+      "note": "Block C"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "run_football",
+  "name": "Laufen für Fußball (Vorbereitung & Saisonpause)",
+  "method": "endurance",
+  "goal": "Ausdauer für Fußball in der Saisonpause und Vorbereitung. Pro Woche 2–3 Läufe: 1–2 lockere Dauerläufe plus 1–2 harte Einheiten (4×4 oder 15/15). In den letzten 2–3 Vorbereitungswochen wiederholte Sprints statt eines Intervalltags.",
+  "durationMin": 45,
+  "intensity": "mittel",
+  "legLoad": "medium",
+  "impact": "low",
+  "recovery": "Harte Laufeinheiten wie intensives Training behandeln: mindestens 48 h zwischen 4×4/15/15/RSA. In der Saison höchstens 1 Zusatzlauf, nicht an MD-1.",
+  "sources": [
+   "helgerud2001",
+   "damsted2018load",
+   "heuristic"
+  ],
+  "sessions": [
+   {
+    "key": "EASY",
+    "name": "Lockerer Dauerlauf",
+    "legLoad": "medium",
+    "items": [
+     {
+      "exerciseId": "easy_run",
+      "sets": 1,
+      "reps": "30–50 Min",
+      "rest": "–"
+     },
+     {
+      "exerciseId": "strides",
+      "sets": 1,
+      "reps": "4–6 × 80 m",
+      "rest": "Gehpause"
+     }
+    ]
+   },
+   {
+    "key": "4X4",
+    "name": "Intervalle 4 × 4",
+    "legLoad": "high",
+    "items": [
+     {
+      "exerciseId": "easy_run",
+      "sets": 1,
+      "reps": "10–15 Min",
+      "rest": "–",
+      "note": "Einlaufen"
+     },
+     {
+      "exerciseId": "int_4x4",
+      "sets": 4,
+      "reps": "4 Min",
+      "rest": "3 Min Trab"
+     },
+     {
+      "exerciseId": "easy_run",
+      "sets": 1,
+      "reps": "10 Min",
+      "rest": "–",
+      "note": "Auslaufen"
+     }
+    ]
+   },
+   {
+    "key": "1515",
+    "name": "Kurze Intervalle 15/15",
+    "legLoad": "high",
+    "items": [
+     {
+      "exerciseId": "easy_run",
+      "sets": 1,
+      "reps": "10–15 Min",
+      "rest": "–",
+      "note": "Einlaufen"
+     },
+     {
+      "exerciseId": "int_15_15",
+      "sets": 2,
+      "reps": "10 × 15/15",
+      "rest": "3 Min"
+     },
+     {
+      "exerciseId": "easy_run",
+      "sets": 1,
+      "reps": "10 Min",
+      "rest": "–",
+      "note": "Auslaufen"
+     }
+    ]
+   },
+   {
+    "key": "RSA",
+    "name": "Wiederholte Sprints",
+    "legLoad": "high",
+    "items": [
+     {
+      "exerciseId": "easy_run",
+      "sets": 1,
+      "reps": "10–15 Min",
+      "rest": "–",
+      "note": "Einlaufen + Steigerungen"
+     },
+     {
+      "exerciseId": "rsa_sprints",
+      "sets": 3,
+      "reps": "6 × 25 m",
+      "rest": "20–25 s / 3–4 Min"
+     },
+     {
+      "exerciseId": "easy_run",
+      "sets": 1,
+      "reps": "10 Min",
+      "rest": "–",
+      "note": "Auslaufen"
+     }
+    ]
+   },
+   {
+    "key": "FART",
+    "name": "Fahrtspiel",
+    "legLoad": "medium",
+    "items": [
+     {
+      "exerciseId": "fartlek",
+      "sets": 1,
+      "reps": "30–40 Min",
+      "rest": "–"
+     }
+    ]
+   }
+  ]
  }
 ]
