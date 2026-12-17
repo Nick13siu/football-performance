@@ -30,7 +30,9 @@ const SECTIONS: Sec[] = [
     'MD = Spieltag, MD-1 = Tag davor, MD+1 = Tag danach.',
   ] },
   { title: 'Training', to: '/training', items: [
-    'Körperregion → Muskel → Übung: Animation (antippen zum Pausieren), Ausführungshinweise, häufige Fehler, Dosierung, Quellen.',
+    'Übungen: Körperregion → Muskel → Übung mit Animation (antippen zum Pausieren), Ausführungshinweise, häufige Fehler, Dosierung, Quellen.',
+    'Woche: Vorschlag für die nächsten 7 Tage. Spieltag, Tag danach (Regeneration) und Tag davor (Aktivierung) sind fest, die Zusatzeinheiten werden mit Ampel verteilt. Anzahl pro Woche unter Einstellungen → Training.',
+    'Gewicht: Bei Kurzhantel-Übungen schlägt die App das Gewicht aus deinem letzten Training vor. Schaffst du in allen Sätzen 1–2 Wiederholungen mehr als das Ziel, geht es um einen Schritt hoch (Standard 2 kg, unter Einstellungen → Training änderbar).',
     'Pläne: alle Programme, z. B. Unterkörper explosiv, Oberkörper, Core-Zirkel, Lauf-ABC, Laufkraft, Schnelligkeit S1–S3, Agility, Sprunggelenk 8 Wochen, Klimmzüge.',
     'Laufen: Fußball-Laufplan und Halbmarathon (12 Wochen) mit deinen Pace-Zonen.',
     'Videos: Sascha-Huber- und andere Videos, laden erst beim Antippen.',

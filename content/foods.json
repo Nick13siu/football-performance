@@ -79,6 +79,26 @@
       "name": "Fruchtgummi (Seigmenn als Stellvertreter für Gummibärchen)",
       "carb": 65.5,
       "label": "Geléfrukt, Seigmenn"
+    },
+    "orange": {
+      "name": "Orange",
+      "carb": 8.3,
+      "label": "Appelsin, rå"
+    },
+    "raisins": {
+      "name": "Rosinen",
+      "carb": 75.3,
+      "label": "Rosiner"
+    },
+    "cola": {
+      "name": "Cola mit Zucker",
+      "carb": 10.6,
+      "label": "Brus, cola, med sukker"
+    },
+    "biscuit": {
+      "name": "Butterkeks (Mariekeks)",
+      "carb": 74.7,
+      "label": "Kjeks, søt, Mariekjeks"
     }
   }
 }

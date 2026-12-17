@@ -1,0 +1,71 @@
+import type { Exercise, SetLog } from '../db/types';
+
+/**
+ * Progression (doppelte Progression):
+ * 1. Wiederholungen innerhalb der Zielspanne steigern.
+ * 2. Schaffst du in allen Sätzen 1 Wdh. mehr als die Obergrenze, das Gewicht erhöhen.
+ *    ACSM 2009: Last um 2–10 % erhöhen, wenn die aktuelle Last 1–2 Wdh. über dem Ziel geschafft wird.
+ * Ohne Gewicht (Körpergewicht, Zeit): nächste Stufe aus der Steigerungsliste der Übung.
+ * Schwellen für "senken" sind eine Planungsregel der App.
+ */
+export interface Range { min: number; max: number; unit: 'reps' | 's' }
+
+export function parseRange(text: string): Range | null {
+  const unit: Range['unit'] = /\d\s*s\b/.test(text) ? 's' : 'reps';
+  if (/m\b|Min|Lauf|km|Kontakte|Sprünge|Schritte|×/.test(text)) return null;
+  const m = text.match(/(\d+)\s*[–-]\s*(\d+)/);
+  if (m) return { min: Number(m[1]), max: Number(m[2]), unit };
+  const one = text.match(/^\s*(\d+)/);
+  return one ? { min: Number(one[1]), max: Number(one[1]), unit } : null;
+}
+
+export type SuggestionKind = 'start' | 'increase' | 'hold' | 'reduce' | 'next';
+export interface Suggestion { kind: SuggestionKind; weightKg?: number; target: string; text: string; sources: string[] }
+
+const fmtKg = (n: number) => `${String(Math.round(n * 10) / 10).replace('.', ',')} kg`;
+
+export function suggest(ex: Exercise, repsText: string, last: SetLog[], stepKg = 2, method?: string): Suggestion | null {
+  if (ex.unit === 'run' || ex.unit === 'distance') return null;
+  const r = parseRange(repsText);
+  if (!r) return null;
+  const unitWord = r.unit === 's' ? 's' : 'Wdh.';
+  const span = r.min === r.max ? `${r.max} ${unitWord}` : `${r.min}–${r.max} ${unitWord}`;
+  const usesWeight = ex.equipment.includes('dumbbells');
+  const explosive = method === 'e';
+  const done = last.filter((l) => l.done);
+  if (done.length === 0) {
+    return usesWeight
+      ? { kind: 'start', target: span, sources: ['zourdos2016rir'], text: `Startgewicht finden: so wählen, dass du ${r.max} ${unitWord} mit noch 2–3 Wdh. Reserve schaffst. Das Gewicht trägst du ein, ab dann rechnet die App weiter.` }
+      : { kind: 'start', target: span, sources: [], text: `Ziel: ${span} sauber. Danach schlägt die App die Steigerung vor.` };
+  }
+  const val = (l: SetLog) => (r.unit === 's' ? l.seconds : l.reps) ?? 0;
+  const weights = done.map((l) => l.weightKg).filter((w): w is number => w != null && w > 0);
+  if (weights.length > 0) {
+    const w = Math.max(...weights);
+    const top = done.filter((l) => l.weightKg === w);
+    const vals = top.map(val);
+    if (explosive) return { kind: 'hold', weightKg: w, target: span, sources: [], text: `${fmtKg(w)}: Bei Schnellkraft zählt die Geschwindigkeit. Gewicht halten, solange jede Wdh. explosiv bleibt.` };
+    if (vals.every((v) => v >= r.max + 1)) {
+      const next = w + stepKg;
+      const pct = Math.round((stepKg / w) * 100);
+      const big = pct > 10 ? ` Der Sprung ist ${pct} % (mehr als 10 %), deshalb am unteren Ende der Spanne (${r.min}) starten.` : '';
+      return { kind: 'increase', weightKg: next, target: span, sources: ['acsm2009progression'], text: `Letztes Mal alle Sätze mit ${fmtKg(w)} über ${r.max} ${unitWord}: heute ${fmtKg(next)} (+${fmtKg(stepKg)}).${big}` };
+    }
+    if (vals.some((v) => v < r.min - 1)) return { kind: 'reduce', weightKg: Math.max(0, w - stepKg), target: span, sources: [], text: `Letztes Mal deutlich unter ${r.min} ${unitWord} mit ${fmtKg(w)}: heute ${fmtKg(Math.max(0, w - stepKg))} und sauber in die Spanne kommen (Planungsregel der App).` };
+    return { kind: 'hold', weightKg: w, target: span, sources: ['acsm2009progression'], text: `Gleiches Gewicht (${fmtKg(w)}), in jedem Satz 1 ${unitWord} mehr als letztes Mal. Ab ${r.max + 1} ${unitWord} in allen Sätzen geht es hoch.` };
+  }
+  const vals = done.map(val);
+  if (vals.every((v) => v >= r.max + 1) && !explosive) {
+    const idx = ex.progression.findIndex((p) => p.toLowerCase().startsWith(ex.name.toLowerCase().split(' (')[0]));
+    const nextStep = ex.progression[idx >= 0 ? idx + 1 : 0];
+    return { kind: 'next', target: span, sources: [], text: nextStep && idx >= 0 ? `Obergrenze in allen Sätzen geschafft: nächste Stufe „${nextStep}“${usesWeight ? ' oder mit Kurzhantel' : ''}.` : `Obergrenze in allen Sätzen geschafft: schwerere Variante wählen (siehe Steigerung) oder Zusatzgewicht.` };
+  }
+  return { kind: 'hold', target: span, sources: [], text: `Letztes Mal ${vals.join(', ')} ${unitWord}: heute in jedem Satz 1 ${r.unit === 's' ? '–5 s' : 'Wdh.'} mehr, bis ${r.max + 1} ${unitWord} in allen Sätzen klappen.` };
+}
+
+/** Letzte abgeschlossene Einheit einer Übung (ohne die laufende). */
+export function lastSessionSets(all: SetLog[], excludeWorkoutId?: number): SetLog[] {
+  const done = all.filter((l) => l.done && l.workoutId !== excludeWorkoutId);
+  const last = Math.max(-1, ...done.map((l) => l.workoutId));
+  return last < 0 ? [] : done.filter((l) => l.workoutId === last).sort((a, b) => a.setIndex - b.setIndex);
+}

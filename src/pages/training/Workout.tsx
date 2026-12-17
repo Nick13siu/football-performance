@@ -6,6 +6,8 @@ import type { Exercise, SetLog } from '../../db/types';
 import { deleteWorkout, finishWorkout } from '../../db/workouts';
 import { usePace } from '../../ui/usePace';
 import { paceText } from '../../engine/pace';
+import { suggest } from '../../engine/progression';
+import { useTrainingPrefs } from '../../ui/useTrainingPrefs';
 
 const parseRest = (rest?: string) => { const m = rest?.match(/(\d+(?:,\d+)?)/); if (!m) return 90; const n = Number(m[1].replace(',', '.')); return /min/i.test(rest!) ? Math.round(n * 60) : n; };
 
@@ -30,6 +32,7 @@ export default function Workout() {
     return out;
   }, [exercises]);
   const pace = usePace();
+  const prefs = useTrainingPrefs();
   const [timer, setTimer] = useState<number | null>(null);
   const [rpe, setRpe] = useState<number | undefined>();
   const [notes, setNotes] = useState('');
@@ -56,6 +59,8 @@ export default function Workout() {
         const target = item ? `${item.sets} × ${item.reps}` : Object.values(ex.methods)[0] ? `${Object.values(ex.methods)[0]!.sets} × ${Object.values(ex.methods)[0]!.reps}` : '';
         const rest = item?.rest ?? Object.values(ex.methods)[0]?.rest;
         const prev = previous?.get(eid);
+        const sug = suggest(ex, item?.reps ?? Object.values(ex.methods)[0]?.reps ?? '', prev ?? [], prefs?.stepKg ?? 2, Object.keys(ex.methods)[0]);
+        const sugKg = sug?.weightKg;
         const isRun = ex.unit === 'run';
         const primaryField = ex.unit === 'time' || isRun ? 'seconds' : ex.unit === 'distance' ? 'meters' : 'reps';
         const primaryLabel = isRun ? 'Minuten' : ex.unit === 'time' ? 'Sek.' : ex.unit === 'distance' ? 'Meter' : 'Wdh.';
@@ -66,6 +71,7 @@ export default function Workout() {
             <div className="row" style={{ justifyContent: 'space-between' }}><Link to={`/training/exercise/${eid}`}><b>{ex.name}</b></Link><span className="small muted">Pause {rest}</span></div>
             {ex.zone && paceText(ex.zone, pace?.zones ?? null) && <div className="small" style={{ color: 'var(--accent)', marginTop: 4 }}>Pace {paceText(ex.zone, pace?.zones ?? null)}</div>}
             <div className="small muted" style={{ margin: '4px 0 10px' }}>Ziel: {target}{item?.note ? ` · ${item.note}` : ''}{prev ? ` · Letztes Mal: ${prev.map((l) => `${toInput(l[primaryField] as number | undefined) || '–'}${l.weightKg ? `×${l.weightKg}kg` : ''}${l.meters && isRun ? ` (${l.meters / 1000} km)` : ''}`).join(', ')}` : ''}</div>
+            {sug && <div className="notice small" style={{ marginBottom: 10 }}><b>Heute: {sugKg != null ? `${String(sugKg).replace('.', ',')} kg × ` : ''}{sug.target}</b><br /><span className="muted">{sug.text}</span></div>}
             <div className="setrow small muted"><span>#</span><span>{primaryLabel}</span><span>{isRun ? 'km (opt.)' : 'kg (opt.)'}</span><span /></div>
             {logs.filter((l) => l.exerciseId === eid).sort((a, b) => a.setIndex - b.setIndex).map((l) => (
               <div className="setrow" key={l.id}>
@@ -74,13 +80,13 @@ export default function Workout() {
                   onChange={(e) => db.setLogs.update(l.id!, { [primaryField]: fromInput(e.target.value) })} />
                 {isRun
                   ? <input type="number" inputMode="decimal" step="0.1" disabled={finished} value={l.meters != null ? l.meters / 1000 : ''} onChange={(e) => db.setLogs.update(l.id!, { meters: e.target.value === '' ? undefined : Math.round(Number(e.target.value) * 1000) })} />
-                  : <input type="number" inputMode="decimal" step="0.5" disabled={finished} value={l.weightKg ?? ''} placeholder={String(prev?.[l.setIndex]?.weightKg ?? '')}
+                  : <input type="number" inputMode="decimal" step="0.5" disabled={finished} value={l.weightKg ?? ''} placeholder={String(sugKg ?? prev?.[l.setIndex]?.weightKg ?? '')}
                   onChange={(e) => db.setLogs.update(l.id!, { weightKg: e.target.value === '' ? undefined : Number(e.target.value) })} />}
                 <button className={`check ${l.done ? 'on' : ''}`} disabled={finished} aria-label="Satz erledigt" onClick={async () => {
                   const patch: Partial<SetLog> = { done: !l.done };
                   // Leeres Feld beim Abhaken: Wert vom letzten Mal übernehmen
                   if (!l.done && l[primaryField] == null && prev?.[l.setIndex]?.[primaryField] != null) patch[primaryField] = prev[l.setIndex][primaryField] as number;
-                  if (!l.done && l.weightKg == null && prev?.[l.setIndex]?.weightKg != null) patch.weightKg = prev[l.setIndex].weightKg;
+                  if (!l.done && l.weightKg == null && (sugKg ?? prev?.[l.setIndex]?.weightKg) != null) patch.weightKg = sugKg ?? prev![l.setIndex].weightKg;
                   await db.setLogs.update(l.id!, patch);
                   if (!l.done && !isRun) setTimer(parseRest(rest));
                 }}>✓</button>

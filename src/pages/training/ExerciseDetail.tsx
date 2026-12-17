@@ -13,6 +13,26 @@ import { useEquipment } from '../../ui/useTraining';
 import { useActiveHistory } from '../../ui/useHistory';
 import { exerciseNotes } from '../../engine/history';
 import HistoryNotes from '../../ui/HistoryNotes';
+import { lastSessionSets, suggest } from '../../engine/progression';
+import { useTrainingPrefs } from '../../ui/useTrainingPrefs';
+import type { Exercise } from '../../db/types';
+
+/** Häufigkeit je Methode; Quelle, wenn vorhanden, sonst Planungsregel der App. */
+function frequency(ex: Exercise, k: string): { text: string; source?: string } {
+  if (ex.id === 'copenhagen') return { text: '3× pro Woche in der Vorbereitung, 1× pro Woche in der Saison', source: 'Harøy 2019' };
+  if (k === 'h' || k === 'i') return { text: 'Saison: 1× pro Woche hält die Kraft, Vorbereitung: 2× pro Woche für Zuwächse', source: 'Silva 2015' };
+  if (k === 'e') return { text: '1–2× pro Woche, nicht am Tag vor dem Spiel', source: 'Planungsregel der App' };
+  if (k === 'c' || k === 'p') return { text: '2–3× pro Woche', source: 'Planungsregel der App' };
+  return { text: 'täglich möglich', source: 'Planungsregel der App' };
+}
+/** Bewegungstempo: aus den Technik-Hinweisen, sonst nach Methode. */
+function tempo(ex: Exercise, k: string): string {
+  const cue = ex.cues.find((c) => /\d\s*s\b/.test(c) && /ablassen|absenken|senken|halten|langsam/i.test(c));
+  if (cue) return cue.replace(/\.$/, '');
+  if (k === 'e') return 'jede Wdh. so schnell wie möglich';
+  if (k === 'r' || k === 'm') return 'ruhig, ohne Schmerz';
+  return 'kontrolliert, ohne Schwung';
+}
 
 export default function ExerciseDetail() {
   const { id = '' } = useParams();
@@ -25,6 +45,8 @@ export default function ExerciseDetail() {
   const eq = useEquipment();
   const pace = usePace();
   const history = useActiveHistory();
+  const prefs = useTrainingPrefs();
+  const last = useLiveQuery(async () => lastSessionSets(await db.setLogs.where('exerciseId').equals(id).toArray()), [id]);
   if (!ex || !groups || !equipment) return null;
   const gName = (m: string) => groups.find((g) => g.id === m)?.name ?? m;
   const missing = ex.equipment.filter((q) => eq && !eq.has(q));
@@ -59,12 +81,17 @@ export default function ExerciseDetail() {
       {Object.entries(ex.methods).map(([k, d]) => (
         <div className="card" key={k}>
           <h2>{METHOD_LABEL[k]}</h2>
+          {(() => { const sg = suggest(ex, d!.reps, last ?? [], prefs?.stepKg ?? 2, k); const f = frequency(ex, k); return (<>
           <div className="grid2 small">
-            <div><span className="muted">Sätze</span><br /><b>{d!.sets}</b></div>
-            <div><span className="muted">Wdh./Zeit</span><br /><b>{d!.reps}</b></div>
-            <div><span className="muted">Pause</span><br /><b>{d!.rest}</b></div>
+            <div><span className="muted">Umfang</span><br /><b>{d!.sets} Sätze × {d!.reps}</b></div>
+            <div><span className="muted">Pause (Dichte)</span><br /><b>{d!.rest}</b></div>
             <div><span className="muted">Intensität</span><br /><b>{d!.intensity}</b></div>
+            <div><span className="muted">Gewicht</span><br /><b>{sg?.weightKg != null ? `${String(sg.weightKg).replace('.', ',')} kg` : ex.equipment.includes('dumbbells') ? (sg?.kind === 'start' ? 'Startgewicht finden' : 'laut Verlauf') : 'Körpergewicht'}</b></div>
+            <div><span className="muted">Tempo</span><br /><b>{tempo(ex, k)}</b></div>
+            <div><span className="muted">Häufigkeit</span><br /><b>{f.text}</b>{f.source && <span className="muted"> ({f.source})</span>}</div>
           </div>
+          {sg && <p className="small muted" style={{ margin: '8px 0 0' }}>{sg.text}</p>}
+          </>); })()}
         </div>
       ))}
       <div className="card"><h2>Ausführung</h2><ol className="steps">{ex.steps.map((s, i) => <li key={i}>{s}</li>)}</ol></div>

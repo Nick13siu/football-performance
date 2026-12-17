@@ -1,5 +1,6 @@
 import { refreshEverything } from '../ui/PullToRefresh';
 import { Link } from 'react-router-dom';
+import { setPrefs, useTrainingPrefs } from '../ui/useTrainingPrefs';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import { exportBackup, importBackup } from '../db/backup';
@@ -15,6 +16,7 @@ export default function Settings() {
   const [confirmDel, setConfirmDel] = useState(false);
   const history = useHistory();
   const historyAlways = useHistoryAlways();
+  const prefs = useTrainingPrefs();
   useLiveQuery(async () => setPersisted(navigator.storage?.persisted ? await navigator.storage.persisted() : null));
   return (
     <>
@@ -32,6 +34,18 @@ export default function Settings() {
             <div><label>Größe (cm)</label><input type="number" inputMode="numeric" value={profile.heightCm ?? ''} onChange={(e) => db.profile.update('me', { heightCm: e.target.value ? Number(e.target.value) : undefined })} /></div>
           </div>
           <p className="small muted" style={{ marginBottom: 0 }}>Gewicht nutzt die App für Gramm- und Milliliter-Angaben (Spieltag). Bleibt auf dem Gerät.</p>
+        </div>
+      )}
+      {prefs && (
+        <div className="card">
+          <h2>Training</h2>
+          <div className="grid2">
+            <div><label>Zusatzeinheiten pro Woche</label><input type="number" inputMode="numeric" min={0} max={5} value={prefs.extraPerWeek} onChange={(e) => setPrefs({ extraPerWeek: Math.max(0, Math.min(5, Number(e.target.value) || 0)) })} /></div>
+            <div><label>Läufe pro Woche</label><input type="number" inputMode="numeric" min={0} max={4} value={prefs.runsPerWeek} onChange={(e) => setPrefs({ runsPerWeek: Math.max(0, Math.min(4, Number(e.target.value) || 0)) })} /></div>
+          </div>
+          <label>Kleinster Gewichtssprung je Kurzhantel (kg)</label>
+          <input type="number" inputMode="decimal" step="0.5" min={0.5} value={prefs.stepKg} onChange={(e) => setPrefs({ stepKg: Number(e.target.value) > 0 ? Number(e.target.value) : 2 })} />
+          <p className="small muted" style={{ marginBottom: 0 }}>Die Wochenplanung verteilt so viele Einheiten um Vereinstraining und Spiel. Der Gewichtssprung bestimmt, um wie viel die App das Hantelgewicht erhöht.</p>
         </div>
       )}
       {history && (

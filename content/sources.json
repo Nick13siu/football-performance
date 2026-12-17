@@ -578,5 +578,17 @@
     "type": "Übersichtsarbeit",
     "supports": "Bei rund 1 h Belastung reichen kleine Mengen oder Mundspülen; bei 2–3 h bis etwa 60 g Kohlenhydrate pro Stunde; darüber mehrere Zuckerarten (Glukose + Fruktose) bis etwa 90 g/h. Getränke, Gels und fettarme Riegel sind austauschbar. Die Strategie im Training üben, um Magen-Darm-Probleme zu verringern.",
     "evidence": "moderat"
+  },
+  {
+    "id": "acsm2009progression",
+    "authors": "American College of Sports Medicine",
+    "title": "Progression models in resistance training for healthy adults (Position Stand)",
+    "journal": "Medicine & Science in Sports & Exercise 41(3):687–708",
+    "year": 2009,
+    "doi": "10.1249/MSS.0b013e3181915670",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19204579/",
+    "type": "Positionspapier",
+    "supports": "Last um 2–10 % erhöhen, wenn die aktuelle Last 1–2 Wdh. über dem Ziel geschafft wird. Trainingshäufigkeit: Einsteiger 2–3, Fortgeschrittene 3–4 Tage pro Woche.",
+    "evidence": "moderat"
   }
 ]

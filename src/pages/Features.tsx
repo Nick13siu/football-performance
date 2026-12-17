@@ -24,11 +24,13 @@ export default function Features() {
       `${c.ex} Übungen, jede mit Animation, Ausführungshinweisen, Fehlern, Dosierung und Quellen.`,
       `${c.plans} Pläne, z. B. Kraft, Core-Zirkel, Klimmzüge, Lauf-ABC, Laufkraft, Schnelligkeit S1–S3, Agility, Sprunggelenk, Blackroll.`,
       `${runPlans.length} Laufplan (Halbmarathon 12 Wochen) plus Fußball-Laufplan, Pace-Zonen aus deiner Bestzeit.`,
+      'Wochenplanung: verteilt deine Zusatzeinheiten auf die nächsten 7 Tage um Spiel und Vereinstraining, mit Ampel je Tag.',
+      'Belastungsgefüge je Übung (Umfang, Pause, Intensität, Gewicht, Tempo, Häufigkeit) und Gewichtsvorschlag aus deinem letzten Training (Steigerungsregel nach ACSM 2009).',
       `${videos.length} Videos, Trainingsprotokoll mit Verlauf und Bestwerten, Nachtragen von Läufen, FPRO und Peloton.`,
     ] },
     { title: 'Ernährung', to: '/nutrition', items: [
       `Ein Snack pro Tag passend zum Tag, ${recipes.length} Rezepte mit Mengen und Nährwerten.`,
-      `Während Spiel und Lauf: ${fuel.match.items.length} Optionen für die Halbzeit, Rote-Bete-Saft vor dem Spiel, Gels beim Laufen.`,
+      `Während Spiel und Lauf: ${fuel.match.items.length} Optionen für die Halbzeit, ${fuel.match.popular.items.length} verbreitete, nicht eigens geprüfte Snacks, Rote-Bete-Saft vor dem Spiel, Gels beim Laufen.`,
       `Routinen (Shake, isotonisches Getränk) und ${supplements.items.length} Einordnungen zur Nahrungsergänzung.`,
     ] },
     { title: 'Mobility', to: '/mobility', items: [
@@ -47,7 +49,7 @@ export default function Features() {
       'Nach unten ziehen lädt Termine und eine neue App-Version.',
     ] },
   ];
-  const planned = ['Wochenplanung', 'Automatische Steigerung (Progression)', 'Tests und Diagramme', 'Ziele und Saisonphasen', 'Marathon-Plan'];
+  const planned = ['Tests und Diagramme', 'Ziele und Saisonphasen', 'Marathon-Plan'];
   return (
     <>
       {areas.map((a) => (

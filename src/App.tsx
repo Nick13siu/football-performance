@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import type React from 'react';
 import AnimGallery from './pages/AnimGallery';
 import Videos from './pages/training/Videos';
 import Nutrition from './pages/Nutrition';
@@ -18,6 +20,7 @@ import Regions from './pages/training/Regions';
 import MuscleExercises from './pages/training/MuscleExercises';
 import ExerciseDetail from './pages/training/ExerciseDetail';
 import Plans from './pages/training/Plans';
+import Week from './pages/training/Week';
 import PlanDetail from './pages/training/PlanDetail';
 import Workout from './pages/training/Workout';
 import History from './pages/training/History';
@@ -28,16 +31,23 @@ import LogActivity from './pages/training/LogActivity';
 import PullToRefresh from './ui/PullToRefresh';
 
 const TABS = [
-  { to: '/', label: 'Cockpit', icon: Icon.home, title: 'Cockpit' },
-  { to: '/training', label: 'Training', icon: Icon.train, title: 'Training' },
-  { to: '/nutrition', label: 'Ernährung', icon: Icon.food, title: 'Ernährung' },
-  { to: '/mobility', label: 'Mobility', icon: Icon.mobility, title: 'Mobility & Stretching' },
-  { to: '/health', label: 'Gesundheit', icon: Icon.health, title: 'Gesundheit & Regeneration' },
-  { to: '/matchday', label: 'Spieltag', icon: Icon.match, title: 'Spieltagsroutine' },
+  { to: '/', label: 'Cockpit', icon: Icon.home, title: 'Cockpit', area: 'home' },
+  { to: '/training', label: 'Training', icon: Icon.train, title: 'Training', area: 'training' },
+  { to: '/nutrition', label: 'Ernährung', icon: Icon.food, title: 'Ernährung', area: 'nutrition' },
+  { to: '/mobility', label: 'Mobility', icon: Icon.mobility, title: 'Mobility & Stretching', area: 'mobility' },
+  { to: '/health', label: 'Gesundheit', icon: Icon.health, title: 'Gesundheit & Regeneration', area: 'health' },
+  { to: '/matchday', label: 'Spieltag', icon: Icon.match, title: 'Spieltagsroutine', area: 'match' },
 ];
-const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/guide': 'So nutzt du ELEVENX', '/features': 'Funktionsübersicht', '/training/plans': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
+/** Farbbereich zur aktuellen Seite: jede Rubrik hat ihre eigene Akzentfarbe. */
+export const areaOf = (p: string) => p === '/' ? 'home' : p.startsWith('/training') ? 'training' : p.startsWith('/nutrition') ? 'nutrition' : p.startsWith('/mobility') ? 'mobility' : p.startsWith('/health') ? 'health' : p.startsWith('/matchday') ? 'match' : 'other';
+function AreaColor() {
+  const { pathname } = useLocation();
+  useEffect(() => { document.documentElement.dataset.area = areaOf(pathname); }, [pathname]);
+  return null;
+}
+const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/guide': 'So nutzt du ELEVENX', '/features': 'Funktionsübersicht', '/training/plans': 'Training', '/training/week': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
 const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : p.startsWith('/training/run/') ? 'Laufplan' : p.startsWith('/health/') ? 'Gesundheit' : p.startsWith('/nutrition/') ? 'Snack' : '');
-const TOP_LEVEL = ['/training/plans', '/training/history', '/training/run'];
+const TOP_LEVEL = ['/training/week', '/training/plans', '/training/history', '/training/run'];
 
 function Topbar() {
   const { pathname } = useLocation();
@@ -62,6 +72,7 @@ function Topbar() {
 export default function App() {
   return (
     <HashRouter>
+      <AreaColor />
       <PullToRefresh />
       <div className="app">
         <Topbar />
@@ -69,6 +80,7 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/training" element={<Regions />} />
           <Route path="/training/plans" element={<Plans />} />
+          <Route path="/training/week" element={<Week />} />
           <Route path="/training/history" element={<History />} />
           <Route path="/training/muscle/:id" element={<MuscleExercises />} />
           <Route path="/training/exercise/:id" element={<ExerciseDetail />} />
@@ -94,7 +106,7 @@ export default function App() {
         </Routes>
       </div>
       <nav className="nav"><div className="nav-inner">
-        {TABS.map(({ to, label, icon: I }) => <NavLink key={to} to={to} end={to === '/'}><I />{label}</NavLink>)}
+        {TABS.map(({ to, label, icon: I, area }) => <NavLink key={to} to={to} end={to === '/'} style={{ '--c': `var(--c-${area})` } as React.CSSProperties}><I />{label}</NavLink>)}
       </div></nav>
     </HashRouter>
   );

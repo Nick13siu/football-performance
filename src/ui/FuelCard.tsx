@@ -15,6 +15,11 @@ export default function FuelCard({ srcName }: { srcName: (id: string) => string 
         <li key={x.id}><span><b>{x.name}</b> <span className="pill">{x.when}</span><br />{fuelAmountText(x)}<br /><span className="muted">{x.note}</span></span></li>
       ))}</ul>
       <p className="small muted">{m.sources.map(srcName).join(' · ')}</p>
+      <h3 style={{ fontSize: 16, margin: '8px 0 4px' }}>{m.popular.title}</h3>
+      <p className="small muted" style={{ margin: '0 0 6px' }}>{m.popular.note}</p>
+      <ul className="list small">{(m.popular.items as FuelItem[]).map((x) => (
+        <li key={x.id}><span><b>{x.name}</b> <span className="pill warn">nicht geprüft</span><br />{fuelAmountText(x)}<br /><span className="muted">{x.note}</span></span></li>
+      ))}</ul>
       <h3 style={{ fontSize: 16, margin: '8px 0 4px' }}>{m.before.name}</h3>
       <p className="small" style={{ margin: '0 0 6px' }}>{m.before.text}</p>
       <p className="small muted">{m.before.sources.map(srcName).join(' · ')}</p>

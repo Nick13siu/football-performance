@@ -45,6 +45,58 @@
       "sources": [
         "abreu2021nutrition"
       ]
+    },
+    "popular": {
+      "title": "Verbreitet im Fußball, nicht eigens geprüft",
+      "note": "Diese Snacks sind in Kabinen üblich. Für sie gibt es keine eigene Studie in der App; die Mengen rechnet die App nur aus den Nährwerten (Matvaretabellen). Erst im Training ausprobieren.",
+      "items": [
+        {
+          "id": "orange",
+          "name": "Orangenschnitze",
+          "food": "orange",
+          "when": "Halbzeit",
+          "note": "Liefert vor allem Flüssigkeit und Frische, aber wenig Kohlenhydrate: für 30 g bräuchtest du eine große Menge. Eher als Ergänzung."
+        },
+        {
+          "id": "banana",
+          "name": "Banane",
+          "food": "banana",
+          "when": "Halbzeit",
+          "note": "Eine halbe bis ganze Banane, je nach Größe. Auf der Waage prüfen, wie viel deine wiegt."
+        },
+        {
+          "id": "raisins",
+          "name": "Rosinen",
+          "food": "raisins",
+          "when": "Halbzeit",
+          "note": "Kleine Handvoll, mit Wasser nachspülen."
+        },
+        {
+          "id": "cola",
+          "name": "Cola mit Zucker",
+          "food": "cola",
+          "unit": "ml",
+          "when": "Halbzeit",
+          "note": "Enthält Koffein. Manche lassen die Kohlensäure vorher entweichen. 1 g ≈ 1 ml angenommen."
+        },
+        {
+          "id": "biscuit",
+          "name": "Butterkekse",
+          "food": "biscuit",
+          "when": "Halbzeit",
+          "note": "Trocken, deshalb mit Wasser nachspülen."
+        },
+        {
+          "id": "honey",
+          "name": "Honig (Löffel oder Tütchen)",
+          "food": "honey",
+          "when": "Halbzeit",
+          "note": "Schnell zu essen, sehr süß."
+        }
+      ],
+      "sources": [
+        "matvaretabellen"
+      ]
     }
   },
   "running": {
