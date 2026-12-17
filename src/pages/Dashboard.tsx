@@ -4,6 +4,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import { countdown, fmtDateTime, fmtTime, TYPE_LABEL } from '../ui/format';
 import { effectiveType } from '../engine/dayContext';
+import { recommendToday } from '../engine/rules';
+import { useLoadContext } from '../ui/useTraining';
 
 const TAG_TEXT: Record<string, string> = {
   MD: 'Spieltag', 'MD-1': 'Tag vor dem Spiel', 'MD-2': '2 Tage vor dem Spiel', 'MD-3': '3 Tage vor dem Spiel',
@@ -13,7 +15,9 @@ const TAG_TEXT: Record<string, string> = {
 export default function Dashboard() {
   const data = useCalendar();
   const sync = useLiveQuery(() => db.syncStatus.get('spielerplus'));
-  if (!data) return null;
+  const lc = useLoadContext();
+  if (!data || !lc) return null;
+  const rec = recommendToday(lc.ctx, lc.weekWorkouts);
   const { ctx, overrides, events } = data;
   const today = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
   return (
@@ -44,7 +48,13 @@ export default function Dashboard() {
         </div>
       )}
       {sync?.lastError && <div className="notice error small">SpielerPlus-Sync fehlgeschlagen: {sync.lastError}</div>}
-      <div className="card"><h2>Empfohlene Einheit</h2><p className="muted small">Kommt mit der Trainingsdatenbank und Regel-Engine (nächster Schritt).</p></div>
+      <div className="card">
+        <h2>Empfohlene Zusatzeinheit</h2>
+        <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 6 }}>{rec.title}</div>
+        <ul style={{ margin: '0 0 10px', paddingLeft: 18 }}>{rec.reasons.map((r, i) => <li key={i} className="small muted">{r}</li>)}</ul>
+        {rec.planId && <Link className="btn primary" to={`/training/plan/${rec.planId}`}>Plan ansehen</Link>}
+        <p className="small muted" style={{ marginBottom: 0 }}>Regelbasiert aus Kalender und deinen letzten Einheiten. Schlaf, Muskelkater und Beschwerden fließen ein, sobald der Gesundheitsbereich steht.</p>
+      </div>
     </>
   );
 }

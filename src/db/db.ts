@@ -1,6 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type {
   CalendarEvent, EventOverride, Equipment, MuscleGroup, Profile, SyncStatus, Setting,
+  Exercise, Plan, Source, Workout, SetLog,
 } from './types';
 
 export class PerformanceDB extends Dexie {
@@ -11,6 +12,11 @@ export class PerformanceDB extends Dexie {
   profile!: Table<Profile, string>;
   syncStatus!: Table<SyncStatus, string>;
   settings!: Table<Setting, string>;
+  exercises!: Table<Exercise, string>;
+  plans!: Table<Plan, string>;
+  sources!: Table<Source, string>;
+  workouts!: Table<Workout, number>;
+  setLogs!: Table<SetLog, number>;
 
   constructor(name = 'football-performance') {
     super(name);
@@ -23,6 +29,13 @@ export class PerformanceDB extends Dexie {
       profile: 'id',
       syncStatus: 'id',
       settings: 'key',
+    });
+    this.version(2).stores({
+      exercises: 'id, *primary, *equipment',
+      plans: 'id, method',
+      sources: 'id',
+      workouts: '++id, startedAt, planId',
+      setLogs: '++id, workoutId, exerciseId, [exerciseId+workoutId]',
     });
   }
 }

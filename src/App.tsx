@@ -5,6 +5,14 @@ import Calendar from './pages/Calendar';
 import Settings from './pages/Settings';
 import SpielerPlus from './pages/SpielerPlus';
 import Placeholder from './pages/Placeholder';
+import Regions from './pages/training/Regions';
+import MuscleExercises from './pages/training/MuscleExercises';
+import ExerciseDetail from './pages/training/ExerciseDetail';
+import Plans from './pages/training/Plans';
+import PlanDetail from './pages/training/PlanDetail';
+import Workout from './pages/training/Workout';
+import History from './pages/training/History';
+import Sources from './pages/Sources';
 
 const TABS = [
   { to: '/', label: 'Cockpit', icon: Icon.home, title: 'Performance-Cockpit' },
@@ -14,20 +22,23 @@ const TABS = [
   { to: '/health', label: 'Gesundheit', icon: Icon.health, title: 'Gesundheit & Regeneration' },
   { to: '/matchday', label: 'Spieltag', icon: Icon.match, title: 'Spieltagsroutine' },
 ];
-const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus' };
+const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/training/plans': 'Training', '/training/history': 'Training' };
+const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : '');
+const TOP_LEVEL = ['/training/plans', '/training/history'];
 
 function Topbar() {
   const { pathname } = useLocation();
   const nav = useNavigate();
   const tab = TABS.find((t) => t.to === pathname);
-  const title = tab?.title ?? SUB[pathname] ?? '';
+  const title = tab?.title ?? subTitle(pathname);
+  const top = !!tab || TOP_LEVEL.includes(pathname);
   return (
     <header className="topbar">
       <div className="row">
-        {!tab && <button className="iconbtn" aria-label="Zurück" onClick={() => nav(-1)}><Icon.back /></button>}
+        {!top && <button className="iconbtn" aria-label="Zurück" onClick={() => nav(-1)}><Icon.back /></button>}
         <div><div className="eyebrow">Football Performance</div><h1>{title}</h1></div>
       </div>
-      {tab && <div className="row" style={{ gap: 8 }}>
+      {top && <div className="row" style={{ gap: 8 }}>
         <Link className="iconbtn" to="/calendar" aria-label="Kalender"><Icon.calendar /></Link>
         <Link className="iconbtn" to="/settings" aria-label="Einstellungen"><Icon.settings /></Link>
       </div>}
@@ -42,7 +53,14 @@ export default function App() {
         <Topbar />
         <Routes>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/training" element={<Placeholder title="Training" step="Schritt 5 (Trainingsdatenbank und -steuerung)" />} />
+          <Route path="/training" element={<Regions />} />
+          <Route path="/training/plans" element={<Plans />} />
+          <Route path="/training/history" element={<History />} />
+          <Route path="/training/muscle/:id" element={<MuscleExercises />} />
+          <Route path="/training/exercise/:id" element={<ExerciseDetail />} />
+          <Route path="/training/plan/:id" element={<PlanDetail />} />
+          <Route path="/training/workout/:id" element={<Workout />} />
+          <Route path="/sources" element={<Sources />} />
           <Route path="/nutrition" element={<Placeholder title="Ernährung" step="Schritt 6" />} />
           <Route path="/mobility" element={<Placeholder title="Mobility" step="Schritt 6" />} />
           <Route path="/health" element={<Placeholder title="Gesundheit" step="Schritt 6" />} />
@@ -53,7 +71,7 @@ export default function App() {
         </Routes>
       </div>
       <nav className="nav"><div className="nav-inner">
-        {TABS.map(({ to, label, icon: I }) => <NavLink key={to} to={to} end><I />{label}</NavLink>)}
+        {TABS.map(({ to, label, icon: I }) => <NavLink key={to} to={to} end={to === '/'}><I />{label}</NavLink>)}
       </div></nav>
     </HashRouter>
   );

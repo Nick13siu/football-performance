@@ -1,0 +1,751 @@
+[
+ {
+  "id": "fullbody",
+  "name": "Ganzkörper",
+  "method": "hypertrophy",
+  "goal": "Muskelaufbau und Robustheit für den ganzen Körper in einer Einheit. Passend bei 1 freien Tag pro Woche.",
+  "durationMin": 50,
+  "intensity": "mittel",
+  "legLoad": "medium",
+  "impact": "none",
+  "recovery": "48 h bis zur nächsten harten Beinbelastung. Nicht am Tag vor dem Spiel.",
+  "sources": [
+   "silva2015soccer",
+   "schoenfeld2017volume",
+   "schoenfeld2017load"
+  ],
+  "sessions": [
+   {
+    "key": "A",
+    "name": "Ganzkörper",
+    "items": [
+     {
+      "exerciseId": "bss",
+      "sets": 3,
+      "reps": "8–10 je Bein",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "pullup",
+      "sets": 3,
+      "reps": "5–10",
+      "rest": "2–3 Min"
+     },
+     {
+      "exerciseId": "db_floor_press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "sl_rdl",
+      "sets": 3,
+      "reps": "8–10 je Bein",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "db_row",
+      "sets": 2,
+      "reps": "10–12 je Arm",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "copenhagen",
+      "sets": 2,
+      "reps": "Stufe wählen",
+      "rest": "1 Min"
+     },
+     {
+      "exerciseId": "side_plank",
+      "sets": 2,
+      "reps": "30 s je Seite",
+      "rest": "45 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "upper_lower",
+  "name": "Oberkörper / Unterkörper",
+  "method": "hypertrophy",
+  "goal": "Zwei Einheiten pro Woche mit getrennter Ober- und Unterkörperbelastung. Der Oberkörpertag lässt sich näher am Spiel platzieren.",
+  "durationMin": 45,
+  "intensity": "mittel",
+  "legLoad": "high",
+  "impact": "none",
+  "recovery": "Unterkörpertag mindestens 2 Tage vor dem Spiel. Oberkörpertag ist auch an MD-2 möglich.",
+  "sources": [
+   "silva2015soccer",
+   "schoenfeld2017volume",
+   "heuristic"
+  ],
+  "sessions": [
+   {
+    "key": "U",
+    "name": "Oberkörper",
+    "legLoad": "none",
+    "items": [
+     {
+      "exerciseId": "pullup",
+      "sets": 4,
+      "reps": "5–10",
+      "rest": "2–3 Min"
+     },
+     {
+      "exerciseId": "db_floor_press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "db_row",
+      "sets": 3,
+      "reps": "8–12 je Arm",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "db_shoulder_press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "db_curl",
+      "sets": 2,
+      "reps": "10–15",
+      "rest": "1 Min"
+     },
+     {
+      "exerciseId": "db_overhead_ext",
+      "sets": 2,
+      "reps": "10–15",
+      "rest": "1 Min"
+     }
+    ]
+   },
+   {
+    "key": "L",
+    "name": "Unterkörper",
+    "legLoad": "high",
+    "items": [
+     {
+      "exerciseId": "bss",
+      "sets": 3,
+      "reps": "6–10 je Bein",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "db_rdl",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "sl_hip_thrust",
+      "sets": 3,
+      "reps": "10–12 je Bein",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "nordic",
+      "sets": 2,
+      "reps": "4–6",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "copenhagen",
+      "sets": 2,
+      "reps": "Stufe wählen",
+      "rest": "1 Min"
+     },
+     {
+      "exerciseId": "sl_calf_raise",
+      "sets": 3,
+      "reps": "12–15 je Bein",
+      "rest": "1 Min"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ppl",
+  "name": "Push / Pull / Legs",
+  "method": "hypertrophy",
+  "goal": "Drei Einheiten nach Bewegungsmuster. Nur sinnvoll, wenn du neben dem Vereinstraining 3 freie Tage hast, sonst ist das Gesamtvolumen hoch.",
+  "durationMin": 40,
+  "intensity": "mittel",
+  "legLoad": "high",
+  "impact": "none",
+  "recovery": "Legs-Tag nicht innerhalb von 2 Tagen vor dem Spiel. Push und Pull flexibel.",
+  "sources": [
+   "schoenfeld2017volume",
+   "heuristic"
+  ],
+  "sessions": [
+   {
+    "key": "PUSH",
+    "name": "Push",
+    "legLoad": "none",
+    "items": [
+     {
+      "exerciseId": "db_floor_press",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "feet_elevated_pushup",
+      "sets": 3,
+      "reps": "8–15",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "db_shoulder_press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "db_lateral_raise",
+      "sets": 3,
+      "reps": "12–20",
+      "rest": "1 Min"
+     },
+     {
+      "exerciseId": "db_overhead_ext",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "1 Min"
+     }
+    ]
+   },
+   {
+    "key": "PULL",
+    "name": "Pull",
+    "legLoad": "none",
+    "items": [
+     {
+      "exerciseId": "pullup",
+      "sets": 4,
+      "reps": "5–10",
+      "rest": "2–3 Min"
+     },
+     {
+      "exerciseId": "db_row",
+      "sets": 3,
+      "reps": "8–12 je Arm",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "chinup",
+      "sets": 2,
+      "reps": "6–10",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "db_curl",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "1 Min"
+     },
+     {
+      "exerciseId": "dead_hang",
+      "sets": 2,
+      "reps": "30–45 s",
+      "rest": "1,5 Min"
+     }
+    ]
+   },
+   {
+    "key": "LEGS",
+    "name": "Legs",
+    "legLoad": "high",
+    "items": [
+     {
+      "exerciseId": "bss",
+      "sets": 3,
+      "reps": "6–10 je Bein",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "goblet_squat",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "sl_rdl",
+      "sets": 3,
+      "reps": "8–10 je Bein",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "nordic",
+      "sets": 2,
+      "reps": "4–6",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "sl_calf_raise",
+      "sets": 3,
+      "reps": "12–15 je Bein",
+      "rest": "1 Min"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "upper_physis",
+  "name": "Oberkörper Physis",
+  "method": "hypertrophy",
+  "goal": "Mehr Oberkörpermasse und Kraft für Zweikämpfe, ohne die Beine zu belasten. Gut kombinierbar mit Vereinstraining.",
+  "durationMin": 45,
+  "intensity": "mittel",
+  "legLoad": "none",
+  "impact": "none",
+  "recovery": "Beinneutral, daher auch an MD-2 möglich. Am Tag vor dem Spiel nur reduziert.",
+  "sources": [
+   "schoenfeld2017volume",
+   "schoenfeld2017load",
+   "schoenfeld2016rest"
+  ],
+  "sessions": [
+   {
+    "key": "A",
+    "name": "Oberkörper Physis",
+    "items": [
+     {
+      "exerciseId": "pullup",
+      "sets": 4,
+      "reps": "5–10",
+      "rest": "2–3 Min"
+     },
+     {
+      "exerciseId": "deficit_pushup",
+      "sets": 3,
+      "reps": "8–15",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "db_row",
+      "sets": 3,
+      "reps": "8–12 je Arm",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "pike_pushup",
+      "sets": 3,
+      "reps": "6–12",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "farmer_carry",
+      "sets": 3,
+      "reps": "30 m",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "hanging_knee_raise",
+      "sets": 2,
+      "reps": "8–12",
+      "rest": "1 Min"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lower_explosive",
+  "name": "Unterkörper Explosivkraft",
+  "method": "explosive",
+  "goal": "Wenige, hochwertige Sprung- und Kraftreize für Antritt und Richtungswechsel. Bewusst niedriges Sprungvolumen, weil deine Sprungkraft schon gut ist.",
+  "durationMin": 40,
+  "intensity": "hoch",
+  "legLoad": "high",
+  "impact": "high",
+  "recovery": "Mindestens 48 h bis zum Spiel. Nicht am selben Tag wie ein intensives Vereinstraining.",
+  "sources": [
+   "ramirez2020pjt",
+   "silva2015soccer",
+   "heuristic"
+  ],
+  "sessions": [
+   {
+    "key": "A",
+    "name": "Explosiv Unterkörper",
+    "items": [
+     {
+      "exerciseId": "a_skip",
+      "sets": 2,
+      "reps": "20 m",
+      "rest": "1 Min",
+      "note": "Aufwärmen"
+     },
+     {
+      "exerciseId": "box_jump",
+      "sets": 4,
+      "reps": "3",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "lateral_bound",
+      "sets": 3,
+      "reps": "3 je Seite",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "sprint_10",
+      "sets": 5,
+      "reps": "10–15 m",
+      "rest": "2–3 Min"
+     },
+     {
+      "exerciseId": "bss",
+      "sets": 3,
+      "reps": "4–6 je Bein",
+      "rest": "2–3 Min",
+      "note": "schwer, schnell hochdrücken"
+     },
+     {
+      "exerciseId": "nordic",
+      "sets": 2,
+      "reps": "4–5",
+      "rest": "2 Min"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "football_athletic",
+  "name": "Fußball-Athletik",
+  "method": "explosive",
+  "goal": "Fußballnahe Athletik: Beschleunigung, Richtungswechsel, Reaktion, Prävention.",
+  "durationMin": 45,
+  "intensity": "hoch",
+  "legLoad": "medium",
+  "impact": "low",
+  "recovery": "Wie eine intensive Trainingseinheit behandeln: nicht an MD-1, nicht direkt vor oder nach Vereinstraining.",
+  "sources": [
+   "soligard2008fifa11",
+   "vanderhorst2015nordic",
+   "heuristic"
+  ],
+  "sessions": [
+   {
+    "key": "A",
+    "name": "Fußball-Athletik",
+    "items": [
+     {
+      "exerciseId": "a_skip",
+      "sets": 3,
+      "reps": "20 m",
+      "rest": "1 Min"
+     },
+     {
+      "exerciseId": "sprint_10",
+      "sets": 6,
+      "reps": "10–20 m",
+      "rest": "2–3 Min"
+     },
+     {
+      "exerciseId": "cod_505",
+      "sets": 4,
+      "reps": "1 je Seite",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "rebounder_react",
+      "sets": 3,
+      "reps": "6–8",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "copenhagen",
+      "sets": 2,
+      "reps": "Stufe wählen",
+      "rest": "1 Min"
+     },
+     {
+      "exerciseId": "nordic",
+      "sets": 2,
+      "reps": "4–6",
+      "rest": "2 Min"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "core_stability",
+  "name": "Core & Stabilität",
+  "method": "core",
+  "goal": "Rumpf- und Hüftstabilität, Leistenprävention. Geringe Gesamtbelastung.",
+  "durationMin": 25,
+  "intensity": "niedrig",
+  "legLoad": "low",
+  "impact": "none",
+  "recovery": "Fast immer möglich, auch an MD-1 in reduzierter Form.",
+  "sources": [
+   "haroy2019adductor"
+  ],
+  "sessions": [
+   {
+    "key": "A",
+    "name": "Core & Stabilität",
+    "items": [
+     {
+      "exerciseId": "dead_bug",
+      "sets": 3,
+      "reps": "8 je Seite",
+      "rest": "45 s"
+     },
+     {
+      "exerciseId": "plank",
+      "sets": 3,
+      "reps": "30–45 s",
+      "rest": "45 s"
+     },
+     {
+      "exerciseId": "side_plank",
+      "sets": 2,
+      "reps": "30 s je Seite",
+      "rest": "45 s"
+     },
+     {
+      "exerciseId": "copenhagen",
+      "sets": 2,
+      "reps": "Stufe wählen",
+      "rest": "1 Min"
+     },
+     {
+      "exerciseId": "hanging_knee_raise",
+      "sets": 2,
+      "reps": "8–12",
+      "rest": "1 Min"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hypertrophy_split",
+  "name": "Hypertrophie-Split (2 Tage)",
+  "method": "hypertrophy",
+  "goal": "Zwei Ganzkörper-Varianten mit Schwerpunkt Muskelaufbau, jeder Muskel ca. 2× pro Woche.",
+  "durationMin": 50,
+  "intensity": "mittel",
+  "legLoad": "medium",
+  "impact": "none",
+  "recovery": "Zwischen A und B mindestens 1 Tag. Keine der beiden an MD-1.",
+  "sources": [
+   "schoenfeld2017volume",
+   "schoenfeld2017load",
+   "schoenfeld2016rest",
+   "zourdos2016rir"
+  ],
+  "sessions": [
+   {
+    "key": "A",
+    "name": "Hypertrophie A",
+    "items": [
+     {
+      "exerciseId": "bss",
+      "sets": 3,
+      "reps": "8–12 je Bein",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "pullup",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "2–3 Min"
+     },
+     {
+      "exerciseId": "db_floor_press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "db_lateral_raise",
+      "sets": 3,
+      "reps": "12–20",
+      "rest": "1 Min"
+     },
+     {
+      "exerciseId": "db_curl",
+      "sets": 2,
+      "reps": "10–15",
+      "rest": "1 Min"
+     }
+    ]
+   },
+   {
+    "key": "B",
+    "name": "Hypertrophie B",
+    "items": [
+     {
+      "exerciseId": "db_rdl",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "db_row",
+      "sets": 3,
+      "reps": "8–12 je Arm",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "deficit_pushup",
+      "sets": 3,
+      "reps": "8–15",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "db_shoulder_press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "db_overhead_ext",
+      "sets": 2,
+      "reps": "10–15",
+      "rest": "1 Min"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "explosive_split",
+  "name": "Explosivkraft-Split (2 Tage)",
+  "method": "explosive",
+  "goal": "Tag A: Kraft schnell entwickeln (intramuskuläre Koordination, schwerste saubere Varianten). Tag B: Sprünge, Sprints, Oberkörper-Schnellkraft.",
+  "durationMin": 40,
+  "intensity": "hoch",
+  "legLoad": "high",
+  "impact": "high",
+  "recovery": "Beide Tage mindestens 48 h vor dem Spiel. Der Effekt der intramuskulären Koordination ist mit Kurzhanteln begrenzt, weil schwere Lasten fehlen.",
+  "sources": [
+   "ramirez2020pjt",
+   "schoenfeld2017load",
+   "heuristic"
+  ],
+  "sessions": [
+   {
+    "key": "A",
+    "name": "Kraft schnell (IK)",
+    "items": [
+     {
+      "exerciseId": "bss",
+      "sets": 4,
+      "reps": "4–6 je Bein",
+      "rest": "2–3 Min",
+      "note": "schwerste saubere Variante"
+     },
+     {
+      "exerciseId": "pullup",
+      "sets": 4,
+      "reps": "3–5",
+      "rest": "2–3 Min",
+      "note": "explosiv hochziehen"
+     },
+     {
+      "exerciseId": "db_floor_press",
+      "sets": 4,
+      "reps": "4–6",
+      "rest": "2–3 Min"
+     },
+     {
+      "exerciseId": "push_press",
+      "sets": 3,
+      "reps": "4–5",
+      "rest": "2 Min"
+     }
+    ]
+   },
+   {
+    "key": "B",
+    "name": "Sprung & Sprint",
+    "items": [
+     {
+      "exerciseId": "pogo",
+      "sets": 2,
+      "reps": "15 Kontakte",
+      "rest": "1,5 Min"
+     },
+     {
+      "exerciseId": "squat_jump",
+      "sets": 3,
+      "reps": "4",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "broad_jump",
+      "sets": 3,
+      "reps": "3",
+      "rest": "2 Min"
+     },
+     {
+      "exerciseId": "sprint_10",
+      "sets": 5,
+      "reps": "10 m",
+      "rest": "2–3 Min"
+     },
+     {
+      "exerciseId": "plyo_pushup",
+      "sets": 3,
+      "reps": "5",
+      "rest": "2 Min"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "recovery",
+  "name": "Regeneration",
+  "method": "recovery",
+  "goal": "Aktive Erholung nach dem Spiel oder an Ruhetagen.",
+  "durationMin": 30,
+  "intensity": "niedrig",
+  "legLoad": "low",
+  "impact": "none",
+  "recovery": "Jederzeit möglich, besonders am Tag nach dem Spiel.",
+  "sources": [
+   "heuristic"
+  ],
+  "sessions": [
+   {
+    "key": "A",
+    "name": "Regeneration",
+    "items": [
+     {
+      "exerciseId": "peloton_recovery",
+      "sets": 1,
+      "reps": "20–30 Min",
+      "rest": "–"
+     },
+     {
+      "exerciseId": "dead_bug",
+      "sets": 2,
+      "reps": "8 je Seite",
+      "rest": "45 s"
+     },
+     {
+      "exerciseId": "dead_hang",
+      "sets": 2,
+      "reps": "30 s",
+      "rest": "1 Min"
+     }
+    ]
+   }
+  ]
+ }
+]

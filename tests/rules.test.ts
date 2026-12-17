@@ -1,0 +1,54 @@
+import { describe, it, expect } from 'vitest';
+import plans from '../content/plans.json';
+import exercises from '../content/exercises.json';
+import equipment from '../content/equipment.json';
+import sources from '../content/sources.json';
+import type { CalendarEvent, Plan, Workout } from '../src/db/types';
+import { buildLoadContext, evaluate, recommendToday } from '../src/engine/rules';
+
+const P = plans as Plan[];
+const plan = (id: string) => P.find((p) => p.id === id)!;
+const ev = (type: CalendarEvent['type'], start: string): CalendarEvent => ({ source: 'manual', type, title: type, start: new Date(start).toISOString(), end: new Date(new Date(start).getTime() + 5400000).toISOString() });
+const events = [ev('match', '2026-12-13T14:00'), ev('club_training', '2026-12-16T19:00'), ev('club_training', '2026-12-18T19:00'), ev('match', '2026-12-20T14:00')];
+
+describe('Regel-Engine', () => {
+  it('rät am Tag vor dem Spiel von Beinen/Explosiv ab', () => {
+    const ctx = buildLoadContext(events, [], new Date('2026-12-19T10:00'));
+    expect(evaluate(plan('lower_explosive'), undefined, ctx).verdict).toBe('avoid');
+    expect(evaluate(plan('upper_physis'), undefined, ctx).verdict).toBe('caution');
+    expect(evaluate(plan('core_stability'), undefined, ctx).verdict).toBe('ok');
+  });
+  it('Unterkörper-Tag des Upper/Lower-Plans an MD-2 vermeiden, Oberkörper-Tag ok', () => {
+    const ctx = buildLoadContext(events, [], new Date('2026-12-18T09:00'));
+    const ul = plan('upper_lower');
+    expect(evaluate(ul, ul.sessions.find((s) => s.key === 'L'), ctx).verdict).toBe('avoid');
+    expect(evaluate(ul, ul.sessions.find((s) => s.key === 'U'), ctx).verdict).not.toBe('avoid');
+  });
+  it('Spieltag und Tag danach', () => {
+    expect(evaluate(plan('fullbody'), undefined, buildLoadContext(events, [], new Date('2026-12-20T09:00'))).verdict).toBe('avoid');
+    expect(recommendToday(buildLoadContext(events, [], new Date('2026-12-14T09:00')), []).planId).toBe('recovery');
+  });
+  it('freier Tag mit Abstand: Beineinheit empfohlen, nach Beineinheit nicht nochmal', () => {
+    const now = new Date('2026-12-15T10:00');
+    expect(recommendToday(buildLoadContext(events, [], now), []).planId).toBe('upper_physis'); // morgen Vereinstraining
+    const free = events.filter((e) => !e.start.startsWith('2026-12-16'));
+    expect(recommendToday(buildLoadContext(free, [], now), []).planId).toBe('lower_explosive');
+    const w: Workout = { title: 'Unterkörper', planId: 'lower_explosive', startedAt: '2026-12-15T09:00', finishedAt: new Date('2026-12-15T09:45').toISOString(), legLoad: 'high', impact: 'high' };
+    const ctx = buildLoadContext(free, [w], now);
+    expect(recommendToday(ctx, [w]).planId).toBe('upper_physis');
+    expect(evaluate(plan('lower_explosive'), undefined, ctx).reasons.some((r) => r.text.includes('48 h'))).toBe(true);
+  });
+});
+
+describe('Inhalte', () => {
+  const eq = new Set(equipment.map((e) => e.id));
+  const src = new Set(sources.map((s) => s.id));
+  it('nur vorhandenes Equipment', () => { for (const e of exercises) for (const q of e.equipment) expect(eq.has(q), `${e.id}:${q}`).toBe(true); });
+  it('alle Quellenverweise existieren', () => {
+    for (const e of exercises) for (const s of e.sources) expect(src.has(s), `${e.id}:${s}`).toBe(true);
+    for (const p of P) for (const s of p.sources) expect(src.has(s), `${p.id}:${s}`).toBe(true);
+  });
+  it('jede Übung hat Technik, Fehler und mindestens eine Methode', () => {
+    for (const e of exercises) { expect(e.steps.length).toBeGreaterThan(1); expect(e.mistakes.length).toBeGreaterThan(0); expect(Object.keys(e.methods).length).toBeGreaterThan(0); }
+  });
+});

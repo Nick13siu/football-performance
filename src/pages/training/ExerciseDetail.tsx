@@ -1,0 +1,77 @@
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../../db/db';
+import { exerciseStats, startWorkout } from '../../db/workouts';
+import { EvidenceBadge, LOAD_LABEL, MediaPlaceholder, METHOD_LABEL } from '../../ui/bits';
+import { fmtDay } from '../../ui/format';
+import { useEquipment } from '../../ui/useTraining';
+
+export default function ExerciseDetail() {
+  const { id = '' } = useParams();
+  const nav = useNavigate();
+  const ex = useLiveQuery(() => db.exercises.get(id), [id]);
+  const groups = useLiveQuery(() => db.muscleGroups.toArray());
+  const equipment = useLiveQuery(() => db.equipment.toArray());
+  const sources = useLiveQuery(async () => (ex ? (await db.sources.bulkGet(ex.sources)).filter(Boolean) : []), [ex]);
+  const stats = useLiveQuery(() => exerciseStats(id), [id]);
+  const eq = useEquipment();
+  if (!ex || !groups || !equipment) return null;
+  const gName = (m: string) => groups.find((g) => g.id === m)?.name ?? m;
+  const missing = ex.equipment.filter((q) => eq && !eq.has(q));
+  const unit = ex.unit === 'time' ? 's' : ex.unit === 'distance' ? 'm' : 'Wdh.';
+  return (
+    <>
+      <h2 style={{ fontSize: 24, margin: '0 0 12px' }}>{ex.name}</h2>
+      {ex.media ? <img src={ex.media.src} alt={ex.name} style={{ width: '100%', borderRadius: 12, marginBottom: 12 }} /> : <MediaPlaceholder name={ex.name} region={gName(ex.primary[0])} />}
+      <div className="row" style={{ flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
+        <EvidenceBadge e={ex.evidence} />
+        <span className="pill">Schwierigkeit {'●'.repeat(ex.difficulty)}{'○'.repeat(3 - ex.difficulty)}</span>
+        <span className="pill">Beinbelastung {LOAD_LABEL[ex.legLoad]}</span>
+        {ex.impact === 'high' && <span className="pill warn">Sprungbelastung</span>}
+      </div>
+      <div className="card">
+        <h2>Ziel</h2><p className="small" style={{ margin: 0 }}>{ex.goal}</p>
+        <ul className="list small" style={{ marginTop: 8 }}>
+          <li><span className="muted">Hauptmuskeln</span><span>{ex.primary.map(gName).join(', ')}</span></li>
+          {ex.secondary.length > 0 && <li><span className="muted">Unterstützend</span><span>{ex.secondary.map(gName).join(', ')}</span></li>}
+          <li><span className="muted">Equipment</span><span>{ex.equipment.map((q) => equipment.find((e) => e.id === q)?.name ?? q).join(', ')}</span></li>
+        </ul>
+        {missing.length > 0 && <div className="notice error small">Fehlendes Equipment: {missing.join(', ')}</div>}
+      </div>
+      {Object.entries(ex.methods).map(([k, d]) => (
+        <div className="card" key={k}>
+          <h2>{METHOD_LABEL[k]}</h2>
+          <div className="grid2 small">
+            <div><span className="muted">Sätze</span><br /><b>{d!.sets}</b></div>
+            <div><span className="muted">Wdh./Zeit</span><br /><b>{d!.reps}</b></div>
+            <div><span className="muted">Pause</span><br /><b>{d!.rest}</b></div>
+            <div><span className="muted">Intensität</span><br /><b>{d!.intensity}</b></div>
+          </div>
+        </div>
+      ))}
+      <div className="card"><h2>Ausführung</h2><ol className="steps">{ex.steps.map((s, i) => <li key={i}>{s}</li>)}</ol></div>
+      <div className="card"><h2>Häufige Fehler</h2><ul className="steps" style={{ paddingLeft: 20, margin: 0 }}>{ex.mistakes.map((s, i) => <li key={i} className="small">{s}</li>)}</ul></div>
+      <div className="card"><h2>Technik-Hinweise</h2>{ex.cues.map((c, i) => <p key={i} className="small" style={{ margin: '4px 0' }}>„{c}“</p>)}
+        <h2 style={{ marginTop: 12 }}>Steigerung</h2><p className="small" style={{ margin: 0 }}>{ex.progression.join(' → ')}</p></div>
+      {stats && stats.sessions.length > 0 && (
+        <div className="card">
+          <h2>Dein Verlauf</h2>
+          <div className="row small" style={{ gap: 16, marginBottom: 8, flexWrap: 'wrap' }}>
+            {stats.bestWeight != null && <span>Bestes Gewicht: <b>{stats.bestWeight} kg</b>{stats.bestRepsAtBestWeight ? ` × ${stats.bestRepsAtBestWeight}` : ''}</span>}
+            {stats.bestReps != null && <span>Meiste Wdh.: <b>{stats.bestReps}</b></span>}
+            {stats.bestSeconds != null && <span>Längste Zeit: <b>{stats.bestSeconds} s</b></span>}
+          </div>
+          <ul className="list small">{stats.sessions.slice(0, 8).map((s) => (
+            <li key={s.workoutId}><span className="muted">{fmtDay(s.date)}</span><span>{s.sets.map((l) => `${l.reps ?? l.seconds ?? l.meters ?? '–'}${l.weightKg ? `×${l.weightKg}kg` : ''}`).join(' · ')} {unit}</span></li>
+          ))}</ul>
+        </div>
+      )}
+      {sources && sources.length > 0 && (
+        <div className="card"><h2>Quellen</h2>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}>{s!.authors} ({s!.year}): {s!.title}. <span className="muted">{s!.supports}</span></p>)}
+          <Link to="/sources" className="small" style={{ textDecoration: 'underline' }}>Alle Quellen</Link></div>
+      )}
+      {ex.sources.length === 0 && <p className="small muted">Für diese Übung ist keine eigene Studie hinterlegt. Dosierung folgt den allgemeinen Prinzipien der jeweiligen Methode (Evidenz: {ex.evidence}).</p>}
+      <button className="btn primary block" disabled={missing.length > 0} onClick={async () => nav(`/training/workout/${await startWorkout({ exercise: ex })}`)}>Diese Übung trainieren</button>
+    </>
+  );
+}

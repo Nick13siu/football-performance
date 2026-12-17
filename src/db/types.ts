@@ -53,3 +53,78 @@ export interface SyncStatus {
 }
 
 export interface Setting { key: string; value: unknown; }
+
+export type Load = 'none' | 'low' | 'medium' | 'high';
+export type MethodKey = 'h' | 'i' | 'e' | 'p' | 'c' | 'r';
+export type Evidence = 'gut' | 'moderat' | 'begrenzt';
+
+export interface Dose { sets: string; reps: string; rest: string; intensity: string; }
+
+export interface Exercise {
+  id: string;
+  name: string;
+  primary: string[];
+  secondary: string[];
+  equipment: string[];
+  methods: Partial<Record<MethodKey, Dose>>;
+  difficulty: 1 | 2 | 3;
+  legLoad: Load;
+  impact: 'none' | 'low' | 'high';
+  goal: string;
+  steps: string[];
+  mistakes: string[];
+  cues: string[];
+  progression: string[];
+  sources: string[];
+  evidence: Evidence;
+  unit: 'reps' | 'time' | 'distance';
+  media?: { type: 'image' | 'video'; src: string };
+}
+
+export interface PlanItem { exerciseId: string; sets: number; reps: string; rest: string; note?: string; }
+export interface PlanSession { key: string; name: string; legLoad?: Load; items: PlanItem[]; }
+export interface Plan {
+  id: string;
+  name: string;
+  method: 'hypertrophy' | 'explosive' | 'core' | 'recovery';
+  goal: string;
+  durationMin: number;
+  intensity: 'niedrig' | 'mittel' | 'hoch';
+  legLoad: Load;
+  impact: 'none' | 'low' | 'high';
+  recovery: string;
+  sources: string[];
+  sessions: PlanSession[];
+}
+
+export interface Source {
+  id: string; authors: string; title: string; journal: string; year: number;
+  doi?: string; url?: string; type: string; supports: string; evidence: Evidence;
+}
+
+export interface Workout {
+  id?: number;
+  planId?: string;
+  sessionKey?: string;
+  title: string;
+  startedAt: string;
+  finishedAt?: string;
+  durationMin?: number;
+  rpe?: number;          // Session-RPE 1–10
+  notes?: string;
+  legLoad: Load;
+  impact: 'none' | 'low' | 'high';
+}
+
+export interface SetLog {
+  id?: number;
+  workoutId: number;
+  exerciseId: string;
+  setIndex: number;
+  reps?: number;
+  weightKg?: number;
+  seconds?: number;
+  meters?: number;
+  rir?: number;
+  done: boolean;
+}
