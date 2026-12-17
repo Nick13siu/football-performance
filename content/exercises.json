@@ -3618,5 +3618,1748 @@
       "start": 391,
       "title": "Sascha Huber: 10 Minuten Sixpack Workout – Level 4/4, Kapitel Hold 10 Degree Angle"
     }
+  },
+  {
+    "id": "ankling",
+    "name": "Fußgelenksarbeit (Ankling)",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "2–3",
+        "reps": "15–20 m",
+        "rest": "1 Min",
+        "intensity": "locker, schnelle kurze Kontakte"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "low",
+    "goal": "Schnelles, aktives Aufsetzen über den Vorfuß; Basis für jeden Laufschritt.",
+    "steps": [
+      "Aufrecht stehen, Knie fast gestreckt.",
+      "Kleine Schritte: Fuß knapp über den Boden heben und aktiv unter dem Körper aufsetzen.",
+      "Ferse berührt den Boden kaum, Kontakt über den Vorfuß.",
+      "Arme locker gegengleich mitschwingen."
+    ],
+    "mistakes": [
+      "Knie zu stark beugen (wird zum Joggen).",
+      "Fuß vor dem Körper aufsetzen und bremsen.",
+      "Auf der Ferse landen."
+    ],
+    "cues": [
+      "Boden wegtreten wie eine heiße Herdplatte.",
+      "Fußspitze beim Hochziehen leicht anziehen.",
+      "Groß machen, Becken unter dem Körper.",
+      "Erst sauber, dann schneller."
+    ],
+    "progression": [
+      "langsam am Ort",
+      "vorwärts",
+      "schneller mit kurzem Antritt am Ende"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "distance"
+  },
+  {
+    "id": "b_skip",
+    "name": "B-Skip",
+    "primary": [
+      "hip_flexors",
+      "hamstrings"
+    ],
+    "secondary": [
+      "calves",
+      "core"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "2–3",
+        "reps": "15–20 m",
+        "rest": "1 Min",
+        "intensity": "technisch sauber, rhythmisch"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "low",
+    "impact": "low",
+    "goal": "Kniehub und aktives Zurückziehen des Unterschenkels (Greifbewegung) – trainiert den Fußaufsatz beim Sprint.",
+    "steps": [
+      "Wie beim A-Skip das Knie bis Hüfthöhe heben.",
+      "Unterschenkel nach vorne auspendeln lassen.",
+      "Bein aktiv nach unten-hinten ziehen und unter dem Körper aufsetzen.",
+      "Seiten rhythmisch wechseln, Arme gegengleich."
+    ],
+    "mistakes": [
+      "Bein nur nach vorne kicken, ohne es aktiv zurückzuziehen.",
+      "Rücklage.",
+      "Zu schnell, dadurch unsauber."
+    ],
+    "cues": [
+      "Wie ein Rad: hoch, vor, runter, zurück.",
+      "Fuß kratzt den Boden nach hinten.",
+      "Oberkörper ruhig und aufrecht.",
+      "Erst langsam im Gehen, dann im Hüpfen."
+    ],
+    "progression": [
+      "im Gehen",
+      "gehüpft",
+      "schneller mit Übergang in einen Steigerungslauf"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "distance"
+  },
+  {
+    "id": "butt_kick",
+    "name": "Anfersen",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "hip_flexors",
+      "calves"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "2–3",
+        "reps": "15–20 m",
+        "rest": "1 Min",
+        "intensity": "locker, hohe Frequenz"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "low",
+    "goal": "Schnelles Anbeugen des Unterschenkels; kurzer Pendelweg des Beins beim Laufen.",
+    "steps": [
+      "Aufrecht, kleine Schritte nach vorne.",
+      "Ferse schnell Richtung Gesäß ziehen.",
+      "Knie zeigt nach unten bis leicht nach vorne.",
+      "Fuß unter dem Körper aufsetzen."
+    ],
+    "mistakes": [
+      "Oberkörper nach vorne kippen.",
+      "Knie bleibt weit hinter dem Körper.",
+      "Ferse landet zuerst."
+    ],
+    "cues": [
+      "Ferse unter das Gesäß, nicht nach hinten raus.",
+      "Schnell, aber locker.",
+      "Arme gegengleich, Schultern entspannt."
+    ],
+    "progression": [
+      "am Ort",
+      "vorwärts",
+      "mit Übergang in Kniehebelauf"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "distance"
+  },
+  {
+    "id": "high_knee_run",
+    "name": "Kniehebelauf",
+    "primary": [
+      "hip_flexors"
+    ],
+    "secondary": [
+      "calves",
+      "core"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "2–3",
+        "reps": "10–20 m",
+        "rest": "1 Min",
+        "intensity": "hohe Frequenz, sauber"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "low",
+    "impact": "low",
+    "goal": "Schneller Kniehub mit kurzen Bodenkontakten; Frequenz und Haltung für den Sprint.",
+    "steps": [
+      "Aufrecht, leichte Vorlage aus den Sprunggelenken.",
+      "Knie schnell im Wechsel bis etwa Hüfthöhe.",
+      "Fuß aktiv unter dem Körper aufsetzen, nur Vorfuß.",
+      "Arme kräftig gegengleich."
+    ],
+    "mistakes": [
+      "Rücklage beim Kniehub.",
+      "Langsame, schwere Kontakte.",
+      "Arme kreuzen vor dem Körper."
+    ],
+    "cues": [
+      "Schnell rauf, schnell runter.",
+      "Hüfte hoch, nicht ins Sitzen fallen.",
+      "Ellbogen etwa 90°, Hände von Hüfte bis Kinn."
+    ],
+    "progression": [
+      "langsam vorwärts",
+      "schneller",
+      "mit Übergang in 10-m-Sprint"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "distance"
+  },
+  {
+    "id": "wall_drill",
+    "name": "Wand-Drill (Beschleunigungshaltung)",
+    "primary": [
+      "hip_flexors",
+      "glutes"
+    ],
+    "secondary": [
+      "core",
+      "calves"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3",
+        "reps": "5–6 Wechsel je Seite",
+        "rest": "1 Min",
+        "intensity": "explosiv, Haltung halten"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "low",
+    "goal": "Körpervorlage und Kniestoß der Beschleunigung lernen, ohne zu sprinten.",
+    "steps": [
+      "Hände schulterhoch an eine Wand, Körper schräg in einer Linie (ca. 45°).",
+      "Auf den Fußballen stehen.",
+      "Ein Knie schnell nach vorne-oben ziehen, Fußspitze angezogen.",
+      "Beine explosiv wechseln, Körperlinie bleibt."
+    ],
+    "mistakes": [
+      "Hüfte knickt ein (Po nach hinten).",
+      "Fuß des Schwungbeins hängt nach unten.",
+      "Zu steil an der Wand stehen."
+    ],
+    "cues": [
+      "Kopf bis Ferse eine Linie.",
+      "Knie nach vorne, nicht nur nach oben.",
+      "Boden kraftvoll nach hinten wegdrücken."
+    ],
+    "progression": [
+      "einzelne Wechsel mit Halten",
+      "2 schnelle Wechsel",
+      "3 schnelle Wechsel"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "soleus_raise",
+    "name": "Wadenheben mit gebeugtem Knie (Schollenmuskel)",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight",
+      "dumbbells"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3",
+        "reps": "12–20",
+        "rest": "1,5–2 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "goal": "Kräftigt den tiefen Wadenmuskel (Soleus), der beim Laufen viel Last trägt.",
+    "steps": [
+      "Knie etwa 30–45° beugen und so halten, an der Wand abstützen.",
+      "Ferse anheben, so hoch es geht.",
+      "Oben 1 s halten.",
+      "Langsam absenken, Kniewinkel bleibt gleich."
+    ],
+    "mistakes": [
+      "Knie beim Hochdrücken strecken (dann arbeitet vor allem der Zwillingswadenmuskel).",
+      "Wippen ohne volle Bewegung."
+    ],
+    "cues": [
+      "Knie bleibt gebeugt, nur die Ferse bewegt sich.",
+      "Druck über den Großzeh.",
+      "Ausatmen beim Hochdrücken."
+    ],
+    "progression": [
+      "beidbeinig",
+      "einbeinig",
+      "einbeinig mit Kurzhantel"
+    ],
+    "sources": [
+      "balsalobre2016strength"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "step_down",
+    "name": "Step-Down von der Box",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "adductors",
+      "core"
+    ],
+    "equipment": [
+      "plyobox"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3",
+        "reps": "6–10 je Bein",
+        "rest": "1,5–2 Min",
+        "intensity": "langsam (3 s ablassen), RIR 2–3"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "none",
+    "goal": "Exzentrische Kniekontrolle und Beinachse – wichtig für Landungen und Bergablaufen.",
+    "steps": [
+      "Auf einem Bein an die Kante der Box stellen.",
+      "Anderes Bein vor der Box in der Luft.",
+      "Über 3 s langsam in die Knie gehen, bis die Ferse des freien Beins den Boden antippt.",
+      "Über das Standbein wieder hochdrücken."
+    ],
+    "mistakes": [
+      "Knie fällt nach innen.",
+      "Becken kippt zur Seite.",
+      "Fallen lassen statt ablassen."
+    ],
+    "cues": [
+      "Knie zeigt über den zweiten Zeh.",
+      "Hüfte nach hinten, Brust leicht vor.",
+      "Nur antippen, nicht abstellen."
+    ],
+    "progression": [
+      "niedrige Box",
+      "höhere Box",
+      "mit Kurzhanteln"
+    ],
+    "sources": [
+      "balsalobre2016strength"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "band_knee_drive",
+    "name": "Knieheben mit Band",
+    "primary": [
+      "hip_flexors"
+    ],
+    "secondary": [
+      "core",
+      "glutes"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "10–15 je Bein",
+        "rest": "1 Min",
+        "intensity": "zügig hoch, kontrolliert zurück"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "goal": "Kräftigt die Hüftbeuger für Schrittlänge und Kniestoß beim Sprint.",
+    "steps": [
+      "Band hinter dir knapp über dem Boden befestigen, Schlaufe um den Fußknöchel.",
+      "Auf dem anderen Bein aufrecht stehen.",
+      "Knie explosiv nach vorne-oben bis Hüfthöhe ziehen.",
+      "Kontrolliert zurück, Fuß tippt hinten kurz auf."
+    ],
+    "mistakes": [
+      "Oberkörper lehnt sich nach hinten.",
+      "Standbein knickt ein.",
+      "Band schnellt das Bein unkontrolliert zurück."
+    ],
+    "cues": [
+      "Groß machen, Becken stabil.",
+      "Fußspitze angezogen.",
+      "Arme wie beim Laufen gegengleich."
+    ],
+    "progression": [
+      "leichtes Band",
+      "stärkeres Band",
+      "schnellere Ausführung"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "cmj",
+    "name": "Strecksprung mit Ausholen (Countermovement Jump)",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3",
+        "reps": "3–5",
+        "rest": "1,5–2 Min",
+        "intensity": "maximal hoch, volle Pause"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Explosive Sprungkraft mit schneller Ausholbewegung.",
+    "steps": [
+      "Hüftbreit stehen.",
+      "Schnell in eine Viertel- bis halbe Hocke ausholen, Arme nach hinten.",
+      "Ohne Pause explosiv nach oben springen, Arme nach oben.",
+      "Weich und leise landen, Knie über den Füßen."
+    ],
+    "mistakes": [
+      "Zu tief und zu langsam ausholen.",
+      "Knie fallen bei der Landung nach innen.",
+      "Steife, laute Landung."
+    ],
+    "cues": [
+      "Kurz runter, schnell rauf.",
+      "Durch die Decke springen.",
+      "Landung wie eine Feder."
+    ],
+    "progression": [
+      "Sprung mit Halt nach Landung",
+      "2 Sprünge in Folge",
+      "3 Sprünge in Folge"
+    ],
+    "sources": [
+      "ramirez2020pjt"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
+  },
+  {
+    "id": "line_hops",
+    "name": "Linienhüpfer (schnelle Kontakte)",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [
+      "quads"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3",
+        "reps": "10–15 s",
+        "rest": "1,5 Min",
+        "intensity": "so schnell wie möglich, Satz beenden, wenn Tempo nachlässt"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "high",
+    "goal": "Reaktivkraft mit sehr kurzen Bodenkontakten (Fuß und Wade).",
+    "steps": [
+      "Eine Linie am Boden wählen.",
+      "Beidbeinig schnell vor und zurück über die Linie springen.",
+      "Knie fast gestreckt, Sprung kommt aus dem Sprunggelenk.",
+      "Nur auf dem Vorfuß landen."
+    ],
+    "mistakes": [
+      "Zu hoch springen (lange Kontakte).",
+      "Auf den Fersen landen.",
+      "Oberkörper schaukelt mit."
+    ],
+    "cues": [
+      "Boden ist heiß.",
+      "Klein und schnell.",
+      "Blick nach vorne, Arme ruhig."
+    ],
+    "progression": [
+      "vor-zurück",
+      "seitlich",
+      "einbeinig"
+    ],
+    "sources": [
+      "ramirez2020pjt"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "drop_jump",
+    "name": "Niedersprung (Drop Jump)",
+    "primary": [
+      "calves",
+      "quads"
+    ],
+    "secondary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "equipment": [
+      "plyobox"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3",
+        "reps": "3–5",
+        "rest": "2–3 Min",
+        "intensity": "maximale Qualität, kurze Kontaktzeit"
+      }
+    },
+    "difficulty": 3,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Intensive Plyometrie: aus der Fallhöhe in kürzester Zeit wieder hochspringen.",
+    "steps": [
+      "Auf die niedrigste Stufe der Plyobox stellen.",
+      "Mit einem Bein nach vorne von der Box steigen (nicht springen).",
+      "Beidbeinig auf dem Vorfuß landen.",
+      "Sofort und so kurz wie möglich wieder nach oben abspringen.",
+      "Danach weich landen und Pause."
+    ],
+    "mistakes": [
+      "Box zu hoch: Fersen schlagen auf, Kontakt wird lang.",
+      "Tief in die Hocke einsinken.",
+      "Knie fallen nach innen."
+    ],
+    "cues": [
+      "Fallen, nicht springen.",
+      "Boden berühren und weg.",
+      "Arme schwingen mit nach oben.",
+      "Fersen berühren den Boden kaum."
+    ],
+    "progression": [
+      "Drop ohne Absprung (nur Landung halten)",
+      "Drop Jump niedrig",
+      "Drop Jump mit Weitsprung nach vorne"
+    ],
+    "sources": [
+      "ramirez2020pjt"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
+  },
+  {
+    "id": "repeated_broad_jump",
+    "name": "Mehrfach-Weitsprung",
+    "primary": [
+      "glutes",
+      "quads"
+    ],
+    "secondary": [
+      "hamstrings",
+      "calves"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3",
+        "reps": "3 Sprünge in Folge",
+        "rest": "2–3 Min",
+        "intensity": "maximale Weite, flüssige Übergänge"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Horizontale Sprungkraft mit Wiederabsprung – Übergang zur Sprintbeschleunigung.",
+    "steps": [
+      "Hüftbreit stehen, Arme ausholen.",
+      "Weit nach vorne springen.",
+      "Landen und ohne Pause sofort den nächsten Sprung anschließen.",
+      "Nach dem dritten Sprung stabil landen und halten."
+    ],
+    "mistakes": [
+      "Zwischen den Sprüngen zu tief einsinken.",
+      "Knie fallen nach innen.",
+      "Flach statt nach vorne-oben springen."
+    ],
+    "cues": [
+      "Landen und weg.",
+      "Arme kräftig nach vorne-oben.",
+      "Knie über den Füßen."
+    ],
+    "progression": [
+      "Einzelsprung (Broad Jump)",
+      "2 in Folge",
+      "3 in Folge"
+    ],
+    "sources": [
+      "ramirez2020pjt"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
+  },
+  {
+    "id": "flying_sprint",
+    "name": "Fliegender Sprint",
+    "primary": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary": [
+      "hip_flexors",
+      "calves"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3–5",
+        "reps": "10–20 m maximal nach 20 m Anlauf",
+        "rest": "3 Min",
+        "intensity": "maximal im Messabschnitt"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Maximale Laufgeschwindigkeit trainieren; Anlauf steigert das Tempo, gemessen wird nur der fliegende Abschnitt.",
+    "steps": [
+      "Zwei Hütchen im Abstand von 10–20 m, davor 20 m Anlaufzone.",
+      "Im Anlauf das Tempo gleichmäßig steigern.",
+      "Zwischen den Hütchen maximal und locker sprinten.",
+      "Danach langsam auslaufen."
+    ],
+    "mistakes": [
+      "Verkrampfen (Schultern, Gesicht).",
+      "Zu kurzer Anlauf.",
+      "Zu kurze Pausen, dann wird es Ausdauertraining."
+    ],
+    "cues": [
+      "Schnell, aber locker.",
+      "Fuß unter der Hüfte aufsetzen.",
+      "Arme kräftig von Hüfte bis Kinn.",
+      "Nur ausgeruht sprinten."
+    ],
+    "progression": [
+      "10 m",
+      "15 m",
+      "20 m"
+    ],
+    "sources": [
+      "heuristic"
+    ],
+    "evidence": "begrenzt",
+    "unit": "distance",
+    "zone": "MAX"
+  },
+  {
+    "id": "ankle_balance",
+    "name": "Einbeinstand Sprunggelenk",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [
+      "glutes",
+      "core"
+    ],
+    "equipment": [
+      "bodyweight",
+      "mat"
+    ],
+    "methods": {
+      "p": {
+        "sets": "3–4",
+        "reps": "30 s je Bein",
+        "rest": "30 s",
+        "intensity": "ruhig, ohne festhalten; schwerer, sobald sicher"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "goal": "Gleichgewicht und Sprunggelenk-Kontrolle, Vorbeugung gegen erneutes Umknicken.",
+    "steps": [
+      "Auf ein Bein stellen, Knie leicht gebeugt.",
+      "Anderes Bein anheben, Hände locker zur Seite.",
+      "Position 30 s halten, Fuß bleibt flach am Boden.",
+      "Steigern: Augen zu, auf gefalteter Matte, mit kleinen Kniebeugen."
+    ],
+    "mistakes": [
+      "Am Boden festkrallen oder auf den Fußaußenrand kippen.",
+      "Hüfte sinkt auf der Seite des freien Beins ab.",
+      "Zu früh zu schwer."
+    ],
+    "cues": [
+      "Fuß wie ein Dreibein: Ferse, Groß- und Kleinzehballen.",
+      "Knie über dem zweiten Zeh.",
+      "Ruhig atmen, Blick auf einen Punkt."
+    ],
+    "progression": [
+      "Augen offen",
+      "Augen zu",
+      "auf gefalteter Matte",
+      "auf der Matte mit Kniebeugen"
+    ],
+    "sources": [
+      "hupperets2009ankle"
+    ],
+    "evidence": "moderat",
+    "unit": "time"
+  },
+  {
+    "id": "ankle_balance_ball",
+    "name": "Einbeinstand mit Rebounder-Pässen",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [
+      "glutes",
+      "core"
+    ],
+    "equipment": [
+      "rebounder"
+    ],
+    "methods": {
+      "p": {
+        "sets": "3",
+        "reps": "10–15 Pässe je Standbein",
+        "rest": "30 s",
+        "intensity": "kontrolliert, Standbein bleibt ruhig"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "low",
+    "goal": "Sprunggelenk-Stabilität unter fußballtypischer Ablenkung.",
+    "steps": [
+      "Auf einem Bein ca. 2–3 m vor dem Rebounder stehen.",
+      "Ball mit dem freien Fuß gegen das Netz spielen.",
+      "Zurückkommenden Ball mit demselben Fuß annehmen oder direkt zurückspielen.",
+      "Standbein bleibt die ganze Zeit am Boden."
+    ],
+    "mistakes": [
+      "Standbein knickt nach innen.",
+      "Freier Fuß wird zum Abstützen abgesetzt.",
+      "Zu fest spielen."
+    ],
+    "cues": [
+      "Standknie leicht gebeugt.",
+      "Erst ruhig stehen, dann spielen.",
+      "Beide Beine als Standbein üben."
+    ],
+    "progression": [
+      "direkt zurückspielen",
+      "annehmen und spielen",
+      "auf gefalteter Matte stehen"
+    ],
+    "sources": [
+      "hupperets2009ankle"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "roll_calves",
+    "name": "Blackroll: Waden",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "blackroll",
+      "mat"
+    ],
+    "methods": {
+      "r": {
+        "sets": "1",
+        "reps": "60–90 s je Bein",
+        "rest": "–",
+        "intensity": "angenehm bis leicht unangenehm, nicht schmerzhaft"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Waden nach Lauf- und Sprungeinheiten lockern.",
+    "steps": [
+      "Im Sitz Rolle unter die Wade legen, Hände hinter dem Körper.",
+      "Gesäß leicht anheben.",
+      "Langsam von der Achillessehne bis knapp unter die Kniekehle rollen.",
+      "Zehen nach innen/außen drehen, um die Seiten zu erreichen."
+    ],
+    "mistakes": [
+      "Zu schnell rollen.",
+      "Direkt über Knochen oder die Kniekehle rollen.",
+      "Mit starkem Schmerz arbeiten."
+    ],
+    "cues": [
+      "Langsam: etwa 2–3 cm pro Sekunde.",
+      "Ruhig weiteratmen.",
+      "Mehr Druck: anderes Bein drauflegen."
+    ],
+    "progression": [
+      "ein Bein, anderes Bein am Boden",
+      "Beine übereinander"
+    ],
+    "sources": [
+      "wiewelhove2019foam"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "roll_quads",
+    "name": "Blackroll: Oberschenkel vorne",
+    "primary": [
+      "quads"
+    ],
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "blackroll",
+      "mat"
+    ],
+    "methods": {
+      "r": {
+        "sets": "1",
+        "reps": "60–90 s je Bein",
+        "rest": "–",
+        "intensity": "angenehm bis leicht unangenehm, nicht schmerzhaft"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Vordere Oberschenkel nach Sprints und Schüssen lockern.",
+    "steps": [
+      "Unterarmstütz, Rolle unter den Oberschenkeln.",
+      "Körper gerade, Bauch angespannt.",
+      "Langsam von der Hüfte bis knapp über das Knie rollen.",
+      "Für mehr Druck nur ein Bein auf die Rolle."
+    ],
+    "mistakes": [
+      "Hohlkreuz.",
+      "Über die Kniescheibe rollen.",
+      "Zu schnell."
+    ],
+    "cues": [
+      "Körper wie beim Plank.",
+      "Langsam, mit den Unterarmen ziehen.",
+      "An empfindlichen Stellen kurz verweilen."
+    ],
+    "progression": [
+      "beide Beine",
+      "ein Bein"
+    ],
+    "sources": [
+      "wiewelhove2019foam"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "roll_hamstrings",
+    "name": "Blackroll: Oberschenkel hinten",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [],
+    "equipment": [
+      "blackroll",
+      "mat"
+    ],
+    "methods": {
+      "r": {
+        "sets": "1",
+        "reps": "60–90 s je Bein",
+        "rest": "–",
+        "intensity": "angenehm, nicht schmerzhaft"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Hintere Oberschenkel nach Sprints und Läufen lockern.",
+    "steps": [
+      "Im Sitz Rolle unter die Oberschenkel-Rückseite, Hände hinter dem Körper.",
+      "Gesäß anheben.",
+      "Langsam vom Gesäß bis knapp über die Kniekehle rollen.",
+      "Bein leicht nach innen und außen drehen."
+    ],
+    "mistakes": [
+      "In die Kniekehle rollen.",
+      "Zu viel Druck auf frisch verletztem Gewebe.",
+      "Zu schnell."
+    ],
+    "cues": [
+      "Langsam und gleichmäßig.",
+      "Schultern weg von den Ohren.",
+      "Bei Verletzungen vorher abklären lassen."
+    ],
+    "progression": [
+      "beide Beine",
+      "ein Bein",
+      "Beine übereinander"
+    ],
+    "sources": [
+      "wiewelhove2019foam"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "roll_upper_back",
+    "name": "Blackroll: oberer Rücken",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "shoulders"
+    ],
+    "equipment": [
+      "blackroll",
+      "mat"
+    ],
+    "methods": {
+      "r": {
+        "sets": "1",
+        "reps": "60–90 s",
+        "rest": "–",
+        "intensity": "angenehm"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Brustwirbelsäule mobilisieren, z. B. nach Klimmzügen oder langem Sitzen.",
+    "steps": [
+      "Rücklings, Rolle quer unter den oberen Rücken.",
+      "Füße aufstellen, Hände hinter den Kopf.",
+      "Gesäß leicht anheben.",
+      "Langsam zwischen Schulterblättern und unterem Rippenrand rollen."
+    ],
+    "mistakes": [
+      "In den unteren Rücken (Lendenwirbelsäule) rollen.",
+      "Kopf hängt nach hinten.",
+      "Ruckartige Bewegungen."
+    ],
+    "cues": [
+      "Ellbogen zusammen, Kopf in den Händen.",
+      "Nur bis zum unteren Rippenrand.",
+      "Ausatmen und über die Rolle nach hinten lehnen."
+    ],
+    "progression": [
+      "nur rollen",
+      "über die Rolle nach hinten strecken"
+    ],
+    "sources": [
+      "wiewelhove2019foam"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "roll_glutes_ball",
+    "name": "Blackroll-Ball: Gesäß",
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [],
+    "equipment": [
+      "blackroll_ball",
+      "mat"
+    ],
+    "methods": {
+      "r": {
+        "sets": "1",
+        "reps": "60 s je Seite",
+        "rest": "–",
+        "intensity": "punktuell, angenehm bis leicht unangenehm"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Gesäßmuskulatur gezielt lockern.",
+    "steps": [
+      "Auf den Boden setzen, Ball unter eine Gesäßhälfte.",
+      "Hände hinter dem Körper abstützen.",
+      "Fuß der gleichen Seite auf das andere Knie legen.",
+      "Kleine Kreise und Linien rollen, an empfindlichen Stellen kurz halten."
+    ],
+    "mistakes": [
+      "Auf dem Sitzbeinhöcker oder dem Ischiasnerv-Verlauf bleiben, wenn es ausstrahlt.",
+      "Zu viel Druck.",
+      "Luft anhalten."
+    ],
+    "cues": [
+      "Kribbeln oder Ausstrahlen = Stelle wechseln.",
+      "Langsam atmen.",
+      "Druck über die Hände dosieren."
+    ],
+    "progression": [
+      "im Sitz",
+      "Bein überschlagen",
+      "an der Wand stehend (weniger Druck)"
+    ],
+    "sources": [
+      "wiewelhove2019foam"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "massage_gun",
+    "name": "Massagepistole: Beine",
+    "primary": [
+      "legs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "massage_gun"
+    ],
+    "methods": {
+      "r": {
+        "sets": "1",
+        "reps": "30–60 s je Muskel",
+        "rest": "–",
+        "intensity": "niedrige Stufe, angenehm"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Subjektives Lockerungsgefühl nach dem Training. Wirkung auf Leistung und Erholung hat die App nicht geprüft.",
+    "steps": [
+      "Niedrigste Stufe und weichen Aufsatz wählen.",
+      "Gerät flach auf den Muskel legen, ohne Druck.",
+      "Langsam über den Muskelbauch gleiten: Waden, Oberschenkel vorne und hinten, Gesäß.",
+      "Pro Muskel 30–60 s."
+    ],
+    "mistakes": [
+      "Auf Knochen, Gelenke, Sehnenansätze oder die Kniekehle halten.",
+      "Stark drücken.",
+      "Auf frischen Verletzungen, Prellungen oder Schwellungen einsetzen."
+    ],
+    "cues": [
+      "Gerät arbeiten lassen, nicht drücken.",
+      "Immer in Bewegung bleiben.",
+      "Bei Schmerz oder Taubheitsgefühl sofort aufhören."
+    ],
+    "progression": [
+      "niedrige Stufe",
+      "mittlere Stufe"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "worlds_greatest_stretch",
+    "name": "World's Greatest Stretch",
+    "primary": [
+      "hip_flexors",
+      "hamstrings"
+    ],
+    "secondary": [
+      "back",
+      "adductors"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "methods": {
+      "m": {
+        "sets": "1–2",
+        "reps": "4–5 je Seite",
+        "rest": "–",
+        "intensity": "ruhig, jede Position 2–3 s halten"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "goal": "Hüfte, Oberschenkel-Rückseite und Brustwirbelsäule in einer Übung mobilisieren; gut im Aufwärmen.",
+    "steps": [
+      "Großer Ausfallschritt nach vorne, hinteres Bein lang.",
+      "Hand der Gegenseite neben den vorderen Fuß auf den Boden.",
+      "Arm auf der Seite des vorderen Beins zur Decke drehen, Blick folgt der Hand.",
+      "Hände zurück auf den Boden, Hüfte nach hinten schieben und vorderes Bein strecken."
+    ],
+    "mistakes": [
+      "Hinteres Knie sinkt durch.",
+      "Rotation nur aus dem Arm statt aus dem Oberkörper.",
+      "Gehetzt ausführen."
+    ],
+    "cues": [
+      "Hinteres Gesäß anspannen.",
+      "Beim Aufdrehen ausatmen.",
+      "Vorderes Knie über dem Fuß."
+    ],
+    "progression": [
+      "ohne Rotation",
+      "mit Rotation",
+      "mit Hüfte zurück und Bein strecken"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "hip_90_90",
+    "name": "90/90-Hüftmobilisation",
+    "primary": [
+      "glutes",
+      "adductors"
+    ],
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "methods": {
+      "m": {
+        "sets": "1–2",
+        "reps": "6–8 Wechsel",
+        "rest": "–",
+        "intensity": "langsam, ohne Schmerz"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Innen- und Außenrotation der Hüfte verbessern.",
+    "steps": [
+      "Sitzen, vorderes Bein 90° gebeugt vor dem Körper, hinteres Bein 90° gebeugt seitlich-hinten.",
+      "Oberkörper aufrecht, Hände bei Bedarf hinten abstützen.",
+      "Aufrecht über das vordere Schienbein nach vorne lehnen, 2–3 s halten.",
+      "Beide Knie zur anderen Seite drehen und wiederholen."
+    ],
+    "mistakes": [
+      "Rundrücken beim Vorlehnen.",
+      "Gewaltsam in die Endposition drücken.",
+      "Hüfte hebt beim Seitenwechsel ab und fällt um."
+    ],
+    "cues": [
+      "Brust nach vorne, nicht Kopf nach unten.",
+      "Ruhig weiteratmen.",
+      "Nur so weit, wie es angenehm zieht."
+    ],
+    "progression": [
+      "mit Händen abstützen",
+      "ohne Hände",
+      "Wechsel ohne Hände"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "hip_flexor_stretch",
+    "name": "Hüftbeuger-Dehnung im Halbkniestand",
+    "primary": [
+      "hip_flexors"
+    ],
+    "secondary": [
+      "quads"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "methods": {
+      "m": {
+        "sets": "2",
+        "reps": "30–45 s je Seite",
+        "rest": "–",
+        "intensity": "leichtes Ziehen, kein Schmerz"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Vordere Hüfte dehnen, z. B. nach Sprints oder langem Sitzen.",
+    "steps": [
+      "Halbkniestand, hinteres Knie auf der Matte.",
+      "Becken aufrichten (Gesäß des hinteren Beins anspannen).",
+      "Hüfte leicht nach vorne schieben, bis es vorne in der Leiste zieht.",
+      "Arm der hinteren Seite nach oben strecken für mehr Dehnung."
+    ],
+    "mistakes": [
+      "Hohlkreuz statt Hüftstreckung.",
+      "Zu weit nach vorne schieben.",
+      "Vorderes Knie weit über die Zehen."
+    ],
+    "cues": [
+      "Gesäß fest, Bauchnabel leicht rein.",
+      "Groß machen.",
+      "Ruhig ausatmen und tiefer entspannen."
+    ],
+    "progression": [
+      "ohne Arm",
+      "mit Arm über Kopf",
+      "Arm über Kopf und leichte Seitneigung"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "pop_skip",
+    "name": "Pop Skips",
+    "primary": [
+      "calves",
+      "hip_flexors"
+    ],
+    "secondary": [
+      "core"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "2",
+        "reps": "10–20 m",
+        "rest": "1 Min",
+        "intensity": "federnd, schnelle Kontakte"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "low",
+    "goal": "Reaktiver Skipping-Rhythmus: kurzer, federnder Abdruck aus dem Sprunggelenk mit Kniehub.",
+    "steps": [
+      "Locker hüpfend vorwärts, Rhythmus links-links-rechts-rechts.",
+      "Bei jedem Abdruck Knie des Schwungbeins kurz nach vorne-oben.",
+      "Landung auf dem Vorfuß unter dem Körper.",
+      "Arme gegengleich."
+    ],
+    "mistakes": [
+      "Zu hoch springen, Kontakte werden lang.",
+      "Auf der Ferse landen.",
+      "Oberkörper nach hinten."
+    ],
+    "cues": [
+      "Kurz, federnd, „poppig“.",
+      "Fußspitze angezogen.",
+      "Groß machen."
+    ],
+    "progression": [
+      "langsam",
+      "schneller",
+      "mit Übergang in Sprint"
+    ],
+    "sources": [
+      "upload_video_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "distance"
+  },
+  {
+    "id": "straight_leg_bound",
+    "name": "Bounds mit gestreckten Beinen",
+    "primary": [
+      "calves",
+      "hamstrings"
+    ],
+    "secondary": [
+      "glutes",
+      "hip_flexors"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "2–3",
+        "reps": "20 m",
+        "rest": "1,5–2 Min",
+        "intensity": "zügig, aktive Fußkontakte"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Fuß- und Beinsteifigkeit sowie aktives Zurückziehen des Beins für den Sprint.",
+    "steps": [
+      "Beine fast gestreckt, Oberkörper aufrecht.",
+      "Gestrecktes Bein nach vorne pendeln und aktiv nach unten-hinten auf den Vorfuß „kratzen“.",
+      "Kurzer Bodenkontakt unter der Hüfte, dann das andere Bein.",
+      "Arme kräftig gegengleich."
+    ],
+    "mistakes": [
+      "Rücklage, Fuß landet weit vor dem Körper.",
+      "Knie stark beugen.",
+      "Auf der Ferse landen."
+    ],
+    "cues": [
+      "Wie eine Schere: vor und aktiv zurück.",
+      "Hüfte hoch.",
+      "Boden nach hinten wegschieben."
+    ],
+    "progression": [
+      "im Gehen",
+      "langsam gehüpft",
+      "zügig"
+    ],
+    "sources": [
+      "upload_video_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "distance"
+  },
+  {
+    "id": "sprinter_jump",
+    "name": "Sprinter-Sprung (einbeinig mit Kniehub)",
+    "primary": [
+      "glutes",
+      "quads"
+    ],
+    "secondary": [
+      "calves",
+      "hip_flexors"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3",
+        "reps": "3–5 je Bein",
+        "rest": "1,5 Min",
+        "intensity": "explosiv, Landung kontrolliert"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Einbeiniger explosiver Absprung mit Kniehub wie beim Sprintschritt.",
+    "steps": [
+      "Ausfallschritt-Position, hinteres Bein ist das Schwungbein.",
+      "Über das vordere Bein explosiv nach oben abspringen.",
+      "Gleichzeitig hinteres Knie bis Hüfthöhe ziehen, Arme gegengleich.",
+      "Auf dem Sprungbein weich landen und zurück in die Ausgangsposition."
+    ],
+    "mistakes": [
+      "Knie des Sprungbeins fällt nach innen.",
+      "Rücklage beim Absprung.",
+      "Harte Landung."
+    ],
+    "cues": [
+      "Durch den ganzen Fuß abdrücken.",
+      "Knie hoch, Fußspitze angezogen.",
+      "Landung leise, Knie über dem Fuß."
+    ],
+    "progression": [
+      "ohne Sprung (nur Kniehub auf die Zehen)",
+      "Sprung mit Halt",
+      "2 Sprünge in Folge"
+    ],
+    "sources": [
+      "upload_video_speed",
+      "ramirez2020pjt"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "split_jump",
+    "name": "Ausfallschritt-Wechselsprünge",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "calves"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3",
+        "reps": "6 Wechsel",
+        "rest": "1,5–2 Min",
+        "intensity": "explosiv, saubere Landung"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "high",
+    "impact": "high",
+    "goal": "Explosive und reaktive Beinkraft im Schrittstand.",
+    "steps": [
+      "Tiefer Ausfallschritt, Oberkörper aufrecht.",
+      "Explosiv nach oben springen.",
+      "In der Luft die Beine wechseln.",
+      "Im Ausfallschritt weich landen und sofort weiter."
+    ],
+    "mistakes": [
+      "Vorderes Knie fällt nach innen.",
+      "Hinteres Knie knallt auf den Boden.",
+      "Oberkörper kippt nach vorne."
+    ],
+    "cues": [
+      "Gerade nach oben springen.",
+      "Arme gegengleich wie beim Sprint.",
+      "Leise landen."
+    ],
+    "progression": [
+      "langsam mit Pause unten",
+      "zügig",
+      "reaktiv mit kurzer Landung"
+    ],
+    "sources": [
+      "upload_video_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "jumps_to_sprint",
+    "name": "Sprungserie mit Sprint",
+    "primary": [
+      "glutes",
+      "quads"
+    ],
+    "secondary": [
+      "calves",
+      "hamstrings"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "4",
+        "reps": "3 Sprünge + 20–30 m Sprint",
+        "rest": "2–3 Min",
+        "intensity": "Sprünge reaktiv, Sprint maximal"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Übergang von reaktiven Sprüngen in die Beschleunigung.",
+    "steps": [
+      "3 Markierungen (z. B. Hütchen oder Schuhe) im Abstand von ca. 1 m auslegen.",
+      "Beidbeinig schnell und flach über die Markierungen springen.",
+      "Nach dem letzten Kontakt direkt in den Sprint übergehen.",
+      "20–30 m maximal, dann auslaufen."
+    ],
+    "mistakes": [
+      "Zwischen den Sprüngen tief einsinken.",
+      "Nach den Sprüngen aufrichten statt vorlehnen.",
+      "Zu wenig Pause."
+    ],
+    "cues": [
+      "Boden ist heiß.",
+      "Aus dem letzten Sprung nach vorne fallen und los.",
+      "Arme kräftig."
+    ],
+    "progression": [
+      "nur Sprünge",
+      "Sprünge + 10 m",
+      "Sprünge + 20–30 m"
+    ],
+    "sources": [
+      "upload_video_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "zone": "MAX"
+  },
+  {
+    "id": "skater_hop",
+    "name": "Skater-Sprünge seitlich",
+    "primary": [
+      "glutes",
+      "adductors"
+    ],
+    "secondary": [
+      "quads",
+      "calves"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "e": {
+        "sets": "2–3",
+        "reps": "5 je Seite",
+        "rest": "1,5 Min",
+        "intensity": "rhythmisch, kontrollierte Landung"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Seitliche Explosivität und Landestabilität für Richtungswechsel.",
+    "steps": [
+      "Auf einem Bein, leicht gebeugt.",
+      "Seitlich auf das andere Bein springen, Schwungbein schwingt hinter das Standbein.",
+      "Landung auf dem Vorfuß, sofort kontrolliert weiter.",
+      "Arme schwingen mit."
+    ],
+    "mistakes": [
+      "Knie fällt bei der Landung nach innen.",
+      "Oberkörper kippt seitlich weg.",
+      "Zu weit springen, Landung wird unsicher."
+    ],
+    "cues": [
+      "Hüfte tief, Brust nach vorne.",
+      "Knie über dem Fuß.",
+      "Erst stabil, dann schneller."
+    ],
+    "progression": [
+      "mit Halten (siehe Lateral Bound)",
+      "rhythmisch",
+      "mit Übergang in Sprint"
+    ],
+    "sources": [
+      "upload_video_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "cone_sprint_backpedal",
+    "name": "Sprint und Rückwärtslauf (2 Markierungen)",
+    "primary": [
+      "quads",
+      "hamstrings"
+    ],
+    "secondary": [
+      "calves",
+      "glutes"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3–4",
+        "reps": "4 Wechsel à 5 m",
+        "rest": "1,5–2 Min",
+        "intensity": "maximal, saubere Stopps"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "low",
+    "goal": "Beschleunigen, Abbremsen und Rückwärtslaufen wie beim Verteidigen.",
+    "steps": [
+      "Zwei Markierungen im Abstand von ca. 5 m.",
+      "Nach vorne zur zweiten Markierung sprinten.",
+      "Mit kurzen Schritten abbremsen, Hüfte tief.",
+      "Sofort rückwärts zur ersten Markierung laufen und wiederholen."
+    ],
+    "mistakes": [
+      "Abbremsen mit gestreckten Beinen.",
+      "Beim Rückwärtslaufen Oberkörper nach hinten.",
+      "Zu große Schritte rückwärts."
+    ],
+    "cues": [
+      "Tief bremsen, Gewicht über den Füßen.",
+      "Rückwärts: kleine schnelle Schritte, Brust leicht vor.",
+      "Blick nach vorne."
+    ],
+    "progression": [
+      "locker",
+      "zügig",
+      "maximal"
+    ],
+    "sources": [
+      "upload_video_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "tibialis_raise",
+    "name": "Schienbeinheben an der Wand",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "p": {
+        "sets": "2–3",
+        "reps": "15–20",
+        "rest": "1 Min",
+        "intensity": "kontrolliert, voller Bewegungsweg"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "goal": "Kräftigt die vordere Schienbeinmuskulatur, Gegenspieler der Wade und wichtig für Landungen.",
+    "steps": [
+      "Mit dem Rücken an eine Wand lehnen, Füße ca. 30–40 cm vor der Wand.",
+      "Beine gestreckt.",
+      "Fußspitzen so weit wie möglich anheben, Fersen bleiben am Boden.",
+      "Langsam absenken."
+    ],
+    "mistakes": [
+      "Gesäß löst sich von der Wand.",
+      "Nur halbe Bewegung.",
+      "Zu schnell."
+    ],
+    "cues": [
+      "Zehen zum Schienbein ziehen.",
+      "Oben 1 s halten.",
+      "Weiter von der Wand weg = schwerer."
+    ],
+    "progression": [
+      "nah an der Wand",
+      "weiter weg",
+      "einbeinig"
+    ],
+    "sources": [
+      "upload_video_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "ankle_rocker",
+    "name": "Sprunggelenk-Mobilisation im Kniestand",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "mat"
+    ],
+    "methods": {
+      "m": {
+        "sets": "2",
+        "reps": "10 je Seite",
+        "rest": "–",
+        "intensity": "langsam, Ferse bleibt unten"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Beweglichkeit im oberen Sprunggelenk (Knie über die Zehen bringen).",
+    "steps": [
+      "Halbkniestand, vorderer Fuß flach.",
+      "Knie langsam über die Zehen nach vorne schieben.",
+      "Ferse bleibt am Boden.",
+      "2 s halten, zurück."
+    ],
+    "mistakes": [
+      "Ferse hebt ab.",
+      "Knie fällt nach innen.",
+      "In Schmerz hineindrücken."
+    ],
+    "cues": [
+      "Knie Richtung zweiter/dritter Zeh.",
+      "Gewicht mit den Händen auf dem Knie verstärken.",
+      "Ruhig atmen."
+    ],
+    "progression": [
+      "ohne Zusatzdruck",
+      "Hände auf dem Knie",
+      "mit Pause vorne"
+    ],
+    "sources": [
+      "upload_video_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "towel_curl",
+    "name": "Handtuch-Zehengreifen",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "p": {
+        "sets": "2–3",
+        "reps": "30–45 s je Fuß",
+        "rest": "30 s",
+        "intensity": "langsam, kontrolliert"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Kräftigt die kleinen Fußmuskeln.",
+    "steps": [
+      "Barfuß sitzen oder stehen, Handtuch unter dem Fuß.",
+      "Mit den Zehen das Handtuch zu dir heranziehen.",
+      "Ferse bleibt liegen.",
+      "Handtuch wieder glatt ziehen und wiederholen."
+    ],
+    "mistakes": [
+      "Ferse hebt ab.",
+      "Nur mit dem großen Zeh arbeiten.",
+      "Fuß kippt nach außen."
+    ],
+    "cues": [
+      "Alle Zehen greifen mit.",
+      "Fußgewölbe aktiv.",
+      "Steigern: im Stehen."
+    ],
+    "progression": [
+      "im Sitzen",
+      "im Stehen",
+      "mit Gewicht auf dem Handtuch"
+    ],
+    "sources": [
+      "upload_video_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time"
   }
 ]

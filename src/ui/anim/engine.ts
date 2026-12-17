@@ -40,7 +40,9 @@ export type Prop =
   | { t: 'anchor'; x: number; y: number }
   | { t: 'bike' }
   | { t: 'mat'; x: number; w: number }
-  | { t: 'arrow'; from: V; to: V };
+  | { t: 'arrow'; from: V; to: V }
+  | { t: 'roller'; x: number; r: number; ball?: boolean }
+  | { t: 'mark'; x: number };
 
 export interface Anim {
   frames: Pose[];
@@ -49,6 +51,8 @@ export interface Anim {
   props?: Prop[];
   /** Kurzhanteln an diesen Punkten. */
   db?: Attach[];
+  /** Massagepistole an diesem Punkt. */
+  gun?: Attach;
   /** Gummiband zwischen zwei Punkten. */
   band?: [Attach, Attach][];
   /** true: A→B→C→A, sonst Pendeln A→B→A. */
@@ -206,6 +210,7 @@ export function bounds(anim: Anim): { x: number; y: number; w: number; h: number
     if (p.t === 'wall') { take([p.x, 0]); take([p.x + 6, p.h ?? 150]); }
     if (p.t === 'anchor') { take([p.x - 6, p.y - 6]); take([p.x + 6, p.y + 6]); }
     if (p.t === 'bike') { take([-40, 0]); take([60, 105]); }
+    if (p.t === 'roller') { take([p.x - p.r, 0]); take([p.x + p.r, 2 * p.r]); }
   }
   const pad = 12;
   // Mindestbreite, damit kleine Bewegungen nicht riesig wirken.

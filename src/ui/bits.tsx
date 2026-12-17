@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import type { Evidence } from '../db/types';
 import type { Evaluation, Verdict } from '../engine/rules';
 
-export const METHOD_LABEL: Record<string, string> = { h: 'Hypertrophie', i: 'Intramuskuläre Koordination', e: 'Explosiv/Schnellkraft', p: 'Prävention', c: 'Core', r: 'Regeneration' };
+export const METHOD_LABEL: Record<string, string> = { h: 'Hypertrophie', i: 'Intramuskuläre Koordination', e: 'Explosiv/Schnellkraft', p: 'Prävention', c: 'Core', r: 'Regeneration', m: 'Mobility' };
 export const LOAD_LABEL: Record<string, string> = { none: 'keine', low: 'gering', medium: 'mittel', high: 'hoch' };
 
 export function EvidenceBadge({ e }: { e: Evidence }) {

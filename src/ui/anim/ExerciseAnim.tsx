@@ -25,6 +25,10 @@ function PropShape({ p }: { p: Prop }) {
       return <rect x={p.x} y={-2} width={p.w} height={2} fill={stroke} opacity={0.5} />;
     case 'arrow':
       return <g stroke="var(--accent)" strokeWidth={1.5} fill="none" opacity={0.7}><path d={`M${P(p.from)} L${P(p.to)}`} markerEnd="url(#arrowhead)" /></g>;
+    case 'roller':
+      return <circle cx={p.x} cy={-p.r} r={p.r} fill={p.ball ? '#d9572b' : '#e8772e'} stroke="#7a3a12" strokeWidth={1} />;
+    case 'mark':
+      return <rect x={p.x - 1} y={-1.5} width={2.5} height={1.5} fill="var(--accent)" />;
     case 'bike':
       return (
         <g stroke={stroke} strokeWidth={3} fill="none" strokeLinecap="round">
@@ -92,6 +96,7 @@ export default function ExerciseAnim({ anim, height = 200, caption, still }: { a
         </g>
         {(anim.band ?? []).map(([a, b], i) => <path key={i} d={line([attachPoint(a, s), attachPoint(b, s)])} stroke="var(--anim-band)" strokeWidth={2.2} fill="none" />)}
         {(anim.db ?? []).map((a, i) => <Dumbbell key={i} at={attachPoint(a, s)} />)}
+        {anim.gun && (() => { const g = attachPoint(anim.gun, s); return <g fill="var(--anim-prop)"><rect x={g[0] - 3} y={-g[1] - 2} width={6} height={14} rx={2} /><rect x={g[0] - 4} y={-g[1] - 8} width={16} height={7} rx={2} /><circle cx={g[0] + 13} cy={-g[1] - 4.5} r={3.5} fill="var(--accent)" /></g>; })()}
         {(anim.props ?? []).filter((p) => p.t === 'bar').map((p, i) => <PropShape key={i} p={p} />)}
         {pose.ball && <g><circle cx={pose.ball[0]} cy={-pose.ball[1]} r={6.5} fill="#f4f4f4" stroke="#222" strokeWidth={1} /><path d={`M${pose.ball[0] - 2.5},${-pose.ball[1] - 1} l2.5,-2 l2.5,2 l-1,3 h-3 z`} fill="#222" /></g>}
       </svg>

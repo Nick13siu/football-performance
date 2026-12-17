@@ -10,6 +10,9 @@ import { paceText, ZONE_LABEL } from '../../engine/pace';
 import { usePace } from '../../ui/usePace';
 import { fmtDay } from '../../ui/format';
 import { useEquipment } from '../../ui/useTraining';
+import { useHistory } from '../../ui/useHistory';
+import { exerciseNotes } from '../../engine/history';
+import HistoryNotes from '../../ui/HistoryNotes';
 
 export default function ExerciseDetail() {
   const { id = '' } = useParams();
@@ -21,6 +24,7 @@ export default function ExerciseDetail() {
   const stats = useLiveQuery(() => exerciseStats(id), [id]);
   const eq = useEquipment();
   const pace = usePace();
+  const history = useHistory();
   if (!ex || !groups || !equipment) return null;
   const gName = (m: string) => groups.find((g) => g.id === m)?.name ?? m;
   const missing = ex.equipment.filter((q) => eq && !eq.has(q));
@@ -36,6 +40,7 @@ export default function ExerciseDetail() {
           {paceText(ex.zone, pace?.zones ?? null) ?? <>– lege unter <Link to="/training/run" style={{ textDecoration: 'underline' }}>Laufen</Link> einmal ein Wettkampfergebnis fest.</>}
         </div>
       )}
+      <HistoryNotes notes={history ? exerciseNotes(ex, history) : []} />
       <div className="row" style={{ flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
         <EvidenceBadge e={ex.evidence} />
         <span className="pill">Schwierigkeit {'●'.repeat(ex.difficulty)}{'○'.repeat(3 - ex.difficulty)}</span>

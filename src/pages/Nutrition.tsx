@@ -32,6 +32,12 @@ export default function Nutrition() {
         </div>
       </div>
       <div className="card">
+        <h2>Deine Routinen</h2>
+        <ul className="list small">{snacks.routines.map((r) => (
+          <li key={r.id}><span><b>{r.title}</b> <span className="pill ok">{r.verdict}</span><br /><span className="muted">{r.text}</span><br /><span className="muted">{r.sources.map(srcName).join(' · ')}</span></span></li>
+        ))}</ul>
+      </div>
+      <div className="card">
         <h2>Andere Tage</h2>
         <ul className="list small">{all.filter((s) => s.id !== id).map((s) => (
           <li key={s.id}><span><b>{s.title}</b><br /><span className="muted">{s.options.join(', ')}</span></span></li>

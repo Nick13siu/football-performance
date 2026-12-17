@@ -25,6 +25,8 @@ const swap = (p: Pose): Pose => ({
   elbow: p.elbow ? [p.elbow[1], p.elbow[0]] : undefined,
   knee: p.knee ? [p.knee[1], p.knee[0]] : undefined,
 });
+/** Pose entlang x verschieben. */
+const shift = (p: Pose, dx: number): Pose => ({ ...p, hip: [p.hip[0] + dx, p.hip[1]], hands: [[p.hands[0][0] + dx, p.hands[0][1]], [p.hands[1][0] + dx, p.hands[1][1]]], feet: [[p.feet[0][0] + dx, p.feet[0][1]], [p.feet[1][0] + dx, p.feet[1][1]]], ball: p.ball ? [p.ball[0] + dx, p.ball[1]] : undefined });
 const lab = (p: Pose, label: string, hold?: number, ms?: number): Pose => ({ ...p, label, hold: hold ?? p.hold, ms: ms ?? p.ms });
 
 // Grundpositionen --------------------------------------------------------------------------------
@@ -454,7 +456,255 @@ export const ANIMS: Record<string, Anim> = {
       lab(stand({ hip: [10, 84], torso: 0, hands: [[34, 112], [-14, 112]], elbow: ['d', 'd'], feet: [[42, 5], [-14, 5]] }), 'Seitlich schrittweise, Knie bleiben außen', 200, 700),
     ],
   },
+  // ---- Lauftechnik ----
+  ankling: {
+    cycle: true,
+    frames: [
+      { hip: [0, 93], torso: 2, hands: [[-12, 100], [16, 106]], elbow: ['b', 'd'], feet: [[8, 14], [-4, 5]], toe: [-20, 0], label: 'Kleine schnelle Kontakte über den Vorfuß', hold: 0, ms: 180 },
+      { ...swap({ hip: [0, 93], torso: 2, hands: [[-12, 100], [16, 106]], elbow: ['b', 'd'], feet: [[8, 14], [-4, 5]], toe: [-20, 0] }), label: 'Fuß aktiv unter dem Körper aufsetzen', hold: 0, ms: 180 },
+    ],
+  },
+  b_skip: (() => {
+    const up: Pose = { hip: [0, 95], torso: 0, hands: [[-22, 118], [26, 124]], elbow: ['b', 'd'], feet: [[34, 52], [0, 8]], knee: ['u', 'f'], toe: [0, -30] };
+    const ext: Pose = { ...up, feet: [[66, 66], [0, 10]], knee: ['u', 'f'] };
+    const paw: Pose = { ...up, hands: [[-6, 112], [10, 116]], feet: [[14, 8], [-10, 14]], knee: ['f', 'f'], toe: [-10, -20] };
+    return {
+      cycle: true,
+      frames: [
+        lab(up, 'Knie hoch', 0, 220), lab(ext, 'Unterschenkel auspendeln', 0, 220), lab(paw, 'Aktiv zurückziehen, unter dem Körper aufsetzen', 0, 220),
+        lab(swap(up), 'Knie hoch', 0, 220), lab(swap(ext), 'Unterschenkel auspendeln', 0, 220), lab(swap(paw), 'Aktiv zurückziehen, unter dem Körper aufsetzen', 0, 220),
+      ],
+    };
+  })(),
+  butt_kick: (() => {
+    const a: Pose = { hip: [0, 92], torso: 4, hands: [[-14, 108], [20, 112]], elbow: ['b', 'd'], feet: [[-10, 58], [2, 6]], knee: ['f', 'f'], toe: [-100, 0] };
+    return { cycle: true, frames: [lab(a, 'Ferse schnell unter das Gesäß', 0, 200), lab(swap(a), 'Knie zeigt nach unten', 0, 200)] };
+  })(),
+  high_knee_run: (() => {
+    const a: Pose = { hip: [0, 96], torso: 4, hands: [[-22, 118], [28, 126]], elbow: ['b', 'd'], feet: [[36, 56], [0, 10]], knee: ['u', 'f'], toe: [0, -40] };
+    return { cycle: true, frames: [lab(a, 'Knie schnell bis Hüfthöhe', 0, 200), lab(swap(a), 'Kurze Kontakte, Arme kräftig', 0, 200)] };
+  })(),
+  wall_drill: (() => {
+    const b: Pose = { hip: [60, 68], torso: 45, hands: [[139, 116], [139, 120]], feet: [[72, 34], [0, 6]], knee: ['f', 'f'], toe: [-20, -45] };
+    return { props: [{ t: 'wall', x: 140, h: 170 }], cycle: true, frames: [lab(b, 'Körper schräg in einer Linie, Knie nach vorne-oben', 250, 260), lab(swap(b), 'Beine explosiv wechseln', 250, 260)] };
+  })(),
+  // ---- Laufkraft ----
+  soleus_raise: {
+    props: [{ t: 'wall', x: 44, h: 170 }],
+    frames: [
+      lab({ hip: [-10, 76], torso: 8, hands: [[42, 118], [42, 122]], feet: [[3, 5], [-3, 5]], toe: [0, 0] }, 'Knie gebeugt halten', 300, 1100),
+      lab({ hip: [-8, 88], torso: 8, hands: [[42, 128], [42, 132]], feet: [[3, 16], [-3, 16]], toe: [-45, -45] }, 'Ferse hoch, Knie bleibt gebeugt', 700, 1300),
+    ],
+  },
+  step_down: {
+    props: [{ t: 'box', x: -40, y: 0, w: 40, h: 30, label: 'Box' }],
+    frames: [
+      lab({ hip: [-14, 122], torso: 4, hands: [[16, 126], [12, 126]], feet: [[14, 50], [-14, 35]], knee: ['f', 'f'], toe: [-20, 0] }, 'Auf einem Bein an der Kante', 300, 2600),
+      lab({ hip: [-24, 82], torso: 25, hands: [[30, 110], [26, 110]], feet: [[14, 8], [-14, 35]], knee: ['f', 'f'], toe: [-10, 0] }, '3 s ablassen, Ferse tippt nur an', 200, 1100),
+    ],
+  },
+  band_knee_drive: {
+    props: [{ t: 'anchor', x: -80, y: 10 }],
+    band: [['f0', [-80, 10]]],
+    frames: [
+      lab({ hip: [0, 92], torso: 0, hands: [[18, 112], [-18, 108]], elbow: ['d', 'b'], feet: [[-22, 14], [0, 5]], toe: [-30, 0] }, 'Band am Knöchel, aufrecht', 200, 450),
+      lab({ hip: [0, 93], torso: 0, hands: [[-18, 108], [20, 116]], elbow: ['b', 'd'], feet: [[30, 50], [0, 5]], toe: [0, 0] }, 'Knie explosiv nach vorne-oben', 300, 1000),
+    ],
+  },
+  // ---- Schnelligkeit ----
+  cmj: {
+    cycle: true,
+    frames: [
+      lab(stand(), 'Hüftbreit stehen', 300, 300),
+      lab({ hip: [-14, 70], torso: 30, hands: [[-30, 86], [-34, 86]], feet: [[3, 5], [-3, 5]] }, 'Schnell ausholen, Arme zurück', 0, 260),
+      lab({ hip: [0, 126], torso: 0, hands: [[8, 180], [4, 180]], feet: [[3, 40], [-3, 40]], toe: [-70, -70] }, 'Ohne Pause explosiv hoch', 0, 360),
+      lab({ hip: [-12, 74], torso: 24, hands: [[24, 110], [20, 110]], elbow: ['d', 'd'], feet: [[3, 5], [-3, 5]] }, 'Weich landen', 600, 500),
+    ],
+  },
+  line_hops: (() => {
+    const land = (x: number): Pose => ({ hip: [x, 93], torso: 4, hands: [[x + 10, 102], [x + 6, 102]], elbow: ['d', 'd'], feet: [[x + 2, 5], [x - 2, 5]], toe: [0, 0] });
+    const air: Pose = { hip: [0, 101], torso: 4, hands: [[10, 110], [6, 110]], elbow: ['d', 'd'], feet: [[2, 14], [-2, 14]], toe: [-45, -45] };
+    return { props: [{ t: 'mark', x: 0 }], cycle: true, frames: [lab(land(-12), 'Nur Vorfuß, Knie fast gestreckt', 0, 150), lab(air, 'Klein und schnell über die Linie', 0, 150), lab(land(12), 'Nur Vorfuß, Knie fast gestreckt', 0, 150), lab(air, 'Klein und schnell über die Linie', 0, 150)] };
+  })(),
+  drop_jump: {
+    props: [{ t: 'box', x: -70, y: 0, w: 40, h: 40, label: 'Box' }],
+    cycle: true,
+    frames: [
+      lab({ hip: [-48, 127], torso: 0, hands: [[-44, 123], [-50, 123]], feet: [[-46, 40], [-50, 40]] }, 'Auf der Box', 400, 350),
+      lab({ hip: [-22, 112], torso: 0, hands: [[-6, 130], [-26, 124]], feet: [[-14, 30], [-32, 42]], toe: [-30, -10] }, 'Heruntersteigen, nicht springen', 0, 250),
+      lab({ hip: [-6, 78], torso: 16, hands: [[-26, 92], [-30, 92]], feet: [[0, 5], [-4, 5]], toe: [0, 0] }, 'Kurz landen …', 0, 200),
+      lab({ hip: [2, 130], torso: 0, hands: [[10, 180], [6, 180]], feet: [[3, 44], [-1, 44]], toe: [-70, -70] }, '… und sofort explosiv hoch', 0, 360),
+      lab({ hip: [0, 76], torso: 22, hands: [[30, 110], [26, 110]], elbow: ['d', 'd'], feet: [[3, 5], [-1, 5]] }, 'Weich landen, volle Pause', 700, 900),
+    ],
+  },
+  repeated_broad_jump: {
+    cycle: true,
+    frames: [
+      lab({ hip: [-58, 62], torso: 42, hands: [[-82, 95], [-86, 95]], feet: [[-42, 5], [-48, 5]] }, 'Ausholen', 200, 320),
+      lab({ hip: [8, 112], torso: 25, hands: [[46, 150], [42, 150]], feet: [[36, 70], [32, 70]], toe: [0, 0] }, 'Weit nach vorne-oben', 0, 380),
+      lab({ hip: [56, 58], torso: 38, hands: [[30, 90], [26, 90]], feet: [[78, 5], [72, 5]] }, 'Landen und sofort weiter', 0, 400),
+    ],
+  },
+  flying_sprint: { ...run(sprintA, 280), frames: run(sprintA, 280).frames.map((f) => ({ ...f, label: 'Anlauf steigern, zwischen den Hütchen maximal' })), props: [{ t: 'cone', x: -60 }, { t: 'cone', x: 60 }] },
+  // ---- Prävention ----
+  ankle_balance: {
+    props: [{ t: 'mat', x: -30, w: 60 }],
+    frames: [
+      lab({ hip: [0, 92], torso: 0, hands: [[34, 124], [-30, 124]], elbow: ['d', 'd'], feet: [[2, 5], [-24, 48]], toe: [0, -60] }, 'Auf einem Bein, Knie leicht gebeugt', 1200, 900),
+      lab({ hip: [2, 91], torso: -2, hands: [[30, 128], [-34, 120]], elbow: ['d', 'd'], feet: [[2, 5], [-22, 48]], toe: [0, -60] }, 'Ruhig halten, Fuß bleibt flach', 1200, 900),
+    ],
+  },
+  ankle_balance_ball: {
+    props: [{ t: 'net', x: 120 }],
+    cycle: true,
+    frames: [
+      lab({ hip: [0, 92], torso: 4, hands: [[28, 118], [-26, 118]], elbow: ['d', 'd'], feet: [[0, 5], [-16, 22]], toe: [0, -10], ball: [30, 7] }, 'Auf einem Bein, Ball vor dem Fuß', 200, 250),
+      lab({ hip: [0, 92], torso: 4, hands: [[28, 118], [-26, 118]], elbow: ['d', 'd'], feet: [[0, 5], [28, 14]], toe: [0, 0], ball: [40, 8] }, 'Mit dem freien Fuß spielen', 0, 450),
+      lab({ hip: [0, 92], torso: 4, hands: [[28, 118], [-26, 118]], elbow: ['d', 'd'], feet: [[0, 5], [18, 16]], toe: [0, 0], ball: [112, 20] }, 'Standbein bleibt ruhig', 0, 450),
+      lab({ hip: [0, 92], torso: 4, hands: [[28, 118], [-26, 118]], elbow: ['d', 'd'], feet: [[0, 5], [14, 14]], toe: [0, 0], ball: [32, 8] }, 'Zurückkommenden Ball annehmen', 300, 400),
+    ],
+  },
+  tibialis_raise: {
+    props: [{ t: 'wall', x: -40, h: 170 }],
+    frames: [
+      lab({ hip: [-24, 88], torso: -6, hands: [[-22, 88], [-26, 88]], feet: [[0, 5], [-4, 5]], toe: [0, 0] }, 'Rücken an der Wand, Beine gestreckt', 300, 900),
+      lab({ hip: [-24, 88], torso: -6, hands: [[-22, 88], [-26, 88]], feet: [[0, 5], [-4, 5]], toe: [40, 40] }, 'Fußspitzen hoch, Fersen bleiben unten', 600, 1000),
+    ],
+  },
+  towel_curl: {
+    props: [{ t: 'box', x: -40, y: 0, w: 40, h: 45 }, { t: 'mat', x: 18, w: 30 }],
+    frames: [
+      lab({ hip: [-14, 50], torso: 0, hands: [[-6, 52], [-10, 52]], feet: [[30, 5], [26, 5]], knee: ['u', 'u'], toe: [0, 0] }, 'Barfuß, Handtuch unter dem Fuß', 300, 700),
+      lab({ hip: [-14, 50], torso: 0, hands: [[-6, 52], [-10, 52]], feet: [[30, 5], [26, 5]], knee: ['u', 'u'], toe: [-25, 0] }, 'Zehen greifen und Handtuch heranziehen', 400, 700),
+    ],
+  },
+  // ---- Regeneration ----
+  roll_calves: {
+    props: [{ t: 'mat', x: -60, w: 160 }, { t: 'roller', x: 58, r: 8 }],
+    frames: [
+      lab({ hip: [0, 12], torso: -40, hands: [[-44, 5], [-46, 5]], feet: [[86, 16], [84, 26]], knee: ['u', 'u'], toe: [90, 90] }, 'Rolle unter der Wade, Gesäß anheben', 300, 2000),
+      lab({ hip: [-22, 12], torso: -40, hands: [[-44, 5], [-46, 5]], feet: [[64, 16], [62, 26]], knee: ['u', 'u'], toe: [90, 90] }, 'Langsam bis zur Achillessehne', 300, 2000),
+    ],
+  },
+  roll_hamstrings: {
+    props: [{ t: 'mat', x: -60, w: 170 }, { t: 'roller', x: 28, r: 8 }],
+    frames: [
+      lab({ hip: [8, 18], torso: -45, hands: [[-40, 5], [-42, 5]], feet: [[94, 10], [92, 10]], knee: ['u', 'u'], toe: [90, 90] }, 'Rolle unter dem Oberschenkel, Gesäß hoch', 300, 2000),
+      lab({ hip: [-14, 18], torso: -45, hands: [[-40, 5], [-42, 5]], feet: [[72, 10], [70, 10]], knee: ['u', 'u'], toe: [90, 90] }, 'Langsam bis knapp über die Kniekehle', 300, 2000),
+    ],
+  },
+  roll_quads: {
+    props: [{ t: 'mat', x: -110, w: 220 }, { t: 'roller', x: -20, r: 8 }],
+    frames: [
+      lab({ hip: [-12, 22], torso: 78, hands: [[64, 5], [62, 5]], elbow: ['d', 'd'], feet: [[-98, 12], [-98, 12]], toe: [-75, -75] }, 'Unterarmstütz, Rolle nah an der Hüfte', 300, 2200),
+      lab({ hip: [24, 22], torso: 78, hands: [[100, 5], [98, 5]], elbow: ['d', 'd'], feet: [[-62, 12], [-62, 12]], toe: [-75, -75] }, 'Langsam bis knapp über das Knie', 300, 2200),
+    ],
+  },
+  roll_upper_back: {
+    props: [{ t: 'mat', x: -90, w: 150 }, { t: 'roller', x: -30, r: 10 }],
+    frames: [
+      lab({ hip: [0, 14], torso: -75, head: 20, hands: [[-58, 44], [-60, 44]], elbow: ['u', 'u'], feet: [[38, 5], [36, 5]], knee: ['u', 'u'], toe: [0, 0] }, 'Rolle quer unter dem oberen Rücken', 300, 1800),
+      lab({ hip: [-12, 14], torso: -75, head: 20, hands: [[-70, 44], [-72, 44]], elbow: ['u', 'u'], feet: [[38, 5], [36, 5]], knee: ['u', 'u'], toe: [0, 0] }, 'Nur bis zum unteren Rippenrand', 300, 1800),
+    ],
+  },
+  roll_glutes_ball: {
+    props: [{ t: 'mat', x: -60, w: 140 }, { t: 'roller', x: 0, r: 6, ball: true }],
+    frames: [
+      lab({ hip: [0, 18], torso: -40, hands: [[-40, 5], [-42, 5]], feet: [[36, 40], [60, 5]], knee: ['u', 'u'], toe: [0, 0] }, 'Ball unter einer Gesäßhälfte, Bein überschlagen', 600, 1400),
+      lab({ hip: [-6, 18], torso: -40, hands: [[-40, 5], [-42, 5]], feet: [[36, 40], [60, 5]], knee: ['u', 'u'], toe: [0, 0] }, 'Kleine Bewegungen, empfindliche Stellen kurz halten', 600, 1400),
+    ],
+  },
+  massage_gun: {
+    props: [{ t: 'mat', x: -30, w: 130 }],
+    gun: 'h0',
+    frames: [
+      lab({ hip: [0, 8], torso: 20, hands: [[22, 26], [34, 22]], elbow: ['d', 'd'], feet: [[86, 5], [84, 5]], knee: ['u', 'u'], toe: [90, 90] }, 'Gerät flach auf den Muskel, niedrige Stufe', 0, 1500),
+      lab({ hip: [0, 8], torso: 20, hands: [[46, 22], [34, 22]], elbow: ['d', 'd'], feet: [[86, 5], [84, 5]], knee: ['u', 'u'], toe: [90, 90] }, 'Langsam gleiten, nicht auf Knochen oder Gelenke', 0, 1500),
+    ],
+  },
+  // ---- Mobility ----
+  worlds_greatest_stretch: {
+    props: [{ t: 'mat', x: -80, w: 150 }],
+    cycle: true,
+    frames: [
+      lab({ hip: [0, 36], torso: 65, hands: [[46, 5], [50, 5]], feet: [[40, 5], [-62, 6]], knee: ['f', 'd'], toe: [0, -60] }, 'Ausfallschritt, Hände am Boden', 700, 1000),
+      lab({ hip: [0, 36], torso: 65, hands: [[46, 5], [50, 108]], feet: [[40, 5], [-62, 6]], knee: ['f', 'd'], toe: [0, -60] }, 'Arm zur Decke drehen, Blick folgt', 1200, 1000),
+      lab({ hip: [-14, 54], torso: 85, hands: [[44, 5], [48, 5]], feet: [[40, 5], [-62, 6]], knee: ['f', 'd'], toe: [40, -60] }, 'Hüfte zurück, vorderes Bein strecken', 1200, 1000),
+    ],
+  },
+  hip_90_90: {
+    front: true,
+    props: [{ t: 'mat', x: -60, w: 120 }],
+    frames: [
+      lab({ hip: [0, 14], torso: 0, hands: [[30, 10], [-30, 10]], elbow: ['d', 'd'], feet: [[40, 6], [-40, 6]], toe: [0, 180] }, 'Vorne und hinten je 90° gebeugt, aufrecht', 1200, 1100),
+      lab({ hip: [0, 16], torso: 0, hands: [[30, 12], [-30, 12]], elbow: ['d', 'd'], feet: [[40, 6], [-40, 6]], toe: [0, 180] }, 'Aufrecht nach vorne lehnen, dann Knie zur anderen Seite drehen', 1200, 1100),
+    ],
+  },
+  hip_flexor_stretch: {
+    props: [{ t: 'mat', x: -70, w: 130 }],
+    frames: [
+      lab({ hip: [0, 48], torso: 0, hands: [[8, 56], [4, 56]], feet: [[38, 5], [-48, 6]], knee: ['f', 'd'], toe: [0, 180] }, 'Halbkniestand, Becken aufrichten', 800, 1200),
+      lab({ hip: [12, 46], torso: -4, hands: [[18, 52], [10, 150]], feet: [[38, 5], [-48, 6]], knee: ['f', 'd'], toe: [0, 180] }, 'Hüfte leicht vor, Arm nach oben', 1500, 1200),
+    ],
+  },
+  ankle_rocker: {
+    props: [{ t: 'mat', x: -70, w: 120 }],
+    frames: [
+      lab({ hip: [-6, 48], torso: 10, hands: [[30, 56], [26, 56]], feet: [[30, 5], [-50, 6]], knee: ['f', 'd'], toe: [0, 180] }, 'Halbkniestand, vorderer Fuß flach', 500, 1000),
+      lab({ hip: [6, 46], torso: 16, hands: [[40, 52], [36, 52]], feet: [[30, 5], [-50, 6]], knee: ['f', 'd'], toe: [0, 180] }, 'Knie über die Zehen, Ferse bleibt unten', 1200, 1000),
+    ],
+  },
+  // ---- aus deinem Video ----
+  pop_skip: (() => {
+    const a: Pose = { hip: [0, 97], torso: 0, hands: [[-18, 114], [22, 120]], elbow: ['b', 'd'], feet: [[22, 40], [0, 12]], knee: ['u', 'f'], toe: [0, -40] };
+    return { cycle: true, frames: [lab(a, 'Federnd abdrücken, Knie kurz hoch', 0, 230), lab(swap(a), 'Kurze Kontakte unter dem Körper', 0, 230)] };
+  })(),
+  straight_leg_bound: (() => {
+    const a: Pose = { hip: [0, 95], torso: 2, hands: [[-24, 116], [34, 124]], elbow: ['b', 'd'], feet: [[60, 40], [-8, 10]], knee: ['u', 'f'], toe: [10, -30] };
+    return { cycle: true, frames: [lab(a, 'Gestrecktes Bein nach vorne pendeln', 0, 240), lab(swap(a), 'Aktiv zurück auf den Vorfuß ziehen', 0, 240)] };
+  })(),
+  sprinter_jump: {
+    cycle: true,
+    frames: [
+      lab({ hip: [-6, 74], torso: 20, hands: [[-20, 96], [26, 106]], elbow: ['b', 'd'], feet: [[22, 5], [-44, 8]], toe: [0, -40] }, 'Ausfallschritt', 300, 300),
+      lab({ hip: [0, 120], torso: 0, hands: [[30, 150], [-22, 128]], elbow: ['d', 'b'], feet: [[4, 34], [30, 78]], toe: [-70, 0] }, 'Explosiv hoch, hinteres Knie zur Hüfte', 100, 350),
+      lab({ hip: [0, 80], torso: 12, hands: [[-12, 100], [24, 106]], elbow: ['b', 'd'], feet: [[4, 5], [24, 46]], toe: [0, 0] }, 'Weich auf dem Sprungbein landen', 400, 500),
+    ],
+  },
+  split_jump: (() => {
+    const a: Pose = { hip: [0, 50], torso: 4, hands: [[-16, 74], [22, 84]], elbow: ['b', 'd'], feet: [[38, 5], [-50, 8]], knee: ['f', 'd'], toe: [0, -50] };
+    const air: Pose = { hip: [0, 118], torso: 0, hands: [[10, 128], [-6, 126]], elbow: ['d', 'd'], feet: [[8, 34], [-8, 34]], toe: [-60, -60] };
+    return { cycle: true, frames: [lab(a, 'Tiefer Ausfallschritt', 100, 280), lab(air, 'Explosiv hoch, Beine wechseln', 0, 280), lab(swap(a), 'Weich landen, sofort weiter', 100, 280), lab(air, 'Explosiv hoch, Beine wechseln', 0, 280)] };
+  })(),
+  jumps_to_sprint: (() => {
+    const land = (x: number): Pose => ({ hip: [x, 90], torso: 8, hands: [[x + 12, 104], [x + 8, 104]], elbow: ['d', 'd'], feet: [[x + 2, 5], [x - 2, 5]], toe: [0, 0] });
+    const air = (x: number): Pose => ({ hip: [x, 104], torso: 6, hands: [[x + 12, 118], [x + 8, 118]], elbow: ['d', 'd'], feet: [[x + 2, 20], [x - 2, 20]], toe: [-45, -45] });
+    return {
+      props: [{ t: 'mark', x: -45 }, { t: 'mark', x: -15 }, { t: 'mark', x: 15 }],
+      cycle: true,
+      frames: [
+        lab(land(-60), 'Schnelle beidbeinige Sprünge', 200, 160), lab(air(-45), 'Schnelle beidbeinige Sprünge', 0, 160), lab(land(-30), 'Boden ist heiß', 0, 160),
+        lab(air(-15), 'Boden ist heiß', 0, 160), lab(land(0), 'Boden ist heiß', 0, 160), lab(air(15), 'Boden ist heiß', 0, 160),
+        lab(land(30), 'Aus dem letzten Kontakt nach vorne fallen', 0, 220),
+        lab(shift(sprintA, 70), 'Maximal sprinten', 0, 250), lab(shift(swap(sprintA), 110), 'Maximal sprinten', 300, 700),
+      ],
+    };
+  })(),
+  cone_sprint_backpedal: {
+    props: [{ t: 'cone', x: -40 }, { t: 'cone', x: 70 }],
+    cycle: true,
+    frames: [
+      lab(shift(sprintA, -20), 'Nach vorne sprinten', 0, 300),
+      lab(shift(swap(sprintA), 20), 'Nach vorne sprinten', 0, 300),
+      lab({ hip: [44, 64], torso: -8, hands: [[60, 92], [30, 96]], elbow: ['d', 'd'], feet: [[66, 5], [30, 5]], toe: [0, 0] }, 'Tief abbremsen', 200, 350),
+      lab({ hip: [20, 84], torso: 12, hands: [[30, 104], [10, 100]], elbow: ['d', 'd'], feet: [[34, 12], [6, 5]], toe: [-20, 0] }, 'Rückwärts: kleine schnelle Schritte', 0, 260),
+      lab({ hip: [-10, 84], torso: 12, hands: [[0, 100], [-20, 104]], elbow: ['d', 'd'], feet: [[-20, 5], [4, 12]], toe: [0, -20] }, 'Brust leicht vor', 0, 260),
+      lab({ hip: [-34, 84], torso: 12, hands: [[-24, 104], [-44, 100]], elbow: ['d', 'd'], feet: [[-20, 12], [-48, 5]], toe: [-20, 0] }, 'Brust leicht vor', 200, 300),
+    ],
+  },
 };
+
+ANIMS.skater_hop = { ...ANIMS.lateral_bound, frames: ANIMS.lateral_bound.frames.map((f, i) => ({ ...f, hold: i % 2 === 0 ? 120 : 0, label: i % 2 === 0 ? 'Landen und rhythmisch weiter' : 'Seitlich abspringen' })) };
 
 export function animFor(id: string): Anim | undefined {
   return ANIMS[id];

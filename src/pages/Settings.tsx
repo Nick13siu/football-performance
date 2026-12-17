@@ -3,12 +3,15 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import { exportBackup, importBackup } from '../db/backup';
 import { useState } from 'react';
+import { HISTORY_OPTIONS } from '../engine/history';
+import { setHistory, useHistory } from '../ui/useHistory';
 
 export default function Settings() {
   const equipment = useLiveQuery(() => db.equipment.toArray());
   const profile = useLiveQuery(() => db.profile.get('me'));
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const [msg, setMsg] = useState('');
+  const history = useHistory();
   useLiveQuery(async () => setPersisted(navigator.storage?.persisted ? await navigator.storage.persisted() : null));
   return (
     <>
@@ -21,6 +24,18 @@ export default function Settings() {
           <label>Name</label><input value={profile.name} onChange={(e) => db.profile.update('me', { name: e.target.value })} />
           <label>Spielniveau</label><input value={profile.level} onChange={(e) => db.profile.update('me', { level: e.target.value })} />
           <label>Position</label><input value={profile.position ?? ''} placeholder="z. B. Innenverteidiger" onChange={(e) => db.profile.update('me', { position: e.target.value })} />
+        </div>
+      )}
+      {history && (
+        <div className="card">
+          <h2>Vorbelastungen</h2>
+          <p className="small muted" style={{ marginTop: 0 }}>Frühere Beschwerden oder Verletzungen. Die Auswahl bleibt nur auf diesem Gerät und blendet passende Vorsichtshinweise bei Übungen und Plänen ein. Keine Diagnose.</p>
+          <ul className="list">{HISTORY_OPTIONS.map((o) => {
+            const on = history.includes(o.id);
+            return <li key={o.id}><span>{o.label}</span>
+              <button aria-label={`${o.label} früher`} className={`switch ${on ? 'on' : ''}`} onClick={() => setHistory(on ? history.filter((f) => f !== o.id) : [...history, o.id])} /></li>;
+          })}</ul>
+          {history.includes('ankle') && <Link to="/training/plan/ankle_stability" className="small" style={{ textDecoration: 'underline' }}>Empfohlen: Sprunggelenk-Stabilität (8 Wochen)</Link>}
         </div>
       )}
       <div className="card">

@@ -21,7 +21,7 @@ export default function MuscleExercises() {
     .filter((e) => e.primary.some(match) || e.secondary.some(match))
     .filter((e) => method === 'all' || e.methods[method])
     .sort((a, b) => Number(b.primary.some(match)) - Number(a.primary.some(match)));
-  const methods = (['h', 'i', 'e', 'p', 'c'] as MethodKey[]).filter((m) => exercises.some((e) => e.methods[m] && (e.primary.some(match) || e.secondary.some(match))));
+  const methods = (['h', 'i', 'e', 'p', 'c', 'r', 'm'] as MethodKey[]).filter((m) => exercises.some((e) => e.methods[m] && (e.primary.some(match) || e.secondary.some(match))));
   return (
     <>
       <div className="eyebrow" style={{ marginBottom: 8 }}>{group?.name}</div>

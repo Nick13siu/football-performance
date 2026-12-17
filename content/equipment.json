@@ -43,5 +43,25 @@
     "id": "band",
     "name": "Terra-Bänder (Widerstandsbänder)",
     "available": true
+  },
+  {
+    "id": "blackroll",
+    "name": "Blackroll (Faszienrolle)",
+    "available": true
+  },
+  {
+    "id": "blackroll_ball",
+    "name": "Blackroll-Ball",
+    "available": true
+  },
+  {
+    "id": "mat",
+    "name": "Matte",
+    "available": true
+  },
+  {
+    "id": "massage_gun",
+    "name": "Massagepistole",
+    "available": true
   }
 ]

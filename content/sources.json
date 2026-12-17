@@ -204,5 +204,59 @@
     "type": "Konsenspapier",
     "supports": "Vor dem Anstoß 30–60 g Kohlenhydrate in den 1–2 h davor; Ballaststoffe und Fett vor dem Spiel reduzieren; nach dem Spiel 20–40 g Protein und 1–1,5 g/kg/h Kohlenhydrate (oder 0,8 g/kg/h plus 0,2–0,4 g/kg/h Protein); MD-2/MD-1 6–8 g/kg/Tag Kohlenhydrate. Bezieht sich auf erwachsene Elite-Spieler.",
     "evidence": "moderat"
+  },
+  {
+    "id": "hupperets2009ankle",
+    "authors": "Hupperets MDW, Verhagen EALM, van Mechelen W",
+    "title": "Effect of unsupervised home based proprioceptive training on recurrences of ankle sprain: randomised controlled trial",
+    "journal": "BMJ 339:b2684",
+    "year": 2009,
+    "doi": "10.1136/bmj.b2684",
+    "type": "RCT",
+    "supports": "8-wöchiges Heimprogramm (3×/Woche, bis 30 Min, zunehmend schwerer, Balance-Board) nach einem Umknicken: erneutes Umknicken 22 % statt 33 % (relatives Risiko 0,63; 95 %-KI 0,45–0,88), NNT 9. Teilnehmer hatten in den 2 Monaten davor umgeknickt; der Effekt war vor allem bei nicht ärztlich behandelten Verletzungen deutlich. Die App ersetzt das Board durch Matte/Blackroll, die Übertragbarkeit ist daher unsicher.",
+    "evidence": "gut"
+  },
+  {
+    "id": "wiewelhove2019foam",
+    "authors": "Wiewelhove T, Döweling A, Schneider C et al.",
+    "title": "A Meta-Analysis of the Effects of Foam Rolling on Performance and Recovery",
+    "journal": "Frontiers in Physiology 10:376",
+    "year": 2019,
+    "doi": "10.3389/fphys.2019.00376",
+    "type": "Meta-Analyse",
+    "supports": "Rollen vor der Belastung: Sprint +0,7 %, Beweglichkeit +4,0 %. Rollen nach der Belastung: Muskelschmerz-Empfinden um 6,0 % geringer, Sprint +3,1 %, Kraft +3,9 %. Die Autoren nennen die Effekte eher klein und teils vernachlässigbar.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "green2020hamstring",
+    "authors": "Green B, Bourne MN, van Dyk N, Pizzari T",
+    "title": "Recalibrating the risk of hamstring strain injury (HSI): a 2020 systematic review and meta-analysis of risk factors for index and recurrent HSI in sport",
+    "journal": "British Journal of Sports Medicine 54(18):1081",
+    "year": 2020,
+    "url": "https://bjsm.bmj.com/content/54/18/1081",
+    "type": "Systematische Übersicht mit Meta-Analyse",
+    "supports": "Eine frühere Verletzung der hinteren Oberschenkelmuskulatur erhöht das Risiko für eine erneute (relatives Risiko 2,7; bei kürzlich zurückliegender Verletzung 4,8). Höheres Alter ist ebenfalls ein Risikofaktor.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "balsalobre2016strength",
+    "authors": "Balsalobre-Fernández C, Santos-Concejero J, Grivas GV",
+    "title": "Effects of Strength Training on Running Economy in Highly Trained Runners: A Systematic Review With Meta-Analysis of Controlled Trials",
+    "journal": "Journal of Strength and Conditioning Research 30(8):2361–2368",
+    "year": 2016,
+    "doi": "10.1519/JSC.0000000000001316",
+    "type": "Meta-Analyse",
+    "supports": "5 kontrollierte Studien, 93 Mittel- und Langstreckenläufer: großer positiver Effekt von Krafttraining auf die Laufökonomie (SMD −1,42). Typisch: 2–3 Einheiten pro Woche über 8–12 Wochen, 2–4 Beinübungen, teils mit Sprüngen und kurzen Sprints. Studienpopulation: trainierte Läufer, keine Fußballer.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "upload_video_speed",
+    "authors": "Dein hochgeladenes Video (Zusammenschnitt von Instagram-Clips, laut Einblendung u. a. @bradjbecca, @marcusriosofficial, @scientificallyfaster)",
+    "title": "Explosivität- und Schnelligkeit-Training",
+    "journal": "Praxisvideo, 3:35 Min, keine Quellenangaben",
+    "year": 0,
+    "type": "Praxisvideo",
+    "supports": "Übungsauswahl und teils Satz-/Wiederholungszahlen (z. B. Pogos 3×10, Hops 3×5 je Bein, Triple Broad Jumps 2×4, Low Lunge Switches 3×6, Hurdle Jumps to Sprint 4×20–30 yds). Der Ton wurde nicht ausgewertet, nur die eingeblendeten Übungsnamen. Der Salto-Teil am Ende wurde bewusst nicht übernommen.",
+    "evidence": "begrenzt"
   }
 ]

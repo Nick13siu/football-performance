@@ -1150,5 +1150,674 @@
         ]
       }
     ]
+  },
+  {
+    "id": "running_technique",
+    "name": "Lauf-ABC (Lauftechnik)",
+    "method": "explosive",
+    "goal": "Lauftechnik-Drills vor einem Lauf oder vor dem Vereinstraining: Fußaufsatz, Kniehub, Körperhaltung. Danach 3–4 Steigerungsläufe.",
+    "durationMin": 15,
+    "intensity": "niedrig",
+    "legLoad": "low",
+    "impact": "low",
+    "recovery": "Fast immer möglich, auch an MD-2. Am Tag vor dem Spiel kurz und locker halten.",
+    "sources": [
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Lauf-ABC",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "ankling",
+            "sets": 2,
+            "reps": "20 m",
+            "rest": "Gehpause zurück"
+          },
+          {
+            "exerciseId": "a_skip",
+            "sets": 2,
+            "reps": "20 m",
+            "rest": "Gehpause zurück"
+          },
+          {
+            "exerciseId": "b_skip",
+            "sets": 2,
+            "reps": "20 m",
+            "rest": "Gehpause zurück"
+          },
+          {
+            "exerciseId": "butt_kick",
+            "sets": 2,
+            "reps": "20 m",
+            "rest": "Gehpause zurück"
+          },
+          {
+            "exerciseId": "high_knee_run",
+            "sets": 2,
+            "reps": "15 m",
+            "rest": "Gehpause zurück"
+          },
+          {
+            "exerciseId": "wall_drill",
+            "sets": 2,
+            "reps": "5 Wechsel je Seite",
+            "rest": "1 Min"
+          },
+          {
+            "exerciseId": "strides",
+            "sets": 3,
+            "reps": "60–80 m",
+            "rest": "Gehpause zurück",
+            "note": "Steigerungslauf: locker beginnen, zum Ende schnell, nicht maximal"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "running_strength",
+    "name": "Laufkraft (8–12 Wochen)",
+    "method": "hypertrophy",
+    "goal": "Krafttraining für einen ökonomischeren Laufschritt und stabilere Beine: Waden, Gesäß, Oberschenkel-Rückseite, Hüftbeuger, dazu wenige Sprünge. 2 Einheiten pro Woche im Wechsel A/B.",
+    "durationMin": 40,
+    "intensity": "mittel",
+    "legLoad": "medium",
+    "impact": "low",
+    "recovery": "Nicht an MD-1 und MD+1. Mindestens 48 h Abstand zur nächsten schweren Beineinheit.",
+    "sources": [
+      "balsalobre2016strength",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Einheit A",
+        "legLoad": "medium",
+        "items": [
+          {
+            "exerciseId": "sl_calf_raise",
+            "sets": 3,
+            "reps": "10–12 je Bein",
+            "rest": "1,5 Min"
+          },
+          {
+            "exerciseId": "soleus_raise",
+            "sets": 3,
+            "reps": "12–15",
+            "rest": "1,5 Min"
+          },
+          {
+            "exerciseId": "bss",
+            "sets": 3,
+            "reps": "6–8 je Bein",
+            "rest": "2 Min"
+          },
+          {
+            "exerciseId": "sl_rdl",
+            "sets": 3,
+            "reps": "8 je Bein",
+            "rest": "1,5 Min"
+          },
+          {
+            "exerciseId": "band_knee_drive",
+            "sets": 2,
+            "reps": "12 je Bein",
+            "rest": "1 Min"
+          },
+          {
+            "exerciseId": "pogo",
+            "sets": 2,
+            "reps": "15 Kontakte",
+            "rest": "1,5 Min"
+          }
+        ]
+      },
+      {
+        "key": "B",
+        "name": "Einheit B",
+        "legLoad": "medium",
+        "items": [
+          {
+            "exerciseId": "step_up",
+            "sets": 3,
+            "reps": "8 je Bein",
+            "rest": "1,5 Min"
+          },
+          {
+            "exerciseId": "step_down",
+            "sets": 3,
+            "reps": "6–8 je Bein",
+            "rest": "1,5 Min"
+          },
+          {
+            "exerciseId": "sl_hip_thrust",
+            "sets": 3,
+            "reps": "10 je Bein",
+            "rest": "1,5 Min"
+          },
+          {
+            "exerciseId": "nordic",
+            "sets": 2,
+            "reps": "4–6",
+            "rest": "2 Min"
+          },
+          {
+            "exerciseId": "soleus_raise",
+            "sets": 2,
+            "reps": "15",
+            "rest": "1 Min"
+          },
+          {
+            "exerciseId": "line_hops",
+            "sets": 2,
+            "reps": "10 s",
+            "rest": "1,5 Min"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speed_stages",
+    "name": "Schnelligkeit: explosiv → reaktiv → plyometrisch",
+    "method": "explosive",
+    "goal": "Aufbau aus deinem Video in drei Stufen, je ca. 2–3 Wochen, 1× pro Woche: erst explosive Sprünge ohne Fallhöhe, dann reaktive Sprünge mit kurzen Bodenkontakten, zuletzt intensive Plyometrie mit Übergang in den Sprint. Nächste Stufe erst, wenn die aktuelle sauber und beschwerdefrei klappt.",
+    "durationMin": 35,
+    "intensity": "hoch",
+    "legLoad": "medium",
+    "impact": "high",
+    "recovery": "Nur ausgeruht: nicht an MD-1, MD+1 und nicht innerhalb von 48 h nach einer anderen Sprung- oder Sprinteinheit. Vorher 10–15 Min aufwärmen (z. B. Lauf-ABC).",
+    "sources": [
+      "upload_video_speed",
+      "ramirez2020pjt",
+      "upload_speed",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "S1",
+        "name": "Stufe 1: Explosiv",
+        "legLoad": "medium",
+        "items": [
+          {
+            "exerciseId": "wall_drill",
+            "sets": 2,
+            "reps": "5 Wechsel je Seite",
+            "rest": "1 Min",
+            "note": "Aufwärmen"
+          },
+          {
+            "exerciseId": "squat_jump",
+            "sets": 3,
+            "reps": "4",
+            "rest": "1,5 Min",
+            "note": "ohne Ausholen"
+          },
+          {
+            "exerciseId": "cmj",
+            "sets": 3,
+            "reps": "4",
+            "rest": "1,5 Min"
+          },
+          {
+            "exerciseId": "sprinter_jump",
+            "sets": 3,
+            "reps": "3 je Bein",
+            "rest": "1,5 Min"
+          },
+          {
+            "exerciseId": "broad_jump",
+            "sets": 3,
+            "reps": "2 Einzelsprünge",
+            "rest": "2 Min",
+            "note": "Landung halten"
+          },
+          {
+            "exerciseId": "half_kneeling_start",
+            "sets": 4,
+            "reps": "10 m",
+            "rest": "2 Min"
+          }
+        ]
+      },
+      {
+        "key": "S2",
+        "name": "Stufe 2: Reaktiv",
+        "legLoad": "medium",
+        "items": [
+          {
+            "exerciseId": "pop_skip",
+            "sets": 2,
+            "reps": "20 m",
+            "rest": "Gehpause",
+            "note": "Aufwärmen"
+          },
+          {
+            "exerciseId": "pogo",
+            "sets": 3,
+            "reps": "10",
+            "rest": "1,5 Min",
+            "note": "Video: 3×10"
+          },
+          {
+            "exerciseId": "line_hops",
+            "sets": 3,
+            "reps": "10 s",
+            "rest": "1,5 Min"
+          },
+          {
+            "exerciseId": "skater_hop",
+            "sets": 2,
+            "reps": "5 je Seite",
+            "rest": "1,5 Min",
+            "note": "Video: 5 je Seite"
+          },
+          {
+            "exerciseId": "sl_hops",
+            "sets": 3,
+            "reps": "5 je Bein",
+            "rest": "2 Min",
+            "note": "Video: 3×5 je Bein"
+          },
+          {
+            "exerciseId": "lunge_start",
+            "sets": 4,
+            "reps": "10 m",
+            "rest": "2 Min"
+          }
+        ]
+      },
+      {
+        "key": "S3",
+        "name": "Stufe 3: Plyometrisch",
+        "legLoad": "high",
+        "items": [
+          {
+            "exerciseId": "straight_leg_bound",
+            "sets": 2,
+            "reps": "20 m",
+            "rest": "1,5 Min",
+            "note": "Aufwärmen, Video: 3×20 m"
+          },
+          {
+            "exerciseId": "split_jump",
+            "sets": 3,
+            "reps": "6 Wechsel",
+            "rest": "2 Min",
+            "note": "Video: 3×6"
+          },
+          {
+            "exerciseId": "drop_jump",
+            "sets": 3,
+            "reps": "4",
+            "rest": "2–3 Min"
+          },
+          {
+            "exerciseId": "repeated_broad_jump",
+            "sets": 2,
+            "reps": "4 × 3 in Folge",
+            "rest": "2–3 Min",
+            "note": "Video: Triple Broad Jumps 2×4"
+          },
+          {
+            "exerciseId": "bounds",
+            "sets": 3,
+            "reps": "15 m",
+            "rest": "2 Min",
+            "note": "Video: Bent Knee Bounds"
+          },
+          {
+            "exerciseId": "jumps_to_sprint",
+            "sets": 4,
+            "reps": "3 Sprünge + 20–30 m",
+            "rest": "3 Min",
+            "note": "Video: 4×20–30 yds"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ankle_stability",
+    "name": "Sprunggelenk-Stabilität (8 Wochen)",
+    "method": "prevention",
+    "goal": "Gleichgewichtsprogramm nach dem Vorbild einer Studie zu erneutem Umknicken (Hupperets 2009): 8 Wochen, 3× pro Woche, alle 2 Wochen schwerer. Vorbeugung, keine Therapie: Bei aktuellen Beschwerden vorher ärztlich oder physiotherapeutisch abklären lassen.",
+    "durationMin": 15,
+    "intensity": "niedrig",
+    "legLoad": "low",
+    "impact": "none",
+    "recovery": "Jeden Tag möglich, auch an MD-1. Passt gut ins Aufwärmen.",
+    "sources": [
+      "hupperets2009ankle"
+    ],
+    "sessions": [
+      {
+        "key": "W1",
+        "name": "Woche 1–2",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 4,
+            "reps": "30 s je Bein",
+            "rest": "30 s",
+            "note": "Augen offen, fester Boden"
+          },
+          {
+            "exerciseId": "sl_calf_raise",
+            "sets": 2,
+            "reps": "10 je Bein",
+            "rest": "1 Min",
+            "note": "ohne Hantel"
+          }
+        ]
+      },
+      {
+        "key": "W3",
+        "name": "Woche 3–4",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 4,
+            "reps": "30 s je Bein",
+            "rest": "30 s",
+            "note": "Augen zu"
+          },
+          {
+            "exerciseId": "ankle_balance_ball",
+            "sets": 2,
+            "reps": "10 Pässe je Standbein",
+            "rest": "30 s"
+          },
+          {
+            "exerciseId": "sl_calf_raise",
+            "sets": 2,
+            "reps": "12 je Bein",
+            "rest": "1 Min"
+          },
+          {
+            "exerciseId": "tibialis_raise",
+            "sets": 2,
+            "reps": "15",
+            "rest": "1 Min"
+          }
+        ]
+      },
+      {
+        "key": "W5",
+        "name": "Woche 5–6",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 3,
+            "reps": "30 s je Bein",
+            "rest": "30 s",
+            "note": "auf gefalteter Matte"
+          },
+          {
+            "exerciseId": "ankle_balance_ball",
+            "sets": 3,
+            "reps": "15 Pässe je Standbein",
+            "rest": "30 s",
+            "note": "auf gefalteter Matte"
+          },
+          {
+            "exerciseId": "band_lateral_walk",
+            "sets": 2,
+            "reps": "10 Schritte je Richtung",
+            "rest": "1 Min"
+          }
+        ]
+      },
+      {
+        "key": "W7",
+        "name": "Woche 7–8",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 3,
+            "reps": "30 s je Bein",
+            "rest": "30 s",
+            "note": "Matte, mit kleinen Kniebeugen"
+          },
+          {
+            "exerciseId": "ankle_balance_ball",
+            "sets": 3,
+            "reps": "15 Pässe je Standbein",
+            "rest": "30 s",
+            "note": "Matte"
+          },
+          {
+            "exerciseId": "sl_hops",
+            "sets": 2,
+            "reps": "5 je Bein, Landung 2 s halten",
+            "rest": "1,5 Min",
+            "note": "nur wenn beschwerdefrei"
+          },
+          {
+            "exerciseId": "tibialis_raise",
+            "sets": 2,
+            "reps": "15",
+            "rest": "1 Min"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "regen_roll",
+    "name": "Regeneration: Blackroll",
+    "method": "recovery",
+    "goal": "10–15 Min nach dem Training oder am Tag nach dem Spiel. Kann das Muskelschmerz-Empfinden leicht senken; die Effekte sind laut Meta-Analyse eher klein.",
+    "durationMin": 15,
+    "intensity": "niedrig",
+    "legLoad": "none",
+    "impact": "none",
+    "recovery": "Jederzeit möglich.",
+    "sources": [
+      "wiewelhove2019foam"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Rollen",
+        "legLoad": "none",
+        "items": [
+          {
+            "exerciseId": "roll_calves",
+            "sets": 1,
+            "reps": "60–90 s je Bein",
+            "rest": "–"
+          },
+          {
+            "exerciseId": "roll_hamstrings",
+            "sets": 1,
+            "reps": "60–90 s je Bein",
+            "rest": "–"
+          },
+          {
+            "exerciseId": "roll_quads",
+            "sets": 1,
+            "reps": "60–90 s je Bein",
+            "rest": "–"
+          },
+          {
+            "exerciseId": "roll_glutes_ball",
+            "sets": 1,
+            "reps": "60 s je Seite",
+            "rest": "–"
+          },
+          {
+            "exerciseId": "roll_upper_back",
+            "sets": 1,
+            "reps": "60–90 s",
+            "rest": "–"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mobility_flow",
+    "name": "Mobility (10 Min)",
+    "method": "recovery",
+    "goal": "Kurze Beweglichkeitsroutine für Hüfte und Brustwirbelsäule, z. B. am Ruhetag oder abends.",
+    "durationMin": 10,
+    "intensity": "niedrig",
+    "legLoad": "low",
+    "impact": "none",
+    "recovery": "Jederzeit möglich.",
+    "sources": [
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Mobility",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "worlds_greatest_stretch",
+            "sets": 2,
+            "reps": "4 je Seite",
+            "rest": "–"
+          },
+          {
+            "exerciseId": "hip_90_90",
+            "sets": 2,
+            "reps": "6 Wechsel",
+            "rest": "–"
+          },
+          {
+            "exerciseId": "hip_flexor_stretch",
+            "sets": 2,
+            "reps": "30–45 s je Seite",
+            "rest": "–"
+          },
+          {
+            "exerciseId": "roll_upper_back",
+            "sets": 1,
+            "reps": "60 s",
+            "rest": "–"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "agility_markers",
+    "name": "Agility mit Markierungen",
+    "method": "explosive",
+    "goal": "Richtungswechsel, Abbremsen und seitliche Sprünge aus deinem Video (Cone Drills). Statt Hütchen gehen auch Schuhe oder Flaschen. 1× pro Woche, ausgeruht.",
+    "durationMin": 25,
+    "intensity": "hoch",
+    "legLoad": "medium",
+    "impact": "high",
+    "recovery": "Nicht an MD-1 und MD+1, 48 h Abstand zu anderen Sprung- oder Sprinteinheiten.",
+    "sources": [
+      "upload_video_speed",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Agility",
+        "legLoad": "medium",
+        "items": [
+          {
+            "exerciseId": "ankling",
+            "sets": 2,
+            "reps": "20 m",
+            "rest": "Gehpause",
+            "note": "Aufwärmen"
+          },
+          {
+            "exerciseId": "cone_sprint_backpedal",
+            "sets": 3,
+            "reps": "4 Wechsel à 5 m",
+            "rest": "2 Min"
+          },
+          {
+            "exerciseId": "skater_hop",
+            "sets": 3,
+            "reps": "5 je Seite",
+            "rest": "1,5 Min"
+          },
+          {
+            "exerciseId": "lateral_bound",
+            "sets": 2,
+            "reps": "4 je Seite",
+            "rest": "1,5 Min"
+          },
+          {
+            "exerciseId": "cod_505",
+            "sets": 3,
+            "reps": "je Seite 1",
+            "rest": "2 Min"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foot_ankle",
+    "name": "Fuß & Sprunggelenk",
+    "method": "prevention",
+    "goal": "Kraft und Beweglichkeit für Fuß, Schienbein und Wade aus dem letzten Teil deines Videos. Ergänzt das Sprunggelenk-Gleichgewichtsprogramm; 2–3× pro Woche, ca. 15 Min.",
+    "durationMin": 15,
+    "intensity": "niedrig",
+    "legLoad": "low",
+    "impact": "none",
+    "recovery": "Fast immer möglich, auch an MD-1 (dann ohne Wadenheben mit Gewicht).",
+    "sources": [
+      "upload_video_speed"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Fuß & Sprunggelenk",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "ankle_rocker",
+            "sets": 2,
+            "reps": "10 je Seite",
+            "rest": "–"
+          },
+          {
+            "exerciseId": "tibialis_raise",
+            "sets": 2,
+            "reps": "15–20",
+            "rest": "1 Min"
+          },
+          {
+            "exerciseId": "soleus_raise",
+            "sets": 3,
+            "reps": "15",
+            "rest": "1 Min",
+            "note": "Video: ISO Squat Soleus Raise"
+          },
+          {
+            "exerciseId": "sl_calf_raise",
+            "sets": 2,
+            "reps": "8 je Bein, 3 s absenken",
+            "rest": "1,5 Min",
+            "note": "Video: exzentrisches Wadenheben"
+          },
+          {
+            "exerciseId": "towel_curl",
+            "sets": 2,
+            "reps": "30 s je Fuß",
+            "rest": "30 s"
+          }
+        ]
+      }
+    ]
   }
 ]

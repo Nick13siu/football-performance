@@ -41,7 +41,7 @@ export function evaluate(plan: Plan, session: PlanSession | undefined, ctx: Load
   const reasons: Reason[] = [];
   const add = (severity: Verdict, text: string, sources = ['heuristic']) => reasons.push({ severity, text, sources });
   const { daysToMatch, daysSinceMatch } = ctx.day;
-  const lowKey = plan.method === 'recovery' || (plan.method === 'core' && intensity === 'niedrig');
+  const lowKey = plan.method === 'recovery' || plan.method === 'prevention' || (plan.method === 'core' && intensity === 'niedrig');
 
   if (daysToMatch === 0 && !lowKey) add('avoid', 'Heute ist Spieltag. Zusätzliches Training kostet Energie für das Spiel. Stattdessen die Spieltagsaktivierung.');
   if (daysToMatch === 1) {

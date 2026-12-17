@@ -55,7 +55,7 @@ export interface SyncStatus {
 export interface Setting { key: string; value: unknown; }
 
 export type Load = 'none' | 'low' | 'medium' | 'high';
-export type MethodKey = 'h' | 'i' | 'e' | 'p' | 'c' | 'r';
+export type MethodKey = 'h' | 'i' | 'e' | 'p' | 'c' | 'r' | 'm';
 export type Evidence = 'gut' | 'moderat' | 'begrenzt';
 
 export interface Dose { sets: string; reps: string; rest: string; intensity: string; }
@@ -90,7 +90,7 @@ export interface PlanSession { key: string; name: string; legLoad?: Load; items:
 export interface Plan {
   id: string;
   name: string;
-  method: 'hypertrophy' | 'explosive' | 'core' | 'recovery' | 'endurance';
+  method: 'hypertrophy' | 'explosive' | 'core' | 'recovery' | 'endurance' | 'prevention';
   goal: string;
   durationMin: number;
   intensity: 'niedrig' | 'mittel' | 'hoch';

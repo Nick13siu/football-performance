@@ -7,6 +7,9 @@ import { useEquipment, useLoadContext } from '../../ui/useTraining';
 import { LOAD_LABEL, VerdictBox } from '../../ui/bits';
 import { usePace } from '../../ui/usePace';
 import { paceText } from '../../engine/pace';
+import { useHistory } from '../../ui/useHistory';
+import { planNotes } from '../../engine/history';
+import HistoryNotes from '../../ui/HistoryNotes';
 
 export default function PlanDetail() {
   const { id = '' } = useParams();
@@ -17,6 +20,7 @@ export default function PlanDetail() {
   const lc = useLoadContext();
   const eq = useEquipment();
   const pace = usePace();
+  const history = useHistory();
   if (!plan || !exercises || !lc || !eq) return null;
   const exName = (eid: string) => exercises.find((e) => e.id === eid)?.name ?? eid;
   const missingEq = new Set(plan.sessions.flatMap((s) => s.items).flatMap((i) => exercises.find((e) => e.id === i.exerciseId)?.equipment ?? []).filter((q) => !eq.has(q)));
@@ -33,6 +37,7 @@ export default function PlanDetail() {
         </ul>
         {missingEq.size > 0 && <div className="notice error">Fehlendes Equipment: {[...missingEq].join(', ')}</div>}
       </div>
+      <HistoryNotes notes={history ? planNotes(plan, exercises, history) : []} />
       {plan.sessions.map((s) => {
         const ev = evaluate(plan, s, lc.ctx);
         return (
