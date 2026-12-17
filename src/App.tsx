@@ -12,6 +12,7 @@ import Health from './pages/Health';
 import SymptomDetail from './pages/SymptomDetail';
 import Matchday from './pages/Matchday';
 import Guide from './pages/Guide';
+import SnackDetail from './pages/SnackDetail';
 import Regions from './pages/training/Regions';
 import MuscleExercises from './pages/training/MuscleExercises';
 import ExerciseDetail from './pages/training/ExerciseDetail';
@@ -33,7 +34,7 @@ const TABS = [
   { to: '/matchday', label: 'Spieltag', icon: Icon.match, title: 'Spieltagsroutine' },
 ];
 const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/guide': 'So nutzt du ELEVENX', '/training/plans': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
-const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : p.startsWith('/training/run/') ? 'Laufplan' : p.startsWith('/health/') ? 'Gesundheit' : '');
+const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : p.startsWith('/training/run/') ? 'Laufplan' : p.startsWith('/health/') ? 'Gesundheit' : p.startsWith('/nutrition/') ? 'Snack' : '');
 const TOP_LEVEL = ['/training/plans', '/training/history', '/training/run'];
 
 function Topbar() {
@@ -82,6 +83,7 @@ export default function App() {
           <Route path="/health/:id" element={<SymptomDetail />} />
           <Route path="/matchday" element={<Matchday />} />
           <Route path="/guide" element={<Guide />} />
+          <Route path="/nutrition/snack/:id" element={<SnackDetail />} />
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/settings/spielerplus" element={<SpielerPlus />} />

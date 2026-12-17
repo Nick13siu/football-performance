@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import snacks from '../../content/snacks.json';
 import supplements from '../../content/supplements.json';
+import { recipesFor, recipeTotals } from '../engine/snackRecipe';
 import { useCalendar } from '../ui/useCalendar';
 import { snackSituation } from '../engine/snack';
 import { EvidenceBadge } from '../ui/bits';
@@ -31,6 +32,13 @@ export default function Nutrition() {
           <EvidenceBadge e={today.evidence as Evidence} />
           <span>{today.sources.map(srcName).join(' · ')}</span>
         </div>
+      </div>
+      <div className="card">
+        <h2>Rezepte für heute</h2>
+        <ul className="list">{recipesFor(today.id).map((r) => { const t = recipeTotals(r); return (
+          <li key={r.id}><Link to={`/nutrition/snack/${r.id}?s=${today.id}`} style={{ flex: 1 }}><b className="small">{r.title}</b><br /><span className="small muted">{r.prepMin ? `${r.prepMin} Min` : 'sofort'} · ca. {t.carb} g Kohlenhydrate{t.protein >= 5 ? ` · ${t.proteinComplete ? 'ca.' : 'mind.'} ${t.protein} g Protein` : ''}</span></Link><span className="muted">›</span></li>
+        ); })}</ul>
+        <p className="small muted" style={{ marginBottom: 0 }}>Antippen für Zutaten, Mengen, Zubereitung und Alternativen.</p>
       </div>
       <div className="card">
         <h2>Deine Routinen</h2>

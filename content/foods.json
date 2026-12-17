@@ -1,0 +1,79 @@
+{
+  "source": "matvaretabellen",
+  "note": "Werte pro 100 g essbarer Anteil aus der norwegischen Lebensmitteltabelle (Matvaretabellen). Kohlenhydrate dort ohne Ballaststoffe. Skyr natur ist dort nicht gelistet, deshalb Magerquark 1 % als Stellvertreter: Proteingehalt deines Skyrs auf dem Etikett prüfen.",
+  "foods": {
+    "banana": {
+      "name": "Banane",
+      "carb": 19.7,
+      "protein": 1.1,
+      "fat": 0.2,
+      "label": "Banana, raw"
+    },
+    "honey": {
+      "name": "Honig",
+      "carb": 78.9,
+      "label": "Honey"
+    },
+    "dates": {
+      "name": "Datteln, getrocknet",
+      "carb": 68,
+      "label": "Dates, dried"
+    },
+    "ricecake": {
+      "name": "Reiswaffel",
+      "carb": 67.9,
+      "label": "Rice cake"
+    },
+    "toast": {
+      "name": "Toastbrot (Weißbrot)",
+      "carb": 45.7,
+      "protein": 8.5,
+      "label": "Bread, white (0-25 %), industrially made"
+    },
+    "raspberry": {
+      "name": "Himbeeren",
+      "carb": 3.2,
+      "label": "Raspberries, raw"
+    },
+    "oats": {
+      "name": "Haferflocken",
+      "carb": 57.2,
+      "protein": 14.1,
+      "label": "Rolled oats"
+    },
+    "quark": {
+      "name": "Skyr / Magerquark",
+      "carb": 4.3,
+      "protein": 10,
+      "label": "Quark, 1 % fat (Stellvertreter für Skyr natur)"
+    },
+    "pepper": {
+      "name": "Rote Paprika",
+      "carb": 4.2,
+      "label": "Sweet pepper, red, raw"
+    },
+    "apple": {
+      "name": "Apfel",
+      "carb": 10.2,
+      "label": "Apple, unspecified, raw"
+    },
+    "peanutbutter": {
+      "name": "Erdnussbutter",
+      "carb": 13.1,
+      "protein": 22.8,
+      "label": "Peanut butter"
+    },
+    "walnuts": {
+      "name": "Walnüsse",
+      "carb": 2.8,
+      "protein": 14.1,
+      "label": "Walnuts"
+    },
+    "almonds": {
+      "name": "Mandeln",
+      "carb": 6.6,
+      "protein": 21.2,
+      "label": "Almonds"
+    }
+  }
+}

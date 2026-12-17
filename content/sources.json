@@ -544,5 +544,16 @@
     "type": "Behördliche Referenzwerte",
     "supports": "Tolerierbare Höchstmengen für Erwachsene (aus Nahrung und Ergänzung zusammen): Zink 25 mg/Tag, Vitamin D 100 µg (4000 IE)/Tag. Für Vitamin C wurde keine Höchstmenge festgelegt (Datenlage nicht ausreichend).",
     "evidence": "gut"
+  },
+  {
+    "id": "matvaretabellen",
+    "authors": "Matvaretabellen (Norwegen)",
+    "title": "Matvaretabellen – The Norwegian Food Composition Table",
+    "journal": "matvaretabellen.no",
+    "year": 0,
+    "url": "https://www.matvaretabellen.no/en/carbohydrate/",
+    "type": "Lebensmitteltabelle (behördlich)",
+    "supports": "Nährwerte pro 100 g für die Snack-Rezepte (Kohlenhydrate ohne Ballaststoffe, Protein). Skyr natur ist nicht gelistet; die App nutzt Magerquark 1 % als Stellvertreter.",
+    "evidence": "gut"
   }
 ]

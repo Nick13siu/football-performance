@@ -1,0 +1,252 @@
+[
+  {
+    "id": "banana_ricecake",
+    "situations": [
+      "pre_match",
+      "md_minus_1",
+      "pre_training"
+    ],
+    "title": "Banane und Reiswaffeln mit Honig",
+    "prepMin": 2,
+    "ingredients": [
+      {
+        "food": "banana",
+        "grams": 120,
+        "label": "1 Banane"
+      },
+      {
+        "food": "ricecake",
+        "grams": 16,
+        "label": "2 Reiswaffeln (Gewicht auf der Packung prüfen)"
+      },
+      {
+        "food": "honey",
+        "grams": 15,
+        "label": "Honig"
+      }
+    ],
+    "steps": [
+      "Honig dünn auf die Reiswaffeln streichen.",
+      "Banane dazu essen."
+    ],
+    "alternatives": [
+      "Maiswaffeln statt Reiswaffeln",
+      "Marmelade statt Honig"
+    ]
+  },
+  {
+    "id": "toast_honey",
+    "situations": [
+      "pre_match",
+      "md_minus_1",
+      "pre_training"
+    ],
+    "title": "Toast mit Honig",
+    "prepMin": 3,
+    "ingredients": [
+      {
+        "food": "toast",
+        "grams": 50,
+        "label": "2 Scheiben Toast (Gewicht auf der Packung prüfen)"
+      },
+      {
+        "food": "honey",
+        "grams": 20,
+        "label": "Honig"
+      }
+    ],
+    "steps": [
+      "Toast toasten.",
+      "Ohne Butter mit Honig bestreichen (wenig Fett vor dem Spiel)."
+    ],
+    "alternatives": [
+      "Brötchen (hell) statt Toast",
+      "Banane statt Honig auf dem Toast"
+    ]
+  },
+  {
+    "id": "dates_banana",
+    "situations": [
+      "pre_match",
+      "md_minus_1",
+      "pre_training"
+    ],
+    "title": "Datteln und halbe Banane",
+    "prepMin": 1,
+    "ingredients": [
+      {
+        "food": "dates",
+        "grams": 40,
+        "label": "ca. 4 Datteln"
+      },
+      {
+        "food": "banana",
+        "grams": 60,
+        "label": "½ Banane"
+      }
+    ],
+    "steps": [
+      "Fertig: gut zum Mitnehmen in der Sporttasche."
+    ],
+    "alternatives": [
+      "Rosinen statt Datteln",
+      "ganze Banane statt Datteln"
+    ]
+  },
+  {
+    "id": "skyr_bowl",
+    "situations": [
+      "post"
+    ],
+    "title": "Skyr-Bowl mit Banane und Himbeeren",
+    "prepMin": 4,
+    "ingredients": [
+      {
+        "food": "quark",
+        "grams": 250,
+        "label": "Skyr natur"
+      },
+      {
+        "food": "banana",
+        "grams": 120,
+        "label": "1 Banane"
+      },
+      {
+        "food": "raspberry",
+        "grams": 100,
+        "label": "Himbeeren (frisch oder TK)"
+      },
+      {
+        "food": "honey",
+        "grams": 10,
+        "label": "Honig"
+      }
+    ],
+    "steps": [
+      "Skyr in eine Schüssel geben.",
+      "Banane in Scheiben schneiden, mit Himbeeren darauf verteilen.",
+      "Mit Honig beträufeln."
+    ],
+    "alternatives": [
+      "Magerquark oder griechischer Joghurt statt Skyr",
+      "Heidelbeeren statt Himbeeren"
+    ]
+  },
+  {
+    "id": "skyr_oats",
+    "situations": [
+      "post"
+    ],
+    "title": "Skyr mit Haferflocken und Honig",
+    "prepMin": 3,
+    "ingredients": [
+      {
+        "food": "quark",
+        "grams": 250,
+        "label": "Skyr natur"
+      },
+      {
+        "food": "oats",
+        "grams": 40,
+        "label": "Haferflocken (oder Dinkelflocken)"
+      },
+      {
+        "food": "honey",
+        "grams": 15,
+        "label": "Honig"
+      }
+    ],
+    "steps": [
+      "Skyr mit Haferflocken verrühren.",
+      "Honig darüber, 2 Minuten ziehen lassen."
+    ],
+    "alternatives": [
+      "Dinkelflocken statt Haferflocken",
+      "Banane statt Honig"
+    ]
+  },
+  {
+    "id": "apple_pb",
+    "situations": [
+      "rest"
+    ],
+    "title": "Apfel mit Erdnussbutter",
+    "prepMin": 2,
+    "ingredients": [
+      {
+        "food": "apple",
+        "grams": 150,
+        "label": "1 Apfel"
+      },
+      {
+        "food": "peanutbutter",
+        "grams": 20,
+        "label": "Erdnussbutter"
+      }
+    ],
+    "steps": [
+      "Apfel in Spalten schneiden.",
+      "In Erdnussbutter dippen."
+    ],
+    "alternatives": [
+      "Mandelmus statt Erdnussbutter",
+      "Birne statt Apfel"
+    ]
+  },
+  {
+    "id": "pepper_dip",
+    "situations": [
+      "rest"
+    ],
+    "title": "Paprika mit Skyr-Dip",
+    "prepMin": 5,
+    "ingredients": [
+      {
+        "food": "pepper",
+        "grams": 150,
+        "label": "1 rote Paprika"
+      },
+      {
+        "food": "quark",
+        "grams": 150,
+        "label": "Skyr natur"
+      }
+    ],
+    "steps": [
+      "Paprika in Streifen schneiden.",
+      "Skyr mit Salz, Pfeffer und Kräutern verrühren.",
+      "Paprika eintunken."
+    ],
+    "alternatives": [
+      "Gurke oder Karotten statt Paprika",
+      "Magerquark statt Skyr"
+    ]
+  },
+  {
+    "id": "nuts",
+    "situations": [
+      "rest"
+    ],
+    "title": "Eine Handvoll Nüsse",
+    "prepMin": 0,
+    "ingredients": [
+      {
+        "food": "walnuts",
+        "grams": 15,
+        "label": "Walnüsse"
+      },
+      {
+        "food": "almonds",
+        "grams": 15,
+        "label": "Mandeln"
+      }
+    ],
+    "steps": [
+      "Abwiegen, damit es bei einer Handvoll bleibt."
+    ],
+    "alternatives": [
+      "Haselnüsse oder Cashews",
+      "Nüsse mit Apfel kombinieren"
+    ]
+  }
+]
