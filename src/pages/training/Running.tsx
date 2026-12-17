@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
 import TrainingTabs from './TrainingTabs';
 import { EvidenceBadge } from '../../ui/bits';
+import PaceCard from './PaceCard';
 
 export default function Running() {
   const runPlans = useLiveQuery(() => db.runPlans.toArray());
@@ -12,6 +13,7 @@ export default function Running() {
   return (
     <>
       <TrainingTabs />
+      <PaceCard />
       {runPlans.map((p) => (
         <Link key={p.id} to={`/training/run/${p.id}`} className="card" style={{ display: 'block' }}>
           <div className="row" style={{ justifyContent: 'space-between' }}><b>{p.name}</b><EvidenceBadge e={p.evidence} /></div>

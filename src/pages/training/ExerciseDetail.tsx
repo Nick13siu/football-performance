@@ -3,6 +3,11 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
 import { exerciseStats, startWorkout } from '../../db/workouts';
 import { EvidenceBadge, LOAD_LABEL, MediaPlaceholder, METHOD_LABEL } from '../../ui/bits';
+import ExerciseAnim from '../../ui/anim/ExerciseAnim';
+import { animFor } from '../../ui/anim/library';
+import VideoEmbed from '../../ui/VideoEmbed';
+import { paceText, ZONE_LABEL } from '../../engine/pace';
+import { usePace } from '../../ui/usePace';
 import { fmtDay } from '../../ui/format';
 import { useEquipment } from '../../ui/useTraining';
 
@@ -15,6 +20,7 @@ export default function ExerciseDetail() {
   const sources = useLiveQuery(async () => (ex ? (await db.sources.bulkGet(ex.sources)).filter(Boolean) : []), [ex]);
   const stats = useLiveQuery(() => exerciseStats(id), [id]);
   const eq = useEquipment();
+  const pace = usePace();
   if (!ex || !groups || !equipment) return null;
   const gName = (m: string) => groups.find((g) => g.id === m)?.name ?? m;
   const missing = ex.equipment.filter((q) => eq && !eq.has(q));
@@ -22,7 +28,14 @@ export default function ExerciseDetail() {
   return (
     <>
       <h2 style={{ fontSize: 24, margin: '0 0 12px' }}>{ex.name}</h2>
-      {ex.media ? <img src={ex.media.src} alt={ex.name} style={{ width: '100%', borderRadius: 12, marginBottom: 12 }} /> : <MediaPlaceholder name={ex.name} region={gName(ex.primary[0])} />}
+      {animFor(ex.id) ? <ExerciseAnim anim={animFor(ex.id)!} height={220} caption={`Bewegungsablauf: ${ex.name}`} /> : <MediaPlaceholder name={ex.name} region={gName(ex.primary[0])} />}
+      {ex.video && <VideoEmbed id={ex.video.id} start={ex.video.start} title={ex.video.title} />}
+      {ex.zone && (
+        <div className="notice small" style={{ marginBottom: 12 }}>
+          <b>Pace-Vorgabe: {ZONE_LABEL[ex.zone]}</b>{' '}
+          {paceText(ex.zone, pace?.zones ?? null) ?? <>– lege unter <Link to="/training/run" style={{ textDecoration: 'underline' }}>Laufen</Link> einmal ein Wettkampfergebnis fest.</>}
+        </div>
+      )}
       <div className="row" style={{ flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
         <EvidenceBadge e={ex.evidence} />
         <span className="pill">Schwierigkeit {'●'.repeat(ex.difficulty)}{'○'.repeat(3 - ex.difficulty)}</span>

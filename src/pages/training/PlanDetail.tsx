@@ -5,6 +5,8 @@ import { evaluate } from '../../engine/rules';
 import { startWorkout } from '../../db/workouts';
 import { useEquipment, useLoadContext } from '../../ui/useTraining';
 import { LOAD_LABEL, VerdictBox } from '../../ui/bits';
+import { usePace } from '../../ui/usePace';
+import { paceText } from '../../engine/pace';
 
 export default function PlanDetail() {
   const { id = '' } = useParams();
@@ -14,6 +16,7 @@ export default function PlanDetail() {
   const sources = useLiveQuery(async () => (plan ? (await db.sources.bulkGet(plan.sources)).filter(Boolean) : []), [plan]);
   const lc = useLoadContext();
   const eq = useEquipment();
+  const pace = usePace();
   if (!plan || !exercises || !lc || !eq) return null;
   const exName = (eid: string) => exercises.find((e) => e.id === eid)?.name ?? eid;
   const missingEq = new Set(plan.sessions.flatMap((s) => s.items).flatMap((i) => exercises.find((e) => e.id === i.exerciseId)?.equipment ?? []).filter((q) => !eq.has(q)));
@@ -37,7 +40,7 @@ export default function PlanDetail() {
             <h2>{s.name}</h2>
             <VerdictBox ev={ev} />
             <ul className="list">{s.items.map((it, i) => (
-              <li key={i}><Link to={`/training/exercise/${it.exerciseId}`} style={{ flex: 1 }}><b className="small">{i + 1}. {exName(it.exerciseId)}</b>{it.note && <div className="small muted">{it.note}</div>}</Link>
+              <li key={i}><Link to={`/training/exercise/${it.exerciseId}`} style={{ flex: 1 }}><b className="small">{i + 1}. {exName(it.exerciseId)}</b>{it.note && <div className="small muted">{it.note}</div>}{(() => { const z = exercises?.find((e) => e.id === it.exerciseId)?.zone; const t = z ? paceText(z, pace?.zones ?? null) : null; return t ? <div className="small" style={{ color: 'var(--accent)' }}>Pace {t}</div> : null; })()}</Link>
                 <span className="small muted" style={{ textAlign: 'right' }}>{it.sets} × {it.reps}<br />Pause {it.rest}</span></li>
             ))}</ul>
             <button className={`btn block ${ev.verdict === 'avoid' ? '' : 'primary'}`} style={{ marginTop: 12 }} disabled={missingEq.size > 0}

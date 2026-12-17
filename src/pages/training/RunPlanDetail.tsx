@@ -6,6 +6,8 @@ import { evaluate } from '../../engine/rules';
 import type { Plan } from '../../db/types';
 import { useLoadContext } from '../../ui/useTraining';
 import { VerdictPill } from '../../ui/bits';
+import { usePace } from '../../ui/usePace';
+import { paceText } from '../../engine/pace';
 
 export default function RunPlanDetail() {
   const { id = '' } = useParams();
@@ -16,7 +18,8 @@ export default function RunPlanDetail() {
   const done = useLiveQuery(async () => new Set((await db.workouts.where('planId').equals(id).toArray()).filter((w) => w.finishedAt).map((w) => w.sessionKey)), [id]);
   const sources = useLiveQuery(async () => (plan ? (await db.sources.bulkGet(plan.sources)).filter(Boolean) : []), [plan]);
   const lc = useLoadContext();
-  if (!plan || !exercises || !done || !lc || start === undefined) return null;
+  const pace = usePace();
+  if (!plan || !exercises || !done || !lc || start === undefined || !pace) return null;
   const current = start ? Math.floor((Date.now() - new Date(start).getTime()) / (7 * 86400000)) + 1 : undefined;
   const total = plan.weeks.reduce((n, w) => n + w.runs.length, 0);
   return (
@@ -38,15 +41,17 @@ export default function RunPlanDetail() {
             const ex = exercises.find((e) => e.id === r.exerciseId)!;
             const pseudo: Plan = { id, name: r.label, method: 'endurance', goal: '', durationMin: 0, intensity: /hart|Renn/.test(r.intensity) ? 'hoch' : /zügig/.test(r.intensity) ? 'mittel' : 'niedrig', legLoad: ex.legLoad, impact: ex.impact, recovery: '', sources: [], sessions: [] };
             const ev = evaluate(pseudo, undefined, lc.ctx);
+            const pt = r.zone ? paceText(r.zone, pace.zones) : null;
             return (
               <li key={key}>
                 <div style={{ flex: 1 }}>
                   <b className="small">{done.has(key) ? '✓ ' : ''}{r.label}: {r.amount}</b>
                   <div className="small muted">{r.intensity}{r.note ? ` · ${r.note}` : ''}</div>
+                  {pt && <div className="small" style={{ color: 'var(--accent)' }}>Pace {pt}{r.note?.includes('HM-Tempo') && pace.zones ? ` (HM-Tempo: ${paceText('HM', pace.zones)})` : ''}</div>}
                 </div>
                 {done.has(key) ? <span className="pill ok">erledigt</span> : (
                   <button className="btn" style={{ minHeight: 40 }} title={ev.reasons.map((x) => x.text).join(' ')}
-                    onClick={async () => nav(`/training/workout/${await startWorkout({ exercise: ex, planId: id, sessionKey: key, title: `${plan.name} · W${w.n}: ${r.label}`, target: `${r.amount}, ${r.intensity}${r.note ? `, ${r.note}` : ''}` })}`)}>
+                    onClick={async () => nav(`/training/workout/${await startWorkout({ exercise: ex, planId: id, sessionKey: key, title: `${plan.name} · W${w.n}: ${r.label}`, target: `${r.amount}, ${r.intensity}${pt ? `, Pace ${pt}` : ''}${r.note ? `, ${r.note}` : ''}` })}`)}>
                     Start {ev.verdict !== 'ok' && <VerdictPill v={ev.verdict} />}
                   </button>
                 )}

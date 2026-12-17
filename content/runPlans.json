@@ -1,333 +1,369 @@
 [
- {
-  "id": "hm12",
-  "name": "Halbmarathon in 12 Wochen",
-  "prerequisites": "Du kannst 30 Min am Stück locker laufen und bist beschwerdefrei. Am besten in der Saisonpause oder Vorbereitung. In der Saison zählt das Vereinstraining mit: dann höchstens den langen Lauf und einen lockeren Lauf, und nie am Tag vor dem Spiel.",
-  "principles": [
-   "3 Läufe pro Woche, mindestens 1 Ruhetag dazwischen.",
-   "Die meisten Kilometer locker (Sprechtest). Nur 1 Einheit pro Woche zügig oder hart.",
-   "Woche 4 und 8 sind Entlastungswochen.",
-   "Bei Schmerzen, die beim Laufen stärker werden: Einheit abbrechen und pausieren.",
-   "Peloton kann einen lockeren Lauf ersetzen, wenn die Beine schwer sind."
-  ],
-  "sources": [
-   "damsted2018load",
-   "helgerud2001",
-   "heuristic"
-  ],
-  "evidence": "begrenzt",
-  "weeks": [
-   {
-    "n": 1,
-    "focus": "Einstieg",
-    "runs": [
-     {
-      "exerciseId": "easy_run",
-      "label": "Lockerer Lauf",
-      "amount": "30 Min",
-      "intensity": "locker (RPE 3–4)",
-      "note": "danach 4 Steigerungen"
-     },
-     {
-      "exerciseId": "tempo_run",
-      "label": "Tempo",
-      "amount": "3 × 5 Min, 2 Min Trab",
-      "intensity": "zügig (RPE 6–7)",
-      "note": "10 Min ein-/auslaufen"
-     },
-     {
-      "exerciseId": "long_run",
-      "label": "Langer Lauf",
-      "amount": "8 km",
-      "intensity": "locker (RPE 3–4)"
-     }
+  {
+    "id": "hm12",
+    "name": "Halbmarathon in 12 Wochen",
+    "prerequisites": "Du kannst 30 Min am Stück locker laufen und bist beschwerdefrei. Am besten in der Saisonpause oder Vorbereitung. In der Saison zählt das Vereinstraining mit: dann höchstens den langen Lauf und einen lockeren Lauf, und nie am Tag vor dem Spiel.",
+    "principles": [
+      "3 Läufe pro Woche, mindestens 1 Ruhetag dazwischen.",
+      "Die meisten Kilometer locker (Sprechtest). Nur 1 Einheit pro Woche zügig oder hart.",
+      "Woche 4 und 8 sind Entlastungswochen.",
+      "Bei Schmerzen, die beim Laufen stärker werden: Einheit abbrechen und pausieren.",
+      "Peloton kann einen lockeren Lauf ersetzen, wenn die Beine schwer sind."
+    ],
+    "sources": [
+      "damsted2018load",
+      "helgerud2001",
+      "heuristic"
+    ],
+    "evidence": "begrenzt",
+    "weeks": [
+      {
+        "n": 1,
+        "focus": "Einstieg",
+        "runs": [
+          {
+            "exerciseId": "easy_run",
+            "label": "Lockerer Lauf",
+            "amount": "30 Min",
+            "intensity": "locker (RPE 3–4)",
+            "note": "danach 4 Steigerungen",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "tempo_run",
+            "label": "Tempo",
+            "amount": "3 × 5 Min, 2 Min Trab",
+            "intensity": "zügig (RPE 6–7)",
+            "note": "10 Min ein-/auslaufen",
+            "zone": "T"
+          },
+          {
+            "exerciseId": "long_run",
+            "label": "Langer Lauf",
+            "amount": "8 km",
+            "intensity": "locker (RPE 3–4)",
+            "zone": "E"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "focus": "Aufbau",
+        "runs": [
+          {
+            "exerciseId": "easy_run",
+            "label": "Lockerer Lauf",
+            "amount": "35 Min",
+            "intensity": "locker (RPE 3–4)",
+            "note": "danach 4 Steigerungen",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "int_4x4",
+            "label": "Intervalle",
+            "amount": "5 × 3 Min, 2 Min Trab",
+            "intensity": "hart (RPE 8–9)",
+            "note": "10–15 Min ein-/auslaufen",
+            "zone": "I"
+          },
+          {
+            "exerciseId": "long_run",
+            "label": "Langer Lauf",
+            "amount": "9 km",
+            "intensity": "locker (RPE 3–4)",
+            "zone": "E"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "focus": "Aufbau",
+        "runs": [
+          {
+            "exerciseId": "easy_run",
+            "label": "Lockerer Lauf",
+            "amount": "35 Min",
+            "intensity": "locker (RPE 3–4)",
+            "note": "danach 4 Steigerungen",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "tempo_run",
+            "label": "Tempo",
+            "amount": "3 × 7 Min, 2 Min Trab",
+            "intensity": "zügig (RPE 6–7)",
+            "note": "10 Min ein-/auslaufen",
+            "zone": "T"
+          },
+          {
+            "exerciseId": "long_run",
+            "label": "Langer Lauf",
+            "amount": "10 km",
+            "intensity": "locker (RPE 3–4)",
+            "zone": "E"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "focus": "Entlastung",
+        "runs": [
+          {
+            "exerciseId": "easy_run",
+            "label": "Lockerer Lauf",
+            "amount": "30 Min",
+            "intensity": "locker (RPE 3–4)",
+            "note": "danach 4 Steigerungen",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "fartlek",
+            "label": "Fahrtspiel",
+            "amount": "30 Min",
+            "intensity": "locker mit schnellen Abschnitten",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "long_run",
+            "label": "Langer Lauf",
+            "amount": "8 km",
+            "intensity": "locker (RPE 3–4)",
+            "zone": "E"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "focus": "Aufbau",
+        "runs": [
+          {
+            "exerciseId": "easy_run",
+            "label": "Lockerer Lauf",
+            "amount": "40 Min",
+            "intensity": "locker (RPE 3–4)",
+            "note": "danach 4 Steigerungen",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "tempo_run",
+            "label": "Tempo",
+            "amount": "2 × 10 Min, 2 Min Trab",
+            "intensity": "zügig (RPE 6–7)",
+            "note": "10 Min ein-/auslaufen",
+            "zone": "T"
+          },
+          {
+            "exerciseId": "long_run",
+            "label": "Langer Lauf",
+            "amount": "12 km",
+            "intensity": "locker (RPE 3–4)",
+            "zone": "E"
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "focus": "Aufbau",
+        "runs": [
+          {
+            "exerciseId": "easy_run",
+            "label": "Lockerer Lauf",
+            "amount": "40 Min",
+            "intensity": "locker (RPE 3–4)",
+            "note": "danach 4 Steigerungen",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "int_4x4",
+            "label": "Intervalle",
+            "amount": "6 × 3 Min, 2 Min Trab",
+            "intensity": "hart (RPE 8–9)",
+            "note": "10–15 Min ein-/auslaufen",
+            "zone": "I"
+          },
+          {
+            "exerciseId": "long_run",
+            "label": "Langer Lauf",
+            "amount": "13 km",
+            "intensity": "locker (RPE 3–4)",
+            "zone": "E"
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "focus": "Aufbau",
+        "runs": [
+          {
+            "exerciseId": "easy_run",
+            "label": "Lockerer Lauf",
+            "amount": "45 Min",
+            "intensity": "locker (RPE 3–4)",
+            "note": "danach 4 Steigerungen",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "tempo_run",
+            "label": "Tempo",
+            "amount": "2 × 12 Min, 2 Min Trab",
+            "intensity": "zügig (RPE 6–7)",
+            "note": "10 Min ein-/auslaufen",
+            "zone": "T"
+          },
+          {
+            "exerciseId": "long_run",
+            "label": "Langer Lauf",
+            "amount": "14 km",
+            "intensity": "locker (RPE 3–4)",
+            "zone": "E"
+          }
+        ]
+      },
+      {
+        "n": 8,
+        "focus": "Entlastung",
+        "runs": [
+          {
+            "exerciseId": "easy_run",
+            "label": "Lockerer Lauf",
+            "amount": "35 Min",
+            "intensity": "locker (RPE 3–4)",
+            "note": "danach 4 Steigerungen",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "fartlek",
+            "label": "Fahrtspiel",
+            "amount": "35 Min",
+            "intensity": "locker mit schnellen Abschnitten",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "long_run",
+            "label": "Langer Lauf",
+            "amount": "10 km",
+            "intensity": "locker (RPE 3–4)",
+            "zone": "E"
+          }
+        ]
+      },
+      {
+        "n": 9,
+        "focus": "Spezifisch",
+        "runs": [
+          {
+            "exerciseId": "easy_run",
+            "label": "Lockerer Lauf",
+            "amount": "45 Min",
+            "intensity": "locker (RPE 3–4)",
+            "note": "danach 4 Steigerungen",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "tempo_run",
+            "label": "HM-Tempo",
+            "amount": "3 × 10 Min im geplanten HM-Tempo, 2 Min Trab",
+            "intensity": "zügig (RPE 6–7)",
+            "zone": "HM"
+          },
+          {
+            "exerciseId": "long_run",
+            "label": "Langer Lauf",
+            "amount": "16 km",
+            "intensity": "locker (RPE 3–4)",
+            "zone": "E"
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "focus": "Spezifisch",
+        "runs": [
+          {
+            "exerciseId": "easy_run",
+            "label": "Lockerer Lauf",
+            "amount": "45 Min",
+            "intensity": "locker (RPE 3–4)",
+            "note": "danach 4 Steigerungen",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "int_4x4",
+            "label": "Intervalle",
+            "amount": "5 × 4 Min, 3 Min Trab",
+            "intensity": "hart (RPE 8–9)",
+            "note": "10–15 Min ein-/auslaufen",
+            "zone": "I"
+          },
+          {
+            "exerciseId": "long_run",
+            "label": "Langer Lauf",
+            "amount": "18 km",
+            "intensity": "locker (RPE 3–4)",
+            "note": "längster Lauf des Plans",
+            "zone": "E"
+          }
+        ]
+      },
+      {
+        "n": 11,
+        "focus": "Spezifisch",
+        "runs": [
+          {
+            "exerciseId": "easy_run",
+            "label": "Lockerer Lauf",
+            "amount": "40 Min",
+            "intensity": "locker (RPE 3–4)",
+            "note": "danach 4 Steigerungen",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "tempo_run",
+            "label": "Tempo",
+            "amount": "2 × 10 Min, 2 Min Trab",
+            "intensity": "zügig (RPE 6–7)",
+            "note": "10 Min ein-/auslaufen",
+            "zone": "T"
+          },
+          {
+            "exerciseId": "long_run",
+            "label": "Langer Lauf",
+            "amount": "14 km",
+            "intensity": "locker (RPE 3–4)",
+            "note": "die letzten 6 km im HM-Tempo",
+            "zone": "E"
+          }
+        ]
+      },
+      {
+        "n": 12,
+        "focus": "Wettkampfwoche",
+        "runs": [
+          {
+            "exerciseId": "easy_run",
+            "label": "Lockerer Lauf",
+            "amount": "30 Min",
+            "intensity": "locker (RPE 3–4)",
+            "note": "danach 4 Steigerungen",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "easy_run",
+            "label": "Locker + kurz",
+            "amount": "20 Min + 3 × 1 Min HM-Tempo",
+            "intensity": "locker",
+            "zone": "E"
+          },
+          {
+            "exerciseId": "long_run",
+            "label": "Halbmarathon",
+            "amount": "21,1 km",
+            "intensity": "Renntempo",
+            "note": "gleichmäßig oder die zweite Hälfte etwas schneller",
+            "zone": "HM"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "n": 2,
-    "focus": "Aufbau",
-    "runs": [
-     {
-      "exerciseId": "easy_run",
-      "label": "Lockerer Lauf",
-      "amount": "35 Min",
-      "intensity": "locker (RPE 3–4)",
-      "note": "danach 4 Steigerungen"
-     },
-     {
-      "exerciseId": "int_4x4",
-      "label": "Intervalle",
-      "amount": "5 × 3 Min, 2 Min Trab",
-      "intensity": "hart (RPE 8–9)",
-      "note": "10–15 Min ein-/auslaufen"
-     },
-     {
-      "exerciseId": "long_run",
-      "label": "Langer Lauf",
-      "amount": "9 km",
-      "intensity": "locker (RPE 3–4)"
-     }
-    ]
-   },
-   {
-    "n": 3,
-    "focus": "Aufbau",
-    "runs": [
-     {
-      "exerciseId": "easy_run",
-      "label": "Lockerer Lauf",
-      "amount": "35 Min",
-      "intensity": "locker (RPE 3–4)",
-      "note": "danach 4 Steigerungen"
-     },
-     {
-      "exerciseId": "tempo_run",
-      "label": "Tempo",
-      "amount": "3 × 7 Min, 2 Min Trab",
-      "intensity": "zügig (RPE 6–7)",
-      "note": "10 Min ein-/auslaufen"
-     },
-     {
-      "exerciseId": "long_run",
-      "label": "Langer Lauf",
-      "amount": "10 km",
-      "intensity": "locker (RPE 3–4)"
-     }
-    ]
-   },
-   {
-    "n": 4,
-    "focus": "Entlastung",
-    "runs": [
-     {
-      "exerciseId": "easy_run",
-      "label": "Lockerer Lauf",
-      "amount": "30 Min",
-      "intensity": "locker (RPE 3–4)",
-      "note": "danach 4 Steigerungen"
-     },
-     {
-      "exerciseId": "fartlek",
-      "label": "Fahrtspiel",
-      "amount": "30 Min",
-      "intensity": "locker mit schnellen Abschnitten"
-     },
-     {
-      "exerciseId": "long_run",
-      "label": "Langer Lauf",
-      "amount": "8 km",
-      "intensity": "locker (RPE 3–4)"
-     }
-    ]
-   },
-   {
-    "n": 5,
-    "focus": "Aufbau",
-    "runs": [
-     {
-      "exerciseId": "easy_run",
-      "label": "Lockerer Lauf",
-      "amount": "40 Min",
-      "intensity": "locker (RPE 3–4)",
-      "note": "danach 4 Steigerungen"
-     },
-     {
-      "exerciseId": "tempo_run",
-      "label": "Tempo",
-      "amount": "2 × 10 Min, 2 Min Trab",
-      "intensity": "zügig (RPE 6–7)",
-      "note": "10 Min ein-/auslaufen"
-     },
-     {
-      "exerciseId": "long_run",
-      "label": "Langer Lauf",
-      "amount": "12 km",
-      "intensity": "locker (RPE 3–4)"
-     }
-    ]
-   },
-   {
-    "n": 6,
-    "focus": "Aufbau",
-    "runs": [
-     {
-      "exerciseId": "easy_run",
-      "label": "Lockerer Lauf",
-      "amount": "40 Min",
-      "intensity": "locker (RPE 3–4)",
-      "note": "danach 4 Steigerungen"
-     },
-     {
-      "exerciseId": "int_4x4",
-      "label": "Intervalle",
-      "amount": "6 × 3 Min, 2 Min Trab",
-      "intensity": "hart (RPE 8–9)",
-      "note": "10–15 Min ein-/auslaufen"
-     },
-     {
-      "exerciseId": "long_run",
-      "label": "Langer Lauf",
-      "amount": "13 km",
-      "intensity": "locker (RPE 3–4)"
-     }
-    ]
-   },
-   {
-    "n": 7,
-    "focus": "Aufbau",
-    "runs": [
-     {
-      "exerciseId": "easy_run",
-      "label": "Lockerer Lauf",
-      "amount": "45 Min",
-      "intensity": "locker (RPE 3–4)",
-      "note": "danach 4 Steigerungen"
-     },
-     {
-      "exerciseId": "tempo_run",
-      "label": "Tempo",
-      "amount": "2 × 12 Min, 2 Min Trab",
-      "intensity": "zügig (RPE 6–7)",
-      "note": "10 Min ein-/auslaufen"
-     },
-     {
-      "exerciseId": "long_run",
-      "label": "Langer Lauf",
-      "amount": "14 km",
-      "intensity": "locker (RPE 3–4)"
-     }
-    ]
-   },
-   {
-    "n": 8,
-    "focus": "Entlastung",
-    "runs": [
-     {
-      "exerciseId": "easy_run",
-      "label": "Lockerer Lauf",
-      "amount": "35 Min",
-      "intensity": "locker (RPE 3–4)",
-      "note": "danach 4 Steigerungen"
-     },
-     {
-      "exerciseId": "fartlek",
-      "label": "Fahrtspiel",
-      "amount": "35 Min",
-      "intensity": "locker mit schnellen Abschnitten"
-     },
-     {
-      "exerciseId": "long_run",
-      "label": "Langer Lauf",
-      "amount": "10 km",
-      "intensity": "locker (RPE 3–4)"
-     }
-    ]
-   },
-   {
-    "n": 9,
-    "focus": "Spezifisch",
-    "runs": [
-     {
-      "exerciseId": "easy_run",
-      "label": "Lockerer Lauf",
-      "amount": "45 Min",
-      "intensity": "locker (RPE 3–4)",
-      "note": "danach 4 Steigerungen"
-     },
-     {
-      "exerciseId": "tempo_run",
-      "label": "HM-Tempo",
-      "amount": "3 × 10 Min im geplanten HM-Tempo, 2 Min Trab",
-      "intensity": "zügig (RPE 6–7)"
-     },
-     {
-      "exerciseId": "long_run",
-      "label": "Langer Lauf",
-      "amount": "16 km",
-      "intensity": "locker (RPE 3–4)"
-     }
-    ]
-   },
-   {
-    "n": 10,
-    "focus": "Spezifisch",
-    "runs": [
-     {
-      "exerciseId": "easy_run",
-      "label": "Lockerer Lauf",
-      "amount": "45 Min",
-      "intensity": "locker (RPE 3–4)",
-      "note": "danach 4 Steigerungen"
-     },
-     {
-      "exerciseId": "int_4x4",
-      "label": "Intervalle",
-      "amount": "5 × 4 Min, 3 Min Trab",
-      "intensity": "hart (RPE 8–9)",
-      "note": "10–15 Min ein-/auslaufen"
-     },
-     {
-      "exerciseId": "long_run",
-      "label": "Langer Lauf",
-      "amount": "18 km",
-      "intensity": "locker (RPE 3–4)",
-      "note": "längster Lauf des Plans"
-     }
-    ]
-   },
-   {
-    "n": 11,
-    "focus": "Spezifisch",
-    "runs": [
-     {
-      "exerciseId": "easy_run",
-      "label": "Lockerer Lauf",
-      "amount": "40 Min",
-      "intensity": "locker (RPE 3–4)",
-      "note": "danach 4 Steigerungen"
-     },
-     {
-      "exerciseId": "tempo_run",
-      "label": "Tempo",
-      "amount": "2 × 10 Min, 2 Min Trab",
-      "intensity": "zügig (RPE 6–7)",
-      "note": "10 Min ein-/auslaufen"
-     },
-     {
-      "exerciseId": "long_run",
-      "label": "Langer Lauf",
-      "amount": "14 km",
-      "intensity": "locker (RPE 3–4)",
-      "note": "die letzten 6 km im HM-Tempo"
-     }
-    ]
-   },
-   {
-    "n": 12,
-    "focus": "Wettkampfwoche",
-    "runs": [
-     {
-      "exerciseId": "easy_run",
-      "label": "Lockerer Lauf",
-      "amount": "30 Min",
-      "intensity": "locker (RPE 3–4)",
-      "note": "danach 4 Steigerungen"
-     },
-     {
-      "exerciseId": "easy_run",
-      "label": "Locker + kurz",
-      "amount": "20 Min + 3 × 1 Min HM-Tempo",
-      "intensity": "locker"
-     },
-     {
-      "exerciseId": "long_run",
-      "label": "Halbmarathon",
-      "amount": "21,1 km",
-      "intensity": "Renntempo",
-      "note": "gleichmäßig oder die zweite Hälfte etwas schneller"
-     }
-    ]
-   }
-  ]
- }
+  }
 ]

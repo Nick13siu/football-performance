@@ -1,0 +1,61 @@
+{
+  "note": "Ideen aus der Liste „Food Essentials“ (Arda Saatci & Urs Kalecinski). Die Liste selbst sagt, dass sie keine ernährungswissenschaftliche Empfehlung ist; die Auswahl hier richtet sich nach dem Konsens von Abreu et al. 2021. Gramm-Angaben sind Zielwerte aus dem Konsens, nicht Nährwerte der Lebensmittel.",
+  "situations": [
+    {
+      "id": "pre_match",
+      "title": "Spieltag: 1–2 h vor Anstoß",
+      "when": ["MD"],
+      "target": "30–60 g Kohlenhydrate, wenig Fett und Ballaststoffe",
+      "why": "Laut Konsens 30–60 g Kohlenhydrate in den 1–2 h vor Anstoß; Fett und Ballaststoffe vorher reduzieren, damit der Magen ruhig bleibt.",
+      "options": ["Banane", "Toast mit Honig", "Datteln", "Maiswaffeln mit Honig"],
+      "sources": ["abreu2021nutrition"],
+      "evidence": "moderat"
+    },
+    {
+      "id": "md_minus_1",
+      "title": "Tag vor dem Spiel",
+      "when": ["MD-1", "MD-2"],
+      "target": "Kohlenhydrat-Snack",
+      "why": "Laut Konsens an MD-2 und MD-1 insgesamt 6–8 g Kohlenhydrate pro kg und Tag; ein kohlenhydratreicher Snack hilft, das zu erreichen.",
+      "options": ["Maiswaffeln mit Honig", "Banane", "Datteln", "Toast mit Honig"],
+      "sources": ["abreu2021nutrition"],
+      "evidence": "moderat"
+    },
+    {
+      "id": "post",
+      "title": "Nach Spiel oder hartem Training",
+      "when": ["MD+1", "MD"],
+      "target": "20–40 g Protein plus Kohlenhydrate",
+      "why": "Laut Konsens nach dem Spiel 20–40 g hochwertiges Protein und Kohlenhydrate in den ersten Stunden.",
+      "options": ["Skyr mit Himbeeren und Banane", "Skyr mit Honig", "Skyr mit Dinkelflocken"],
+      "sources": ["abreu2021nutrition"],
+      "evidence": "moderat"
+    },
+    {
+      "id": "pre_training",
+      "title": "Vor dem Training",
+      "when": ["training"],
+      "target": "leicht verdauliche Kohlenhydrate",
+      "why": "Übertragen von der Spieltagsempfehlung (30–60 g Kohlenhydrate 1–2 h vorher, wenig Fett und Ballaststoffe). Für Trainingstage ist das eine Ableitung, keine eigene Studienaussage.",
+      "options": ["Banane", "Toast mit Honig", "Maiswaffeln", "Datteln"],
+      "sources": ["abreu2021nutrition", "heuristic"],
+      "evidence": "begrenzt"
+    },
+    {
+      "id": "rest",
+      "title": "Ruhetag",
+      "when": ["rest"],
+      "target": "Protein, Obst oder Gemüse",
+      "why": "Laut Konsens Protein über den Tag verteilt (etwa 1,6 g/kg/Tag, 10–40 g pro Mahlzeit). An freien Tagen spielt Verdaulichkeit vor Belastung keine Rolle.",
+      "options": ["Skyr mit Himbeeren", "Rote Paprika mit Skyr-Dip", "Grüner Apfel mit Erdnussbutter", "Eine Handvoll Nüsse"],
+      "sources": ["abreu2021nutrition"],
+      "evidence": "moderat"
+    }
+  ],
+  "notUsed": [
+    { "item": "Rote-Bete-Saft", "reason": "Nitrat ist eines der wenigen gut untersuchten Supplemente, der Nutzen bei Trainierten ist aber unsicher; nicht als Tagessnack gedacht." },
+    { "item": "Schwarzkümmelöl", "reason": "Persönliches Ritual von Urs; einen Leistungsnutzen konnte ich nicht prüfen." },
+    { "item": "Flohsamenschalen", "reason": "Ballaststoffreich; vor Belastung eher ungünstig. Kein Snack." },
+    { "item": "Vegane Gummibärchen, Malzbier, Eis", "reason": "Schnelle Kohlenhydrate, aber als täglicher Snack nicht sinnvoll; höchstens als Ausnahme." }
+  ]
+}

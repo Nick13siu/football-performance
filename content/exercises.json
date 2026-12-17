@@ -1,3067 +1,3622 @@
 [
- {
-  "id": "pullup",
-  "name": "Klimmzug (Obergriff)",
-  "primary": [
-   "back"
-  ],
-  "secondary": [
-   "biceps",
-   "forearms",
-   "core"
-  ],
-  "equipment": [
-   "pullup_bar"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "5–12",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   },
-   "i": {
-    "sets": "3–5",
-    "reps": "3–5",
-    "rest": "2–3 Min",
-    "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
-   }
+  {
+    "id": "pullup",
+    "name": "Klimmzug (Obergriff)",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "biceps",
+      "forearms",
+      "core"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "5–12",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      },
+      "i": {
+        "sets": "3–5",
+        "reps": "3–5",
+        "rest": "2–3 Min",
+        "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
+      }
+    },
+    "difficulty": 3,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Rücken- und Armkraft, Physis im Zweikampf.",
+    "steps": [
+      "Schulterbreit oder etwas breiter im Obergriff greifen, ganz aushängen.",
+      "Schulterblätter nach unten ziehen, Rumpf anspannen.",
+      "Brust Richtung Stange ziehen, bis das Kinn über der Stange ist.",
+      "Kontrolliert (ca. 2 s) bis in die volle Streckung absenken."
+    ],
+    "mistakes": [
+      "Schwung aus den Beinen (Kipping).",
+      "Halbe Wiederholungen ohne volle Streckung.",
+      "Kopf nach vorne recken statt Brust zur Stange."
+    ],
+    "cues": [
+      "Ellbogen zur Hüfte ziehen.",
+      "Beine leicht vor dem Körper, Gesäß fest.",
+      "Ausatmen beim Hochziehen, oben kurz halten.",
+      "Absenken etwa 2 s."
+    ],
+    "progression": [
+      "Negativ-Klimmzüge (nur absenken, 3–5 s)",
+      "Klimmzug",
+      "Klimmzug mit Pause oben",
+      "Klimmzug mit Kurzhantel zwischen den Füßen"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 3,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Rücken- und Armkraft, Physis im Zweikampf.",
-  "steps": [
-   "Schulterbreit oder etwas breiter im Obergriff greifen, ganz aushängen.",
-   "Schulterblätter nach unten ziehen, Rumpf anspannen.",
-   "Brust Richtung Stange ziehen, bis das Kinn über der Stange ist.",
-   "Kontrolliert (ca. 2 s) bis in die volle Streckung absenken."
-  ],
-  "mistakes": [
-   "Schwung aus den Beinen (Kipping).",
-   "Halbe Wiederholungen ohne volle Streckung.",
-   "Kopf nach vorne recken statt Brust zur Stange."
-  ],
-  "cues": [
-   "Ellbogen zur Hüfte ziehen.",
-   "Beine leicht vor dem Körper, Gesäß fest.",
-   "Ausatmen beim Hochziehen, oben kurz halten.",
-   "Absenken etwa 2 s."
-  ],
-  "progression": [
-   "Negativ-Klimmzüge (nur absenken, 3–5 s)",
-   "Klimmzug",
-   "Klimmzug mit Pause oben",
-   "Klimmzug mit Kurzhantel zwischen den Füßen"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "chinup",
-  "name": "Klimmzug (Untergriff)",
-  "primary": [
-   "back",
-   "biceps"
-  ],
-  "secondary": [
-   "forearms",
-   "core"
-  ],
-  "equipment": [
-   "pullup_bar"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "5–12",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   },
-   "i": {
-    "sets": "3–5",
-    "reps": "3–5",
-    "rest": "2–3 Min",
-    "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
-   }
+  {
+    "id": "chinup",
+    "name": "Klimmzug (Untergriff)",
+    "primary": [
+      "back",
+      "biceps"
+    ],
+    "secondary": [
+      "forearms",
+      "core"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "5–12",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      },
+      "i": {
+        "sets": "3–5",
+        "reps": "3–5",
+        "rest": "2–3 Min",
+        "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Rücken und Bizeps, meist etwas leichter als der Obergriff.",
+    "steps": [
+      "Schulterbreit im Untergriff greifen, aushängen.",
+      "Schulterblätter nach unten ziehen.",
+      "Brust zur Stange ziehen.",
+      "Langsam vollständig absenken."
+    ],
+    "mistakes": [
+      "Schwung holen.",
+      "Oben die Schultern nach vorne kippen lassen."
+    ],
+    "cues": [
+      "Brust raus, Blick zur Stange.",
+      "Ausatmen beim Hochziehen.",
+      "Unten ganz strecken, ohne die Schultern hängen zu lassen."
+    ],
+    "progression": [
+      "Negativ-Klimmzug",
+      "Untergriff-Klimmzug",
+      "mit Zusatzgewicht"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Rücken und Bizeps, meist etwas leichter als der Obergriff.",
-  "steps": [
-   "Schulterbreit im Untergriff greifen, aushängen.",
-   "Schulterblätter nach unten ziehen.",
-   "Brust zur Stange ziehen.",
-   "Langsam vollständig absenken."
-  ],
-  "mistakes": [
-   "Schwung holen.",
-   "Oben die Schultern nach vorne kippen lassen."
-  ],
-  "cues": [
-   "Brust raus, Blick zur Stange.",
-   "Ausatmen beim Hochziehen.",
-   "Unten ganz strecken, ohne die Schultern hängen zu lassen."
-  ],
-  "progression": [
-   "Negativ-Klimmzug",
-   "Untergriff-Klimmzug",
-   "mit Zusatzgewicht"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "db_row",
-  "name": "Einarmiges Kurzhantel-Rudern",
-  "primary": [
-   "back"
-  ],
-  "secondary": [
-   "biceps",
-   "forearms"
-  ],
-  "equipment": [
-   "dumbbells",
-   "plyobox"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "8–15",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   },
-   "i": {
-    "sets": "3–5",
-    "reps": "5–6",
-    "rest": "2–3 Min",
-    "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
-   }
+  {
+    "id": "db_row",
+    "name": "Einarmiges Kurzhantel-Rudern",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "biceps",
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbells",
+      "plyobox"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "8–15",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      },
+      "i": {
+        "sets": "3–5",
+        "reps": "5–6",
+        "rest": "2–3 Min",
+        "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Rückenbreite und -dicke, Haltung.",
+    "steps": [
+      "Eine Hand und ein Knie auf der Plyobox abstützen, Rücken gerade.",
+      "Hantel hängt unter der Schulter.",
+      "Ellbogen nah am Körper Richtung Hüfte ziehen.",
+      "Kontrolliert absenken, Schulterblatt unten kurz dehnen lassen."
+    ],
+    "mistakes": [
+      "Oberkörper aufdrehen, um mehr Gewicht zu bewegen.",
+      "Runder Rücken.",
+      "Nur mit dem Bizeps ziehen."
+    ],
+    "cues": [
+      "Ellbogen zur Hosentasche.",
+      "Ausatmen beim Ziehen.",
+      "Oben 1 s halten, 2 s absenken."
+    ],
+    "progression": [
+      "schwerere Hantel",
+      "Pause oben (1 s)",
+      "langsame Absenkphase 3 s"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "gut",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Rückenbreite und -dicke, Haltung.",
-  "steps": [
-   "Eine Hand und ein Knie auf der Plyobox abstützen, Rücken gerade.",
-   "Hantel hängt unter der Schulter.",
-   "Ellbogen nah am Körper Richtung Hüfte ziehen.",
-   "Kontrolliert absenken, Schulterblatt unten kurz dehnen lassen."
-  ],
-  "mistakes": [
-   "Oberkörper aufdrehen, um mehr Gewicht zu bewegen.",
-   "Runder Rücken.",
-   "Nur mit dem Bizeps ziehen."
-  ],
-  "cues": [
-   "Ellbogen zur Hosentasche.",
-   "Ausatmen beim Ziehen.",
-   "Oben 1 s halten, 2 s absenken."
-  ],
-  "progression": [
-   "schwerere Hantel",
-   "Pause oben (1 s)",
-   "langsame Absenkphase 3 s"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "gut",
-  "unit": "reps"
- },
- {
-  "id": "pushup",
-  "name": "Liegestütz",
-  "primary": [
-   "chest"
-  ],
-  "secondary": [
-   "triceps",
-   "shoulders",
-   "core"
-  ],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "10–20",
-    "rest": "1,5–2 Min",
-    "intensity": "RIR 1–3"
-   }
+  {
+    "id": "pushup",
+    "name": "Liegestütz",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "shoulders",
+      "core"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "10–20",
+        "rest": "1,5–2 Min",
+        "intensity": "RIR 1–3"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Brust, Schultern, Trizeps, Rumpfspannung.",
+    "steps": [
+      "Hände etwas breiter als schulterbreit, Körper bildet eine Linie.",
+      "Ellbogen etwa 45° vom Körper.",
+      "Brust kontrolliert bis knapp über den Boden.",
+      "Kräftig hochdrücken."
+    ],
+    "mistakes": [
+      "Hüfte hängt durch.",
+      "Ellbogen 90° seitlich abgespreizt.",
+      "Nur halbe Bewegung."
+    ],
+    "cues": [
+      "Gesäß und Bauch fest, Boden wegdrücken.",
+      "Einatmen beim Absenken, ausatmen beim Drücken.",
+      "Tempo: 2 s runter, kräftig hoch."
+    ],
+    "progression": [
+      "Liegestütz",
+      "Defizit-Liegestütz",
+      "Füße erhöht",
+      "Liegestütz mit langsamer Absenkphase"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "gut",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Brust, Schultern, Trizeps, Rumpfspannung.",
-  "steps": [
-   "Hände etwas breiter als schulterbreit, Körper bildet eine Linie.",
-   "Ellbogen etwa 45° vom Körper.",
-   "Brust kontrolliert bis knapp über den Boden.",
-   "Kräftig hochdrücken."
-  ],
-  "mistakes": [
-   "Hüfte hängt durch.",
-   "Ellbogen 90° seitlich abgespreizt.",
-   "Nur halbe Bewegung."
-  ],
-  "cues": [
-   "Gesäß und Bauch fest, Boden wegdrücken.",
-   "Einatmen beim Absenken, ausatmen beim Drücken.",
-   "Tempo: 2 s runter, kräftig hoch."
-  ],
-  "progression": [
-   "Liegestütz",
-   "Defizit-Liegestütz",
-   "Füße erhöht",
-   "Liegestütz mit langsamer Absenkphase"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "gut",
-  "unit": "reps"
- },
- {
-  "id": "deficit_pushup",
-  "name": "Defizit-Liegestütz auf Kurzhanteln",
-  "primary": [
-   "chest"
-  ],
-  "secondary": [
-   "triceps",
-   "shoulders"
-  ],
-  "equipment": [
-   "dumbbells",
-   "bodyweight"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "8–15",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   }
+  {
+    "id": "deficit_pushup",
+    "name": "Defizit-Liegestütz auf Kurzhanteln",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "shoulders"
+    ],
+    "equipment": [
+      "dumbbells",
+      "bodyweight"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "8–15",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Mehr Bewegungsumfang und Dehnung für die Brust.",
+    "steps": [
+      "Kurzhanteln schulterbreit als Griffe auf den Boden legen (sechskantige Hanteln, damit sie nicht rollen).",
+      "Körper in Linie.",
+      "Brust tiefer als die Hände absenken.",
+      "Hochdrücken."
+    ],
+    "mistakes": [
+      "Rollende Hanteln verwenden.",
+      "Schultern nach vorne kippen lassen."
+    ],
+    "cues": [
+      "Schulterblätter unten zusammenführen.",
+      "Einatmen beim Absenken, ausatmen beim Drücken.",
+      "Unten nur so tief, wie die Schulter schmerzfrei ist."
+    ],
+    "progression": [
+      "Füße auf der Plyobox",
+      "mit Weste/Rucksack"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Mehr Bewegungsumfang und Dehnung für die Brust.",
-  "steps": [
-   "Kurzhanteln schulterbreit als Griffe auf den Boden legen (sechskantige Hanteln, damit sie nicht rollen).",
-   "Körper in Linie.",
-   "Brust tiefer als die Hände absenken.",
-   "Hochdrücken."
-  ],
-  "mistakes": [
-   "Rollende Hanteln verwenden.",
-   "Schultern nach vorne kippen lassen."
-  ],
-  "cues": [
-   "Schulterblätter unten zusammenführen.",
-   "Einatmen beim Absenken, ausatmen beim Drücken.",
-   "Unten nur so tief, wie die Schulter schmerzfrei ist."
-  ],
-  "progression": [
-   "Füße auf der Plyobox",
-   "mit Weste/Rucksack"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "feet_elevated_pushup",
-  "name": "Liegestütz mit erhöhten Füßen",
-  "primary": [
-   "chest",
-   "shoulders"
-  ],
-  "secondary": [
-   "triceps"
-  ],
-  "equipment": [
-   "plyobox",
-   "bodyweight"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "8–15",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   }
+  {
+    "id": "feet_elevated_pushup",
+    "name": "Liegestütz mit erhöhten Füßen",
+    "primary": [
+      "chest",
+      "shoulders"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": [
+      "plyobox",
+      "bodyweight"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "8–15",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Mehr Last auf oberer Brust und Schultern.",
+    "steps": [
+      "Füße auf die Plyobox, Hände am Boden.",
+      "Körper in Linie, Bauch fest.",
+      "Kontrolliert absenken, hochdrücken."
+    ],
+    "mistakes": [
+      "Hohlkreuz.",
+      "Kopf hängt."
+    ],
+    "cues": [
+      "Körper wie ein Brett.",
+      "Ausatmen beim Hochdrücken.",
+      "Hände etwas weiter als schulterbreit."
+    ],
+    "progression": [
+      "höhere Box",
+      "Defizit"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Mehr Last auf oberer Brust und Schultern.",
-  "steps": [
-   "Füße auf die Plyobox, Hände am Boden.",
-   "Körper in Linie, Bauch fest.",
-   "Kontrolliert absenken, hochdrücken."
-  ],
-  "mistakes": [
-   "Hohlkreuz.",
-   "Kopf hängt."
-  ],
-  "cues": [
-   "Körper wie ein Brett.",
-   "Ausatmen beim Hochdrücken.",
-   "Hände etwas weiter als schulterbreit."
-  ],
-  "progression": [
-   "höhere Box",
-   "Defizit"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "db_floor_press",
-  "name": "Kurzhantel-Bodendrücken",
-  "primary": [
-   "chest",
-   "triceps"
-  ],
-  "secondary": [
-   "shoulders"
-  ],
-  "equipment": [
-   "dumbbells"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "8–15",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   },
-   "i": {
-    "sets": "3–5",
-    "reps": "4–6",
-    "rest": "2–3 Min",
-    "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
-   }
+  {
+    "id": "db_floor_press",
+    "name": "Kurzhantel-Bodendrücken",
+    "primary": [
+      "chest",
+      "triceps"
+    ],
+    "secondary": [
+      "shoulders"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "8–15",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      },
+      "i": {
+        "sets": "3–5",
+        "reps": "4–6",
+        "rest": "2–3 Min",
+        "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Brust und Trizeps mit Zusatzlast, schulterschonend.",
+    "steps": [
+      "Rückenlage, Knie angewinkelt, Hanteln über der Brust.",
+      "Ellbogen etwa 45° absenken, bis die Oberarme den Boden berühren.",
+      "Kurz ablegen, dann kraftvoll hochdrücken."
+    ],
+    "mistakes": [
+      "Ellbogen auf den Boden fallen lassen.",
+      "Handgelenke abknicken."
+    ],
+    "cues": [
+      "Hanteln leicht zueinander drehen.",
+      "Ausatmen beim Drücken.",
+      "Schulterblätter in den Boden drücken."
+    ],
+    "progression": [
+      "schwerere Hanteln",
+      "Pause am Boden 1 s"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Brust und Trizeps mit Zusatzlast, schulterschonend.",
-  "steps": [
-   "Rückenlage, Knie angewinkelt, Hanteln über der Brust.",
-   "Ellbogen etwa 45° absenken, bis die Oberarme den Boden berühren.",
-   "Kurz ablegen, dann kraftvoll hochdrücken."
-  ],
-  "mistakes": [
-   "Ellbogen auf den Boden fallen lassen.",
-   "Handgelenke abknicken."
-  ],
-  "cues": [
-   "Hanteln leicht zueinander drehen.",
-   "Ausatmen beim Drücken.",
-   "Schulterblätter in den Boden drücken."
-  ],
-  "progression": [
-   "schwerere Hanteln",
-   "Pause am Boden 1 s"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "db_shoulder_press",
-  "name": "Kurzhantel-Schulterdrücken stehend",
-  "primary": [
-   "shoulders"
-  ],
-  "secondary": [
-   "triceps",
-   "core"
-  ],
-  "equipment": [
-   "dumbbells"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "8–15",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   },
-   "i": {
-    "sets": "3–5",
-    "reps": "4–6",
-    "rest": "2–3 Min",
-    "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
-   }
+  {
+    "id": "db_shoulder_press",
+    "name": "Kurzhantel-Schulterdrücken stehend",
+    "primary": [
+      "shoulders"
+    ],
+    "secondary": [
+      "triceps",
+      "core"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "8–15",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      },
+      "i": {
+        "sets": "3–5",
+        "reps": "4–6",
+        "rest": "2–3 Min",
+        "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Schulterkraft, Rumpfstabilität im Stand.",
+    "steps": [
+      "Hüftbreiter Stand, Hanteln auf Schulterhöhe.",
+      "Bauch und Gesäß fest.",
+      "Senkrecht nach oben drücken, Kopf leicht nach vorne unter die Hanteln.",
+      "Kontrolliert zurück."
+    ],
+    "mistakes": [
+      "Hohlkreuz und Oberkörper nach hinten lehnen.",
+      "Mit den Beinen Schwung geben (das wäre Push Press)."
+    ],
+    "cues": [
+      "Rippen unten halten.",
+      "Ausatmen beim Drücken.",
+      "Unterarme senkrecht unter den Hanteln."
+    ],
+    "progression": [
+      "einarmig",
+      "schwerere Hanteln",
+      "Push Press (explosiv)"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Schulterkraft, Rumpfstabilität im Stand.",
-  "steps": [
-   "Hüftbreiter Stand, Hanteln auf Schulterhöhe.",
-   "Bauch und Gesäß fest.",
-   "Senkrecht nach oben drücken, Kopf leicht nach vorne unter die Hanteln.",
-   "Kontrolliert zurück."
-  ],
-  "mistakes": [
-   "Hohlkreuz und Oberkörper nach hinten lehnen.",
-   "Mit den Beinen Schwung geben (das wäre Push Press)."
-  ],
-  "cues": [
-   "Rippen unten halten.",
-   "Ausatmen beim Drücken.",
-   "Unterarme senkrecht unter den Hanteln."
-  ],
-  "progression": [
-   "einarmig",
-   "schwerere Hanteln",
-   "Push Press (explosiv)"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "pike_pushup",
-  "name": "Pike Push-up",
-  "primary": [
-   "shoulders"
-  ],
-  "secondary": [
-   "triceps"
-  ],
-  "equipment": [
-   "bodyweight",
-   "plyobox"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "6–12",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   },
-   "i": {
-    "sets": "3–5",
-    "reps": "3–5",
-    "rest": "2–3 Min",
-    "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
-   }
+  {
+    "id": "pike_pushup",
+    "name": "Pike Push-up",
+    "primary": [
+      "shoulders"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": [
+      "bodyweight",
+      "plyobox"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "6–12",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      },
+      "i": {
+        "sets": "3–5",
+        "reps": "3–5",
+        "rest": "2–3 Min",
+        "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Schulterkraft ohne Gewichte.",
+    "steps": [
+      "Hüfte hoch (umgekehrtes V), Hände schulterbreit.",
+      "Kopf zwischen die Hände Richtung Boden absenken.",
+      "Hochdrücken."
+    ],
+    "mistakes": [
+      "Ellbogen weit nach außen.",
+      "Hüfte fällt ab und es wird ein normaler Liegestütz."
+    ],
+    "cues": [
+      "Kopf vor die Hände bringen (Dreieck).",
+      "Ausatmen beim Hochdrücken.",
+      "Ellbogen etwa 45° nach hinten führen."
+    ],
+    "progression": [
+      "Füße auf der Plyobox",
+      "Defizit"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Schulterkraft ohne Gewichte.",
-  "steps": [
-   "Hüfte hoch (umgekehrtes V), Hände schulterbreit.",
-   "Kopf zwischen die Hände Richtung Boden absenken.",
-   "Hochdrücken."
-  ],
-  "mistakes": [
-   "Ellbogen weit nach außen.",
-   "Hüfte fällt ab und es wird ein normaler Liegestütz."
-  ],
-  "cues": [
-   "Kopf vor die Hände bringen (Dreieck).",
-   "Ausatmen beim Hochdrücken.",
-   "Ellbogen etwa 45° nach hinten führen."
-  ],
-  "progression": [
-   "Füße auf der Plyobox",
-   "Defizit"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "db_lateral_raise",
-  "name": "Seitheben",
-  "primary": [
-   "shoulders"
-  ],
-  "secondary": [],
-  "equipment": [
-   "dumbbells"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "10–20",
-    "rest": "1,5–2 Min",
-    "intensity": "RIR 1–3"
-   }
+  {
+    "id": "db_lateral_raise",
+    "name": "Seitheben",
+    "primary": [
+      "shoulders"
+    ],
+    "secondary": [],
+    "equipment": [
+      "dumbbells"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "10–20",
+        "rest": "1,5–2 Min",
+        "intensity": "RIR 1–3"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Seitliche Schulter, breitere Schulterpartie.",
+    "steps": [
+      "Leicht vorgebeugt stehen, Arme leicht gebeugt.",
+      "Hanteln seitlich bis Schulterhöhe heben.",
+      "Langsam absenken."
+    ],
+    "mistakes": [
+      "Schwung aus dem Oberkörper.",
+      "Schultern zu den Ohren ziehen."
+    ],
+    "cues": [
+      "Ellbogen führen, nicht die Hände.",
+      "Ausatmen beim Heben.",
+      "Langsam absenken (2–3 s)."
+    ],
+    "progression": [
+      "mehr Wdh.",
+      "schwerere Hanteln"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Seitliche Schulter, breitere Schulterpartie.",
-  "steps": [
-   "Leicht vorgebeugt stehen, Arme leicht gebeugt.",
-   "Hanteln seitlich bis Schulterhöhe heben.",
-   "Langsam absenken."
-  ],
-  "mistakes": [
-   "Schwung aus dem Oberkörper.",
-   "Schultern zu den Ohren ziehen."
-  ],
-  "cues": [
-   "Ellbogen führen, nicht die Hände.",
-   "Ausatmen beim Heben.",
-   "Langsam absenken (2–3 s)."
-  ],
-  "progression": [
-   "mehr Wdh.",
-   "schwerere Hanteln"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "db_curl",
-  "name": "Kurzhantel-Curls / Hammer-Curls",
-  "primary": [
-   "biceps"
-  ],
-  "secondary": [
-   "forearms"
-  ],
-  "equipment": [
-   "dumbbells"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "8–15",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   }
+  {
+    "id": "db_curl",
+    "name": "Kurzhantel-Curls / Hammer-Curls",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "8–15",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Bizeps und Unterarm (Hammergriff).",
+    "steps": [
+      "Aufrecht stehen, Ellbogen am Körper.",
+      "Hanteln beugen, ohne die Ellbogen nach vorne zu schieben.",
+      "Langsam absenken."
+    ],
+    "mistakes": [
+      "Schwung aus dem Rücken.",
+      "Nur halbe Bewegung."
+    ],
+    "cues": [
+      "Ellbogen kleben an den Rippen.",
+      "Ausatmen beim Beugen.",
+      "Oben kurz anspannen, langsam absenken."
+    ],
+    "progression": [
+      "schwerer",
+      "langsame Absenkung"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Bizeps und Unterarm (Hammergriff).",
-  "steps": [
-   "Aufrecht stehen, Ellbogen am Körper.",
-   "Hanteln beugen, ohne die Ellbogen nach vorne zu schieben.",
-   "Langsam absenken."
-  ],
-  "mistakes": [
-   "Schwung aus dem Rücken.",
-   "Nur halbe Bewegung."
-  ],
-  "cues": [
-   "Ellbogen kleben an den Rippen.",
-   "Ausatmen beim Beugen.",
-   "Oben kurz anspannen, langsam absenken."
-  ],
-  "progression": [
-   "schwerer",
-   "langsame Absenkung"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "db_overhead_ext",
-  "name": "Trizepsstrecken über Kopf",
-  "primary": [
-   "triceps"
-  ],
-  "secondary": [],
-  "equipment": [
-   "dumbbells"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "8–15",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   }
+  {
+    "id": "db_overhead_ext",
+    "name": "Trizepsstrecken über Kopf",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": [
+      "dumbbells"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "8–15",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Langer Trizepskopf, Armkraft.",
+    "steps": [
+      "Eine Hantel mit beiden Händen über dem Kopf.",
+      "Ellbogen nach vorne zeigend hinter den Kopf absenken.",
+      "Strecken, ohne die Ellbogen weit aufzuspreizen."
+    ],
+    "mistakes": [
+      "Hohlkreuz.",
+      "Ellbogen fallen weit nach außen."
+    ],
+    "cues": [
+      "Rippen unten, Bauch fest.",
+      "Ausatmen beim Strecken.",
+      "Unten Dehnung spüren, nicht abfedern."
+    ],
+    "progression": [
+      "schwerer",
+      "einarmig"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Langer Trizepskopf, Armkraft.",
-  "steps": [
-   "Eine Hantel mit beiden Händen über dem Kopf.",
-   "Ellbogen nach vorne zeigend hinter den Kopf absenken.",
-   "Strecken, ohne die Ellbogen weit aufzuspreizen."
-  ],
-  "mistakes": [
-   "Hohlkreuz.",
-   "Ellbogen fallen weit nach außen."
-  ],
-  "cues": [
-   "Rippen unten, Bauch fest.",
-   "Ausatmen beim Strecken.",
-   "Unten Dehnung spüren, nicht abfedern."
-  ],
-  "progression": [
-   "schwerer",
-   "einarmig"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "close_pushup",
-  "name": "Enger Liegestütz (statt Dips)",
-  "primary": [
-   "triceps"
-  ],
-  "secondary": [
-   "chest",
-   "shoulders"
-  ],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "10–20",
-    "rest": "1,5–2 Min",
-    "intensity": "RIR 1–3"
-   }
+  {
+    "id": "close_pushup",
+    "name": "Enger Liegestütz (statt Dips)",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [
+      "chest",
+      "shoulders"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "10–20",
+        "rest": "1,5–2 Min",
+        "intensity": "RIR 1–3"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Trizeps. Ersetzt Dips: Ohne Barren sind Dips an der Box für die Schulter ungünstig, deshalb nicht in der App.",
+    "steps": [
+      "Hände schulterbreit unter der Brust.",
+      "Ellbogen eng am Körper absenken.",
+      "Hochdrücken."
+    ],
+    "mistakes": [
+      "Ellbogen gehen nach außen.",
+      "Hüfte hängt."
+    ],
+    "cues": [
+      "Ellbogen streifen die Rippen.",
+      "Ausatmen beim Drücken.",
+      "Körper bleibt gerade wie beim normalen Liegestütz."
+    ],
+    "progression": [
+      "Füße erhöht",
+      "Defizit auf Hanteln"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Trizeps. Ersetzt Dips: Ohne Barren sind Dips an der Box für die Schulter ungünstig, deshalb nicht in der App.",
-  "steps": [
-   "Hände schulterbreit unter der Brust.",
-   "Ellbogen eng am Körper absenken.",
-   "Hochdrücken."
-  ],
-  "mistakes": [
-   "Ellbogen gehen nach außen.",
-   "Hüfte hängt."
-  ],
-  "cues": [
-   "Ellbogen streifen die Rippen.",
-   "Ausatmen beim Drücken.",
-   "Körper bleibt gerade wie beim normalen Liegestütz."
-  ],
-  "progression": [
-   "Füße erhöht",
-   "Defizit auf Hanteln"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "farmer_carry",
-  "name": "Farmer's Walk",
-  "primary": [
-   "forearms",
-   "core"
-  ],
-  "secondary": [
-   "shoulders",
-   "back"
-  ],
-  "equipment": [
-   "dumbbells"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "30–40 m",
-    "rest": "1,5–2 Min",
-    "intensity": "schwere Hanteln, aufrecht gehen"
-   }
+  {
+    "id": "farmer_carry",
+    "name": "Farmer's Walk",
+    "primary": [
+      "forearms",
+      "core"
+    ],
+    "secondary": [
+      "shoulders",
+      "back"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "30–40 m",
+        "rest": "1,5–2 Min",
+        "intensity": "schwere Hanteln, aufrecht gehen"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "goal": "Griffkraft, Rumpfstabilität, Robustheit.",
+    "steps": [
+      "Je eine schwere Hantel pro Hand.",
+      "Aufrecht, Schultern unten.",
+      "Mit kurzen, kontrollierten Schritten gehen."
+    ],
+    "mistakes": [
+      "Schultern hochziehen.",
+      "Seitliches Wackeln."
+    ],
+    "cues": [
+      "Groß machen, Bauch fest.",
+      "Ruhig und gleichmäßig atmen.",
+      "Hanteln fest greifen, Handgelenke gerade."
+    ],
+    "progression": [
+      "schwerer",
+      "länger",
+      "einarmig (Suitcase Carry)"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "distance"
   },
-  "difficulty": 1,
-  "legLoad": "low",
-  "impact": "none",
-  "goal": "Griffkraft, Rumpfstabilität, Robustheit.",
-  "steps": [
-   "Je eine schwere Hantel pro Hand.",
-   "Aufrecht, Schultern unten.",
-   "Mit kurzen, kontrollierten Schritten gehen."
-  ],
-  "mistakes": [
-   "Schultern hochziehen.",
-   "Seitliches Wackeln."
-  ],
-  "cues": [
-   "Groß machen, Bauch fest.",
-   "Ruhig und gleichmäßig atmen.",
-   "Hanteln fest greifen, Handgelenke gerade."
-  ],
-  "progression": [
-   "schwerer",
-   "länger",
-   "einarmig (Suitcase Carry)"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "distance"
- },
- {
-  "id": "dead_hang",
-  "name": "Hängen an der Stange",
-  "primary": [
-   "forearms"
-  ],
-  "secondary": [
-   "shoulders"
-  ],
-  "equipment": [
-   "pullup_bar"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3",
-    "reps": "20–45 s",
-    "rest": "1,5 Min",
-    "intensity": "bis kurz vor Griffversagen"
-   }
+  {
+    "id": "dead_hang",
+    "name": "Hängen an der Stange",
+    "primary": [
+      "forearms"
+    ],
+    "secondary": [
+      "shoulders"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3",
+        "reps": "20–45 s",
+        "rest": "1,5 Min",
+        "intensity": "bis kurz vor Griffversagen"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Griffkraft, Schulterbeweglichkeit.",
+    "steps": [
+      "Schulterbreit greifen und aushängen.",
+      "Schultern aktiv leicht nach unten ziehen.",
+      "Ruhig atmen."
+    ],
+    "mistakes": [
+      "Komplett passiv in den Schultern hängen bei Schulterbeschwerden."
+    ],
+    "cues": [
+      "Hände fest zudrücken.",
+      "Langsam ausatmen und entspannen.",
+      "Bei Schulterbeschwerden aktiv hängen."
+    ],
+    "progression": [
+      "länger",
+      "einarmig mit Unterstützung"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "time"
   },
-  "difficulty": 1,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Griffkraft, Schulterbeweglichkeit.",
-  "steps": [
-   "Schulterbreit greifen und aushängen.",
-   "Schultern aktiv leicht nach unten ziehen.",
-   "Ruhig atmen."
-  ],
-  "mistakes": [
-   "Komplett passiv in den Schultern hängen bei Schulterbeschwerden."
-  ],
-  "cues": [
-   "Hände fest zudrücken.",
-   "Langsam ausatmen und entspannen.",
-   "Bei Schulterbeschwerden aktiv hängen."
-  ],
-  "progression": [
-   "länger",
-   "einarmig mit Unterstützung"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "time"
- },
- {
-  "id": "hanging_knee_raise",
-  "name": "Hängendes Knieheben",
-  "primary": [
-   "abs",
-   "hip_flexors"
-  ],
-  "secondary": [
-   "forearms"
-  ],
-  "equipment": [
-   "pullup_bar"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "10–20",
-    "rest": "1,5–2 Min",
-    "intensity": "RIR 1–3"
-   },
-   "c": {
-    "sets": "2–3",
-    "reps": "8–15",
-    "rest": "45–60 s",
-    "intensity": "saubere Spannung, kein Ausweichen"
-   }
+  {
+    "id": "hanging_knee_raise",
+    "name": "Hängendes Knieheben",
+    "primary": [
+      "abs",
+      "hip_flexors"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "10–20",
+        "rest": "1,5–2 Min",
+        "intensity": "RIR 1–3"
+      },
+      "c": {
+        "sets": "2–3",
+        "reps": "8–15",
+        "rest": "45–60 s",
+        "intensity": "saubere Spannung, kein Ausweichen"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Bauch und Hüftbeuger, wichtig für Sprint und Schuss.",
+    "steps": [
+      "An der Stange hängen, Schultern aktiv.",
+      "Knie kontrolliert Richtung Brust ziehen, Becken einrollen.",
+      "Langsam absenken ohne Schwingen."
+    ],
+    "mistakes": [
+      "Schwung holen.",
+      "Nur Hüftbeuger, Becken rollt nicht ein."
+    ],
+    "cues": [
+      "Gürtellinie zur Brust.",
+      "Ausatmen beim Hochziehen der Knie.",
+      "Langsam absenken, ohne Schwung."
+    ],
+    "progression": [
+      "gestreckte Beine",
+      "langsamer"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Bauch und Hüftbeuger, wichtig für Sprint und Schuss.",
-  "steps": [
-   "An der Stange hängen, Schultern aktiv.",
-   "Knie kontrolliert Richtung Brust ziehen, Becken einrollen.",
-   "Langsam absenken ohne Schwingen."
-  ],
-  "mistakes": [
-   "Schwung holen.",
-   "Nur Hüftbeuger, Becken rollt nicht ein."
-  ],
-  "cues": [
-   "Gürtellinie zur Brust.",
-   "Ausatmen beim Hochziehen der Knie.",
-   "Langsam absenken, ohne Schwung."
-  ],
-  "progression": [
-   "gestreckte Beine",
-   "langsamer"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "reps"
- },
- {
-  "id": "plank",
-  "name": "Unterarmstütz (Plank)",
-  "primary": [
-   "core"
-  ],
-  "secondary": [
-   "shoulders"
-  ],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "c": {
-    "sets": "2–3",
-    "reps": "20–45 s",
-    "rest": "45–60 s",
-    "intensity": "saubere Spannung, kein Ausweichen"
-   }
+  {
+    "id": "plank",
+    "name": "Unterarmstütz (Plank)",
+    "primary": [
+      "core"
+    ],
+    "secondary": [
+      "shoulders"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "c": {
+        "sets": "2–3",
+        "reps": "20–45 s",
+        "rest": "45–60 s",
+        "intensity": "saubere Spannung, kein Ausweichen"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Rumpfstabilität.",
+    "steps": [
+      "Unterarme unter den Schultern, Körper in Linie.",
+      "Gesäß und Bauch anspannen.",
+      "Ruhig weiteratmen."
+    ],
+    "mistakes": [
+      "Hüfte hängt oder zu hoch.",
+      "Luft anhalten."
+    ],
+    "cues": [
+      "Ellbogen Richtung Füße ziehen.",
+      "Ruhig weiteratmen.",
+      "Gesäß fest, Blick zum Boden."
+    ],
+    "progression": [
+      "länger",
+      "Beine abwechselnd anheben",
+      "Gewicht auf dem Rücken"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "time"
   },
-  "difficulty": 1,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Rumpfstabilität.",
-  "steps": [
-   "Unterarme unter den Schultern, Körper in Linie.",
-   "Gesäß und Bauch anspannen.",
-   "Ruhig weiteratmen."
-  ],
-  "mistakes": [
-   "Hüfte hängt oder zu hoch.",
-   "Luft anhalten."
-  ],
-  "cues": [
-   "Ellbogen Richtung Füße ziehen.",
-   "Ruhig weiteratmen.",
-   "Gesäß fest, Blick zum Boden."
-  ],
-  "progression": [
-   "länger",
-   "Beine abwechselnd anheben",
-   "Gewicht auf dem Rücken"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "time"
- },
- {
-  "id": "side_plank",
-  "name": "Seitstütz",
-  "primary": [
-   "core"
-  ],
-  "secondary": [
-   "adductors",
-   "glutes"
-  ],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "c": {
-    "sets": "2–3",
-    "reps": "20–45 s",
-    "rest": "45–60 s",
-    "intensity": "saubere Spannung, kein Ausweichen"
-   }
+  {
+    "id": "side_plank",
+    "name": "Seitstütz",
+    "primary": [
+      "core"
+    ],
+    "secondary": [
+      "adductors",
+      "glutes"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "c": {
+        "sets": "2–3",
+        "reps": "20–45 s",
+        "rest": "45–60 s",
+        "intensity": "saubere Spannung, kein Ausweichen"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Seitliche Rumpfmuskulatur, Hüftstabilität.",
+    "steps": [
+      "Seitlich auf dem Unterarm, Ellbogen unter der Schulter.",
+      "Hüfte anheben, Körper in Linie.",
+      "Halten, Seite wechseln."
+    ],
+    "mistakes": [
+      "Hüfte sinkt ab.",
+      "Oberkörper dreht nach vorne."
+    ],
+    "cues": [
+      "Hüfte nach oben schieben.",
+      "Ruhig weiteratmen.",
+      "Oberer Arm in die Hüfte oder zur Decke."
+    ],
+    "progression": [
+      "oberes Bein anheben",
+      "Copenhagen"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "time"
   },
-  "difficulty": 1,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Seitliche Rumpfmuskulatur, Hüftstabilität.",
-  "steps": [
-   "Seitlich auf dem Unterarm, Ellbogen unter der Schulter.",
-   "Hüfte anheben, Körper in Linie.",
-   "Halten, Seite wechseln."
-  ],
-  "mistakes": [
-   "Hüfte sinkt ab.",
-   "Oberkörper dreht nach vorne."
-  ],
-  "cues": [
-   "Hüfte nach oben schieben.",
-   "Ruhig weiteratmen.",
-   "Oberer Arm in die Hüfte oder zur Decke."
-  ],
-  "progression": [
-   "oberes Bein anheben",
-   "Copenhagen"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "time"
- },
- {
-  "id": "dead_bug",
-  "name": "Dead Bug",
-  "primary": [
-   "core",
-   "abs"
-  ],
-  "secondary": [],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "c": {
-    "sets": "2–3",
-    "reps": "6–10 je Seite",
-    "rest": "45–60 s",
-    "intensity": "saubere Spannung, kein Ausweichen"
-   }
+  {
+    "id": "dead_bug",
+    "name": "Dead Bug",
+    "primary": [
+      "core",
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "c": {
+        "sets": "2–3",
+        "reps": "6–10 je Seite",
+        "rest": "45–60 s",
+        "intensity": "saubere Spannung, kein Ausweichen"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Rumpfkontrolle bei Arm- und Beinbewegung.",
+    "steps": [
+      "Rückenlage, Arme zur Decke, Hüfte und Knie 90°.",
+      "Unteren Rücken leicht in den Boden drücken.",
+      "Gegengleich Arm und Bein langsam strecken, zurück, Seite wechseln."
+    ],
+    "mistakes": [
+      "Hohlkreuz beim Strecken.",
+      "Zu schnell."
+    ],
+    "cues": [
+      "Ausatmen beim Strecken.",
+      "Ausatmen beim Strecken, Rücken bleibt am Boden.",
+      "Langsam: 2 s strecken, 2 s zurück."
+    ],
+    "progression": [
+      "Hantel in den Händen",
+      "langsamer"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Rumpfkontrolle bei Arm- und Beinbewegung.",
-  "steps": [
-   "Rückenlage, Arme zur Decke, Hüfte und Knie 90°.",
-   "Unteren Rücken leicht in den Boden drücken.",
-   "Gegengleich Arm und Bein langsam strecken, zurück, Seite wechseln."
-  ],
-  "mistakes": [
-   "Hohlkreuz beim Strecken.",
-   "Zu schnell."
-  ],
-  "cues": [
-   "Ausatmen beim Strecken.",
-   "Ausatmen beim Strecken, Rücken bleibt am Boden.",
-   "Langsam: 2 s strecken, 2 s zurück."
-  ],
-  "progression": [
-   "Hantel in den Händen",
-   "langsamer"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "reps"
- },
- {
-  "id": "copenhagen",
-  "name": "Copenhagen-Adduktion",
-  "primary": [
-   "adductors"
-  ],
-  "secondary": [
-   "core"
-  ],
-  "equipment": [
-   "plyobox",
-   "bodyweight"
-  ],
-  "methods": {
-   "p": {
-    "sets": "2–3",
-    "reps": "3–15 je Seite (je nach Stufe)",
-    "rest": "1 Min",
-    "intensity": "Stufe so wählen, dass alle Wdh. sauber gehen"
-   }
+  {
+    "id": "copenhagen",
+    "name": "Copenhagen-Adduktion",
+    "primary": [
+      "adductors"
+    ],
+    "secondary": [
+      "core"
+    ],
+    "equipment": [
+      "plyobox",
+      "bodyweight"
+    ],
+    "methods": {
+      "p": {
+        "sets": "2–3",
+        "reps": "3–15 je Seite (je nach Stufe)",
+        "rest": "1 Min",
+        "intensity": "Stufe so wählen, dass alle Wdh. sauber gehen"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "low",
+    "impact": "none",
+    "goal": "Kräftigung der Adduktoren zur Vorbeugung von Leistenproblemen.",
+    "steps": [
+      "Seitstütz neben der Plyobox, oberes Bein (Knie bei leichter Stufe, Fuß bei schwerer Stufe) liegt auf der Box.",
+      "Hüfte anheben, sodass der Körper in einer Linie ist; unteres Bein kommt zur Box.",
+      "Kontrolliert absenken."
+    ],
+    "mistakes": [
+      "Hüfte knickt ein.",
+      "Zu schwere Stufe zu früh (lange Hebel)."
+    ],
+    "cues": [
+      "Oberes Bein drückt aktiv in die Box.",
+      "Ausatmen beim Anheben.",
+      "Langsam absenken (2 s)."
+    ],
+    "progression": [
+      "Knie auf der Box (kurzer Hebel)",
+      "Fuß auf der Box (langer Hebel)",
+      "mehr Wdh."
+    ],
+    "sources": [
+      "haroy2019adductor"
+    ],
+    "evidence": "gut",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "low",
-  "impact": "none",
-  "goal": "Kräftigung der Adduktoren zur Vorbeugung von Leistenproblemen.",
-  "steps": [
-   "Seitstütz neben der Plyobox, oberes Bein (Knie bei leichter Stufe, Fuß bei schwerer Stufe) liegt auf der Box.",
-   "Hüfte anheben, sodass der Körper in einer Linie ist; unteres Bein kommt zur Box.",
-   "Kontrolliert absenken."
-  ],
-  "mistakes": [
-   "Hüfte knickt ein.",
-   "Zu schwere Stufe zu früh (lange Hebel)."
-  ],
-  "cues": [
-   "Oberes Bein drückt aktiv in die Box.",
-   "Ausatmen beim Anheben.",
-   "Langsam absenken (2 s)."
-  ],
-  "progression": [
-   "Knie auf der Box (kurzer Hebel)",
-   "Fuß auf der Box (langer Hebel)",
-   "mehr Wdh."
-  ],
-  "sources": [
-   "haroy2019adductor"
-  ],
-  "evidence": "gut",
-  "unit": "reps"
- },
- {
-  "id": "bss",
-  "name": "Bulgarian Split Squat",
-  "primary": [
-   "quads",
-   "glutes"
-  ],
-  "secondary": [
-   "adductors",
-   "hamstrings"
-  ],
-  "equipment": [
-   "dumbbells",
-   "plyobox"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "6–12 je Bein",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   },
-   "i": {
-    "sets": "3–5",
-    "reps": "4–6 je Bein",
-    "rest": "2–3 Min",
-    "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
-   }
+  {
+    "id": "bss",
+    "name": "Bulgarian Split Squat",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "adductors",
+      "hamstrings"
+    ],
+    "equipment": [
+      "dumbbells",
+      "plyobox"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "6–12 je Bein",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      },
+      "i": {
+        "sets": "3–5",
+        "reps": "4–6 je Bein",
+        "rest": "2–3 Min",
+        "intensity": "schwerste saubere Variante, RIR 2–3, konzentrisch so schnell wie möglich"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "high",
+    "impact": "none",
+    "goal": "Einbeinige Kraft und Muskelaufbau, fußballspezifische Stabilität.",
+    "steps": [
+      "Hinterer Fuß mit dem Spann auf der Plyobox, vorderer Fuß etwa ein großer Schritt davor.",
+      "Hanteln seitlich halten, Oberkörper leicht vorgeneigt.",
+      "Senkrecht absenken, bis der vordere Oberschenkel etwa parallel ist.",
+      "Über den ganzen vorderen Fuß hochdrücken."
+    ],
+    "mistakes": [
+      "Knie fällt nach innen.",
+      "Stand zu kurz, Ferse hebt ab.",
+      "Abdrücken mit dem hinteren Bein."
+    ],
+    "cues": [
+      "Knie über den mittleren Zehen.",
+      "Einatmen oben, Luft beim Absenken halten, ausatmen beim Hochdrücken.",
+      "Absenken 2 s, hochdrücken kraftvoll."
+    ],
+    "progression": [
+      "ohne Gewicht",
+      "Kurzhanteln",
+      "Pause unten 2 s",
+      "langsame Absenkung 3 s"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "gut",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "high",
-  "impact": "none",
-  "goal": "Einbeinige Kraft und Muskelaufbau, fußballspezifische Stabilität.",
-  "steps": [
-   "Hinterer Fuß mit dem Spann auf der Plyobox, vorderer Fuß etwa ein großer Schritt davor.",
-   "Hanteln seitlich halten, Oberkörper leicht vorgeneigt.",
-   "Senkrecht absenken, bis der vordere Oberschenkel etwa parallel ist.",
-   "Über den ganzen vorderen Fuß hochdrücken."
-  ],
-  "mistakes": [
-   "Knie fällt nach innen.",
-   "Stand zu kurz, Ferse hebt ab.",
-   "Abdrücken mit dem hinteren Bein."
-  ],
-  "cues": [
-   "Knie über den mittleren Zehen.",
-   "Einatmen oben, Luft beim Absenken halten, ausatmen beim Hochdrücken.",
-   "Absenken 2 s, hochdrücken kraftvoll."
-  ],
-  "progression": [
-   "ohne Gewicht",
-   "Kurzhanteln",
-   "Pause unten 2 s",
-   "langsame Absenkung 3 s"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "gut",
-  "unit": "reps"
- },
- {
-  "id": "goblet_squat",
-  "name": "Goblet Squat",
-  "primary": [
-   "quads",
-   "glutes"
-  ],
-  "secondary": [
-   "core",
-   "adductors"
-  ],
-  "equipment": [
-   "dumbbells"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "8–15",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   }
+  {
+    "id": "goblet_squat",
+    "name": "Goblet Squat",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "core",
+      "adductors"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "8–15",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "high",
+    "impact": "none",
+    "goal": "Beinkraft beidbeinig, saubere Kniebeugetechnik.",
+    "steps": [
+      "Eine Hantel senkrecht vor der Brust.",
+      "Etwa schulterbreiter Stand.",
+      "Tief absenken, Oberkörper aufrecht.",
+      "Hochdrücken."
+    ],
+    "mistakes": [
+      "Fersen heben ab.",
+      "Knie fallen nach innen."
+    ],
+    "cues": [
+      "Ellbogen zwischen die Knie.",
+      "Tief einatmen und Bauch fest, ausatmen oben.",
+      "2 s absenken."
+    ],
+    "progression": [
+      "schwerer",
+      "Pause unten",
+      "1½-Wiederholungen"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "high",
-  "impact": "none",
-  "goal": "Beinkraft beidbeinig, saubere Kniebeugetechnik.",
-  "steps": [
-   "Eine Hantel senkrecht vor der Brust.",
-   "Etwa schulterbreiter Stand.",
-   "Tief absenken, Oberkörper aufrecht.",
-   "Hochdrücken."
-  ],
-  "mistakes": [
-   "Fersen heben ab.",
-   "Knie fallen nach innen."
-  ],
-  "cues": [
-   "Ellbogen zwischen die Knie.",
-   "Tief einatmen und Bauch fest, ausatmen oben.",
-   "2 s absenken."
-  ],
-  "progression": [
-   "schwerer",
-   "Pause unten",
-   "1½-Wiederholungen"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "reverse_lunge",
-  "name": "Ausfallschritt rückwärts",
-  "primary": [
-   "quads",
-   "glutes"
-  ],
-  "secondary": [
-   "hamstrings",
-   "adductors"
-  ],
-  "equipment": [
-   "dumbbells",
-   "bodyweight"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "8–12 je Bein",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   }
+  {
+    "id": "reverse_lunge",
+    "name": "Ausfallschritt rückwärts",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "adductors"
+    ],
+    "equipment": [
+      "dumbbells",
+      "bodyweight"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "8–12 je Bein",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "medium",
+    "impact": "none",
+    "goal": "Einbeinige Kraft, knieschonender als vorwärts.",
+    "steps": [
+      "Aufrecht stehen, Hanteln seitlich.",
+      "Großer Schritt nach hinten, hinteres Knie Richtung Boden.",
+      "Über das vordere Bein zurück in den Stand."
+    ],
+    "mistakes": [
+      "Knie fällt nach innen.",
+      "Oberkörper kippt."
+    ],
+    "cues": [
+      "Gewicht auf dem vorderen Fuß.",
+      "Ausatmen beim Aufstehen.",
+      "Oberkörper leicht vorgeneigt ist ok."
+    ],
+    "progression": [
+      "schwerer",
+      "Defizit (vorderer Fuß erhöht)"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "medium",
-  "impact": "none",
-  "goal": "Einbeinige Kraft, knieschonender als vorwärts.",
-  "steps": [
-   "Aufrecht stehen, Hanteln seitlich.",
-   "Großer Schritt nach hinten, hinteres Knie Richtung Boden.",
-   "Über das vordere Bein zurück in den Stand."
-  ],
-  "mistakes": [
-   "Knie fällt nach innen.",
-   "Oberkörper kippt."
-  ],
-  "cues": [
-   "Gewicht auf dem vorderen Fuß.",
-   "Ausatmen beim Aufstehen.",
-   "Oberkörper leicht vorgeneigt ist ok."
-  ],
-  "progression": [
-   "schwerer",
-   "Defizit (vorderer Fuß erhöht)"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "sl_rdl",
-  "name": "Einbeiniges Kreuzheben (Kurzhantel)",
-  "primary": [
-   "hamstrings",
-   "glutes"
-  ],
-  "secondary": [
-   "core",
-   "back"
-  ],
-  "equipment": [
-   "dumbbells"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "6–12 je Bein",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   }
+  {
+    "id": "sl_rdl",
+    "name": "Einbeiniges Kreuzheben (Kurzhantel)",
+    "primary": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary": [
+      "core",
+      "back"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "6–12 je Bein",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "none",
+    "goal": "Hintere Kette, Balance, Hüftstabilität.",
+    "steps": [
+      "Auf einem Bein, Knie leicht gebeugt, Hantel in der Gegenhand.",
+      "Hüfte nach hinten schieben, Oberkörper und freies Bein bilden eine Linie.",
+      "Bis Dehnung in der Oberschenkelrückseite, dann aufrichten."
+    ],
+    "mistakes": [
+      "Runder Rücken.",
+      "Hüfte dreht auf."
+    ],
+    "cues": [
+      "Hüfte bleibt parallel zum Boden.",
+      "Ausatmen beim Aufrichten.",
+      "Langsam absenken (2–3 s)."
+    ],
+    "progression": [
+      "schwerer",
+      "zwei Hanteln"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "medium",
-  "impact": "none",
-  "goal": "Hintere Kette, Balance, Hüftstabilität.",
-  "steps": [
-   "Auf einem Bein, Knie leicht gebeugt, Hantel in der Gegenhand.",
-   "Hüfte nach hinten schieben, Oberkörper und freies Bein bilden eine Linie.",
-   "Bis Dehnung in der Oberschenkelrückseite, dann aufrichten."
-  ],
-  "mistakes": [
-   "Runder Rücken.",
-   "Hüfte dreht auf."
-  ],
-  "cues": [
-   "Hüfte bleibt parallel zum Boden.",
-   "Ausatmen beim Aufrichten.",
-   "Langsam absenken (2–3 s)."
-  ],
-  "progression": [
-   "schwerer",
-   "zwei Hanteln"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "db_rdl",
-  "name": "Rumänisches Kreuzheben (Kurzhanteln)",
-  "primary": [
-   "hamstrings",
-   "glutes"
-  ],
-  "secondary": [
-   "back",
-   "forearms"
-  ],
-  "equipment": [
-   "dumbbells"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "8–15",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   }
+  {
+    "id": "db_rdl",
+    "name": "Rumänisches Kreuzheben (Kurzhanteln)",
+    "primary": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary": [
+      "back",
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "8–15",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "medium",
+    "impact": "none",
+    "goal": "Oberschenkelrückseite und Gesäß.",
+    "steps": [
+      "Hüftbreit, Hanteln vor den Oberschenkeln.",
+      "Hüfte nach hinten schieben, Rücken gerade, Knie leicht gebeugt.",
+      "Bis knapp unter die Knie absenken, Hüfte nach vorne strecken."
+    ],
+    "mistakes": [
+      "Runder Rücken.",
+      "In die Knie gehen statt Hüfte nach hinten."
+    ],
+    "cues": [
+      "Hanteln am Bein entlang.",
+      "Einatmen und Bauch fest vor dem Absenken, ausatmen oben.",
+      "Langsam absenken (2–3 s)."
+    ],
+    "progression": [
+      "schwerer",
+      "langsamer"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "medium",
-  "impact": "none",
-  "goal": "Oberschenkelrückseite und Gesäß.",
-  "steps": [
-   "Hüftbreit, Hanteln vor den Oberschenkeln.",
-   "Hüfte nach hinten schieben, Rücken gerade, Knie leicht gebeugt.",
-   "Bis knapp unter die Knie absenken, Hüfte nach vorne strecken."
-  ],
-  "mistakes": [
-   "Runder Rücken.",
-   "In die Knie gehen statt Hüfte nach hinten."
-  ],
-  "cues": [
-   "Hanteln am Bein entlang.",
-   "Einatmen und Bauch fest vor dem Absenken, ausatmen oben.",
-   "Langsam absenken (2–3 s)."
-  ],
-  "progression": [
-   "schwerer",
-   "langsamer"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "nordic",
-  "name": "Nordic Hamstring Curl",
-  "primary": [
-   "hamstrings"
-  ],
-  "secondary": [
-   "glutes"
-  ],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "p": {
-    "sets": "1–3",
-    "reps": "5–10",
-    "rest": "1,5–2 Min",
-    "intensity": "so langsam wie möglich nach vorne fallen lassen"
-   }
+  {
+    "id": "nordic",
+    "name": "Nordic Hamstring Curl",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "glutes"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "p": {
+        "sets": "1–3",
+        "reps": "5–10",
+        "rest": "1,5–2 Min",
+        "intensity": "so langsam wie möglich nach vorne fallen lassen"
+      }
+    },
+    "difficulty": 3,
+    "legLoad": "high",
+    "impact": "none",
+    "goal": "Exzentrische Kraft der Oberschenkelrückseite zur Vorbeugung von Zerrungen.",
+    "steps": [
+      "Kniend auf weicher Unterlage, Fersen fixiert (Partner oder sicherer Fußhalt unter stabilem Möbel).",
+      "Körper von Knie bis Kopf gerade.",
+      "So langsam wie möglich nach vorne absenken, mit den Händen abfangen.",
+      "Mit den Händen abdrücken und zurück."
+    ],
+    "mistakes": [
+      "Hüfte knickt ab.",
+      "Unsichere Fußfixierung.",
+      "Hohes Volumen kurz vor Spielen (starker Muskelkater)."
+    ],
+    "cues": [
+      "Gesäß fest, Hüfte gestreckt.",
+      "Gleichmäßig ausatmen beim Absenken.",
+      "Lieber kleiner Weg sauber als voller Weg mit Hüftknick."
+    ],
+    "progression": [
+      "kleiner Bewegungsweg",
+      "voller Bewegungsweg",
+      "mehr Wdh."
+    ],
+    "sources": [
+      "vanderhorst2015nordic"
+    ],
+    "evidence": "gut",
+    "unit": "reps"
   },
-  "difficulty": 3,
-  "legLoad": "high",
-  "impact": "none",
-  "goal": "Exzentrische Kraft der Oberschenkelrückseite zur Vorbeugung von Zerrungen.",
-  "steps": [
-   "Kniend auf weicher Unterlage, Fersen fixiert (Partner oder sicherer Fußhalt unter stabilem Möbel).",
-   "Körper von Knie bis Kopf gerade.",
-   "So langsam wie möglich nach vorne absenken, mit den Händen abfangen.",
-   "Mit den Händen abdrücken und zurück."
-  ],
-  "mistakes": [
-   "Hüfte knickt ab.",
-   "Unsichere Fußfixierung.",
-   "Hohes Volumen kurz vor Spielen (starker Muskelkater)."
-  ],
-  "cues": [
-   "Gesäß fest, Hüfte gestreckt.",
-   "Gleichmäßig ausatmen beim Absenken.",
-   "Lieber kleiner Weg sauber als voller Weg mit Hüftknick."
-  ],
-  "progression": [
-   "kleiner Bewegungsweg",
-   "voller Bewegungsweg",
-   "mehr Wdh."
-  ],
-  "sources": [
-   "vanderhorst2015nordic"
-  ],
-  "evidence": "gut",
-  "unit": "reps"
- },
- {
-  "id": "sl_hip_thrust",
-  "name": "Einbeiniger Hip Thrust",
-  "primary": [
-   "glutes"
-  ],
-  "secondary": [
-   "hamstrings"
-  ],
-  "equipment": [
-   "plyobox",
-   "dumbbells"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "8–15 je Bein",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   }
+  {
+    "id": "sl_hip_thrust",
+    "name": "Einbeiniger Hip Thrust",
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "plyobox",
+      "dumbbells"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "8–15 je Bein",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "medium",
+    "impact": "none",
+    "goal": "Gesäßkraft für Sprint und Stabilität.",
+    "steps": [
+      "Schulterblätter an der Plyobox, ein Fuß am Boden, anderes Bein angehoben.",
+      "Hüfte strecken, bis Oberkörper und Oberschenkel eine Linie bilden.",
+      "Oben 1 s halten, absenken."
+    ],
+    "mistakes": [
+      "Hohlkreuz oben.",
+      "Abdrücken über die Zehen."
+    ],
+    "cues": [
+      "Über die Ferse drücken.",
+      "Ausatmen beim Hochdrücken.",
+      "Kinn leicht zur Brust, Rippen unten."
+    ],
+    "progression": [
+      "Hantel auf der Hüfte",
+      "Pause oben"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "medium",
-  "impact": "none",
-  "goal": "Gesäßkraft für Sprint und Stabilität.",
-  "steps": [
-   "Schulterblätter an der Plyobox, ein Fuß am Boden, anderes Bein angehoben.",
-   "Hüfte strecken, bis Oberkörper und Oberschenkel eine Linie bilden.",
-   "Oben 1 s halten, absenken."
-  ],
-  "mistakes": [
-   "Hohlkreuz oben.",
-   "Abdrücken über die Zehen."
-  ],
-  "cues": [
-   "Über die Ferse drücken.",
-   "Ausatmen beim Hochdrücken.",
-   "Kinn leicht zur Brust, Rippen unten."
-  ],
-  "progression": [
-   "Hantel auf der Hüfte",
-   "Pause oben"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "step_up",
-  "name": "Step-up auf die Plyobox",
-  "primary": [
-   "quads",
-   "glutes"
-  ],
-  "secondary": [
-   "calves"
-  ],
-  "equipment": [
-   "plyobox",
-   "dumbbells"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "8–12 je Bein",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   }
+  {
+    "id": "step_up",
+    "name": "Step-up auf die Plyobox",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": [
+      "plyobox",
+      "dumbbells"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "8–12 je Bein",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "medium",
+    "impact": "none",
+    "goal": "Einbeinige Kraft, sprintnahe Streckung.",
+    "steps": [
+      "Ganzen Fuß auf die Box stellen (Höhe etwa Kniehöhe oder darunter).",
+      "Über das obere Bein hochdrücken, ohne vom unteren abzuspringen.",
+      "Kontrolliert absteigen."
+    ],
+    "mistakes": [
+      "Abstoßen mit dem unteren Bein.",
+      "Knie fällt nach innen."
+    ],
+    "cues": [
+      "Oberes Bein macht die Arbeit.",
+      "Ausatmen beim Hochsteigen.",
+      "Knie über dem mittleren Zeh."
+    ],
+    "progression": [
+      "Hanteln",
+      "höhere Box"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "medium",
-  "impact": "none",
-  "goal": "Einbeinige Kraft, sprintnahe Streckung.",
-  "steps": [
-   "Ganzen Fuß auf die Box stellen (Höhe etwa Kniehöhe oder darunter).",
-   "Über das obere Bein hochdrücken, ohne vom unteren abzuspringen.",
-   "Kontrolliert absteigen."
-  ],
-  "mistakes": [
-   "Abstoßen mit dem unteren Bein.",
-   "Knie fällt nach innen."
-  ],
-  "cues": [
-   "Oberes Bein macht die Arbeit.",
-   "Ausatmen beim Hochsteigen.",
-   "Knie über dem mittleren Zeh."
-  ],
-  "progression": [
-   "Hanteln",
-   "höhere Box"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "sl_calf_raise",
-  "name": "Einbeiniges Wadenheben",
-  "primary": [
-   "calves"
-  ],
-  "secondary": [],
-  "equipment": [
-   "dumbbells",
-   "plyobox"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "10–15 je Bein",
-    "rest": "2–3 Min",
-    "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
-   }
+  {
+    "id": "sl_calf_raise",
+    "name": "Einbeiniges Wadenheben",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "dumbbells",
+      "plyobox"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "10–15 je Bein",
+        "rest": "2–3 Min",
+        "intensity": "RIR 1–3 (1–3 Wdh. Reserve)"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "goal": "Wadenkraft und Achillessehne, Basis für Sprint und Sprung.",
+    "steps": [
+      "Vorfuß auf der Kante der Plyobox, an der Wand festhalten.",
+      "Ferse tief absenken.",
+      "So hoch wie möglich auf den Ballen drücken, 1 s halten."
+    ],
+    "mistakes": [
+      "Wippen statt voller Bewegung.",
+      "Zu schnell."
+    ],
+    "cues": [
+      "Großzeh bleibt belastet.",
+      "Ausatmen beim Hochdrücken.",
+      "Unten 1 s in der Dehnung halten."
+    ],
+    "progression": [
+      "Hantel in der Hand",
+      "langsame Absenkung"
+    ],
+    "sources": [
+      "schoenfeld2017volume",
+      "schoenfeld2017load",
+      "schoenfeld2016rest",
+      "zourdos2016rir"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "low",
-  "impact": "none",
-  "goal": "Wadenkraft und Achillessehne, Basis für Sprint und Sprung.",
-  "steps": [
-   "Vorfuß auf der Kante der Plyobox, an der Wand festhalten.",
-   "Ferse tief absenken.",
-   "So hoch wie möglich auf den Ballen drücken, 1 s halten."
-  ],
-  "mistakes": [
-   "Wippen statt voller Bewegung.",
-   "Zu schnell."
-  ],
-  "cues": [
-   "Großzeh bleibt belastet.",
-   "Ausatmen beim Hochdrücken.",
-   "Unten 1 s in der Dehnung halten."
-  ],
-  "progression": [
-   "Hantel in der Hand",
-   "langsame Absenkung"
-  ],
-  "sources": [
-   "schoenfeld2017volume",
-   "schoenfeld2017load",
-   "schoenfeld2016rest",
-   "zourdos2016rir"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "box_jump",
-  "name": "Box Jump",
-  "primary": [
-   "quads",
-   "glutes",
-   "calves"
-  ],
-  "secondary": [],
-  "equipment": [
-   "plyobox"
-  ],
-  "methods": {
-   "e": {
-    "sets": "3–5",
-    "reps": "3–5",
-    "rest": "1,5–3 Min",
-    "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
-   }
+  {
+    "id": "box_jump",
+    "name": "Box Jump",
+    "primary": [
+      "quads",
+      "glutes",
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "plyobox"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3–5",
+        "reps": "3–5",
+        "rest": "1,5–3 Min",
+        "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Explosive Streckung, Sprungkraft ohne harte Landung.",
+    "steps": [
+      "Hüftbreit vor der Box.",
+      "Schneller Armschwung, kurze Ausholbewegung, explosiv abspringen.",
+      "Weich und leise mittig auf der Box landen, Knie über den Zehen.",
+      "Hinunter STEIGEN, nicht springen."
+    ],
+    "mistakes": [
+      "Zu hohe Box (Landung in tiefer Hocke).",
+      "Herunterspringen (unnötige Landebelastung).",
+      "Knie fallen bei der Landung nach innen."
+    ],
+    "cues": [
+      "Leise landen.",
+      "Arme kräftig nach oben schwingen.",
+      "Box so niedrig wählen, dass die Landung höher als eine halbe Hocke ist."
+    ],
+    "progression": [
+      "Squat Jump",
+      "Box Jump",
+      "einbeinig (niedrige Box)"
+    ],
+    "sources": [
+      "ramirez2020pjt"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "medium",
-  "impact": "high",
-  "goal": "Explosive Streckung, Sprungkraft ohne harte Landung.",
-  "steps": [
-   "Hüftbreit vor der Box.",
-   "Schneller Armschwung, kurze Ausholbewegung, explosiv abspringen.",
-   "Weich und leise mittig auf der Box landen, Knie über den Zehen.",
-   "Hinunter STEIGEN, nicht springen."
-  ],
-  "mistakes": [
-   "Zu hohe Box (Landung in tiefer Hocke).",
-   "Herunterspringen (unnötige Landebelastung).",
-   "Knie fallen bei der Landung nach innen."
-  ],
-  "cues": [
-   "Leise landen.",
-   "Arme kräftig nach oben schwingen.",
-   "Box so niedrig wählen, dass die Landung höher als eine halbe Hocke ist."
-  ],
-  "progression": [
-   "Squat Jump",
-   "Box Jump",
-   "einbeinig (niedrige Box)"
-  ],
-  "sources": [
-   "ramirez2020pjt"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "squat_jump",
-  "name": "Squat Jump (aus der Pause)",
-  "primary": [
-   "quads",
-   "glutes"
-  ],
-  "secondary": [
-   "calves"
-  ],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "e": {
-    "sets": "3–5",
-    "reps": "3–5",
-    "rest": "1,5–3 Min",
-    "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
-   }
+  {
+    "id": "squat_jump",
+    "name": "Squat Jump (aus der Pause)",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3–5",
+        "reps": "3–5",
+        "rest": "1,5–3 Min",
+        "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Kraftentwicklung aus dem Stand ohne Ausholbewegung.",
+    "steps": [
+      "Halbe Hocke einnehmen, 2 s halten.",
+      "Ohne Ausholen explosiv nach oben springen.",
+      "Weich landen, neu aufstellen."
+    ],
+    "mistakes": [
+      "Vorher doch ausholen.",
+      "Harte, steife Landung."
+    ],
+    "cues": [
+      "Boden wegdrücken.",
+      "Ausatmen beim Absprung.",
+      "Arme explosiv mitnehmen."
+    ],
+    "progression": [
+      "mit Ausholbewegung",
+      "leichte Kurzhanteln"
+    ],
+    "sources": [
+      "ramirez2020pjt"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "medium",
-  "impact": "high",
-  "goal": "Kraftentwicklung aus dem Stand ohne Ausholbewegung.",
-  "steps": [
-   "Halbe Hocke einnehmen, 2 s halten.",
-   "Ohne Ausholen explosiv nach oben springen.",
-   "Weich landen, neu aufstellen."
-  ],
-  "mistakes": [
-   "Vorher doch ausholen.",
-   "Harte, steife Landung."
-  ],
-  "cues": [
-   "Boden wegdrücken.",
-   "Ausatmen beim Absprung.",
-   "Arme explosiv mitnehmen."
-  ],
-  "progression": [
-   "mit Ausholbewegung",
-   "leichte Kurzhanteln"
-  ],
-  "sources": [
-   "ramirez2020pjt"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "broad_jump",
-  "name": "Standweitsprung",
-  "primary": [
-   "glutes",
-   "quads",
-   "hamstrings"
-  ],
-  "secondary": [
-   "calves"
-  ],
-  "equipment": [
-   "pitch",
-   "bodyweight"
-  ],
-  "methods": {
-   "e": {
-    "sets": "3–5",
-    "reps": "3–5",
-    "rest": "1,5–3 Min",
-    "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
-   }
+  {
+    "id": "broad_jump",
+    "name": "Standweitsprung",
+    "primary": [
+      "glutes",
+      "quads",
+      "hamstrings"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": [
+      "pitch",
+      "bodyweight"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3–5",
+        "reps": "3–5",
+        "rest": "1,5–3 Min",
+        "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Horizontale Kraft, wichtig für Antritt.",
+    "steps": [
+      "Hüftbreiter Stand, Arme ausholen.",
+      "Explosiv nach vorne-oben abspringen.",
+      "Stabil auf beiden Beinen landen und 2 s halten."
+    ],
+    "mistakes": [
+      "Instabile Landung.",
+      "Zu viele Sprünge ermüdet."
+    ],
+    "cues": [
+      "Landung festhalten.",
+      "Ausatmen beim Absprung.",
+      "Landen mit Knie über den Zehen."
+    ],
+    "progression": [
+      "einzeln",
+      "3 Sprünge in Folge",
+      "einbeinig"
+    ],
+    "sources": [
+      "ramirez2020pjt"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "medium",
-  "impact": "high",
-  "goal": "Horizontale Kraft, wichtig für Antritt.",
-  "steps": [
-   "Hüftbreiter Stand, Arme ausholen.",
-   "Explosiv nach vorne-oben abspringen.",
-   "Stabil auf beiden Beinen landen und 2 s halten."
-  ],
-  "mistakes": [
-   "Instabile Landung.",
-   "Zu viele Sprünge ermüdet."
-  ],
-  "cues": [
-   "Landung festhalten.",
-   "Ausatmen beim Absprung.",
-   "Landen mit Knie über den Zehen."
-  ],
-  "progression": [
-   "einzeln",
-   "3 Sprünge in Folge",
-   "einbeinig"
-  ],
-  "sources": [
-   "ramirez2020pjt"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "lateral_bound",
-  "name": "Seitliche Sprünge (Skater)",
-  "primary": [
-   "glutes",
-   "adductors"
-  ],
-  "secondary": [
-   "quads",
-   "calves"
-  ],
-  "equipment": [
-   "pitch",
-   "bodyweight"
-  ],
-  "methods": {
-   "e": {
-    "sets": "3–5",
-    "reps": "3–5 je Seite",
-    "rest": "1,5–3 Min",
-    "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
-   }
+  {
+    "id": "lateral_bound",
+    "name": "Seitliche Sprünge (Skater)",
+    "primary": [
+      "glutes",
+      "adductors"
+    ],
+    "secondary": [
+      "quads",
+      "calves"
+    ],
+    "equipment": [
+      "pitch",
+      "bodyweight"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3–5",
+        "reps": "3–5 je Seite",
+        "rest": "1,5–3 Min",
+        "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Seitliche Kraft für Richtungswechsel.",
+    "steps": [
+      "Auf einem Bein, seitlich explosiv abdrücken.",
+      "Auf dem anderen Bein landen und stabilisieren (1 s).",
+      "Zurück."
+    ],
+    "mistakes": [
+      "Knie fällt bei der Landung nach innen.",
+      "Landung nicht kontrolliert."
+    ],
+    "cues": [
+      "Hüfte, Knie, Fuß in einer Linie.",
+      "Ausatmen beim Abdruck.",
+      "Landebein: Knie leicht gebeugt, Hüfte nach hinten."
+    ],
+    "progression": [
+      "mit Stabilisieren",
+      "reaktiv ohne Pause"
+    ],
+    "sources": [
+      "ramirez2020pjt"
+    ],
+    "evidence": "moderat",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "medium",
-  "impact": "high",
-  "goal": "Seitliche Kraft für Richtungswechsel.",
-  "steps": [
-   "Auf einem Bein, seitlich explosiv abdrücken.",
-   "Auf dem anderen Bein landen und stabilisieren (1 s).",
-   "Zurück."
-  ],
-  "mistakes": [
-   "Knie fällt bei der Landung nach innen.",
-   "Landung nicht kontrolliert."
-  ],
-  "cues": [
-   "Hüfte, Knie, Fuß in einer Linie.",
-   "Ausatmen beim Abdruck.",
-   "Landebein: Knie leicht gebeugt, Hüfte nach hinten."
-  ],
-  "progression": [
-   "mit Stabilisieren",
-   "reaktiv ohne Pause"
-  ],
-  "sources": [
-   "ramirez2020pjt"
-  ],
-  "evidence": "moderat",
-  "unit": "reps"
- },
- {
-  "id": "pogo",
-  "name": "Pogo-Sprünge",
-  "primary": [
-   "calves"
-  ],
-  "secondary": [],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "e": {
-    "sets": "3–5",
-    "reps": "10–20 Kontakte",
-    "rest": "1,5–3 Min",
-    "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
-   }
+  {
+    "id": "pogo",
+    "name": "Pogo-Sprünge",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3–5",
+        "reps": "10–20 Kontakte",
+        "rest": "1,5–3 Min",
+        "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "high",
+    "goal": "Reaktivkraft von Fuß und Wade (kurze Bodenkontakte).",
+    "steps": [
+      "Aufrecht, Knie fast gestreckt.",
+      "Aus dem Sprunggelenk schnell und federnd springen.",
+      "Bodenkontakt so kurz wie möglich."
+    ],
+    "mistakes": [
+      "Tief in die Knie gehen.",
+      "Auf den Fersen landen."
+    ],
+    "cues": [
+      "Boden ist heiß.",
+      "Locker weiteratmen.",
+      "Arme rhythmisch mitschwingen."
+    ],
+    "progression": [
+      "beidbeinig",
+      "vorwärts",
+      "einbeinig"
+    ],
+    "sources": [
+      "ramirez2020pjt"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "low",
-  "impact": "high",
-  "goal": "Reaktivkraft von Fuß und Wade (kurze Bodenkontakte).",
-  "steps": [
-   "Aufrecht, Knie fast gestreckt.",
-   "Aus dem Sprunggelenk schnell und federnd springen.",
-   "Bodenkontakt so kurz wie möglich."
-  ],
-  "mistakes": [
-   "Tief in die Knie gehen.",
-   "Auf den Fersen landen."
-  ],
-  "cues": [
-   "Boden ist heiß.",
-   "Locker weiteratmen.",
-   "Arme rhythmisch mitschwingen."
-  ],
-  "progression": [
-   "beidbeinig",
-   "vorwärts",
-   "einbeinig"
-  ],
-  "sources": [
-   "ramirez2020pjt"
-  ],
-  "evidence": "begrenzt",
-  "unit": "reps"
- },
- {
-  "id": "a_skip",
-  "name": "Skippings (A-Skip)",
-  "primary": [
-   "hip_flexors",
-   "calves"
-  ],
-  "secondary": [
-   "core"
-  ],
-  "equipment": [
-   "pitch"
-  ],
-  "methods": {
-   "e": {
-    "sets": "2–3",
-    "reps": "15–20 m",
-    "rest": "1 Min",
-    "intensity": "technisch sauber, rhythmisch"
-   }
+  {
+    "id": "a_skip",
+    "name": "Skippings (A-Skip)",
+    "primary": [
+      "hip_flexors",
+      "calves"
+    ],
+    "secondary": [
+      "core"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "2–3",
+        "reps": "15–20 m",
+        "rest": "1 Min",
+        "intensity": "technisch sauber, rhythmisch"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "low",
+    "goal": "Lauftechnik, Fußgelenk, Kniehub.",
+    "steps": [
+      "Aufrecht, Knie im Wechsel bis Hüfthöhe.",
+      "Aktiv unter dem Körper aufsetzen.",
+      "Arme gegengleich."
+    ],
+    "mistakes": [
+      "Rücklage.",
+      "Aufsetzen vor dem Körper."
+    ],
+    "cues": [
+      "Groß machen.",
+      "Locker atmen.",
+      "Fuß unter der Hüfte aufsetzen, nicht davor."
+    ],
+    "progression": [
+      "B-Skip",
+      "schneller"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "distance"
   },
-  "difficulty": 1,
-  "legLoad": "low",
-  "impact": "low",
-  "goal": "Lauftechnik, Fußgelenk, Kniehub.",
-  "steps": [
-   "Aufrecht, Knie im Wechsel bis Hüfthöhe.",
-   "Aktiv unter dem Körper aufsetzen.",
-   "Arme gegengleich."
-  ],
-  "mistakes": [
-   "Rücklage.",
-   "Aufsetzen vor dem Körper."
-  ],
-  "cues": [
-   "Groß machen.",
-   "Locker atmen.",
-   "Fuß unter der Hüfte aufsetzen, nicht davor."
-  ],
-  "progression": [
-   "B-Skip",
-   "schneller"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "distance"
- },
- {
-  "id": "sprint_10",
-  "name": "Beschleunigungssprints 10–20 m",
-  "primary": [
-   "glutes",
-   "hamstrings",
-   "quads"
-  ],
-  "secondary": [
-   "calves",
-   "hip_flexors"
-  ],
-  "equipment": [
-   "pitch"
-  ],
-  "methods": {
-   "e": {
-    "sets": "4–8",
-    "reps": "10–20 m",
-    "rest": "2–3 Min (volle Erholung)",
-    "intensity": "maximal, nur gut aufgewärmt"
-   }
+  {
+    "id": "sprint_10",
+    "name": "Beschleunigungssprints 10–20 m",
+    "primary": [
+      "glutes",
+      "hamstrings",
+      "quads"
+    ],
+    "secondary": [
+      "calves",
+      "hip_flexors"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "4–8",
+        "reps": "10–20 m",
+        "rest": "2–3 Min (volle Erholung)",
+        "intensity": "maximal, nur gut aufgewärmt"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "high",
+    "impact": "low",
+    "goal": "Antritt und Beschleunigung.",
+    "steps": [
+      "Gründlich aufwärmen (Lauf-ABC, Steigerungen).",
+      "Aus der Schrittstellung oder fußballtypischer Startposition starten.",
+      "Erste Schritte kraftvoll mit Vorlage, dann aufrichten."
+    ],
+    "mistakes": [
+      "Ohne Aufwärmen maximal sprinten.",
+      "Zu kurze Pausen: wird zur Ausdauer statt Schnelligkeit."
+    ],
+    "cues": [
+      "Boden nach hinten wegdrücken.",
+      "Ausatmen in den ersten Schritten.",
+      "Pausen wirklich voll nehmen."
+    ],
+    "progression": [
+      "verschiedene Startpositionen",
+      "auf Signal"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "distance",
+    "zone": "MAX"
   },
-  "difficulty": 2,
-  "legLoad": "high",
-  "impact": "low",
-  "goal": "Antritt und Beschleunigung.",
-  "steps": [
-   "Gründlich aufwärmen (Lauf-ABC, Steigerungen).",
-   "Aus der Schrittstellung oder fußballtypischer Startposition starten.",
-   "Erste Schritte kraftvoll mit Vorlage, dann aufrichten."
-  ],
-  "mistakes": [
-   "Ohne Aufwärmen maximal sprinten.",
-   "Zu kurze Pausen: wird zur Ausdauer statt Schnelligkeit."
-  ],
-  "cues": [
-   "Boden nach hinten wegdrücken.",
-   "Ausatmen in den ersten Schritten.",
-   "Pausen wirklich voll nehmen."
-  ],
-  "progression": [
-   "verschiedene Startpositionen",
-   "auf Signal"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "distance"
- },
- {
-  "id": "cod_505",
-  "name": "Richtungswechsel 5-0-5",
-  "primary": [
-   "quads",
-   "adductors",
-   "glutes"
-  ],
-  "secondary": [
-   "calves"
-  ],
-  "equipment": [
-   "pitch"
-  ],
-  "methods": {
-   "e": {
-    "sets": "4–6",
-    "reps": "1 Lauf",
-    "rest": "2 Min",
-    "intensity": "maximal, saubere Abbremsung"
-   }
+  {
+    "id": "cod_505",
+    "name": "Richtungswechsel 5-0-5",
+    "primary": [
+      "quads",
+      "adductors",
+      "glutes"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "4–6",
+        "reps": "1 Lauf",
+        "rest": "2 Min",
+        "intensity": "maximal, saubere Abbremsung"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "high",
+    "impact": "low",
+    "goal": "Abbremsen und Richtungswechsel.",
+    "steps": [
+      "5 m antreten, mit tiefem Schwerpunkt abbremsen.",
+      "180° wenden, 5 m zurück beschleunigen.",
+      "Seiten abwechseln."
+    ],
+    "mistakes": [
+      "Abbremsen im aufrechten Stand.",
+      "Knie kippt nach innen."
+    ],
+    "cues": [
+      "Tief und breit abbremsen.",
+      "Ausatmen beim Abbremsen und neu Antreten.",
+      "Blick in die neue Richtung vor dem Wenden."
+    ],
+    "progression": [
+      "45°/90° Winkel",
+      "auf Signal"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "high",
-  "impact": "low",
-  "goal": "Abbremsen und Richtungswechsel.",
-  "steps": [
-   "5 m antreten, mit tiefem Schwerpunkt abbremsen.",
-   "180° wenden, 5 m zurück beschleunigen.",
-   "Seiten abwechseln."
-  ],
-  "mistakes": [
-   "Abbremsen im aufrechten Stand.",
-   "Knie kippt nach innen."
-  ],
-  "cues": [
-   "Tief und breit abbremsen.",
-   "Ausatmen beim Abbremsen und neu Antreten.",
-   "Blick in die neue Richtung vor dem Wenden."
-  ],
-  "progression": [
-   "45°/90° Winkel",
-   "auf Signal"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "reps"
- },
- {
-  "id": "rebounder_react",
-  "name": "Rebounder: Annahme und Antritt",
-  "primary": [
-   "quads",
-   "calves"
-  ],
-  "secondary": [],
-  "equipment": [
-   "rebounder",
-   "pitch"
-  ],
-  "methods": {
-   "e": {
-    "sets": "3–4",
-    "reps": "6–8 Aktionen",
-    "rest": "1,5 Min",
-    "intensity": "schnelle, saubere Aktionen"
-   }
+  {
+    "id": "rebounder_react",
+    "name": "Rebounder: Annahme und Antritt",
+    "primary": [
+      "quads",
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "rebounder",
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3–4",
+        "reps": "6–8 Aktionen",
+        "rest": "1,5 Min",
+        "intensity": "schnelle, saubere Aktionen"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "low",
+    "goal": "Reaktion, erster Kontakt, kurzer Antritt (Annahme: Rebounder = Ballrückprallnetz).",
+    "steps": [
+      "Ball gegen den Rebounder spielen.",
+      "Zurückkommenden Ball in eine Richtung mitnehmen.",
+      "Sofort 3–5 m explosiv antreten, zurück."
+    ],
+    "mistakes": [
+      "Zu lange Serien, Qualität sinkt."
+    ],
+    "cues": [
+      "Erster Kontakt weg vom Gegner.",
+      "Locker atmen.",
+      "Körper vor dem Kontakt leicht auf dem Vorfuß."
+    ],
+    "progression": [
+      "schwacher Fuß",
+      "schneller",
+      "mit Richtungswechsel"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "low",
-  "impact": "low",
-  "goal": "Reaktion, erster Kontakt, kurzer Antritt (Annahme: Rebounder = Ballrückprallnetz).",
-  "steps": [
-   "Ball gegen den Rebounder spielen.",
-   "Zurückkommenden Ball in eine Richtung mitnehmen.",
-   "Sofort 3–5 m explosiv antreten, zurück."
-  ],
-  "mistakes": [
-   "Zu lange Serien, Qualität sinkt."
-  ],
-  "cues": [
-   "Erster Kontakt weg vom Gegner.",
-   "Locker atmen.",
-   "Körper vor dem Kontakt leicht auf dem Vorfuß."
-  ],
-  "progression": [
-   "schwacher Fuß",
-   "schneller",
-   "mit Richtungswechsel"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "reps"
- },
- {
-  "id": "push_press",
-  "name": "Kurzhantel Push Press",
-  "primary": [
-   "shoulders"
-  ],
-  "secondary": [
-   "triceps",
-   "quads",
-   "core"
-  ],
-  "equipment": [
-   "dumbbells"
-  ],
-  "methods": {
-   "e": {
-    "sets": "3–5",
-    "reps": "3–6",
-    "rest": "1,5–3 Min",
-    "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
-   }
+  {
+    "id": "push_press",
+    "name": "Kurzhantel Push Press",
+    "primary": [
+      "shoulders"
+    ],
+    "secondary": [
+      "triceps",
+      "quads",
+      "core"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3–5",
+        "reps": "3–6",
+        "rest": "1,5–3 Min",
+        "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "low",
+    "impact": "none",
+    "goal": "Explosive Kraftübertragung von den Beinen in den Oberkörper.",
+    "steps": [
+      "Hanteln auf Schulterhöhe, kurze schnelle Kniebeuge (Dip).",
+      "Explosiv aus den Beinen strecken und die Hanteln nach oben stoßen.",
+      "Kontrolliert zurück auf die Schultern."
+    ],
+    "mistakes": [
+      "Zu tiefer Dip.",
+      "Hohlkreuz oben."
+    ],
+    "cues": [
+      "Schnell runter, schneller hoch.",
+      "Ausatmen beim Hochstoßen.",
+      "Ferse bleibt im Dip am Boden."
+    ],
+    "progression": [
+      "schwerer"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "low",
-  "impact": "none",
-  "goal": "Explosive Kraftübertragung von den Beinen in den Oberkörper.",
-  "steps": [
-   "Hanteln auf Schulterhöhe, kurze schnelle Kniebeuge (Dip).",
-   "Explosiv aus den Beinen strecken und die Hanteln nach oben stoßen.",
-   "Kontrolliert zurück auf die Schultern."
-  ],
-  "mistakes": [
-   "Zu tiefer Dip.",
-   "Hohlkreuz oben."
-  ],
-  "cues": [
-   "Schnell runter, schneller hoch.",
-   "Ausatmen beim Hochstoßen.",
-   "Ferse bleibt im Dip am Boden."
-  ],
-  "progression": [
-   "schwerer"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "reps"
- },
- {
-  "id": "plyo_pushup",
-  "name": "Explosiver Liegestütz",
-  "primary": [
-   "chest"
-  ],
-  "secondary": [
-   "triceps",
-   "shoulders"
-  ],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "e": {
-    "sets": "3–5",
-    "reps": "4–6",
-    "rest": "1,5–3 Min",
-    "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
-   }
+  {
+    "id": "plyo_pushup",
+    "name": "Explosiver Liegestütz",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "shoulders"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "e": {
+        "sets": "3–5",
+        "reps": "4–6",
+        "rest": "1,5–3 Min",
+        "intensity": "maximale Qualität, Satz beenden, sobald Höhe/Tempo nachlässt"
+      }
+    },
+    "difficulty": 3,
+    "legLoad": "none",
+    "impact": "low",
+    "goal": "Schnellkraft im Oberkörper (Zweikampf, Abwehr).",
+    "steps": [
+      "Liegestützposition.",
+      "Kontrolliert absenken, dann so explosiv hochdrücken, dass die Hände kurz abheben.",
+      "Weich mit leicht gebeugten Armen landen."
+    ],
+    "mistakes": [
+      "Hüfte hängt.",
+      "Harte Landung mit gestreckten Armen."
+    ],
+    "cues": [
+      "Explosiv, aber kontrolliert landen.",
+      "Ausatmen beim explosiven Drücken.",
+      "Körper bleibt eine Linie."
+    ],
+    "progression": [
+      "Hände auf der Box (leichter)",
+      "Klatschen"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
   },
-  "difficulty": 3,
-  "legLoad": "none",
-  "impact": "low",
-  "goal": "Schnellkraft im Oberkörper (Zweikampf, Abwehr).",
-  "steps": [
-   "Liegestützposition.",
-   "Kontrolliert absenken, dann so explosiv hochdrücken, dass die Hände kurz abheben.",
-   "Weich mit leicht gebeugten Armen landen."
-  ],
-  "mistakes": [
-   "Hüfte hängt.",
-   "Harte Landung mit gestreckten Armen."
-  ],
-  "cues": [
-   "Explosiv, aber kontrolliert landen.",
-   "Ausatmen beim explosiven Drücken.",
-   "Körper bleibt eine Linie."
-  ],
-  "progression": [
-   "Hände auf der Box (leichter)",
-   "Klatschen"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "reps"
- },
- {
-  "id": "peloton_recovery",
-  "name": "Peloton: lockere Regenerationsfahrt",
-  "primary": [
-   "legs"
-  ],
-  "secondary": [],
-  "equipment": [
-   "peloton"
-  ],
-  "methods": {
-   "r": {
-    "sets": "1",
-    "reps": "20–30 Min",
-    "rest": "–",
-    "intensity": "locker, Unterhaltung möglich"
-   }
+  {
+    "id": "peloton_recovery",
+    "name": "Peloton: lockere Regenerationsfahrt",
+    "primary": [
+      "legs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "peloton"
+    ],
+    "methods": {
+      "r": {
+        "sets": "1",
+        "reps": "20–30 Min",
+        "rest": "–",
+        "intensity": "locker, Unterhaltung möglich"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "goal": "Aktive Erholung ohne Stoßbelastung.",
+    "steps": [
+      "Locker einfahren.",
+      "Gleichmäßig und entspannt treten, Puls niedrig.",
+      "Ausfahren."
+    ],
+    "mistakes": [
+      "Zu hart fahren (keine Erholung mehr)."
+    ],
+    "cues": [
+      "Locker bleiben.",
+      "Locker durch die Nase atmen, wenn möglich.",
+      "Trittfrequenz eher hoch, Widerstand niedrig."
+    ],
+    "progression": [
+      "kürzer bei Müdigkeit"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "time"
   },
-  "difficulty": 1,
-  "legLoad": "low",
-  "impact": "none",
-  "goal": "Aktive Erholung ohne Stoßbelastung.",
-  "steps": [
-   "Locker einfahren.",
-   "Gleichmäßig und entspannt treten, Puls niedrig.",
-   "Ausfahren."
-  ],
-  "mistakes": [
-   "Zu hart fahren (keine Erholung mehr)."
-  ],
-  "cues": [
-   "Locker bleiben.",
-   "Locker durch die Nase atmen, wenn möglich.",
-   "Trittfrequenz eher hoch, Widerstand niedrig."
-  ],
-  "progression": [
-   "kürzer bei Müdigkeit"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "time"
- },
- {
-  "id": "scapular_pullup",
-  "name": "Skapuläre Klimmzüge",
-  "primary": [
-   "back"
-  ],
-  "secondary": [
-   "shoulders"
-  ],
-  "equipment": [
-   "pullup_bar"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3",
-    "reps": "8–15",
-    "rest": "1–1,5 Min",
-    "intensity": "2 s oben halten, Arme bleiben gestreckt"
-   }
+  {
+    "id": "scapular_pullup",
+    "name": "Skapuläre Klimmzüge",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "shoulders"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3",
+        "reps": "8–15",
+        "rest": "1–1,5 Min",
+        "intensity": "2 s oben halten, Arme bleiben gestreckt"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Schulterblatt-Kontrolle als Basis für saubere Klimmzüge.",
+    "steps": [
+      "Schulterbreit an der Stange hängen, Arme gestreckt, Schultern locker nach oben zu den Ohren lassen.",
+      "Ohne die Arme zu beugen die Schultern nach unten und weg von den Ohren ziehen.",
+      "2 s halten, die Spannung in der Rückenmitte spüren.",
+      "Kontrolliert zurück in den lockeren Hang."
+    ],
+    "mistakes": [
+      "Arme beugen (dann ist es ein Mini-Klimmzug).",
+      "Schwung aus dem Körper.",
+      "Hohlkreuz statt Schulterbewegung."
+    ],
+    "cues": [
+      "Schultern in die hinteren Hosentaschen.",
+      "Brust leicht nach vorne-oben.",
+      "Ausatmen beim Hochziehen."
+    ],
+    "progression": [
+      "mehr Wdh.",
+      "längeres Halten",
+      "einarmig mit Fußunterstützung"
+    ],
+    "sources": [
+      "ethier_pullup"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Schulterblatt-Kontrolle als Basis für saubere Klimmzüge.",
-  "steps": [
-   "Schulterbreit an der Stange hängen, Arme gestreckt, Schultern locker nach oben zu den Ohren lassen.",
-   "Ohne die Arme zu beugen die Schultern nach unten und weg von den Ohren ziehen.",
-   "2 s halten, die Spannung in der Rückenmitte spüren.",
-   "Kontrolliert zurück in den lockeren Hang."
-  ],
-  "mistakes": [
-   "Arme beugen (dann ist es ein Mini-Klimmzug).",
-   "Schwung aus dem Körper.",
-   "Hohlkreuz statt Schulterbewegung."
-  ],
-  "cues": [
-   "Schultern in die hinteren Hosentaschen.",
-   "Brust leicht nach vorne-oben.",
-   "Ausatmen beim Hochziehen."
-  ],
-  "progression": [
-   "mehr Wdh.",
-   "längeres Halten",
-   "einarmig mit Fußunterstützung"
-  ],
-  "sources": [
-   "ethier_pullup"
-  ],
-  "evidence": "begrenzt",
-  "unit": "reps"
- },
- {
-  "id": "negative_pullup",
-  "name": "Negative Klimmzüge",
-  "primary": [
-   "back",
-   "biceps"
-  ],
-  "secondary": [
-   "forearms",
-   "core"
-  ],
-  "equipment": [
-   "pullup_bar",
-   "plyobox"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–5",
-    "reps": "3–6",
-    "rest": "2 Min",
-    "intensity": "oben halten, dann 5 s absenken"
-   },
-   "i": {
-    "sets": "4–5",
-    "reps": "3–5",
-    "rest": "2–3 Min",
-    "intensity": "maximal langsam in den schwersten Positionen"
-   }
+  {
+    "id": "negative_pullup",
+    "name": "Negative Klimmzüge",
+    "primary": [
+      "back",
+      "biceps"
+    ],
+    "secondary": [
+      "forearms",
+      "core"
+    ],
+    "equipment": [
+      "pullup_bar",
+      "plyobox"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–5",
+        "reps": "3–6",
+        "rest": "2 Min",
+        "intensity": "oben halten, dann 5 s absenken"
+      },
+      "i": {
+        "sets": "4–5",
+        "reps": "3–5",
+        "rest": "2–3 Min",
+        "intensity": "maximal langsam in den schwersten Positionen"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Kraft in der Absenkphase aufbauen, wenn volle Klimmzüge noch nicht oder nicht oft genug gehen. Ersetzt Band-Klimmzüge, weil kein Widerstandsband vorhanden ist.",
+    "steps": [
+      "Von der Plyobox in die obere Klimmzugposition steigen (Kinn über der Stange).",
+      "Oben einige Sekunden halten, Schultern unten, Rumpf fest.",
+      "So langsam wie möglich absenken (Ziel 5 s), in den schwersten Positionen besonders langsam.",
+      "Unten ganz strecken, wieder auf die Box steigen."
+    ],
+    "mistakes": [
+      "Unten unkontrolliert fallen lassen.",
+      "Hochspringen statt kontrolliert in Position zu steigen.",
+      "Zu viele Wiederholungen: Exzentrik erzeugt viel Muskelkater."
+    ],
+    "cues": [
+      "Ellbogen langsam nach vorne öffnen.",
+      "Gleichmäßig zählen: 1001, 1002 …",
+      "Bauch und Gesäß fest, Beine ruhig."
+    ],
+    "progression": [
+      "3 s Absenkung",
+      "5 s Absenkung",
+      "Pause in der Mitte (2 s)",
+      "volle Klimmzüge"
+    ],
+    "sources": [
+      "ethier_pullup"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Kraft in der Absenkphase aufbauen, wenn volle Klimmzüge noch nicht oder nicht oft genug gehen. Ersetzt Band-Klimmzüge, weil kein Widerstandsband vorhanden ist.",
-  "steps": [
-   "Von der Plyobox in die obere Klimmzugposition steigen (Kinn über der Stange).",
-   "Oben einige Sekunden halten, Schultern unten, Rumpf fest.",
-   "So langsam wie möglich absenken (Ziel 5 s), in den schwersten Positionen besonders langsam.",
-   "Unten ganz strecken, wieder auf die Box steigen."
-  ],
-  "mistakes": [
-   "Unten unkontrolliert fallen lassen.",
-   "Hochspringen statt kontrolliert in Position zu steigen.",
-   "Zu viele Wiederholungen: Exzentrik erzeugt viel Muskelkater."
-  ],
-  "cues": [
-   "Ellbogen langsam nach vorne öffnen.",
-   "Gleichmäßig zählen: 1001, 1002 …",
-   "Bauch und Gesäß fest, Beine ruhig."
-  ],
-  "progression": [
-   "3 s Absenkung",
-   "5 s Absenkung",
-   "Pause in der Mitte (2 s)",
-   "volle Klimmzüge"
-  ],
-  "sources": [
-   "ethier_pullup"
-  ],
-  "evidence": "begrenzt",
-  "unit": "reps"
- },
- {
-  "id": "cluster_pullup",
-  "name": "Gestaffelte Klimmzüge (Cluster)",
-  "primary": [
-   "back",
-   "biceps"
-  ],
-  "secondary": [
-   "forearms",
-   "core"
-  ],
-  "equipment": [
-   "pullup_bar"
-  ],
-  "methods": {
-   "h": {
-    "sets": "variabel",
-    "reps": "2–5 pro Mini-Satz, 20–30 gesamt",
-    "rest": "30–90 s",
-    "intensity": "immer mindestens 2 Wdh. vor dem Versagen aufhören"
-   },
-   "i": {
-    "sets": "variabel",
-    "reps": "2–3 pro Mini-Satz",
-    "rest": "60–90 s",
-    "intensity": "explosiv hochziehen, 2–3 Wdh. Reserve"
-   }
+  {
+    "id": "cluster_pullup",
+    "name": "Gestaffelte Klimmzüge (Cluster)",
+    "primary": [
+      "back",
+      "biceps"
+    ],
+    "secondary": [
+      "forearms",
+      "core"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "methods": {
+      "h": {
+        "sets": "variabel",
+        "reps": "2–5 pro Mini-Satz, 20–30 gesamt",
+        "rest": "30–90 s",
+        "intensity": "immer mindestens 2 Wdh. vor dem Versagen aufhören"
+      },
+      "i": {
+        "sets": "variabel",
+        "reps": "2–3 pro Mini-Satz",
+        "rest": "60–90 s",
+        "intensity": "explosiv hochziehen, 2–3 Wdh. Reserve"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Viele saubere Klimmzüge sammeln, ohne bis zum Versagen zu gehen. Das baut Klimmzug-Kraft mit hoher Qualität auf.",
+    "steps": [
+      "Mini-Satz mit 2–5 Klimmzügen, mindestens 2 Wdh. vor dem Versagen aufhören (wer max. 5 schafft, macht 2–3).",
+      "30–90 s Pause.",
+      "Wiederholen, bis 20 saubere Wdh. gesammelt sind, egal in wie vielen Mini-Sätzen.",
+      "Über die Wochen auf 30 Gesamt-Wdh. steigern, danach mit Zusatzgewicht (Kurzhantel zwischen den Füßen)."
+    ],
+    "mistakes": [
+      "Bis zum Versagen gehen (kostet Qualität und Erholung).",
+      "Halbe Wiederholungen zum Zählen.",
+      "Pausen zu kurz, Wdh. werden unsauber."
+    ],
+    "cues": [
+      "Jede Wiederholung wie die erste.",
+      "Unten ganz aushängen, oben Brust zur Stange.",
+      "Ausatmen beim Hochziehen, oben kurz halten."
+    ],
+    "progression": [
+      "20 Gesamt-Wdh.",
+      "30 Gesamt-Wdh.",
+      "+2,5 kg Kurzhantel zwischen den Füßen",
+      "weniger Mini-Sätze für dieselbe Summe"
+    ],
+    "sources": [
+      "ethier_pullup",
+      "zourdos2016rir"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Viele saubere Klimmzüge sammeln, ohne bis zum Versagen zu gehen. Das baut Klimmzug-Kraft mit hoher Qualität auf.",
-  "steps": [
-   "Mini-Satz mit 2–5 Klimmzügen, mindestens 2 Wdh. vor dem Versagen aufhören (wer max. 5 schafft, macht 2–3).",
-   "30–90 s Pause.",
-   "Wiederholen, bis 20 saubere Wdh. gesammelt sind, egal in wie vielen Mini-Sätzen.",
-   "Über die Wochen auf 30 Gesamt-Wdh. steigern, danach mit Zusatzgewicht (Kurzhantel zwischen den Füßen)."
-  ],
-  "mistakes": [
-   "Bis zum Versagen gehen (kostet Qualität und Erholung).",
-   "Halbe Wiederholungen zum Zählen.",
-   "Pausen zu kurz, Wdh. werden unsauber."
-  ],
-  "cues": [
-   "Jede Wiederholung wie die erste.",
-   "Unten ganz aushängen, oben Brust zur Stange.",
-   "Ausatmen beim Hochziehen, oben kurz halten."
-  ],
-  "progression": [
-   "20 Gesamt-Wdh.",
-   "30 Gesamt-Wdh.",
-   "+2,5 kg Kurzhantel zwischen den Füßen",
-   "weniger Mini-Sätze für dieselbe Summe"
-  ],
-  "sources": [
-   "ethier_pullup",
-   "zourdos2016rir"
-  ],
-  "evidence": "begrenzt",
-  "unit": "reps"
- },
- {
-  "id": "long_lever_plank",
-  "name": "Long-Lever Rocking Plank",
-  "primary": [
-   "core",
-   "abs"
-  ],
-  "secondary": [
-   "shoulders"
-  ],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "c": {
-    "sets": "3",
-    "reps": "30–120 s",
-    "rest": "1 Min",
-    "intensity": "Becken eingerollt, Hüfte tief, kein Hohlkreuz"
-   }
+  {
+    "id": "long_lever_plank",
+    "name": "Long-Lever Rocking Plank",
+    "primary": [
+      "core",
+      "abs"
+    ],
+    "secondary": [
+      "shoulders"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "c": {
+        "sets": "3",
+        "reps": "30–120 s",
+        "rest": "1 Min",
+        "intensity": "Becken eingerollt, Hüfte tief, kein Hohlkreuz"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Rumpfspannung mit langem Hebel. Hilft, beim Klimmzug den Körper stabil zu halten.",
+    "steps": [
+      "Unterarmstütz, Ellbogen aber deutlich weiter nach vorne Richtung Kopf als beim normalen Plank.",
+      "Gesäß fest anspannen, Becken leicht einrollen.",
+      "Langsam ein paar Zentimeter vor und zurück schaukeln, Wirbelsäule neutral.",
+      "Zu schwer? Nicht schaukeln, nur halten und die Ellbogen gedanklich Richtung Zehen ziehen."
+    ],
+    "mistakes": [
+      "Hohlkreuz.",
+      "Hüfte zu hoch.",
+      "Luft anhalten."
+    ],
+    "cues": [
+      "Rippen zum Becken.",
+      "Ruhig durch die Nase weiteratmen.",
+      "Je weiter die Ellbogen vorne, desto schwerer."
+    ],
+    "progression": [
+      "normaler Plank",
+      "Long-Lever halten",
+      "Long-Lever schaukeln",
+      "länger"
+    ],
+    "sources": [
+      "ethier_pullup"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time"
   },
-  "difficulty": 2,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Rumpfspannung mit langem Hebel. Hilft, beim Klimmzug den Körper stabil zu halten.",
-  "steps": [
-   "Unterarmstütz, Ellbogen aber deutlich weiter nach vorne Richtung Kopf als beim normalen Plank.",
-   "Gesäß fest anspannen, Becken leicht einrollen.",
-   "Langsam ein paar Zentimeter vor und zurück schaukeln, Wirbelsäule neutral.",
-   "Zu schwer? Nicht schaukeln, nur halten und die Ellbogen gedanklich Richtung Zehen ziehen."
-  ],
-  "mistakes": [
-   "Hohlkreuz.",
-   "Hüfte zu hoch.",
-   "Luft anhalten."
-  ],
-  "cues": [
-   "Rippen zum Becken.",
-   "Ruhig durch die Nase weiteratmen.",
-   "Je weiter die Ellbogen vorne, desto schwerer."
-  ],
-  "progression": [
-   "normaler Plank",
-   "Long-Lever halten",
-   "Long-Lever schaukeln",
-   "länger"
-  ],
-  "sources": [
-   "ethier_pullup"
-  ],
-  "evidence": "begrenzt",
-  "unit": "time"
- },
- {
-  "id": "inverted_row",
-  "name": "Invertiertes Rudern (unter dem Tisch)",
-  "primary": [
-   "back"
-  ],
-  "secondary": [
-   "biceps",
-   "core"
-  ],
-  "equipment": [
-   "table"
-  ],
-  "methods": {
-   "h": {
-    "sets": "3–4",
-    "reps": "8–12",
-    "rest": "1,5–2 Min",
-    "intensity": "RIR 1–3"
-   }
+  {
+    "id": "inverted_row",
+    "name": "Invertiertes Rudern (unter dem Tisch)",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "biceps",
+      "core"
+    ],
+    "equipment": [
+      "table"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3–4",
+        "reps": "8–12",
+        "rest": "1,5–2 Min",
+        "intensity": "RIR 1–3"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Horizontales Ziehen mit dem Körpergewicht. Nur mit einem wirklich stabilen, nicht kippenden Tisch (in den Einstellungen aktivieren).",
+    "steps": [
+      "Rücklings unter einen sehr stabilen Tisch legen, Tischkante schulterbreit greifen.",
+      "Körper gerade, Gesäß fest, Beine gestreckt (leichter: Knie gebeugt).",
+      "Brust zur Tischkante ziehen, Ellbogen Richtung Hüfte.",
+      "Kontrolliert absenken."
+    ],
+    "mistakes": [
+      "Instabiler Tisch: Kipp- und Verletzungsgefahr.",
+      "Hüfte hängt durch.",
+      "Kinn nach vorne recken."
+    ],
+    "cues": [
+      "Brust zur Kante.",
+      "Schulterblätter am Ende zusammen.",
+      "Ausatmen beim Ziehen."
+    ],
+    "progression": [
+      "Knie gebeugt",
+      "Beine gestreckt",
+      "Füße erhöht"
+    ],
+    "sources": [
+      "ethier_pullup"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
   },
-  "difficulty": 1,
-  "legLoad": "none",
-  "impact": "none",
-  "goal": "Horizontales Ziehen mit dem Körpergewicht. Nur mit einem wirklich stabilen, nicht kippenden Tisch (in den Einstellungen aktivieren).",
-  "steps": [
-   "Rücklings unter einen sehr stabilen Tisch legen, Tischkante schulterbreit greifen.",
-   "Körper gerade, Gesäß fest, Beine gestreckt (leichter: Knie gebeugt).",
-   "Brust zur Tischkante ziehen, Ellbogen Richtung Hüfte.",
-   "Kontrolliert absenken."
-  ],
-  "mistakes": [
-   "Instabiler Tisch: Kipp- und Verletzungsgefahr.",
-   "Hüfte hängt durch.",
-   "Kinn nach vorne recken."
-  ],
-  "cues": [
-   "Brust zur Kante.",
-   "Schulterblätter am Ende zusammen.",
-   "Ausatmen beim Ziehen."
-  ],
-  "progression": [
-   "Knie gebeugt",
-   "Beine gestreckt",
-   "Füße erhöht"
-  ],
-  "sources": [
-   "ethier_pullup"
-  ],
-  "evidence": "begrenzt",
-  "unit": "reps"
- },
- {
-  "id": "tuck_jump",
-  "name": "Tuck Jumps (wiederholt)",
-  "primary": [
-   "quads",
-   "calves"
-  ],
-  "secondary": [
-   "hip_flexors",
-   "core"
-  ],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "e": {
-    "sets": "2–3",
-    "reps": "6",
-    "rest": "2–3 Min",
-    "intensity": "schnell, kurzer Bodenkontakt"
-   }
+  {
+    "id": "tuck_jump",
+    "name": "Tuck Jumps (wiederholt)",
+    "primary": [
+      "quads",
+      "calves"
+    ],
+    "secondary": [
+      "hip_flexors",
+      "core"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "e": {
+        "sets": "2–3",
+        "reps": "6",
+        "rest": "2–3 Min",
+        "intensity": "schnell, kurzer Bodenkontakt"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Reaktive Sprungkraft und schnelles Anziehen der Knie.",
+    "steps": [
+      "Hüftbreit, aufrecht.",
+      "Explosiv hochspringen und die Knie schnell Richtung Brust ziehen.",
+      "Weich auf dem Vorfuß landen und sofort wieder abspringen.",
+      "Abbrechen, sobald die Landung laut oder unsauber wird."
+    ],
+    "mistakes": [
+      "Oberkörper krümmt sich nach vorne statt Knie hoch.",
+      "Harte Landung auf den Fersen.",
+      "Knie fallen bei der Landung nach innen."
+    ],
+    "cues": [
+      "Knie hoch, nicht Kopf runter.",
+      "Leise landen.",
+      "Arme schwingen aktiv mit."
+    ],
+    "progression": [
+      "Einzelsprünge mit Pause",
+      "wiederholt"
+    ],
+    "sources": [
+      "upload_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
   },
-  "difficulty": 2,
-  "legLoad": "medium",
-  "impact": "high",
-  "goal": "Reaktive Sprungkraft und schnelles Anziehen der Knie.",
-  "steps": [
-   "Hüftbreit, aufrecht.",
-   "Explosiv hochspringen und die Knie schnell Richtung Brust ziehen.",
-   "Weich auf dem Vorfuß landen und sofort wieder abspringen.",
-   "Abbrechen, sobald die Landung laut oder unsauber wird."
-  ],
-  "mistakes": [
-   "Oberkörper krümmt sich nach vorne statt Knie hoch.",
-   "Harte Landung auf den Fersen.",
-   "Knie fallen bei der Landung nach innen."
-  ],
-  "cues": [
-   "Knie hoch, nicht Kopf runter.",
-   "Leise landen.",
-   "Arme schwingen aktiv mit."
-  ],
-  "progression": [
-   "Einzelsprünge mit Pause",
-   "wiederholt"
-  ],
-  "sources": [
-   "upload_speed"
-  ],
-  "evidence": "begrenzt",
-  "unit": "reps"
- },
- {
-  "id": "bounds",
-  "name": "Bounds (Sprunglauf auf Weite)",
-  "primary": [
-   "glutes",
-   "hamstrings",
-   "quads"
-  ],
-  "secondary": [
-   "calves",
-   "hip_flexors"
-  ],
-  "equipment": [
-   "pitch"
-  ],
-  "methods": {
-   "e": {
-    "sets": "2–3",
-    "reps": "6 Kontakte",
-    "rest": "3 Min",
-    "intensity": "maximale Weite pro Sprung"
-   }
+  {
+    "id": "bounds",
+    "name": "Bounds (Sprunglauf auf Weite)",
+    "primary": [
+      "glutes",
+      "hamstrings",
+      "quads"
+    ],
+    "secondary": [
+      "calves",
+      "hip_flexors"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "2–3",
+        "reps": "6 Kontakte",
+        "rest": "3 Min",
+        "intensity": "maximale Weite pro Sprung"
+      }
+    },
+    "difficulty": 3,
+    "legLoad": "high",
+    "impact": "high",
+    "goal": "Horizontale Kraft und Schrittlänge im Sprint.",
+    "steps": [
+      "Aus leichtem Anlauf mit wechselseitigen, weiten Sprüngen laufen.",
+      "Knie des Schwungbeins kräftig nach vorne-oben treiben.",
+      "Unter dem Körperschwerpunkt aufsetzen, aktiv nach hinten greifen.",
+      "Arme gegengleich und kräftig."
+    ],
+    "mistakes": [
+      "Zu hohe statt weite Sprünge.",
+      "Aufsetzen weit vor dem Körper (bremst).",
+      "Zu viele Kontakte bei Ermüdung."
+    ],
+    "cues": [
+      "Weit und flach.",
+      "Boden nach hinten wegdrücken.",
+      "Rumpf aufrecht."
+    ],
+    "progression": [
+      "kurze Serien",
+      "längere Serien"
+    ],
+    "sources": [
+      "upload_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
   },
-  "difficulty": 3,
-  "legLoad": "high",
-  "impact": "high",
-  "goal": "Horizontale Kraft und Schrittlänge im Sprint.",
-  "steps": [
-   "Aus leichtem Anlauf mit wechselseitigen, weiten Sprüngen laufen.",
-   "Knie des Schwungbeins kräftig nach vorne-oben treiben.",
-   "Unter dem Körperschwerpunkt aufsetzen, aktiv nach hinten greifen.",
-   "Arme gegengleich und kräftig."
-  ],
-  "mistakes": [
-   "Zu hohe statt weite Sprünge.",
-   "Aufsetzen weit vor dem Körper (bremst).",
-   "Zu viele Kontakte bei Ermüdung."
-  ],
-  "cues": [
-   "Weit und flach.",
-   "Boden nach hinten wegdrücken.",
-   "Rumpf aufrecht."
-  ],
-  "progression": [
-   "kurze Serien",
-   "längere Serien"
-  ],
-  "sources": [
-   "upload_speed"
-  ],
-  "evidence": "begrenzt",
-  "unit": "reps"
- },
- {
-  "id": "half_kneeling_start",
-  "name": "Start aus dem Halbkniestand",
-  "primary": [
-   "glutes",
-   "quads"
-  ],
-  "secondary": [
-   "hamstrings",
-   "calves"
-  ],
-  "equipment": [
-   "pitch"
-  ],
-  "methods": {
-   "e": {
-    "sets": "2–4",
-    "reps": "15 m je Bein vorne",
-    "rest": "2–3 Min",
-    "intensity": "maximaler Antritt"
-   }
+  {
+    "id": "half_kneeling_start",
+    "name": "Start aus dem Halbkniestand",
+    "primary": [
+      "glutes",
+      "quads"
+    ],
+    "secondary": [
+      "hamstrings",
+      "calves"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "2–4",
+        "reps": "15 m je Bein vorne",
+        "rest": "2–3 Min",
+        "intensity": "maximaler Antritt"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "low",
+    "goal": "Erste Schritte und Beschleunigung aus tiefer Position.",
+    "steps": [
+      "Halbkniestand, ein Knie am Boden, anderes Bein vorne.",
+      "Oberkörper leicht nach vorne geneigt.",
+      "Explosiv aufstehen und 15 m maximal beschleunigen.",
+      "Seite wechseln."
+    ],
+    "mistakes": [
+      "Erst aufrichten, dann loslaufen.",
+      "Kurze, trippelnde erste Schritte."
+    ],
+    "cues": [
+      "Erste Schritte kraftvoll nach hinten drücken.",
+      "Vorlage halten, Arme aktiv.",
+      "Ausatmen beim Antritt."
+    ],
+    "progression": [
+      "Halbkniestand",
+      "auf Signal",
+      "mit Ball"
+    ],
+    "sources": [
+      "upload_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "distance"
   },
-  "difficulty": 2,
-  "legLoad": "medium",
-  "impact": "low",
-  "goal": "Erste Schritte und Beschleunigung aus tiefer Position.",
-  "steps": [
-   "Halbkniestand, ein Knie am Boden, anderes Bein vorne.",
-   "Oberkörper leicht nach vorne geneigt.",
-   "Explosiv aufstehen und 15 m maximal beschleunigen.",
-   "Seite wechseln."
-  ],
-  "mistakes": [
-   "Erst aufrichten, dann loslaufen.",
-   "Kurze, trippelnde erste Schritte."
-  ],
-  "cues": [
-   "Erste Schritte kraftvoll nach hinten drücken.",
-   "Vorlage halten, Arme aktiv.",
-   "Ausatmen beim Antritt."
-  ],
-  "progression": [
-   "Halbkniestand",
-   "auf Signal",
-   "mit Ball"
-  ],
-  "sources": [
-   "upload_speed"
-  ],
-  "evidence": "begrenzt",
-  "unit": "distance"
- },
- {
-  "id": "lunge_start",
-  "name": "Start aus dem Ausfallschritt",
-  "primary": [
-   "glutes",
-   "quads"
-  ],
-  "secondary": [
-   "calves"
-  ],
-  "equipment": [
-   "pitch"
-  ],
-  "methods": {
-   "e": {
-    "sets": "2–3",
-    "reps": "7 m je Seite",
-    "rest": "2 Min",
-    "intensity": "maximaler Antritt"
-   }
+  {
+    "id": "lunge_start",
+    "name": "Start aus dem Ausfallschritt",
+    "primary": [
+      "glutes",
+      "quads"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "2–3",
+        "reps": "7 m je Seite",
+        "rest": "2 Min",
+        "intensity": "maximaler Antritt"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "medium",
+    "impact": "low",
+    "goal": "Kurzer, explosiver Antritt aus fußballtypischer Schrittstellung.",
+    "steps": [
+      "Tiefer Ausfallschritt, Gewicht auf dem vorderen Bein.",
+      "Explosiv 7 m antreten.",
+      "Auslaufen, Seite wechseln."
+    ],
+    "mistakes": [
+      "Ausholbewegung nach hinten vor dem Start."
+    ],
+    "cues": [
+      "Vom vorderen Fuß wegdrücken.",
+      "Tief bleiben in den ersten Schritten.",
+      "Arme gegengleich."
+    ],
+    "progression": [
+      "auf Signal",
+      "in verschiedene Richtungen"
+    ],
+    "sources": [
+      "upload_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "distance"
   },
-  "difficulty": 1,
-  "legLoad": "medium",
-  "impact": "low",
-  "goal": "Kurzer, explosiver Antritt aus fußballtypischer Schrittstellung.",
-  "steps": [
-   "Tiefer Ausfallschritt, Gewicht auf dem vorderen Bein.",
-   "Explosiv 7 m antreten.",
-   "Auslaufen, Seite wechseln."
-  ],
-  "mistakes": [
-   "Ausholbewegung nach hinten vor dem Start."
-  ],
-  "cues": [
-   "Vom vorderen Fuß wegdrücken.",
-   "Tief bleiben in den ersten Schritten.",
-   "Arme gegengleich."
-  ],
-  "progression": [
-   "auf Signal",
-   "in verschiedene Richtungen"
-  ],
-  "sources": [
-   "upload_speed"
-  ],
-  "evidence": "begrenzt",
-  "unit": "distance"
- },
- {
-  "id": "sl_hops",
-  "name": "Einbeinige Sprünge (Hops) auf Strecke",
-  "primary": [
-   "calves",
-   "quads",
-   "glutes"
-  ],
-  "secondary": [
-   "adductors"
-  ],
-  "equipment": [
-   "pitch"
-  ],
-  "methods": {
-   "e": {
-    "sets": "2–3",
-    "reps": "7–10 m je Bein",
-    "rest": "2–3 Min",
-    "intensity": "kontrolliert, stabil landen"
-   }
+  {
+    "id": "sl_hops",
+    "name": "Einbeinige Sprünge (Hops) auf Strecke",
+    "primary": [
+      "calves",
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "adductors"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "2–3",
+        "reps": "7–10 m je Bein",
+        "rest": "2–3 Min",
+        "intensity": "kontrolliert, stabil landen"
+      }
+    },
+    "difficulty": 3,
+    "legLoad": "high",
+    "impact": "high",
+    "goal": "Einbeinige Reaktivkraft und Stabilität.",
+    "steps": [
+      "Auf einem Bein stehen.",
+      "Mit schnellen, flachen Sprüngen 7–10 m vorwärts hüpfen.",
+      "Knie über dem Fuß halten.",
+      "Bein wechseln."
+    ],
+    "mistakes": [
+      "Knie knickt nach innen.",
+      "Zu große Sprünge mit unkontrollierter Landung."
+    ],
+    "cues": [
+      "Kurz und flach.",
+      "Hüfte ruhig.",
+      "Fuß aktiv unter den Körper."
+    ],
+    "progression": [
+      "auf der Stelle",
+      "vorwärts",
+      "seitlich"
+    ],
+    "sources": [
+      "upload_speed"
+    ],
+    "evidence": "begrenzt",
+    "unit": "distance"
   },
-  "difficulty": 3,
-  "legLoad": "high",
-  "impact": "high",
-  "goal": "Einbeinige Reaktivkraft und Stabilität.",
-  "steps": [
-   "Auf einem Bein stehen.",
-   "Mit schnellen, flachen Sprüngen 7–10 m vorwärts hüpfen.",
-   "Knie über dem Fuß halten.",
-   "Bein wechseln."
-  ],
-  "mistakes": [
-   "Knie knickt nach innen.",
-   "Zu große Sprünge mit unkontrollierter Landung."
-  ],
-  "cues": [
-   "Kurz und flach.",
-   "Hüfte ruhig.",
-   "Fuß aktiv unter den Körper."
-  ],
-  "progression": [
-   "auf der Stelle",
-   "vorwärts",
-   "seitlich"
-  ],
-  "sources": [
-   "upload_speed"
-  ],
-  "evidence": "begrenzt",
-  "unit": "distance"
- },
- {
-  "id": "easy_run",
-  "name": "Lockerer Dauerlauf",
-  "primary": [
-   "legs"
-  ],
-  "secondary": [
-   "calves"
-  ],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "r": {
-    "sets": "1",
-    "reps": "30–60 Min",
-    "rest": "–",
-    "intensity": "locker (RPE 3–4): ganze Sätze sprechen möglich"
-   }
+  {
+    "id": "easy_run",
+    "name": "Lockerer Dauerlauf",
+    "primary": [
+      "legs"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "r": {
+        "sets": "1",
+        "reps": "30–60 Min",
+        "rest": "–",
+        "intensity": "locker (RPE 3–4): ganze Sätze sprechen möglich"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "medium",
+    "impact": "low",
+    "goal": "Grundlagenausdauer, Erholung zwischen harten Einheiten.",
+    "steps": [
+      "5 Min sehr locker einlaufen.",
+      "Gleichmäßig in einem Tempo laufen, bei dem du dich unterhalten könntest.",
+      "Bergauf langsamer werden, damit die Anstrengung gleich bleibt."
+    ],
+    "mistakes": [
+      "Zu schnell: Der lockere Lauf wird zum mittelharten Lauf.",
+      "Jeder Lauf im gleichen mittleren Tempo."
+    ],
+    "cues": [
+      "Sprechtest: ganze Sätze müssen gehen.",
+      "Kurze, leichte Schritte, aufrecht.",
+      "Arme locker, Schultern unten."
+    ],
+    "progression": [
+      "länger",
+      "häufiger"
+    ],
+    "sources": [
+      "damsted2018load"
+    ],
+    "evidence": "begrenzt",
+    "unit": "run",
+    "zone": "E"
   },
-  "difficulty": 1,
-  "legLoad": "medium",
-  "impact": "low",
-  "goal": "Grundlagenausdauer, Erholung zwischen harten Einheiten.",
-  "steps": [
-   "5 Min sehr locker einlaufen.",
-   "Gleichmäßig in einem Tempo laufen, bei dem du dich unterhalten könntest.",
-   "Bergauf langsamer werden, damit die Anstrengung gleich bleibt."
-  ],
-  "mistakes": [
-   "Zu schnell: Der lockere Lauf wird zum mittelharten Lauf.",
-   "Jeder Lauf im gleichen mittleren Tempo."
-  ],
-  "cues": [
-   "Sprechtest: ganze Sätze müssen gehen.",
-   "Kurze, leichte Schritte, aufrecht.",
-   "Arme locker, Schultern unten."
-  ],
-  "progression": [
-   "länger",
-   "häufiger"
-  ],
-  "sources": [
-   "damsted2018load"
-  ],
-  "evidence": "begrenzt",
-  "unit": "run"
- },
- {
-  "id": "long_run",
-  "name": "Langer Lauf",
-  "primary": [
-   "legs"
-  ],
-  "secondary": [
-   "calves"
-  ],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "r": {
-    "sets": "1",
-    "reps": "laut Plan (km)",
-    "rest": "–",
-    "intensity": "locker (RPE 3–4)"
-   }
+  {
+    "id": "long_run",
+    "name": "Langer Lauf",
+    "primary": [
+      "legs"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "r": {
+        "sets": "1",
+        "reps": "laut Plan (km)",
+        "rest": "–",
+        "intensity": "locker (RPE 3–4)"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "low",
+    "goal": "Ausdauer für die Halbmarathon-Distanz.",
+    "steps": [
+      "Sehr locker beginnen.",
+      "Gleichmäßig im lockeren Tempo laufen.",
+      "Bei über 75 Min Wasser und etwas Kohlenhydrate mitnehmen."
+    ],
+    "mistakes": [
+      "Zu schnell starten.",
+      "Langen Lauf am Tag vor dem Spiel."
+    ],
+    "cues": [
+      "Tempo so wählen, dass die letzten km genauso locker sind.",
+      "Aufrechte Haltung auch bei Müdigkeit.",
+      "Gleichmäßig atmen."
+    ],
+    "progression": [
+      "+1 km pro Woche",
+      "Endbeschleunigung im HM-Tempo"
+    ],
+    "sources": [
+      "damsted2018load"
+    ],
+    "evidence": "begrenzt",
+    "unit": "run",
+    "zone": "E"
   },
-  "difficulty": 2,
-  "legLoad": "medium",
-  "impact": "low",
-  "goal": "Ausdauer für die Halbmarathon-Distanz.",
-  "steps": [
-   "Sehr locker beginnen.",
-   "Gleichmäßig im lockeren Tempo laufen.",
-   "Bei über 75 Min Wasser und etwas Kohlenhydrate mitnehmen."
-  ],
-  "mistakes": [
-   "Zu schnell starten.",
-   "Langen Lauf am Tag vor dem Spiel."
-  ],
-  "cues": [
-   "Tempo so wählen, dass die letzten km genauso locker sind.",
-   "Aufrechte Haltung auch bei Müdigkeit.",
-   "Gleichmäßig atmen."
-  ],
-  "progression": [
-   "+1 km pro Woche",
-   "Endbeschleunigung im HM-Tempo"
-  ],
-  "sources": [
-   "damsted2018load"
-  ],
-  "evidence": "begrenzt",
-  "unit": "run"
- },
- {
-  "id": "tempo_run",
-  "name": "Tempodauerlauf / Schwellenintervalle",
-  "primary": [
-   "legs"
-  ],
-  "secondary": [],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "r": {
-    "sets": "2–3",
-    "reps": "5–12 Min",
-    "rest": "2 Min Trab",
-    "intensity": "zügig (RPE 6–7): nur noch kurze Sätze möglich"
-   }
+  {
+    "id": "tempo_run",
+    "name": "Tempodauerlauf / Schwellenintervalle",
+    "primary": [
+      "legs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "r": {
+        "sets": "2–3",
+        "reps": "5–12 Min",
+        "rest": "2 Min Trab",
+        "intensity": "zügig (RPE 6–7): nur noch kurze Sätze möglich"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "low",
+    "goal": "Schnelleres Dauerlauftempo über längere Zeit halten.",
+    "steps": [
+      "10 Min locker einlaufen.",
+      "Abschnitte zügig, aber kontrolliert laufen.",
+      "Dazwischen 2 Min locker traben.",
+      "10 Min auslaufen."
+    ],
+    "mistakes": [
+      "Zu schnell, sodass der letzte Abschnitt einbricht."
+    ],
+    "cues": [
+      "Gleichmäßig: letzter Abschnitt so schnell wie der erste.",
+      "Ruhiger, rhythmischer Atem.",
+      "Locker im Oberkörper bleiben."
+    ],
+    "progression": [
+      "längere Abschnitte",
+      "weniger Pause"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "run",
+    "zone": "T"
   },
-  "difficulty": 2,
-  "legLoad": "medium",
-  "impact": "low",
-  "goal": "Schnelleres Dauerlauftempo über längere Zeit halten.",
-  "steps": [
-   "10 Min locker einlaufen.",
-   "Abschnitte zügig, aber kontrolliert laufen.",
-   "Dazwischen 2 Min locker traben.",
-   "10 Min auslaufen."
-  ],
-  "mistakes": [
-   "Zu schnell, sodass der letzte Abschnitt einbricht."
-  ],
-  "cues": [
-   "Gleichmäßig: letzter Abschnitt so schnell wie der erste.",
-   "Ruhiger, rhythmischer Atem.",
-   "Locker im Oberkörper bleiben."
-  ],
-  "progression": [
-   "längere Abschnitte",
-   "weniger Pause"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "run"
- },
- {
-  "id": "int_4x4",
-  "name": "Intervalle 4 × 4 Minuten",
-  "primary": [
-   "legs"
-  ],
-  "secondary": [],
-  "equipment": [
-   "bodyweight",
-   "pitch"
-  ],
-  "methods": {
-   "r": {
-    "sets": "4",
-    "reps": "4 Min",
-    "rest": "3 Min Trab",
-    "intensity": "hart: 90–95 % der max. Herzfrequenz bzw. RPE 8–9"
-   }
+  {
+    "id": "int_4x4",
+    "name": "Intervalle 4 × 4 Minuten",
+    "primary": [
+      "legs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight",
+      "pitch"
+    ],
+    "methods": {
+      "r": {
+        "sets": "4",
+        "reps": "4 Min",
+        "rest": "3 Min Trab",
+        "intensity": "hart: 90–95 % der max. Herzfrequenz bzw. RPE 8–9"
+      }
+    },
+    "difficulty": 3,
+    "legLoad": "high",
+    "impact": "low",
+    "goal": "Maximale Sauerstoffaufnahme und fußballspezifische Ausdauer.",
+    "steps": [
+      "10–15 Min einlaufen mit 2–3 Steigerungen.",
+      "4 Min hart laufen (am Ende kurz vor ‚geht nicht mehr länger‘).",
+      "3 Min locker traben.",
+      "Insgesamt 4 Durchgänge, danach auslaufen."
+    ],
+    "mistakes": [
+      "Erstes Intervall zu schnell.",
+      "Trabpause als Gehpause."
+    ],
+    "cues": [
+      "Gleichmäßiges Tempo über alle 4.",
+      "Aktiv weitertraben in der Pause.",
+      "Rhythmisch atmen, Schultern locker."
+    ],
+    "progression": [
+      "Hügel",
+      "Ballparcours im gleichen Belastungsprofil"
+    ],
+    "sources": [
+      "helgerud2001"
+    ],
+    "evidence": "moderat",
+    "unit": "run",
+    "zone": "I"
   },
-  "difficulty": 3,
-  "legLoad": "high",
-  "impact": "low",
-  "goal": "Maximale Sauerstoffaufnahme und fußballspezifische Ausdauer.",
-  "steps": [
-   "10–15 Min einlaufen mit 2–3 Steigerungen.",
-   "4 Min hart laufen (am Ende kurz vor ‚geht nicht mehr länger‘).",
-   "3 Min locker traben.",
-   "Insgesamt 4 Durchgänge, danach auslaufen."
-  ],
-  "mistakes": [
-   "Erstes Intervall zu schnell.",
-   "Trabpause als Gehpause."
-  ],
-  "cues": [
-   "Gleichmäßiges Tempo über alle 4.",
-   "Aktiv weitertraben in der Pause.",
-   "Rhythmisch atmen, Schultern locker."
-  ],
-  "progression": [
-   "Hügel",
-   "Ballparcours im gleichen Belastungsprofil"
-  ],
-  "sources": [
-   "helgerud2001"
-  ],
-  "evidence": "moderat",
-  "unit": "run"
- },
- {
-  "id": "int_15_15",
-  "name": "Kurze Intervalle 15/15",
-  "primary": [
-   "legs"
-  ],
-  "secondary": [],
-  "equipment": [
-   "pitch"
-  ],
-  "methods": {
-   "r": {
-    "sets": "2",
-    "reps": "8–12 × 15 s schnell / 15 s locker",
-    "rest": "3 Min zwischen den Serien",
-    "intensity": "schnell, aber nicht Sprint (RPE 8)"
-   }
+  {
+    "id": "int_15_15",
+    "name": "Kurze Intervalle 15/15",
+    "primary": [
+      "legs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "r": {
+        "sets": "2",
+        "reps": "8–12 × 15 s schnell / 15 s locker",
+        "rest": "3 Min zwischen den Serien",
+        "intensity": "schnell, aber nicht Sprint (RPE 8)"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "high",
+    "impact": "low",
+    "goal": "Fußballnahe Wechsel von schnell und locker.",
+    "steps": [
+      "Gut einlaufen.",
+      "15 s schnell laufen, 15 s locker traben, wiederholen.",
+      "Nach einer Serie 3 Min Pause."
+    ],
+    "mistakes": [
+      "Erste Wiederholungen als Sprint, danach Einbruch."
+    ],
+    "cues": [
+      "Gleiche Strecke in jeder schnellen Phase.",
+      "Kurze, schnelle Schritte.",
+      "Ausatmen bewusst lang."
+    ],
+    "progression": [
+      "mehr Wiederholungen",
+      "3 Serien"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "run",
+    "zone": "R"
   },
-  "difficulty": 2,
-  "legLoad": "high",
-  "impact": "low",
-  "goal": "Fußballnahe Wechsel von schnell und locker.",
-  "steps": [
-   "Gut einlaufen.",
-   "15 s schnell laufen, 15 s locker traben, wiederholen.",
-   "Nach einer Serie 3 Min Pause."
-  ],
-  "mistakes": [
-   "Erste Wiederholungen als Sprint, danach Einbruch."
-  ],
-  "cues": [
-   "Gleiche Strecke in jeder schnellen Phase.",
-   "Kurze, schnelle Schritte.",
-   "Ausatmen bewusst lang."
-  ],
-  "progression": [
-   "mehr Wiederholungen",
-   "3 Serien"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "run"
- },
- {
-  "id": "rsa_sprints",
-  "name": "Wiederholte Sprints (RSA)",
-  "primary": [
-   "legs",
-   "glutes",
-   "hamstrings"
-  ],
-  "secondary": [],
-  "equipment": [
-   "pitch"
-  ],
-  "methods": {
-   "r": {
-    "sets": "2–3",
-    "reps": "6 × 20–30 m",
-    "rest": "20–25 s zwischen Sprints, 3–4 Min zwischen Serien",
-    "intensity": "maximal"
-   }
+  {
+    "id": "rsa_sprints",
+    "name": "Wiederholte Sprints (RSA)",
+    "primary": [
+      "legs",
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary": [],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "r": {
+        "sets": "2–3",
+        "reps": "6 × 20–30 m",
+        "rest": "20–25 s zwischen Sprints, 3–4 Min zwischen Serien",
+        "intensity": "maximal"
+      }
+    },
+    "difficulty": 3,
+    "legLoad": "high",
+    "impact": "low",
+    "goal": "Fähigkeit, im Spiel wiederholt schnell zu sein.",
+    "steps": [
+      "Gründlich aufwärmen inkl. Steigerungen.",
+      "Sprint 20–30 m maximal, zurücktraben.",
+      "Nach 6 Sprints 3–4 Min Pause.",
+      "Abbrechen bei Ziehen im Oberschenkel."
+    ],
+    "mistakes": [
+      "Ohne Aufwärmen.",
+      "Bei Müdigkeit weiter, obwohl die Technik zerfällt."
+    ],
+    "cues": [
+      "Kraftvoll aus den ersten Schritten.",
+      "Locker im Gesicht und in den Schultern.",
+      "Knie nach vorne, nicht nach oben."
+    ],
+    "progression": [
+      "mehr Serien",
+      "Richtungswechsel einbauen"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "run",
+    "zone": "MAX"
   },
-  "difficulty": 3,
-  "legLoad": "high",
-  "impact": "low",
-  "goal": "Fähigkeit, im Spiel wiederholt schnell zu sein.",
-  "steps": [
-   "Gründlich aufwärmen inkl. Steigerungen.",
-   "Sprint 20–30 m maximal, zurücktraben.",
-   "Nach 6 Sprints 3–4 Min Pause.",
-   "Abbrechen bei Ziehen im Oberschenkel."
-  ],
-  "mistakes": [
-   "Ohne Aufwärmen.",
-   "Bei Müdigkeit weiter, obwohl die Technik zerfällt."
-  ],
-  "cues": [
-   "Kraftvoll aus den ersten Schritten.",
-   "Locker im Gesicht und in den Schultern.",
-   "Knie nach vorne, nicht nach oben."
-  ],
-  "progression": [
-   "mehr Serien",
-   "Richtungswechsel einbauen"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "run"
- },
- {
-  "id": "fartlek",
-  "name": "Fahrtspiel",
-  "primary": [
-   "legs"
-  ],
-  "secondary": [],
-  "equipment": [
-   "bodyweight"
-  ],
-  "methods": {
-   "r": {
-    "sets": "1",
-    "reps": "30–40 Min",
-    "rest": "–",
-    "intensity": "locker mit freien schnellen Abschnitten"
-   }
+  {
+    "id": "fartlek",
+    "name": "Fahrtspiel",
+    "primary": [
+      "legs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "r": {
+        "sets": "1",
+        "reps": "30–40 Min",
+        "rest": "–",
+        "intensity": "locker mit freien schnellen Abschnitten"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "medium",
+    "impact": "low",
+    "goal": "Abwechslungsreiche Ausdauer nach Gefühl.",
+    "steps": [
+      "Locker einlaufen.",
+      "Nach Gefühl kurze schnellere Abschnitte (20 s bis 2 Min) einstreuen.",
+      "Dazwischen locker laufen, bis die Atmung ruhig ist."
+    ],
+    "mistakes": [
+      "Zu viele schnelle Abschnitte."
+    ],
+    "cues": [
+      "Spielerisch, nicht verbissen.",
+      "Schnelle Abschnitte locker im Oberkörper.",
+      "Durch die Nase einatmen, wenn locker."
+    ],
+    "progression": [
+      "mehr schnelle Abschnitte"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "run",
+    "zone": "E"
   },
-  "difficulty": 1,
-  "legLoad": "medium",
-  "impact": "low",
-  "goal": "Abwechslungsreiche Ausdauer nach Gefühl.",
-  "steps": [
-   "Locker einlaufen.",
-   "Nach Gefühl kurze schnellere Abschnitte (20 s bis 2 Min) einstreuen.",
-   "Dazwischen locker laufen, bis die Atmung ruhig ist."
-  ],
-  "mistakes": [
-   "Zu viele schnelle Abschnitte."
-  ],
-  "cues": [
-   "Spielerisch, nicht verbissen.",
-   "Schnelle Abschnitte locker im Oberkörper.",
-   "Durch die Nase einatmen, wenn locker."
-  ],
-  "progression": [
-   "mehr schnelle Abschnitte"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "run"
- },
- {
-  "id": "strides",
-  "name": "Steigerungsläufe",
-  "primary": [
-   "legs"
-  ],
-  "secondary": [],
-  "equipment": [
-   "pitch"
-  ],
-  "methods": {
-   "r": {
-    "sets": "1",
-    "reps": "4–6 × 80 m",
-    "rest": "Gehpause zurück",
-    "intensity": "von locker auf ca. 90 % steigern"
-   }
+  {
+    "id": "strides",
+    "name": "Steigerungsläufe",
+    "primary": [
+      "legs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "r": {
+        "sets": "1",
+        "reps": "4–6 × 80 m",
+        "rest": "Gehpause zurück",
+        "intensity": "von locker auf ca. 90 % steigern"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "low",
+    "goal": "Laufökonomie und Aktivierung, wenig ermüdend.",
+    "steps": [
+      "80 m langsam beschleunigen bis fast zum Sprint.",
+      "Locker auslaufen, zurückgehen.",
+      "4–6 Wiederholungen."
+    ],
+    "mistakes": [
+      "Vollsprint von Anfang an."
+    ],
+    "cues": [
+      "Locker schnell, nicht verkrampft.",
+      "Hoher Kniehub, aktive Arme.",
+      "Gleichmäßig ausatmen."
+    ],
+    "progression": [
+      "mehr Wiederholungen"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "run",
+    "zone": "R"
   },
-  "difficulty": 1,
-  "legLoad": "low",
-  "impact": "low",
-  "goal": "Laufökonomie und Aktivierung, wenig ermüdend.",
-  "steps": [
-   "80 m langsam beschleunigen bis fast zum Sprint.",
-   "Locker auslaufen, zurückgehen.",
-   "4–6 Wiederholungen."
-  ],
-  "mistakes": [
-   "Vollsprint von Anfang an."
-  ],
-  "cues": [
-   "Locker schnell, nicht verkrampft.",
-   "Hoher Kniehub, aktive Arme.",
-   "Gleichmäßig ausatmen."
-  ],
-  "progression": [
-   "mehr Wiederholungen"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "run"
- },
- {
-  "id": "fpro_technique",
-  "name": "Technik-Session (FPRO-App)",
-  "primary": [
-   "legs"
-  ],
-  "secondary": [
-   "core"
-  ],
-  "equipment": [
-   "pitch"
-  ],
-  "methods": {
-   "r": {
-    "sets": "1",
-    "reps": "20–30 Min",
-    "rest": "–",
-    "intensity": "locker bis mittel"
-   }
+  {
+    "id": "fpro_technique",
+    "name": "Technik-Session (FPRO-App)",
+    "primary": [
+      "legs"
+    ],
+    "secondary": [
+      "core"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "r": {
+        "sets": "1",
+        "reps": "20–30 Min",
+        "rest": "–",
+        "intensity": "locker bis mittel"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "goal": "Ballkontrolle und Technik mit deiner FPRO-App. Hier nur zum Eintragen, damit die Belastung in der Planung zählt.",
+    "steps": [
+      "Session in der FPRO-App durchführen.",
+      "Danach hier Dauer und Anstrengung (RPE) eintragen."
+    ],
+    "mistakes": [
+      "Technik-Session direkt nach hartem Training, wenn die Konzentration fehlt."
+    ],
+    "cues": [
+      "Qualität vor Tempo.",
+      "Beide Füße gleich viel.",
+      "Ruhig atmen, locker bleiben."
+    ],
+    "progression": [
+      "schwierigere FPRO-Level"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "run"
   },
-  "difficulty": 1,
-  "legLoad": "low",
-  "impact": "none",
-  "goal": "Ballkontrolle und Technik mit deiner FPRO-App. Hier nur zum Eintragen, damit die Belastung in der Planung zählt.",
-  "steps": [
-   "Session in der FPRO-App durchführen.",
-   "Danach hier Dauer und Anstrengung (RPE) eintragen."
-  ],
-  "mistakes": [
-   "Technik-Session direkt nach hartem Training, wenn die Konzentration fehlt."
-  ],
-  "cues": [
-   "Qualität vor Tempo.",
-   "Beide Füße gleich viel.",
-   "Ruhig atmen, locker bleiben."
-  ],
-  "progression": [
-   "schwierigere FPRO-Level"
-  ],
-  "sources": [],
-  "evidence": "begrenzt",
-  "unit": "run"
- }
+  {
+    "id": "band_pull_apart",
+    "name": "Band Pull-Apart",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "shoulders"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "15–25",
+        "rest": "45–60 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      },
+      "p": {
+        "sets": "2",
+        "reps": "15–20",
+        "rest": "45 s",
+        "intensity": "leicht, saubere Haltung"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Obere Rückenmuskeln und hintere Schulter für eine stabile Schulter beim Klimmzug und Drücken.",
+    "steps": [
+      "Band schulterbreit greifen, Arme gestreckt vor der Brust auf Schulterhöhe.",
+      "Band auseinanderziehen, bis es die Brust fast berührt.",
+      "Kurz halten, dann langsam zurückführen."
+    ],
+    "mistakes": [
+      "Schultern ziehen hoch zu den Ohren.",
+      "Hohlkreuz statt Bewegung aus den Schulterblättern.",
+      "Zu starkes Band, dadurch Schwung."
+    ],
+    "cues": [
+      "Schulterblätter zusammen und nach unten.",
+      "Arme fast gestreckt lassen.",
+      "Rippen unten, Bauch leicht fest.",
+      "Beim Auseinanderziehen ausatmen."
+    ],
+    "progression": [
+      "Griff enger",
+      "stärkeres Band",
+      "2 s Halten am Ende"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "band_face_pull",
+    "name": "Face Pull mit Band",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "shoulders"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3",
+        "reps": "12–20",
+        "rest": "60 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      },
+      "p": {
+        "sets": "2",
+        "reps": "15",
+        "rest": "45 s",
+        "intensity": "leicht"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Hintere Schulter und Außenrotatoren; Ausgleich zu viel Drücken.",
+    "steps": [
+      "Band auf Kopfhöhe sicher befestigen (z. B. an der Klimmzugstange oder Türanker).",
+      "Mit gestreckten Armen greifen, einen Schritt zurück bis Spannung entsteht.",
+      "Band Richtung Stirn ziehen, Ellbogen hoch und nach außen, Hände enden neben dem Kopf."
+    ],
+    "mistakes": [
+      "Ellbogen fallen nach unten.",
+      "Oberkörper lehnt sich nach hinten.",
+      "Band nicht sicher befestigt."
+    ],
+    "cues": [
+      "Ellbogen hoch und weit.",
+      "Daumen zeigen am Ende nach hinten.",
+      "Rumpf bleibt ruhig.",
+      "Beim Ziehen ausatmen."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "2 s Halten",
+      "mehr Wiederholungen"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "band_row",
+    "name": "Rudern mit Band",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "biceps"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3",
+        "reps": "12–20",
+        "rest": "60 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Zusätzliches Zugvolumen für Rücken, schonend für die Gelenke.",
+    "steps": [
+      "Band auf Brusthöhe sicher befestigen.",
+      "Aufrecht stehen, Arme gestreckt, Band gespannt.",
+      "Ellbogen nah am Körper nach hinten ziehen, langsam zurück."
+    ],
+    "mistakes": [
+      "Schultern rollen nach vorne.",
+      "Schwung aus dem Oberkörper.",
+      "Band rutscht von der Befestigung."
+    ],
+    "cues": [
+      "Ellbogen in die Hosentaschen ziehen.",
+      "Brust bleibt offen.",
+      "2 Sekunden zurücklassen.",
+      "Beim Ziehen ausatmen."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "weiter weg stehen",
+      "einarmig"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "band_lateral_walk",
+    "name": "Seitliches Gehen mit Band (Monster Walk)",
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "adductors"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "methods": {
+      "p": {
+        "sets": "2",
+        "reps": "10–15 Schritte je Richtung",
+        "rest": "45 s",
+        "intensity": "kontrolliert"
+      },
+      "r": {
+        "sets": "1–2",
+        "reps": "10 Schritte je Richtung",
+        "rest": "30 s",
+        "intensity": "leicht, als Aktivierung"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "goal": "Seitliche Hüftmuskeln aktivieren (Aufwärmen, Knie- und Hüftstabilität).",
+    "steps": [
+      "Band als Schlaufe knapp über die Knöchel oder unter die Knie legen.",
+      "Leicht in die Knie gehen, Füße hüftbreit.",
+      "Seitlich kleine Schritte machen, ohne dass die Füße zusammenkommen."
+    ],
+    "mistakes": [
+      "Knie fallen nach innen.",
+      "Oberkörper kippt zur Seite.",
+      "Zu große Schritte, Band verliert Spannung."
+    ],
+    "cues": [
+      "Knie leicht nach außen drücken.",
+      "Becken bleibt waagerecht.",
+      "Spannung im Band halten.",
+      "Gleichmäßig weiteratmen."
+    ],
+    "progression": [
+      "Band tiefer (Knöchel statt Knie)",
+      "stärkeres Band",
+      "tiefere Position"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "band_assisted_pullup",
+    "name": "Klimmzug mit Bandunterstützung",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "biceps"
+    ],
+    "equipment": [
+      "pullup_bar",
+      "band"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3",
+        "reps": "5–10",
+        "rest": "2 Min",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Klimmzugbewegung mit voller Bewegungsamplitude üben, solange freie Klimmzüge noch nicht für genug Wiederholungen reichen.",
+    "steps": [
+      "Nur ein kräftiges Schlaufenband nutzen und sicher um die Stange legen; dünne Flachbänder (Therabänder) tragen das Körpergewicht kaum.",
+      "Ein Knie oder einen Fuß in die Schlaufe stellen, aushängen.",
+      "Brust zur Stange ziehen, kontrolliert ganz ablassen."
+    ],
+    "mistakes": [
+      "Band nicht sicher eingehängt.",
+      "Aus dem Band nach oben schnellen lassen.",
+      "Nicht ganz ablassen."
+    ],
+    "cues": [
+      "Schultern zuerst runterziehen.",
+      "Ellbogen zur Hüfte.",
+      "Unten ganz lang werden.",
+      "Beim Hochziehen ausatmen."
+    ],
+    "progression": [
+      "dünneres Band",
+      "Negative Klimmzüge",
+      "freie Klimmzüge"
+    ],
+    "sources": [
+      "ethier_pullup"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "mountain_climber",
+    "name": "Mountain Climbers",
+    "primary": [
+      "core"
+    ],
+    "secondary": [
+      "hip_flexors",
+      "shoulders"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "c": {
+        "sets": "2–3",
+        "reps": "20–30 s",
+        "rest": "30–45 s",
+        "intensity": "zügig, Hüfte stabil"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "low",
+    "goal": "Rumpfstabilität unter Bewegung.",
+    "steps": [
+      "Liegestützposition, Hände unter den Schultern.",
+      "Abwechselnd ein Knie Richtung Brust ziehen.",
+      "Hüfte bleibt tief und ruhig."
+    ],
+    "mistakes": [
+      "Hüfte geht weit nach oben.",
+      "Schultern wandern hinter die Hände.",
+      "Nur kleine Wippbewegung statt Kniezug."
+    ],
+    "cues": [
+      "Hände drücken den Boden weg.",
+      "Knie unter die Brust.",
+      "Rücken bleibt flach.",
+      "Gleichmäßig atmen."
+    ],
+    "progression": [
+      "länger",
+      "schneller",
+      "Knie diagonal zum Ellbogen"
+    ],
+    "sources": [
+      "video_huber_core"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time",
+    "video": {
+      "id": "3qHz932KZps",
+      "start": 331,
+      "title": "Sascha Huber: 10 Minuten Sixpack Workout – Level 4/4, Kapitel Mountain Climbers"
+    }
+  },
+  {
+    "id": "flutter_kick",
+    "name": "Flutter Kicks",
+    "primary": [
+      "core"
+    ],
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "c": {
+        "sets": "2–3",
+        "reps": "20–30 s",
+        "rest": "30–45 s",
+        "intensity": "kleine, kontrollierte Bewegung"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Unterer Bauch und Hüftbeuger, Kontrolle des Beckens.",
+    "steps": [
+      "Rückenlage, Hände unter dem Gesäß, Schultern leicht angehoben.",
+      "Beine gestreckt knapp über dem Boden.",
+      "Beine im Wechsel klein auf und ab bewegen."
+    ],
+    "mistakes": [
+      "Hohlkreuz, unterer Rücken hebt ab.",
+      "Zu große Bewegung.",
+      "Nacken überstreckt."
+    ],
+    "cues": [
+      "Unteren Rücken in den Boden drücken.",
+      "Beine lang und Zehen gestreckt.",
+      "Höher halten, wenn der Rücken abhebt.",
+      "Ruhig weiteratmen."
+    ],
+    "progression": [
+      "Beine tiefer",
+      "länger",
+      "Arme über dem Kopf"
+    ],
+    "sources": [
+      "video_huber_core"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time",
+    "video": {
+      "id": "3qHz932KZps",
+      "start": 361,
+      "title": "Sascha Huber: 10 Minuten Sixpack Workout – Level 4/4, Kapitel Flutter Kicks"
+    }
+  },
+  {
+    "id": "toe_touch",
+    "name": "Toe Touches (Zehen berühren)",
+    "primary": [
+      "core"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "c": {
+        "sets": "2–3",
+        "reps": "20–30 s",
+        "rest": "30–45 s",
+        "intensity": "kontrolliert"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Gerader Bauchmuskel.",
+    "steps": [
+      "Rückenlage, Beine senkrecht nach oben.",
+      "Arme Richtung Zehen strecken.",
+      "Schulterblätter vom Boden heben, kurz halten, langsam ablegen."
+    ],
+    "mistakes": [
+      "Schwung mit den Armen.",
+      "Kinn auf die Brust gedrückt.",
+      "Beine kippen Richtung Kopf."
+    ],
+    "cues": [
+      "Aus dem Bauch einrollen.",
+      "Blick Richtung Zehen.",
+      "Langsam zurück.",
+      "Beim Hochkommen ausatmen."
+    ],
+    "progression": [
+      "länger",
+      "Pause oben",
+      "Beine nur leicht gebeugt statt senkrecht"
+    ],
+    "sources": [
+      "video_huber_core"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time",
+    "video": {
+      "id": "3qHz932KZps",
+      "start": 181,
+      "title": "Sascha Huber: 10 Minuten Sixpack Workout – Level 4/4, Kapitel Toe Touches"
+    }
+  },
+  {
+    "id": "side_plank_crunch",
+    "name": "Seitstütz-Crunch",
+    "primary": [
+      "core"
+    ],
+    "secondary": [
+      "glutes",
+      "shoulders"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "c": {
+        "sets": "2",
+        "reps": "20–30 s je Seite",
+        "rest": "30–45 s",
+        "intensity": "kontrolliert"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Seitliche Rumpfmuskeln, Hüftstabilität.",
+    "steps": [
+      "Seitstütz auf dem Unterarm, Ellbogen unter der Schulter.",
+      "Obere Hand an den Kopf.",
+      "Oberen Ellbogen und oberes Knie zusammenführen, wieder strecken."
+    ],
+    "mistakes": [
+      "Hüfte sinkt ab.",
+      "Schulter rutscht zum Ohr.",
+      "Zu schnell, ohne Kontrolle."
+    ],
+    "cues": [
+      "Hüfte oben halten.",
+      "Stützarm drückt den Boden weg.",
+      "Langsam strecken.",
+      "Beim Zusammenführen ausatmen."
+    ],
+    "progression": [
+      "länger",
+      "Beine gestreckt statt Knie am Boden",
+      "Pause in der Mitte"
+    ],
+    "sources": [
+      "video_huber_core"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time",
+    "video": {
+      "id": "3qHz932KZps",
+      "start": 211,
+      "title": "Sascha Huber: 10 Minuten Sixpack Workout – Level 4/4, Kapitel Side Plank Crunches"
+    }
+  },
+  {
+    "id": "hollow_hold",
+    "name": "Beine flach halten (Hollow Hold)",
+    "primary": [
+      "core"
+    ],
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "c": {
+        "sets": "2–3",
+        "reps": "15–30 s",
+        "rest": "30–45 s",
+        "intensity": "unterer Rücken bleibt am Boden"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Rumpfspannung als Ganzkörperlinie.",
+    "steps": [
+      "Rückenlage, unteren Rücken in den Boden drücken.",
+      "Schultern und gestreckte Beine knapp anheben (etwa 10°).",
+      "Halten, ruhig atmen."
+    ],
+    "mistakes": [
+      "Hohlkreuz.",
+      "Beine zu tief für die eigene Kraft.",
+      "Luft anhalten."
+    ],
+    "cues": [
+      "Bauchnabel Richtung Boden.",
+      "Beine lang, Zehen gestreckt.",
+      "Beine höher, wenn der Rücken abhebt.",
+      "Ruhig weiteratmen."
+    ],
+    "progression": [
+      "länger",
+      "Arme über den Kopf",
+      "Beine tiefer"
+    ],
+    "sources": [
+      "video_huber_core"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time",
+    "video": {
+      "id": "3qHz932KZps",
+      "start": 391,
+      "title": "Sascha Huber: 10 Minuten Sixpack Workout – Level 4/4, Kapitel Hold 10 Degree Angle"
+    }
+  }
 ]

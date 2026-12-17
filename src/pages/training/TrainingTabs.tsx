@@ -5,6 +5,7 @@ export default function TrainingTabs() {
       <NavLink to="/training" end>Körperregion</NavLink>
       <NavLink to="/training/plans">Pläne</NavLink>
       <NavLink to="/training/run">Laufen</NavLink>
+      <NavLink to="/training/videos">Videos</NavLink>
       <NavLink to="/training/history">Verlauf</NavLink>
     </div>
   );

@@ -1,3 +1,6 @@
+import AnimGallery from './pages/AnimGallery';
+import Videos from './pages/training/Videos';
+import Nutrition from './pages/Nutrition';
 import { HashRouter, NavLink, Route, Routes, useLocation, useNavigate, Link } from 'react-router-dom';
 import { Icon } from './ui/icons';
 import Dashboard from './pages/Dashboard';
@@ -67,7 +70,9 @@ export default function App() {
           <Route path="/training/run" element={<Running />} />
           <Route path="/training/run/:id" element={<RunPlanDetail />} />
           <Route path="/training/log" element={<LogActivity />} />
-          <Route path="/nutrition" element={<Placeholder title="Ernährung" step="Schritt 6" />} />
+          <Route path="/dev/anims" element={<AnimGallery />} />
+          <Route path="/training/videos" element={<Videos />} />
+          <Route path="/nutrition" element={<Nutrition />} />
           <Route path="/mobility" element={<Placeholder title="Mobility" step="Schritt 6" />} />
           <Route path="/health" element={<Placeholder title="Gesundheit" step="Schritt 6" />} />
           <Route path="/matchday" element={<Placeholder title="Spieltag" step="Schritt 6" />} />

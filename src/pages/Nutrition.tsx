@@ -1,0 +1,47 @@
+import { Link } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../db/db';
+import snacks from '../../content/snacks.json';
+import { useCalendar } from '../ui/useCalendar';
+import { snackSituation } from '../engine/snack';
+import { EvidenceBadge } from '../ui/bits';
+import type { Evidence } from '../db/types';
+
+type Situation = { id: string; title: string; target: string; why: string; options: string[]; sources: string[]; evidence: string };
+
+export default function Nutrition() {
+  const data = useCalendar();
+  const sources = useLiveQuery(() => db.sources.toArray());
+  if (!data || !sources) return null;
+  const all = snacks.situations as Situation[];
+  const id = snackSituation(data.ctx, data.overrides);
+  const today = all.find((s) => s.id === id)!;
+  const srcName = (sid: string) => { const s = sources.find((x) => x.id === sid); return s ? `${s.authors} (${s.year || 'o. J.'})` : sid; };
+  return (
+    <>
+      <div className="card">
+        <h2>Dein Snack heute</h2>
+        <div style={{ fontSize: 20, fontWeight: 700 }}>{today.title}</div>
+        {data.ctx.matchdayTag && <span className="pill accent" style={{ marginTop: 6 }}>{data.ctx.matchdayTag}</span>}
+        <p className="small" style={{ marginBottom: 6 }}><b>Ziel:</b> {today.target}</p>
+        <div className="row" style={{ flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>{today.options.map((o) => <span key={o} className="pill">{o}</span>)}</div>
+        <p className="small muted" style={{ margin: '0 0 8px' }}>Warum: {today.why}</p>
+        <div className="row small muted" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
+          <EvidenceBadge e={today.evidence as Evidence} />
+          <span>{today.sources.map(srcName).join(' · ')}</span>
+        </div>
+      </div>
+      <div className="card">
+        <h2>Andere Tage</h2>
+        <ul className="list small">{all.filter((s) => s.id !== id).map((s) => (
+          <li key={s.id}><span><b>{s.title}</b><br /><span className="muted">{s.options.join(', ')}</span></span></li>
+        ))}</ul>
+      </div>
+      <div className="card">
+        <h2>Bewusst nicht als Snack</h2>
+        <ul className="list small">{snacks.notUsed.map((n) => <li key={n.item}><span><b>{n.item}</b><br /><span className="muted">{n.reason}</span></span></li>)}</ul>
+      </div>
+      <p className="small muted">{snacks.note} Keine Mengenempfehlung für einzelne Lebensmittel und keine medizinische Beratung. <Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link></p>
+    </>
+  );
+}

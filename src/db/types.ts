@@ -79,6 +79,10 @@ export interface Exercise {
   evidence: Evidence;
   unit: 'reps' | 'time' | 'distance' | 'run';
   media?: { type: 'image' | 'video'; src: string };
+  /** Video mit Zeitstempel (z. B. Kapitel aus einem YouTube-Video). */
+  video?: { id: string; start?: number; title: string };
+  /** Standard-Pace-Zone für Laufformen. */
+  zone?: 'E' | 'M' | 'HM' | 'T' | 'I' | 'R' | 'MAX';
 }
 
 export interface PlanItem { exerciseId: string; sets: number; reps: string; rest: string; note?: string; }
@@ -130,7 +134,7 @@ export interface SetLog {
   done: boolean;
 }
 
-export interface RunItem { exerciseId: string; label: string; amount: string; intensity: string; note?: string; }
+export interface RunItem { exerciseId: string; label: string; amount: string; intensity: string; note?: string; zone?: 'E' | 'M' | 'HM' | 'T' | 'I' | 'R' | 'MAX'; }
 export interface RunPlan {
   id: string; name: string; prerequisites: string; principles: string[];
   sources: string[]; evidence: Evidence;
