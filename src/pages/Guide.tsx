@@ -35,6 +35,8 @@ const SECTIONS: Sec[] = [
     'Gewicht: Bei Kurzhantel-Übungen schlägt die App das Gewicht aus deinem letzten Training vor. Schaffst du in allen Sätzen 1–2 Wiederholungen mehr als das Ziel, geht es um einen Schritt hoch (Standard 2 kg, unter Einstellungen → Training änderbar). Über deiner schwersten Hantel (Standard 13 kg) schlägt sie mehr Wiederholungen, einen Satz mehr oder langsameres Absenken vor.',
     'Pläne: alle Programme, z. B. Unterkörper explosiv, Oberkörper, Core-Zirkel, Lauf-ABC, Laufkraft, Schnelligkeit S1–S3, Agility, Sprunggelenk 8 Wochen, Klimmzüge.',
     'Laufen: Fußball-Laufplan, Halbmarathon (12 Wochen) und Marathon (16 Wochen) mit deinen Pace-Zonen.',
+    'Nach jedem Vereinstraining oder Spiel fragt das Cockpit: Minuten und Anstrengung (1–10). Daraus entsteht deine Wochenbelastung unter Verlauf. Nach weniger als 30 Spielminuten schlägt die App am Tag danach ein Ausgleichstraining vor.',
+    'Beim Krafttraining kannst du pro Satz RIR eintragen (Wiederholungen in Reserve, 0 = am Limit). Bei RIR 0 steigert die App das Gewicht nicht.',
     'Tests & Ziele (im Verlauf oder auf dem Cockpit): alle 4–6 Wochen testen, Ergebnisse eintragen, Ziele setzen und den Verlauf als Diagramm sehen. Dort stellst du auch die Trainingsphase und dein Laufziel ein.',
     'Videos: Sascha-Huber- und andere Videos, laden erst beim Antippen.',
     'Verlauf: alle Einheiten und Bestwerte.',
@@ -46,7 +48,8 @@ const SECTIONS: Sec[] = [
   ] },
   { title: 'Mobility', to: '/mobility', items: ['Nach Situation: vor dem Training, Aktivierung vor dem Spiel, Cool-down, Ruhetag, allgemein (viel Sitzen). Die App wählt die passende automatisch.', 'Nach Körperregion: Nacken bis Ganzkörper, jede Übung als dynamisch, statisch, Mobility, Aktivierung, neuromuskulär oder Rollen markiert.', 'Dazu Blackroll, Massagepistole und die Sprunggelenk-Programme.'] },
   { title: 'Gesundheit', to: '/health', items: [
-    'Check-in und Regenerationsstatus mit Begründung und Quellen, Verlauf der letzten 7 Tage.',
+    'Check-in und Regenerationsstatus mit Begründung und Quellen, Verlauf der letzten 7 Tage. Optional Ruhepuls von der Uhr: ab 5 Messungen vergleicht die App mit deinem 14-Tage-Schnitt.',
+    'Antibiotika-Schalter: Solange er an ist, sperrt die App jedes Training. Beim Ausschalten zählt sie deine Ruhetage (3–5) herunter.',
     'Beschwerden & Krankheit: 10 Themen mit möglichen Ursachen, Alltag, Regeneration, Training, rezeptfreien Mitteln laut Quelle, wann zum Arzt und Warnzeichen.',
     'Tipp des Tages passend zur Jahreszeit.',
   ] },
@@ -62,6 +65,9 @@ const SECTIONS: Sec[] = [
   ] },
   { title: 'Daten und Quellen', to: '/sources', items: [
     'Alles bleibt auf deinem Gerät. Ein neues Gerät oder ein anderer Browser startet leer: dort das Backup laden und das Kalender-Passwort eingeben.',
+    'Backup: Einstellungen → Backup exportieren öffnet auf dem iPhone das Teilen-Menü, dort „In Dateien sichern“ (z. B. iCloud). Das Cockpit erinnert nach 30 Tagen.',
+    'Urlaubsmodus (Einstellungen): Zeitraum und mitgenommenes Equipment, dann passen Wochenplan und Empfehlung dazu.',
+    'Push-Erinnerungen (Einstellungen): einmal aktivieren, den angezeigten Text als GitHub-Secret PUSH_CONFIG speichern.',
     'Alle Studien und Quellen mit Evidenzstufe findest du unter Quellen. „Planungsregel der App“ bedeutet: eigene Festlegung ohne direkte Studie.',
     'Alle Funktionen auf einen Blick: Einstellungen → Funktionsübersicht.',
   ] },

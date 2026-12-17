@@ -5,7 +5,8 @@ import { db } from '../../db/db';
 import type { EventType } from '../../db/types';
 import { planWeek } from '../../engine/weekPlan';
 import { PHASES, resolvePhase } from '../../engine/phase';
-import { assessReadiness, dateKey } from '../../engine/readiness';
+import { loadReadiness } from '../../ui/readinessData';
+import { isVacationActive, loadVacation, vacationPlanOk } from '../../ui/useVacation';
 import { startWorkout } from '../../db/workouts';
 import { VerdictPill } from '../../ui/bits';
 import { useTrainingPrefs } from '../../ui/useTrainingPrefs';
@@ -20,29 +21,29 @@ export default function Week() {
   const [open, setOpen] = useState<string | null>(null);
   const data = useLiveQuery(async () => {
     const now = new Date();
-    const from = new Date(now); from.setDate(now.getDate() - 3);
-    const [events, overrides, workouts, plans, checkins, hist] = await Promise.all([db.events.toArray(), db.eventOverrides.toArray(), db.workouts.toArray(), db.plans.toArray(), db.checkins.where('date').between(dateKey(from), dateKey(now), true, true).toArray(), db.settings.get('history')]);
-    const todayKey = dateKey(now);
-    const readiness = assessReadiness(checkins.find((c) => c.date === todayKey), checkins.filter((c) => c.date !== todayKey), (hist?.value as string[] | undefined) ?? []);
+    const [events, overrides, workouts, plans, rd, teamLoads, vacation, exercises] = await Promise.all([db.events.toArray(), db.eventOverrides.toArray(), db.workouts.toArray(), db.plans.toArray(), loadReadiness(now), db.teamLoads.toArray(), loadVacation(), db.exercises.toArray()]);
+    const readiness = rd.readiness;
     const ov = new Map<number, EventType>();
     overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));
-    return { events, ov, workouts, plans, readiness };
+    return { events, ov, workouts, plans, readiness, teamLoads, vacation, exercises };
   }, []);
   if (!data || !prefs) return null;
-  const days = planWeek({ events: data.events, overrides: data.ov, workouts: data.workouts, plans: data.plans, prefs, readinessToday: data.readiness });
+  const vacOn = isVacationActive(data.vacation);
+  const days = planWeek({ events: data.events, overrides: data.ov, workouts: data.workouts, plans: data.plans, prefs, readinessToday: data.readiness, teamLoads: data.teamLoads, planOk: vacOn ? vacationPlanOk(data.vacation!, data.plans, data.exercises) : undefined });
   const planOf = (id?: string) => data.plans.find((p) => p.id === id);
   const start = async (planId?: string, sessionKey?: string) => {
     const plan = planOf(planId);
     if (plan) nav(`/training/workout/${await startWorkout({ plan, sessionKey })}`);
   };
   const total = days.reduce((n, d) => n + d.sessions.length, 0);
-  const ph = resolvePhase(prefs.phase, data.events, new Date(), data.ov);
+  const ph = resolvePhase(prefs.phase, data.events, new Date(), data.ov, vacOn);
   return (
     <>
       <TrainingTabs />
       <div className="card">
         <h2>Deine nächsten 7 Tage</h2>
         <p className="small" style={{ marginTop: 0 }}>{total} Zusatzeinheiten verteilt um Spiel und Vereinstraining. Ziel: {prefs.extraPerWeek} Einheiten + {prefs.runsPerWeek} Lauf pro Woche (<Link to="/settings" style={{ textDecoration: 'underline' }}>ändern</Link>).</p>
+        {vacOn && <div className="notice small" style={{ marginBottom: 8 }}>Urlaubsmodus bis {new Date(data.vacation!.to + 'T12:00').toLocaleDateString('de-DE')}: nur Pläne, die mit deinem Urlaubs-Equipment gehen.</div>}
         <p className="small" style={{ marginTop: 0 }}>Phase: <b>{PHASES[ph.phase].name}</b>{ph.auto ? ' (automatisch)' : ''} · <Link to="/progress" style={{ textDecoration: 'underline' }}>Phase und Ziele</Link></p>
         <p className="small muted" style={{ marginBottom: 0 }}>Die Ampel ist dieselbe wie bei der Tagesempfehlung. Reihenfolge und Abstände sind Planungsregeln der App. 1–2 Kraft-Einheiten pro Woche in der Saison stützen sich auf Silva 2015 (<Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link>). Der Plan rechnet sich bei jedem Öffnen neu, z. B. nach einem Check-in oder neuen Terminen.</p>
       </div>

@@ -18,3 +18,20 @@ describe('Snacks während Spiel und Lauf', () => {
     expect(matchday.surfaces.some((s) => s.id === 'grass_short')).toBe(false);
   });
 });
+
+import { dayCompass, gramRange, rehydration } from '../src/engine/dayNutrition';
+describe('Tages-Kompass', () => {
+  it('MD-1: 6–8 g/kg Kohlenhydrate bei 68 kg', () => {
+    const c = dayCompass('MD-1');
+    expect(gramRange(c.carb!, 68)).toBe('408–544 g');
+    expect(gramRange(c.protein, 68)).toBe('109 g');
+  });
+  it('Ruhetag ohne feste Kohlenhydratzahl', () => {
+    expect(dayCompass(undefined).carb).toBeUndefined();
+  });
+  it('Nachtrinken 1,5 l je kg', () => {
+    const r = rehydration(68, 67.2);
+    expect(r.drinkL).toBeCloseTo(1.2, 5);
+    expect(r.pct).toBeCloseTo(1.18, 1);
+  });
+});

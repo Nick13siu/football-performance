@@ -72,9 +72,9 @@ export default function Workout() {
             {ex.zone && paceText(ex.zone, pace?.zones ?? null) && <div className="small" style={{ color: 'var(--accent)', marginTop: 4 }}>Pace {paceText(ex.zone, pace?.zones ?? null)}</div>}
             <div className="small muted" style={{ margin: '4px 0 10px' }}>Ziel: {target}{item?.note ? ` · ${item.note}` : ''}{prev ? ` · Letztes Mal: ${prev.map((l) => `${toInput(l[primaryField] as number | undefined) || '–'}${l.weightKg ? `×${l.weightKg}kg` : ''}${l.meters && isRun ? ` (${l.meters / 1000} km)` : ''}`).join(', ')}` : ''}</div>
             {sug && <div className="notice small" style={{ marginBottom: 10 }}><b>Heute: {sugKg != null ? `${String(sugKg).replace('.', ',')} kg × ` : ''}{sug.target}</b><br /><span className="muted">{sug.text}</span></div>}
-            <div className="setrow small muted"><span>#</span><span>{primaryLabel}</span><span>{isRun ? 'km (opt.)' : 'kg (opt.)'}</span><span /></div>
+            <div className={`setrow small muted ${isRun ? '' : 'rir'}`}><span>#</span><span>{primaryLabel}</span><span>{isRun ? 'km (opt.)' : 'kg (opt.)'}</span>{!isRun && <span title="Wiederholungen in Reserve">RIR</span>}<span /></div>
             {logs.filter((l) => l.exerciseId === eid).sort((a, b) => a.setIndex - b.setIndex).map((l) => (
-              <div className="setrow" key={l.id}>
+              <div className={`setrow ${isRun ? '' : 'rir'}`} key={l.id}>
                 <span className="small muted">{l.setIndex + 1}</span>
                 <input type="number" inputMode="numeric" disabled={finished} value={toInput(l[primaryField] as number | undefined)} placeholder={String(toInput(prev?.[l.setIndex]?.[primaryField] as number | undefined))}
                   onChange={(e) => db.setLogs.update(l.id!, { [primaryField]: fromInput(e.target.value) })} />
@@ -82,6 +82,9 @@ export default function Workout() {
                   ? <input type="number" inputMode="decimal" step="0.1" disabled={finished} value={l.meters != null ? l.meters / 1000 : ''} onChange={(e) => db.setLogs.update(l.id!, { meters: e.target.value === '' ? undefined : Math.round(Number(e.target.value) * 1000) })} />
                   : <input type="number" inputMode="decimal" step="0.5" disabled={finished} value={l.weightKg ?? ''} placeholder={String(sugKg ?? prev?.[l.setIndex]?.weightKg ?? '')}
                   onChange={(e) => db.setLogs.update(l.id!, { weightKg: e.target.value === '' ? undefined : Number(e.target.value) })} />}
+                {!isRun && <select aria-label="Wiederholungen in Reserve" disabled={finished} value={l.rir ?? ''} onChange={(e) => db.setLogs.update(l.id!, { rir: e.target.value === '' ? undefined : Number(e.target.value) })} style={{ minHeight: 44, padding: '0 4px', textAlign: 'center' }}>
+                  <option value="">–</option>{[0, 1, 2, 3, 4].map((n) => <option key={n} value={n}>{n === 4 ? '4+' : n}</option>)}
+                </select>}
                 <button className={`check ${l.done ? 'on' : ''}`} disabled={finished} aria-label="Satz erledigt" onClick={async () => {
                   const patch: Partial<SetLog> = { done: !l.done };
                   // Leeres Feld beim Abhaken: Wert vom letzten Mal übernehmen
@@ -92,6 +95,7 @@ export default function Workout() {
                 }}>✓</button>
               </div>
             ))}
+            {!isRun && !finished && <div className="small muted" style={{ marginTop: 2 }}>RIR = Wiederholungen, die du noch geschafft hättest (0 = am Limit). Optional, hilft bei der Steigerung.</div>}
             {!finished && <button className="btn" style={{ minHeight: 36, marginTop: 4 }} onClick={() => {
               const n = logs.filter((x) => x.exerciseId === eid).length;
               db.setLogs.add({ workoutId: wid, exerciseId: eid, setIndex: n, done: false });

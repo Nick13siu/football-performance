@@ -19,7 +19,9 @@ export default function Features() {
     { title: 'Kalender und Steuerung', to: '/calendar', items: [
       'SpielerPlus-Termine automatisch über GitHub (verschlüsselt, etwa alle 2 Stunden), ICS-Datei-Import, eigene Termine.',
       'Spieltag-Logik MD-4 bis MD+2: Ampel für jeden Plan mit Begründung, Empfehlung für heute.',
-      'Täglicher Check-in fließt in die Empfehlung ein (grün, gelb, rot, krank).',
+      'Täglicher Check-in fließt in die Empfehlung ein (grün, gelb, rot, krank), optional mit Ruhepuls.',
+      'Nach Vereinstraining und Spiel: Minuten und Anstrengung eintragen. Daraus Wochenbelastung (Session-RPE) und Ausgleichstraining nach wenig Einsatzzeit.',
+      'Urlaubsmodus und Push-Erinnerungen (Check-in, Spieltag, Belastung, Backup).',
     ] },
     { title: 'Training', to: '/training', items: [
       `${c.ex} Übungen, jede mit Animation, Ausführungshinweisen, Fehlern, Dosierung und Quellen.`,
@@ -33,22 +35,24 @@ export default function Features() {
       `${testsContent.items.length} Tests (Sprint, Standweitsprung, Klimmzüge, Liegestütze, Unterarmstütz, 5 km, Körpergewicht) mit Ablauf, Zielen und Diagrammen.`,
       'Trainingsphase (Vorbereitung, Saison, Pause) automatisch aus dem Kalender oder von Hand, mit passenden Wochenwerten.',
       'Laufziel mit Zielpace und Modellprognose aus deiner Pace-Basis. Gewichtsverlauf je Übung als Diagramm.',
+      'Links/Rechts-Tests (einbeiniger Weitsprung, Wadenheben) mit Seitenverhältnis.',
     ] },
     { title: 'Ernährung', to: '/nutrition', items: [
       `Ein Snack pro Tag passend zum Tag, ${recipes.length} Rezepte mit Mengen und Nährwerten.`,
       `Während Spiel und Lauf: ${fuel.match.items.length} Optionen für die Halbzeit, ${fuel.match.popular.items.length} verbreitete, nicht eigens geprüfte Snacks, Rote-Bete-Saft vor dem Spiel, Gels beim Laufen.`,
+      'Tages-Kompass: Kohlenhydrate und Protein in Gramm nach Spieltags-Rhythmus und Gewicht; Schweißverlust-Check am Spieltag.',
       `Routinen (Shake, isotonisches Getränk) und ${supplements.items.length} Einordnungen zur Nahrungsergänzung.`,
     ] },
     { title: 'Mobility', to: '/mobility', items: [
       `${mobility.situations.length} Situationen (vor Training, vor Spiel, Cool-down, Ruhetag, allgemein) und ${mobility.regions.length} Körperregionen.`,
     ] },
     { title: 'Gesundheit', to: '/health', items: [
-      'Check-in, Regenerationsstatus mit Gründen, 7-Tage-Verlauf.',
+      'Check-in, Regenerationsstatus mit Gründen, 7-Tage-Verlauf, Ruhepuls-Abweichung, Antibiotika-Schalter mit Ruhetagen.',
       `${symptoms.items.length} Beschwerden-Themen mit Warnzeichen, rezeptfreien Mitteln laut Quelle und wann zum Arzt.`,
       `${tips.tips.length} Tagestipps nach Jahreszeit. Vorbelastungen nur lokal im Hintergrund.`,
     ] },
     { title: 'Spieltag', to: '/matchday', items: [
-      'Ablauf ab Anstoß mit Uhrzeiten, Mengen nach Körpergewicht, FIFA 11+, Platz und passende Schuhe, Wetter.',
+      'Ablauf ab Anstoß mit Uhrzeiten, Mengen nach Körpergewicht, FIFA 11+, Platz und passende Schuhe, Hitze- und Kälte-Hinweise.',
     ] },
     { title: 'Daten', to: '/sources', items: [
       `${c.src} geprüfte Quellen mit Evidenzstufe. Alle persönlichen Daten bleiben auf dem Gerät, Backup als Datei.`,

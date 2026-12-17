@@ -10,6 +10,8 @@ import snacks from '../../content/snacks.json';
 import { snackSituation } from '../engine/snack';
 import { ReadinessCard } from './Health';
 import { dailyTip } from '../engine/tips';
+import TeamLoadPrompt from '../ui/TeamLoadPrompt';
+import CockpitNotices from '../ui/CockpitNotices';
 
 const TAG_TEXT: Record<string, string> = {
   MD: 'Spieltag', 'MD-1': 'Tag vor dem Spiel', 'MD-2': '2 Tage vor dem Spiel', 'MD-3': '3 Tage vor dem Spiel',
@@ -21,7 +23,11 @@ export default function Dashboard() {
   const sync = useLiveQuery(() => db.syncStatus.get('spielerplus'));
   const lc = useLoadContext();
   if (!data || !lc) return null;
-  const rec = recommendToday(lc.ctx, lc.weekWorkouts);
+  const rec0 = recommendToday(lc.ctx, lc.weekWorkouts);
+  const vacOk = lc.vacationOk;
+  const rec = vacOk && rec0.planId && !vacOk(rec0.planId)
+    ? { title: 'Core-Zirkel (Urlaub)', planId: 'core_huber', sessionKey: 'A', reasons: [`Eigentlich wäre „${rec0.title}“ dran, das geht mit deinem Urlaubs-Equipment nicht.`], sources: ['heuristic'] }
+    : rec0;
   const { ctx, overrides, events } = data;
   const snack = snacks.situations.find((x) => x.id === snackSituation(ctx, overrides));
   const today = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -36,6 +42,8 @@ export default function Dashboard() {
           ? <p className="muted small">Keine Termine heute.</p>
           : <ul className="list">{ctx.eventsToday.map((e) => <li key={e.id}><span>{e.title}</span><span className="muted small">{fmtTime(e.start)} · {TYPE_LABEL[effectiveType(e, overrides)]}</span></li>)}</ul>}
       </div>
+      <CockpitNotices />
+      <TeamLoadPrompt />
       <div className="grid2">
         <div className="card">
           <h2>Nächstes Spiel</h2>

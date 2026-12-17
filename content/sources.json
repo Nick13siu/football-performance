@@ -202,7 +202,7 @@
     "year": 2021,
     "doi": "10.1136/bmjsem-2021-001082",
     "type": "Konsenspapier",
-    "supports": "Vor dem Anstoß 30–60 g Kohlenhydrate in den 1–2 h davor; Ballaststoffe und Fett vor dem Spiel reduzieren; nach dem Spiel 20–40 g Protein und 1–1,5 g/kg/h Kohlenhydrate (oder 0,8 g/kg/h plus 0,2–0,4 g/kg/h Protein); MD-2/MD-1 6–8 g/kg/Tag Kohlenhydrate. Bezieht sich auf erwachsene Elite-Spieler.",
+    "supports": "Vor dem Anstoß 30–60 g Kohlenhydrate in den 1–2 h davor; Ballaststoffe und Fett vor dem Spiel reduzieren; nach dem Spiel 20–40 g Protein und 1–1,5 g/kg/h Kohlenhydrate (oder 0,8 g/kg/h plus 0,2–0,4 g/kg/h Protein); MD-2/MD-1 und MD+1/MD+2 6–8 g/kg/Tag Kohlenhydrate und 1,6 g/kg/Tag Protein, in Saison und Pause 1,6–2,0 g/kg/Tag Protein; für Trainings- und Ruhetage keine feste Kohlenhydratmenge (nach Belastung anpassen); nach dem Spiel 1,5 l Flüssigkeit je kg Gewichtsverlust, am besten in 2–4 h, Getränk mit 0,46–1,15 g Natrium/l. Bezieht sich auf erwachsene Elite-Spieler.",
     "evidence": "moderat"
   },
   {
@@ -613,5 +613,50 @@
     "type": "Methodenstudie",
     "supports": "Handstoppung war rund 0,22–0,26 s schneller als elektronische Messung, wiederholte Messungen waren aber sehr zuverlässig. Kleinste sinnvolle Veränderung bei Handstoppung 0,14 s. Deshalb Sprinttests immer mit derselben Methode vergleichen. American-Football-Spieler, 40 Yards.",
     "evidence": "moderat"
+  },
+  {
+    "id": "foster2001srpe",
+    "authors": "Foster C, Florhaug JA, Franklin J, Gottschall L, Hrovatin LA, Parker S, Doleshal P, Dodge C",
+    "title": "A new approach to monitoring exercise training",
+    "journal": "Journal of Strength and Conditioning Research 15(1):109–115",
+    "year": 2001,
+    "doi": "10.1519/1533-4287(2001)015<0109:anatme>2.0.co;2",
+    "type": "Methodenstudie",
+    "supports": "Die Session-RPE-Methode (Anstrengung der ganzen Einheit) bildet die Trainingsbelastung bei Ausdauer-, Intervall- und Spielsport-Einheiten ähnlich ab wie eine Herzfrequenz-Methode. Grundlage für Belastung = Minuten × Anstrengung (1–10). Kleine Stichproben, keine Fußballer.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "impellizzeri2020acwr",
+    "authors": "Impellizzeri FM, Tenan MS, Kempton T, Novak A, Coutts AJ",
+    "title": "Acute:Chronic Workload Ratio: Conceptual Issues and Fundamental Pitfalls",
+    "journal": "International Journal of Sports Physiology and Performance 15(6):907–913",
+    "year": 2020,
+    "doi": "10.1123/ijspp.2019-0864",
+    "type": "Methodenkritik",
+    "supports": "Keine Belege dafür, das Verhältnis akute zu chronische Belastung (ACWR) zur Verletzungsvorbeugung einzusetzen; die Kennzahl ist statistisch problematisch. Deshalb zeigt die App Belastungssprünge nur als Hinweis und nicht als Verletzungsampel.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "mishra2020rhr",
+    "authors": "Mishra T et al. (Snyder MP, Li X)",
+    "title": "Pre-symptomatic detection of COVID-19 from smartwatch data",
+    "journal": "Nature Biomedical Engineering",
+    "year": 2020,
+    "doi": "10.1038/s41551-020-00640-6",
+    "url": "https://med.stanford.edu/news/all-news/2020/12/smartwatch-can-detect-early-signs-of-illness.html",
+    "type": "Beobachtungsstudie",
+    "supports": "Über 5.000 Teilnehmende mit Smartwatch, 32 bestätigte COVID-19-Fälle: bei 26 von 32 stieg der Ruhepuls während der Infektion; in 63 % wurde die Infektion vor oder bei Symptombeginn erkannt. Erwachsene, keine Sportler, nur eine Infektionsart. Die Schwelle der App (+7 Schläge über deinem 14-Tage-Schnitt) ist eine Planungsregel.",
+    "evidence": "begrenzt"
+  },
+  {
+    "id": "markstrom2022lsi",
+    "authors": "Markström JL, Naili JE, Häger CK",
+    "title": "A Minority of Athletes Pass Symmetry Criteria in a Series of Hop and Strength Tests Irrespective of Having an ACL Reconstructed Knee or Being Noninjured",
+    "journal": "Sports Health 15(1):45–51",
+    "year": 2022,
+    "doi": "10.1177/19417381221097949",
+    "type": "Querschnittsstudie",
+    "supports": "Ein Seitenverhältnis (LSI) von mindestens 90 % gilt als übliches Return-to-Sport-Kriterium nach Kreuzbandplastik. Aber auch unverletzte Sportler erreichen es oft nicht: nur 24 % bestanden alle 4 Tests (beim einbeinigen Weitsprung 93 %). Deshalb ist die 90-%-Marke in der App ein Hinweis, keine Sperre.",
+    "evidence": "begrenzt"
   }
 ]

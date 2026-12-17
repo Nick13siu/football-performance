@@ -42,4 +42,10 @@ describe('Progression', () => {
     expect(s.weightKg).toBe(13);
     expect(s.target).toBe('8–20 Wdh.');
   });
+  it('RIR 0 im letzten Training: nicht steigern', () => {
+    const l = sets([13, 13, 13], 12); l[2].rir = 0;
+    const s = suggest(ex(), '8–12', l, 2, 'h', 13)!;
+    expect(s.kind).toBe('hold');
+    expect(s.weightKg).toBe(12);
+  });
 });

@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import type { CheckIn, Complaint, Illness } from '../db/types';
-import { assessReadiness, COMPLAINT_LABEL, dateKey, LEVEL_LABEL, type Readiness } from '../engine/readiness';
+import { antibioticsBlock, assessReadiness, COMPLAINT_LABEL, dateKey, LEVEL_LABEL, type Readiness } from '../engine/readiness';
+import { loadAntibiotics, saveAntibiotics } from '../ui/readinessData';
 import { dailyTip } from '../engine/tips';
 import symptoms from '../../content/symptoms.json';
 import SourceLine from '../ui/SourceLine';
@@ -64,6 +65,8 @@ function CheckInForm({ initial, onDone }: { initial?: CheckIn; onDone: () => voi
       <div className="chips" style={{ flexWrap: 'wrap' }}>{ILLNESS.map((o) => <button key={o.id} type="button" className={`chip ${c.illness === o.id ? 'on' : ''}`} onClick={() => set({ illness: o.id })}>{o.label}</button>)}</div>
       <label>Beschwerden</label>
       <div className="chips" style={{ flexWrap: 'wrap' }}>{(Object.keys(COMPLAINT_LABEL) as Complaint[]).map((k) => <button key={k} type="button" className={`chip ${c.complaints.includes(k) ? 'on' : ''}`} onClick={() => toggle(k)}>{COMPLAINT_LABEL[k]}</button>)}</div>
+      <label>Ruhepuls morgens (optional, z. B. von der Uhr)</label>
+      <input type="number" inputMode="numeric" min={30} max={120} value={c.restingHr ?? ''} placeholder="Schläge pro Minute" onChange={(e) => set({ restingHr: e.target.value ? Number(e.target.value) : undefined })} />
       {c.complaints.length > 0 && <>
         <label>Stärkster Schmerz: <b style={{ color: 'var(--text)' }}>{c.pain ?? 3}/10</b></label>
         <input type="range" min={0} max={10} value={c.pain ?? 3} onChange={(e) => set({ pain: Number(e.target.value) })} aria-label="Schmerz 0 bis 10" style={{ minHeight: 32, padding: 0 }} />
@@ -77,15 +80,18 @@ function CheckInForm({ initial, onDone }: { initial?: CheckIn; onDone: () => voi
 export default function Health() {
   const key = dateKey();
   const data = useLiveQuery(async () => {
-    const from = new Date(); from.setDate(from.getDate() - 6);
-    const list = await db.checkins.where('date').between(dateKey(from), key, true, true).toArray();
+    const from = new Date(); from.setDate(from.getDate() - 15);
+    const all = await db.checkins.where('date').between(dateKey(from), key, true, true).toArray();
     const history = ((await db.settings.get('history'))?.value as string[] | undefined) ?? [];
-    return { list, today: list.find((c) => c.date === key), history };
+    const d7 = new Date(); d7.setDate(d7.getDate() - 6);
+    return { all, list: all.filter((c) => c.date >= dateKey(d7)), today: all.find((c) => c.date === key), history, antibiotics: await loadAntibiotics() };
   }, [key]);
   const [editing, setEditing] = useState(false);
   if (!data) return null;
-  const prev = data.list.filter((c) => c.date !== key && c.date >= dateKey(new Date(Date.now() - 3 * 86400000)));
-  const r = assessReadiness(data.today, prev, data.history);
+  const prev = data.all.filter((c) => c.date !== key);
+  const ab = data.antibiotics;
+  const r = assessReadiness(data.today, prev, data.history, ab);
+  const block = antibioticsBlock(ab, key);
   const tip = dailyTip();
   const linked = data.today ? [ILL_TO_SYMPTOM[data.today.illness], ...data.today.complaints.map((k) => COMPLAINT_TO_SYMPTOM[k])].filter(Boolean) as string[] : [];
   return (
@@ -106,16 +112,27 @@ export default function Health() {
               <button className="btn" onClick={() => setEditing(true)}>Ändern</button>
               <Link className="btn" to="/">Zur Empfehlung</Link>
             </div>
-            <p className="small muted" style={{ marginBottom: 0 }}>Wie die Stufen entstehen: Jede Angabe außerhalb des Normalbereichs ist ein Warnsignal (z. B. unter 7 h Schlaf, Müdigkeit ab 4/5). Ab 3 Signalen, bei Schmerz ab 6/10 oder Erkältung: nur leicht. Bei Fieber oder Beschwerden unterhalb des Halses: Pause. Die Schwellen sind eigene Festlegungen der App.</p>
+            <p className="small muted" style={{ marginBottom: 0 }}>Wie die Stufen entstehen: Jede Angabe außerhalb des Normalbereichs ist ein Warnsignal (z. B. unter 7 h Schlaf, Müdigkeit ab 4/5). Ab 3 Signalen, bei Schmerz ab 6/10 oder Erkältung: nur leicht. Bei Fieber oder Beschwerden unterhalb des Halses: Pause. Ruhepuls mindestens 7 Schläge über deinem 14-Tage-Schnitt (ab 5 Messungen): Warnsignal, ab +10 nur leicht. Die Schwellen sind eigene Festlegungen der App.</p>
           </div>}
+      <div className="card">
+        <h2>Antibiotika</h2>
+        <div className="row" style={{ justifyContent: 'space-between' }}>
+          <span className="small">Antibiotika aktiv</span>
+          <button aria-label="Antibiotika aktiv" className={`switch ${ab.active ? 'on' : ''}`} onClick={() => saveAntibiotics(ab.active ? { active: false, endedOn: key } : { active: true, endedOn: undefined })} />
+        </div>
+        <label>Ruhetage nach der letzten Einnahme</label>
+        <div className="seg">{[3, 4, 5].map((n) => <button key={n} className={ab.restDays === n ? 'active' : ''} onClick={() => saveAntibiotics({ restDays: n })}>{n}</button>)}</div>
+        {block && <div className={`notice small ${block.blocked ? 'error' : ''}`}>{block.text}</div>}
+        {!ab.active && ab.endedOn && <button className="linklike small" style={{ textDecoration: 'underline' }} onClick={() => saveAntibiotics({ endedOn: undefined })}>Pause zurücksetzen</button>}
+        <p className="small muted" style={{ marginBottom: 0 }}>Solange der Schalter an ist, sperrt die App jedes Training. Beim Ausschalten startet der Countdown. Das ist deine eigene Regel, keine geprüfte Studie: Ob und wie du während oder nach einer Antibiotika-Einnahme trainieren kannst, klärst du am besten mit deiner Ärztin oder deinem Arzt.</p>
+      </div>
       {data.list.length > 0 && (
         <div className="card">
           <h2>Letzte 7 Tage</h2>
           <ul className="list">{[...data.list].reverse().map((c) => {
-            const d3 = new Date(c.date + 'T12:00'); d3.setDate(d3.getDate() - 3);
-            const rr = assessReadiness(c, data.list.filter((x) => x.date < c.date && x.date >= dateKey(d3)))!;
+            const rr = assessReadiness(c, data.all.filter((x) => x.date < c.date))!;
             return <li key={c.date}><span className="small">{new Date(c.date + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' })}</span>
-              <span className="small muted">{c.sleepHours ?? '–'} h · Müdigk. {c.fatigue ?? '–'} · Kater {c.soreness ?? '–'} <span className={`pill ${LEVEL_CLASS[rr.level]}`}>{LEVEL_LABEL[rr.level]}</span></span></li>;
+              <span className="small muted">{c.sleepHours ?? '–'} h · Müdigk. {c.fatigue ?? '–'} · Kater {c.soreness ?? '–'}{c.restingHr ? ` · Puls ${c.restingHr}` : ''} <span className={`pill ${LEVEL_CLASS[rr.level]}`}>{LEVEL_LABEL[rr.level]}</span></span></li>;
           })}</ul>
         </div>
       )}

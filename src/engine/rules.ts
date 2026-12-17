@@ -1,4 +1,4 @@
-import type { CalendarEvent, EventType, Load, Plan, PlanSession, Workout } from '../db/types';
+import type { TeamLoad, CalendarEvent, EventType, Load, Plan, PlanSession, Workout } from '../db/types';
 import { buildDayContext, effectiveType, type DayContext } from './dayContext';
 import type { Readiness } from './readiness';
 
@@ -17,13 +17,17 @@ export interface LoadContext {
   recentWorkouts: Workout[];  // abgeschlossene Einheiten der letzten 72 h
   now: Date;
   readiness?: Readiness;  // aus dem heutigen Check-in, falls vorhanden
+  /** Gespielte Minuten im letzten Spiel (aus der Abfrage nach dem Spiel), falls eingetragen. */
+  lastMatchMinutes?: number;
+  /** Seitenverhältnis (%) im letzten einbeinigen Weitsprung, wenn jünger als 8 Wochen. */
+  lsi?: number;
 }
 
 const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
 const rank: Record<Verdict, number> = { ok: 0, caution: 1, avoid: 2 };
 const isHeavyLegs = (l: Load) => l === 'high';
 
-export function buildLoadContext(events: CalendarEvent[], workouts: Workout[], now = new Date(), overrides?: Map<number, EventType>, readiness?: Readiness): LoadContext {
+export function buildLoadContext(events: CalendarEvent[], workouts: Workout[], now = new Date(), overrides?: Map<number, EventType>, readiness?: Readiness, teamLoads: TeamLoad[] = []): LoadContext {
   const tomorrow = new Date(now); tomorrow.setDate(now.getDate() + 1);
   const active = events.filter((e) => !e.cancelled);
   const isTraining = (e: CalendarEvent) => effectiveType(e, overrides) === 'club_training';
@@ -34,6 +38,10 @@ export function buildLoadContext(events: CalendarEvent[], workouts: Workout[], n
     recentWorkouts: workouts.filter((w) => w.finishedAt && now.getTime() - new Date(w.finishedAt).getTime() < 72 * 3600000),
     now,
     readiness,
+    lastMatchMinutes: (() => {
+      const lastMatch = active.filter((e) => effectiveType(e, overrides) === 'match' && new Date(e.start) < now).sort((a, b) => b.start.localeCompare(a.start))[0];
+      return lastMatch?.id != null ? teamLoads.find((t) => t.eventId === lastMatch.id)?.minutes : undefined;
+    })(),
   };
 }
 
@@ -58,7 +66,9 @@ export function evaluate(plan: Plan, session: PlanSession | undefined, ctx: Load
     else if (legLoad === 'medium') add('caution', 'Spiel in 2 Tagen: Beinvolumen niedrig halten, nicht bis zur Ermüdung.');
     if (impact === 'high') add('caution', 'Spiel in 2 Tagen: Sprünge nur in kleiner Zahl und mit voller Pause.');
   }
-  if (daysSinceMatch === 1 && !lowKey) {
+  const bench = daysSinceMatch === 1 && ctx.lastMatchMinutes != null && ctx.lastMatchMinutes < 30;
+  if (bench && !lowKey) add('ok', `Gestern ${ctx.lastMatchMinutes === 0 ? 'nicht eingesetzt' : 'weniger als 30 Min gespielt'}: ein Ausgleichsreiz ist heute möglich (Planungsregel der App).`);
+  if (daysSinceMatch === 1 && !lowKey && !bench) {
     if (legLoad !== 'none' || intensity === 'hoch') add('avoid', 'Gestern war Spiel: Heute steht Regeneration im Vordergrund.');
     else add('caution', 'Gestern war Spiel: Oberkörper nur, wenn du dich frisch fühlst, sonst Regeneration.');
   }
@@ -69,6 +79,8 @@ export function evaluate(plan: Plan, session: PlanSession | undefined, ctx: Load
   if (legHeavyRecent && isHeavyLegs(legLoad)) add('caution', `Beine wurden vor weniger als 48 h schwer belastet („${legHeavyRecent.title}“).`);
   const impactRecent = ctx.recentWorkouts.find((w) => w.impact === 'high' && ctx.now.getTime() - new Date(w.finishedAt!).getTime() < 48 * 3600000);
   if (impactRecent && impact === 'high') add('caution', `Sprungbelastung vor weniger als 48 h („${impactRecent.title}“). Sehnen brauchen Erholung.`);
+
+  if (ctx.lsi != null && ctx.lsi < 90 && impact === 'high') add('caution', `Seitenverhältnis beim einbeinigen Weitsprung ${Math.round(ctx.lsi)} %: Sprünge kontrolliert und beidseitig sauber. Die 90-%-Marke stammt aus der Kreuzband-Reha und ist nur ein Hinweis.`, ['markstrom2022lsi']);
 
   const rd = ctx.readiness;
   if (rd) {
@@ -113,6 +125,7 @@ export function recommendToday(ctx: LoadContext, weekWorkouts: Workout[]): Recom
 function recommendByCalendar(ctx: LoadContext, weekWorkouts: Workout[]): Recommendation {
   const { daysToMatch, daysSinceMatch } = ctx.day;
   if (daysToMatch === 0) return { title: 'Spieltag: Aktivierung statt Training', reasons: ['Heute ist Spiel. Energie für das Spiel sparen.'], sources: ['heuristic'] };
+  if (daysSinceMatch === 1 && ctx.lastMatchMinutes != null && ctx.lastMatchMinutes < 30) return { title: 'Ausgleichstraining (wenig Einsatzzeit)', planId: 'run_football', sessionKey: '4X4', reasons: [`Gestern ${ctx.lastMatchMinutes === 0 ? 'nicht eingesetzt' : 'weniger als 30 Min gespielt'}: statt Regeneration ein Ausgleichsreiz, z. B. 4 × 4 Min, damit die Fitness nicht leidet.`, 'Wie viel Ausgleich nötig ist, ist eine Planungsregel der App.'], sources: ['helgerud2001', 'heuristic'] };
   if (daysSinceMatch === 1) return { title: 'Regeneration', planId: 'recovery', sessionKey: 'A', reasons: ['Gestern war Spiel. Lockere Bewegung statt Belastung.'], sources: ['heuristic'] };
   if (daysToMatch === 1) return { title: 'Core & Stabilität (reduziert) oder Pause', planId: 'core_stability', sessionKey: 'A', reasons: ['Morgen ist Spiel. Nur geringe Belastung ohne Beinermüdung.'], sources: ['heuristic'] };
   const heavyLegsThisWeek = weekWorkouts.filter((w) => w.finishedAt && w.legLoad === 'high').length;

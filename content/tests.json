@@ -3,7 +3,8 @@
     "Alle 4–6 Wochen testen, damit sich Veränderungen zeigen können.",
     "Ausgeruht testen: nicht am Tag vor oder nach einem Spiel und nicht nach einer harten Einheit.",
     "Immer gleich: gleicher Untergrund, gleiche Schuhe, ähnliche Uhrzeit, gleiches Aufwärmen (10 Min locker plus Lauf-ABC).",
-    "Zeitabstand, Wiederholungsrhythmus und Ablauf sind Planungsregeln der App. Normwerte gibt es hier bewusst nicht: verglichen wird nur mit dir selbst."
+    "Zeitabstand, Wiederholungsrhythmus und Ablauf sind Planungsregeln der App. Normwerte gibt es hier bewusst nicht: verglichen wird nur mit dir selbst.",
+    "Links/Rechts-Tests: Die App rechnet das Seitenverhältnis (schwächere Seite ÷ stärkere × 100). Unter 90 % gibt es einen Hinweis bei Sprungplänen. Die 90-%-Marke stammt aus der Kreuzband-Reha; auch Unverletzte erreichen sie oft nicht (Markström 2022)."
   ],
   "items": [
     {
@@ -20,7 +21,10 @@
         "3 Versuche, je 3 Min Pause, der beste zählt.",
         "Immer mit derselben Methode messen (Handstoppung, App oder Lichtschranke). Handstoppung ergibt schnellere Zeiten als elektronische Messung."
       ],
-      "sources": ["mann2015timing", "heuristic"]
+      "sources": [
+        "mann2015timing",
+        "heuristic"
+      ]
     },
     {
       "id": "slj",
@@ -36,7 +40,47 @@
         "Gemessen wird von der Linie bis zur hinteren Ferse.",
         "3 Versuche, je 1 Min Pause, der beste zählt."
       ],
-      "sources": ["heuristic"]
+      "sources": [
+        "heuristic"
+      ]
+    },
+    {
+      "id": "sl_hop",
+      "name": "Einbeiniger Weitsprung (links/rechts)",
+      "unit": "cm",
+      "decimals": 0,
+      "better": "higher",
+      "sides": true,
+      "area": "Sprungkraft",
+      "equipment": "Maßband, rutschfester Boden",
+      "protocol": [
+        "Auf einem Bein an der Linie stehen, Hände in die Hüfte oder frei.",
+        "Einbeinig so weit wie möglich springen und auf demselben Bein sicher landen (2 Sekunden halten).",
+        "Gemessen wird bis zur Ferse. Je Bein 3 Versuche, der beste zählt.",
+        "Nur testen, wenn das Bein schmerzfrei ist."
+      ],
+      "sources": [
+        "markstrom2022lsi",
+        "heuristic"
+      ]
+    },
+    {
+      "id": "sl_calf",
+      "name": "Einbeiniges Wadenheben (links/rechts)",
+      "unit": "Wdh.",
+      "decimals": 0,
+      "better": "higher",
+      "sides": true,
+      "area": "Sprunggelenk",
+      "equipment": "Stufe oder Wand zum Festhalten",
+      "protocol": [
+        "Auf einem Bein, Fingerspitzen an der Wand nur zum Gleichgewicht.",
+        "Ganz hoch auf den Ballen und kontrolliert ab, etwa 1 Wiederholung pro Sekunde.",
+        "So viele saubere Wiederholungen wie möglich, dann das andere Bein."
+      ],
+      "sources": [
+        "heuristic"
+      ]
     },
     {
       "id": "pullups",
@@ -51,7 +95,10 @@
         "Ein Versuch bis keine saubere Wiederholung mehr gelingt.",
         "Gleicher Griff wie im Klimmzug-Programm."
       ],
-      "sources": ["ethier_pullup", "heuristic"]
+      "sources": [
+        "ethier_pullup",
+        "heuristic"
+      ]
     },
     {
       "id": "pushups",
@@ -65,7 +112,9 @@
         "Körper gerade, Brust bis eine Faust über dem Boden, Arme oben ganz strecken.",
         "Ein Versuch bis keine saubere Wiederholung mehr gelingt."
       ],
-      "sources": ["heuristic"]
+      "sources": [
+        "heuristic"
+      ]
     },
     {
       "id": "plank",
@@ -79,7 +128,9 @@
         "Ellbogen unter den Schultern, Körper gerade, Po nicht hochschieben.",
         "Abbruch, sobald die Hüfte absinkt oder hochgeht."
       ],
-      "sources": ["heuristic"]
+      "sources": [
+        "heuristic"
+      ]
     },
     {
       "id": "run5k",
@@ -94,7 +145,10 @@
         "So schnell wie du gleichmäßig durchhalten kannst.",
         "Zeit als mm:ss eintragen. Das Ergebnis kann direkt als Pace-Basis übernommen werden."
       ],
-      "sources": ["daniels_vdot", "heuristic"]
+      "sources": [
+        "daniels_vdot",
+        "heuristic"
+      ]
     },
     {
       "id": "bodyweight",
@@ -108,7 +162,9 @@
         "Morgens nach dem Aufstehen, vor dem Frühstück.",
         "Der letzte Wert wird auch für die Trinkmengen am Spieltag benutzt."
       ],
-      "sources": ["heuristic"]
+      "sources": [
+        "heuristic"
+      ]
     }
   ]
 }

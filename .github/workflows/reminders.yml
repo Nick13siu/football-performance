@@ -1,0 +1,24 @@
+name: Erinnerungen
+on:
+  workflow_dispatch:
+  schedule:
+    # stündlich zur Minute 7 (UTC); die App rechnet in Berliner Zeit
+    - cron: '7 * * * *'
+permissions:
+  contents: read
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fällige Push-Mitteilungen senden
+        run: npx tsx scripts/push-reminders.ts
+        env:
+          PUSH_CONFIG: ${{ secrets.PUSH_CONFIG }}
+          SPIELERPLUS_ICS_URL: ${{ secrets.SPIELERPLUS_ICS_URL }}

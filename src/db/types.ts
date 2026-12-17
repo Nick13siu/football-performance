@@ -159,8 +159,12 @@ export interface CheckIn {
   illness: Illness;
   complaints: Complaint[];
   pain?: number;           // stärkster Schmerz 0–10
+  restingHr?: number;      // Ruhepuls morgens (optional, z. B. von der Uhr)
   savedAt: string;
 }
 
 /** Ergebnis eines Leistungstests (nur lokal). value: Sekunden, cm, Wdh. oder kg je nach Test. */
-export interface TestResult { id?: number; testId: string; date: string; value: number; note?: string }
+export interface TestResult { id?: number; testId: string; date: string; value: number; left?: number; right?: number; note?: string }
+
+/** Belastung nach Vereinstraining oder Spiel (nur lokal): Minuten × Anstrengung = Session-RPE-Last (Foster 2001). */
+export interface TeamLoad { eventId: number; date: string; kind: 'match' | 'club_training'; minutes: number; rpe: number; savedAt: string }

@@ -96,9 +96,12 @@ export function paceText(z: Zone, p: PaceZones | null): string | null {
 
 /** "54:07" oder "1:38:20" → Sekunden. */
 export function parseTime(s: string): number | null {
-  const parts = s.trim().split(':').map((x) => Number(x.replace(',', '.')));
+  const t = s.trim();
+  // Nur Ziffern (iPhone-Zahlentastatur ohne Doppelpunkt): 5407 → 54:07, 13500 → 1:35:00.
+  if (/^\d{3,6}$/.test(t)) { const p = t.padStart(6, '0'); return parseTime(`${p.slice(0, 2)}:${p.slice(2, 4)}:${p.slice(4)}`); }
+  const parts = t.replace(/[.,\s]+/g, ':').split(':').filter((x) => x !== '').map(Number);
   if (parts.some((x) => !Number.isFinite(x) || x < 0)) return null;
-  if (parts.length === 2) return parts[0] * 60 + parts[1];
-  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  if (parts.length === 2) return parts[0] * 60 + parts[1] || null;
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2] || null;
   return null;
 }

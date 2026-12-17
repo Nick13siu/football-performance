@@ -64,7 +64,8 @@ export function detectPhase(events: CalendarEvent[], now = new Date(), overrides
   return { phase: 'season', reason: `${next.length} Vereinstermine in den nächsten 10 Tagen.` };
 }
 
-export function resolvePhase(setting: PhaseSetting | undefined, events: CalendarEvent[], now = new Date(), overrides?: Map<number, EventType>) {
+export function resolvePhase(setting: PhaseSetting | undefined, events: CalendarEvent[], now = new Date(), overrides?: Map<number, EventType>, vacation = false) {
   if (setting && setting !== 'auto') return { phase: setting, reason: 'Von dir gewählt.', auto: false };
+  if (vacation) return { phase: 'break' as Phase, reason: 'Urlaubsmodus aktiv.', auto: true };
   return { ...detectPhase(events, now, overrides), auto: true };
 }

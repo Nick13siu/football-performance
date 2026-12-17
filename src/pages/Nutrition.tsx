@@ -8,6 +8,7 @@ import { useCalendar } from '../ui/useCalendar';
 import { snackSituation } from '../engine/snack';
 import { EvidenceBadge } from '../ui/bits';
 import FuelCard from '../ui/FuelCard';
+import { dayCompass, gramRange } from '../engine/dayNutrition';
 import type { Evidence } from '../db/types';
 
 type Situation = { id: string; title: string; target: string; why: string; options: string[]; sources: string[]; evidence: string };
@@ -15,7 +16,10 @@ type Situation = { id: string; title: string; target: string; why: string; optio
 export default function Nutrition() {
   const data = useCalendar();
   const sources = useLiveQuery(() => db.sources.toArray());
+  const profile = useLiveQuery(() => db.profile.get('me'));
   if (!data || !sources) return null;
+  const compass = dayCompass(data.ctx.matchdayTag);
+  const kg = profile?.bodyWeightKg;
   const all = snacks.situations as Situation[];
   const id = snackSituation(data.ctx, data.overrides);
   const today = all.find((s) => s.id === id)!;
@@ -33,6 +37,17 @@ export default function Nutrition() {
           <EvidenceBadge e={today.evidence as Evidence} />
           <span>{today.sources.map(srcName).join(' · ')}</span>
         </div>
+      </div>
+      <div className="card">
+        <h2>Tages-Kompass</h2>
+        <div style={{ fontWeight: 700, marginBottom: 6 }}>{compass.title}</div>
+        <ul className="list small">
+          <li><span className="muted">Kohlenhydrate</span><span style={{ textAlign: 'right', maxWidth: '65%' }}>{compass.carb ? <><b>{kg ? gramRange(compass.carb, kg) : compass.carbText}</b>{kg ? <><br /><span className="muted">{compass.carbText} × {kg} kg</span></> : null}</> : compass.carbText}</span></li>
+          <li><span className="muted">Protein</span><span style={{ textAlign: 'right' }}><b>{kg ? gramRange(compass.protein, kg) : `${String(compass.protein[0]).replace('.', ',')}${compass.protein[1] !== compass.protein[0] ? `–${String(compass.protein[1]).replace('.', ',')}` : ''} g/kg`}</b>{kg ? <><br /><span className="muted">{String(compass.protein[0]).replace('.', ',')}{compass.protein[1] !== compass.protein[0] ? `–${String(compass.protein[1]).replace('.', ',')}` : ''} g/kg × {kg} kg</span></> : null}</span></li>
+        </ul>
+        <p className="small" style={{ margin: '8px 0 4px' }}>{compass.focus}</p>
+        {!kg && <p className="small muted" style={{ margin: 0 }}>Trag dein Gewicht in den Einstellungen ein, dann rechnet die App Gramm aus.</p>}
+        <p className="small muted" style={{ marginBottom: 0 }}>Tagesmengen für alle Mahlzeiten zusammen. Dein einer Snack pro Tag bleibt. Quelle: Abreu 2021 (Konsens für erwachsene Profis, als Richtwert).</p>
       </div>
       <div className="card">
         <h2>Rezepte für heute</h2>

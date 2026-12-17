@@ -45,6 +45,10 @@ export function suggest(ex: Exercise, repsText: string, last: SetLog[], stepKg =
     const top = done.filter((l) => l.weightKg === w);
     const vals = top.map(val);
     if (explosive) return { kind: 'hold', weightKg: w, target: span, sources: [], text: `${fmtKg(w)}: Bei Schnellkraft zählt die Geschwindigkeit. Gewicht halten, solange jede Wdh. explosiv bleibt.` };
+    const rirs = top.map((l) => l.rir).filter((x): x is number => x != null);
+    if (rirs.some((x) => x === 0) && !explosive && !vals.some((v) => v < r.min - 1)) {
+      return { kind: 'hold', weightKg: w, target: span, sources: ['zourdos2016rir'], text: `Letztes Mal mit ${fmtKg(w)} mindestens ein Satz am Limit (RIR 0): heute nicht steigern, gleiches Gewicht mit 1–2 Wdh. Reserve. Planungsregel der App.` };
+    }
     if (vals.every((v) => v >= r.max + 1) && w >= maxKg) {
       // Höchstgewicht erreicht: über Wiederholungen, Volumen und Tempo weiter steigern.
       const cap = Math.max(r.max + 4, 20);

@@ -80,11 +80,13 @@
     },
     {
       "id": "cold",
-      "label": "Kalt",
+      "label": "Kalt (unter etwa 5 °C)",
       "tips": [
-        "Warm angezogen zum Platz und bis kurz vor dem Anpfiff Trainingsjacke anlassen.",
-        "Nicht zwischen Aufwärmen und Anpfiff auskühlen: Pause nach dem Aufwärmen kurz halten.",
-        "Diese Kälte-Hinweise sind Erfahrungsregeln der App; eine Studie dazu habe ich nicht geprüft."
+        "Aufwärmen etwas länger (z. B. 5 Minuten mehr) und in Trainingsjacke bis kurz vor dem Anpfiff.",
+        "Thermoshirt unter dem Trikot, Handschuhe erlaubt.",
+        "Nicht zwischen Aufwärmen und Anpfiff auskühlen: Pause nach dem Aufwärmen kurz halten, auf der Bank Jacke an.",
+        "Nach einem Atemwegsinfekt: Schlauchtuch vor Mund und Nase beim Aufwärmen, damit die Luft nicht so kalt ankommt.",
+        "Diese Kälte-Hinweise und die Grenze 5 °C sind Erfahrungs- und Planungsregeln der App; eine Studie dazu habe ich nicht geprüft."
       ],
       "sources": [
         "heuristic"
@@ -92,17 +94,22 @@
     },
     {
       "id": "hot",
-      "label": "Heiß",
+      "label": "Heiß (ab etwa 24 °C oder pralle Sonne)",
       "tips": [
         "Gut getrunken anreisen. Durst allein reicht nicht immer.",
-        "Etwa 2 % Gewichtsverlust durch Schweiß verschlechtern die Leistung in der Hitze. Vorher und nachher wiegen hilft beim Nachtrinken.",
-        "Sonnencreme mindestens LSF 30, vor dem Aufwärmen.",
-        "Warnzeichen Hitzeerschöpfung: Schwindel, Kopfschmerz, Übelkeit, Krämpfe. Bei Verwirrtheit oder heißer, trockener Haut: Notruf."
+        "Vorkühlen hilft im Teamsport: z. B. kaltes Getränk oder Slush-Eis vor dem Anpfiff und vor einer Einwechslung, Nacken mit kaltem Tuch kühlen.",
+        "Im Getränk etwas Natrium (0,46–1,15 g pro Liter, z. B. isotonisches Getränk), vor allem beim Nachtrinken.",
+        "Etwa 2 % Gewichtsverlust durch Schweiß verschlechtern die Leistung in der Hitze. Vorher und nachher wiegen: Schweißverlust-Check oben.",
+        "Sonnencreme mindestens LSF 30, vor dem Aufwärmen; mineralischer Filter, wenn du den bevorzugst.",
+        "Warnzeichen Hitzeerschöpfung: Schwindel, Kopfschmerz, Übelkeit, Krämpfe. Bei Verwirrtheit oder heißer, trockener Haut sofort Hilfe holen.",
+        "Die Grenze 24 °C ist eine Planungsregel der App."
       ],
       "sources": [
         "racinais2015heat",
+        "abreu2021nutrition",
         "nhs_sun",
-        "nhs_heat"
+        "nhs_heat",
+        "heuristic"
       ]
     }
   ],

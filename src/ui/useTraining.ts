@@ -2,19 +2,21 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import type { EventType } from '../db/types';
 import { buildLoadContext } from '../engine/rules';
-import { assessReadiness, dateKey } from '../engine/readiness';
+import { loadReadiness } from './readinessData';
+import { isVacationActive, loadVacation, vacationPlanOk } from './useVacation';
 
 export function useLoadContext() {
   return useLiveQuery(async () => {
     const now = new Date();
-    const from = new Date(now); from.setDate(now.getDate() - 3);
-    const [events, overrides, workouts, checkins, hist] = await Promise.all([db.events.toArray(), db.eventOverrides.toArray(), db.workouts.toArray(), db.checkins.where('date').between(dateKey(from), dateKey(now), true, true).toArray(), db.settings.get('history')]);
-    const todayKey = dateKey(now);
-    const readiness = assessReadiness(checkins.find((c) => c.date === todayKey), checkins.filter((c) => c.date !== todayKey), (hist?.value as string[] | undefined) ?? []);
+    const [events, overrides, workouts, rd, teamLoads, hops, vac] = await Promise.all([db.events.toArray(), db.eventOverrides.toArray(), db.workouts.toArray(), loadReadiness(now), db.teamLoads.toArray(), db.testResults.where('testId').equals('sl_hop').sortBy('date'), loadVacation()]);
+    const vacationOk = isVacationActive(vac) ? vacationPlanOk(vac!, await db.plans.toArray(), await db.exercises.toArray()) : undefined;
+    const hop = hops[hops.length - 1];
+    const lsi = hop && now.getTime() - new Date(hop.date).getTime() < 56 * 864e5 ? hop.value : undefined;
+    const readiness = rd.readiness;
     const ov = new Map<number, EventType>();
     overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));
     const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
-    return { ctx: buildLoadContext(events, workouts, now, ov, readiness), weekWorkouts: workouts.filter((w) => new Date(w.startedAt) >= monday), readiness };
+    return { ctx: { ...buildLoadContext(events, workouts, now, ov, readiness, teamLoads), lsi }, weekWorkouts: workouts.filter((w) => new Date(w.startedAt) >= monday), readiness, vacationOk };
   }, []);
 }
 

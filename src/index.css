@@ -100,3 +100,4 @@ ol.steps { padding-left: 20px; margin: 0; } ol.steps li { margin-bottom: 6px; fo
 .linklike { background: none; border: 0; padding: 0; color: var(--text); font: inherit; cursor: pointer; }
 .seg.many { grid-auto-columns: auto; gap: 2px; }
 .seg.many a { font-size: 13px; padding: 0 6px; white-space: nowrap; }
+.setrow.rir { grid-template-columns: 22px minmax(0,1fr) minmax(0,1fr) 52px 44px; gap: 6px; }

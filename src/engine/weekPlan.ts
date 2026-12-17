@@ -1,4 +1,4 @@
-import type { CalendarEvent, EventType, Plan, Workout } from '../db/types';
+import type { CalendarEvent, EventType, Plan, TeamLoad, Workout } from '../db/types';
 import { effectiveType } from './dayContext';
 import { buildLoadContext, evaluate, type Verdict } from './rules';
 import type { Readiness } from './readiness';
@@ -29,7 +29,9 @@ interface Candidate { kind: PlannedSession['kind']; planId: string; sessionKey: 
 
 export function planWeek(opts: {
   events: CalendarEvent[]; overrides?: Map<number, EventType>; workouts: Workout[]; plans: Plan[];
-  prefs: WeekPrefs; today?: Date; readinessToday?: Readiness;
+  prefs: WeekPrefs; today?: Date; readinessToday?: Readiness; teamLoads?: TeamLoad[];
+  /** Darf der Plan genutzt werden (z. B. Equipment im Urlaub)? */
+  planOk?: (planId: string) => boolean;
 }): PlanDay[] {
   const today = opts.today ?? new Date();
   const plans = new Map(opts.plans.map((p) => [p.id, p]));
@@ -48,12 +50,13 @@ export function planWeek(opts: {
   const ctxFor = (d: PlanDay) => {
     const noon = at(d.date, 12);
     const before = simulated.filter((w) => w.finishedAt && new Date(w.finishedAt) < noon);
-    return buildLoadContext(opts.events, before, noon, opts.overrides, dayKey(today) === d.key ? opts.readinessToday : undefined);
+    return buildLoadContext(opts.events, before, noon, opts.overrides, dayKey(today) === d.key ? opts.readinessToday : undefined, opts.teamLoads);
   };
   for (const d of days) {
     const ctx = ctxFor(d);
     d.tag = ctx.day.matchdayTag;
     if (ctx.day.daysToMatch === 0) d.fixed = { title: 'Spiel', text: 'Spieltagsroutine statt Zusatzeinheit.' };
+    else if (ctx.day.daysSinceMatch === 1 && ctx.lastMatchMinutes != null && ctx.lastMatchMinutes < 30) d.fixed = { title: 'Ausgleichstraining', planId: 'run_football', sessionKey: '4X4', text: `Gestern ${ctx.lastMatchMinutes === 0 ? 'nicht eingesetzt' : 'weniger als 30 Min gespielt'}: Ausgleichsreiz statt Regeneration.` };
     else if (ctx.day.daysSinceMatch === 1) d.fixed = { title: 'Regeneration', planId: 'recovery', sessionKey: 'A', text: 'Tag nach dem Spiel: lockere Bewegung.' };
     else if (ctx.day.daysToMatch === 1) d.fixed = { title: 'Aktivierung / Mobility', planId: 'mobility_flow', sessionKey: 'A', text: 'Tag vor dem Spiel: keine Zusatzbelastung.' };
   }
@@ -71,7 +74,20 @@ export function planWeek(opts: {
   ] as Candidate[]).slice(0, Math.max(0, Math.min(5, opts.prefs.extraPerWeek)));
   const runs: Candidate[] = Array.from({ length: Math.max(0, Math.min(4, opts.prefs.runsPerWeek)) }, () => ({ kind: 'run' as const, planId: 'run_football', sessionKey: 'EASY', title: 'Lockerer Lauf' }));
 
-  const place = (c: Candidate) => {
+  const FALLBACK: Candidate[] = [
+    { kind: 'core', planId: 'core_huber', sessionKey: 'A', title: 'Core-Zirkel' },
+    { kind: 'technique', planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC' },
+    { kind: 'core', planId: 'ankle_stability', sessionKey: 'W1', title: 'Sprunggelenk' },
+  ];
+  const used = new Set<string>();
+  const place = (c0: Candidate) => {
+    let c = c0;
+    if (opts.planOk && !opts.planOk(c.planId)) {
+      const alt = FALLBACK.find((f) => !used.has(f.planId) && opts.planOk!(f.planId));
+      if (!alt) return;
+      c = alt;
+    }
+    if (c.kind !== 'run') used.add(c.planId);
     const plan = plans.get(c.planId);
     if (!plan) return;
     const session = plan.sessions.find((s) => s.key === c.sessionKey);

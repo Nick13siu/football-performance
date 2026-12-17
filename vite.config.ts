@@ -9,7 +9,9 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'],
+      // Push-Erinnerungen: eigener Handler, wird in den generierten Service Worker geladen.
+      workbox: { importScripts: ['push-sw.js'] },
+      includeAssets: ['push-sw.js', 'icon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'],
       manifest: {
         name: 'ELEVENX',
         short_name: 'ELEVENX',

@@ -29,9 +29,35 @@ export function dateKey(d = new Date()) {
 
 const isSick = (c?: CheckIn) => !!c && (c.illness === 'fever' || c.illness === 'below');
 
-/** @param today Check-in von heute  @param previous Check-ins der letzten Tage (ohne heute) */
-export function assessReadiness(today: CheckIn | undefined, previous: CheckIn[] = [], history: string[] = []): Readiness | undefined {
+export interface Antibiotics { active: boolean; endedOn?: string; restDays: number }
+
+const daysBetween = (a: string, b: string) => Math.round((new Date(b + 'T12:00').getTime() - new Date(a + 'T12:00').getTime()) / 864e5);
+
+/** Ruhepuls-Abweichung gegenüber dem Schnitt der letzten 14 Tage (mind. 5 Werte). */
+export function restingHrDelta(today: CheckIn, previous: CheckIn[]): { avg: number; delta: number } | null {
+  if (today.restingHr == null) return null;
+  const vals = previous.filter((c) => c.restingHr != null && daysBetween(c.date, today.date) <= 14 && daysBetween(c.date, today.date) > 0).map((c) => c.restingHr!);
+  if (vals.length < 5) return null;
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  return { avg, delta: today.restingHr - avg };
+}
+
+/** Antibiotika-Regel (Nicks eigene Festlegung): während der Einnahme und restDays Tage danach kein Training. */
+export function antibioticsBlock(ab: Antibiotics | undefined, todayKey: string): { blocked: boolean; daysLeft: number; text: string } | null {
+  if (!ab) return null;
+  if (ab.active) return { blocked: true, daysLeft: ab.restDays, text: `Antibiotika aktiv: kein Training, auch kein leichtes. Nach der letzten Einnahme noch ${ab.restDays} Ruhetage.` };
+  if (!ab.endedOn) return null;
+  const since = daysBetween(ab.endedOn, todayKey);
+  const left = ab.restDays - since;
+  if (left > 0) return { blocked: true, daysLeft: left, text: `Antibiotika beendet am ${new Date(ab.endedOn + 'T12:00').toLocaleDateString('de-DE')}: noch ${left} ${left === 1 ? 'Ruhetag' : 'Ruhetage'}, danach schrittweise einsteigen.` };
+  if (left > -3) return { blocked: false, daysLeft: 0, text: 'Antibiotika-Pause vorbei: diese Tage nur locker bis mittel einsteigen.' };
+  return null;
+}
+
+/** @param today Check-in von heute  @param previous Check-ins der letzten 14 Tage (ohne heute) */
+export function assessReadiness(today: CheckIn | undefined, previous: CheckIn[] = [], history: string[] = [], antibiotics?: Antibiotics): Readiness | undefined {
   if (!today) return undefined;
+  const recent = previous.filter((c) => daysBetween(c.date, today.date) <= 3);
   const f: ReadinessFactor[] = [];
   const r: Readiness = { level: 'green', factors: f, noTraining: false, maxIntensity: 'hoch', avoidLegHeavy: false, avoidImpact: false, returnAfterIllness: false, complaints: today.complaints };
   const cap = (m: 'mittel' | 'niedrig') => { if (m === 'niedrig' || r.maxIntensity === 'hoch') r.maxIntensity = m; };
@@ -44,9 +70,24 @@ export function assessReadiness(today: CheckIn | undefined, previous: CheckIn[] 
   } else if (today.illness === 'above') {
     cap('niedrig'); r.avoidImpact = true;
     f.push({ effect: 'caution', text: 'Nur Beschwerden oberhalb des Halses ohne Fieber: höchstens locker, Intensität und Dauer senken.', sources: ['mayo_illness'] });
-  } else if (previous.some(isSick)) {
+  } else if (recent.some(isSick)) {
     r.returnAfterIllness = true; cap('mittel');
     f.push({ effect: 'caution', text: 'In den letzten Tagen krank: schrittweise einsteigen, noch keine hochintensive Einheit. Die Dauer der Stufen ist eine Planungsregel der App.', sources: ['mayo_illness', 'heuristic'] });
+  }
+
+  const ab = antibioticsBlock(antibiotics, today.date);
+  if (ab?.blocked) {
+    r.noTraining = true;
+    f.push({ effect: 'avoid', text: `${ab.text} Diese Regel hast du selbst festgelegt; bei Fragen zur Belastung während der Einnahme Ärztin oder Arzt fragen.`, sources: ['heuristic'] });
+  } else if (ab) {
+    r.returnAfterIllness = true; cap('mittel');
+    f.push({ effect: 'caution', text: ab.text, sources: ['heuristic'] });
+  }
+
+  const hr = restingHrDelta(today, previous);
+  if (hr && hr.delta >= 7) {
+    cap(hr.delta >= 10 ? 'niedrig' : 'mittel'); if (hr.delta >= 10) r.avoidImpact = true;
+    f.push({ effect: 'caution', text: `Ruhepuls ${today.restingHr} statt im Schnitt ${Math.round(hr.avg)} (+${Math.round(hr.delta)}). Ein erhöhter Ruhepuls kann ein frühes Zeichen für eine Infektion oder Überlastung sein: heute vorsichtig, morgen erneut messen.`, sources: ['mishra2020rhr', 'heuristic'] });
   }
 
   if (today.sleepHours !== undefined && today.sleepHours < 7) {

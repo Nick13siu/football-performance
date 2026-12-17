@@ -23,6 +23,9 @@ describe('Pace-Modell', () => {
     expect(parseTime('54:07')).toBe(3247);
     expect(parseTime('1:38:20')).toBe(5900);
     expect(parseTime('abc')).toBeNull();
+    expect(parseTime('5407')).toBe(3247);
+    expect(parseTime('13500')).toBe(5700);
+    expect(parseTime('54,07')).toBe(3247);
   });
 });
 

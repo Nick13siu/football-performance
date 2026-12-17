@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
@@ -5,6 +6,7 @@ import md from '../../content/matchday.json';
 import { buildTimeline, type MatchInput } from '../engine/matchday';
 import { dateKey, COMPLAINT_LABEL } from '../engine/readiness';
 import { useEquipment, useLoadContext } from '../ui/useTraining';
+import { rehydration } from '../engine/dayNutrition';
 import SourceLine from '../ui/SourceLine';
 
 const KEY = 'matchdayInput';
@@ -87,6 +89,8 @@ export default function Matchday() {
           : <p className="small muted" style={{ margin: 0 }}>Wähle oben den Platz, dann zeigt die App die passende Sohle laut Herstellerangaben.</p>}
       </div>
 
+      <SweatCheck />
+
       {weather && weather.tips.length > 0 && (
         <div className="card">
           <h2>Wetter: {weather.label}</h2>
@@ -108,5 +112,33 @@ export default function Matchday() {
         <SourceLine ids={md.fifa.sources.concat(['sadigursky2017fifa'])} />
       </div>
     </>
+  );
+}
+
+function SweatCheck() {
+  const [b, setB] = useState('');
+  const [a, setA] = useState('');
+  const [d, setD] = useState('');
+  const n = (x: string) => Number(x.replace(',', '.'));
+  const ok = n(b) > 30 && n(a) > 30 && n(b) >= n(a);
+  const r = ok ? rehydration(n(b), n(a), d ? n(d) : 0) : null;
+  const f = (x: number, k = 1) => x.toLocaleString('de-DE', { maximumFractionDigits: k, minimumFractionDigits: k });
+  return (
+    <div className="card">
+      <h2>Schweißverlust-Check</h2>
+      <p className="small" style={{ marginTop: 0 }}>Vor und nach dem Spiel wiegen (gleiche Kleidung, abgetrocknet).</p>
+      <div className="grid2">
+        <div><label>Vorher (kg)</label><input inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} /></div>
+        <div><label>Nachher (kg)</label><input inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} /></div>
+      </div>
+      <label>Im Spiel getrunken (Liter, optional)</label>
+      <input inputMode="decimal" value={d} onChange={(e) => setD(e.target.value)} />
+      {r && <div className="notice small" style={{ marginTop: 10 }}>
+        Verlust {f(r.lossKg)} kg ({f(r.pct)} % deines Gewichts){d ? `, geschwitzt etwa ${f(r.sweatL)} l` : ''}.<br />
+        <b>Nachtrinken: etwa {f(r.drinkL)} l</b> in den nächsten 2–4 Stunden ({f(r.lossKg)} kg × 1,5 l), am besten mit etwas Natrium (0,46–1,15 g pro Liter, z. B. isotonisches Getränk oder salzige Mahlzeit dazu).
+        {r.pct >= 2 && <><br />Mehr als 2 % verloren: beim nächsten Spiel mehr trinken. Etwa 2 % Verlust verschlechtern die Leistung in der Hitze (Racinais 2015).</>}
+      </div>}
+      <SourceLine ids={['abreu2021nutrition', 'racinais2015heat']} />
+    </div>
   );
 }

@@ -5,6 +5,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import { exportBackup, importBackup } from '../db/backup';
 import { useState } from 'react';
+import { saveVacation, useVacation, VACATION_EQUIPMENT, isVacationActive } from '../ui/useVacation';
+import PushCard from '../ui/PushCard';
 import { HISTORY_OPTIONS } from '../engine/history';
 import { setHistory, setHistoryAlways, useHistory, useHistoryAlways } from '../ui/useHistory';
 
@@ -52,6 +54,8 @@ export default function Settings() {
           <p className="small muted" style={{ marginBottom: 0 }}>Die Wochenplanung verteilt so viele Einheiten um Vereinstraining und Spiel. Die Werte passen zur Trainingsphase unter <Link to="/progress" style={{ textDecoration: 'underline' }}>Tests &amp; Ziele</Link>. Der Gewichtssprung bestimmt, um wie viel die App das Hantelgewicht erhöht. Über der schwersten Hantel schlägt sie mehr Wiederholungen, einen Satz mehr oder langsameres Tempo vor.</p>
         </div>
       )}
+      <VacationCard />
+      <PushCard />
       {history && (
         <div className="card">
           <h2>Vorbelastungen</h2>
@@ -94,5 +98,37 @@ export default function Settings() {
         {msg && <p className="small">{msg}</p>}
       </div>
     </>
+  );
+}
+
+function VacationCard() {
+  const v = useVacation();
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  const [eq, setEq] = useState<string[]>(['band', 'mat']);
+  if (v === undefined) return null;
+  const toggle = (id: string) => setEq(eq.includes(id) ? eq.filter((x) => x !== id) : [...eq, id]);
+  const fmt = (d: string) => new Date(d + 'T12:00').toLocaleDateString('de-DE');
+  return (
+    <div className="card">
+      <h2>Urlaubsmodus</h2>
+      {v ? (
+        <>
+          <p className="small" style={{ marginTop: 0 }}>{isVacationActive(v) ? 'Aktiv' : 'Geplant'}: {fmt(v.from)} bis {fmt(v.to)}. Equipment: Körpergewicht{v.equipment.length ? `, ${v.equipment.map((id) => VACATION_EQUIPMENT.find((e) => e.id === id)?.label ?? id).join(', ')}` : ''}.</p>
+          <button className="btn block" onClick={() => saveVacation(null)}>Urlaubsmodus beenden</button>
+        </>
+      ) : (
+        <>
+          <div className="grid2">
+            <div><label>Von</label><input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></div>
+            <div><label>Bis</label><input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></div>
+          </div>
+          <label>Was hast du dabei? (Körpergewicht und Laufen gehen immer)</label>
+          <div className="chips" style={{ flexWrap: 'wrap' }}>{VACATION_EQUIPMENT.map((e) => <button key={e.id} className={`chip ${eq.includes(e.id) ? 'on' : ''}`} onClick={() => toggle(e.id)}>{e.label}</button>)}</div>
+          <button className="btn primary block" style={{ marginTop: 10 }} disabled={!from || !to || to < from} onClick={() => saveVacation({ from, to, equipment: eq })}>Urlaubsmodus speichern</button>
+        </>
+      )}
+      <p className="small muted" style={{ marginBottom: 0 }}>Im Urlaub schlägt die App nur Pläne vor, die mit diesem Equipment gehen, stellt die Phase auf Pause (wenn sie automatisch ist) und fragt nicht nach Vereinsterminen. Push-Erinnerungen kommen weiter; die kannst du in den iPhone-Einstellungen kurz ausschalten.</p>
+    </div>
   );
 }

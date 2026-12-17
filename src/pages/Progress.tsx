@@ -10,6 +10,8 @@ import { dateKey } from '../engine/readiness';
 import { setPrefs, useTrainingPrefs } from '../ui/useTrainingPrefs';
 import { setPaceBase, usePace } from '../ui/usePace';
 import LineChart from '../ui/LineChart';
+import TimeInput from '../ui/TimeInput';
+import { isVacationActive, loadVacation } from '../ui/useVacation';
 
 type TestDef = (typeof testsContent.items)[number];
 interface RunGoal { distance: 'k5' | 'k10' | 'hm' | 'm'; time: string; date?: string }
@@ -21,18 +23,19 @@ const DIST: Record<RunGoal['distance'], { name: string; meters: number; plan?: s
 const num = (v: number, d: number) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
 function fmtTest(t: TestDef, v: number) {
   if (t.unit === 'Zeit') return fmtTime(v);
+  if ('sides' in t && t.sides) return `${num(v, 0)} %`;
   return `${num(v, t.decimals)} ${t.unit}`;
 }
 
 function PhaseCard() {
   const prefs = useTrainingPrefs();
   const data = useLiveQuery(async () => {
-    const [events, overrides] = await Promise.all([db.events.toArray(), db.eventOverrides.toArray()]);
+    const [events, overrides, vac] = await Promise.all([db.events.toArray(), db.eventOverrides.toArray(), loadVacation()]);
     const ov = new Map<number, EventType>(); overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));
-    return { events, ov };
+    return { events, ov, vacOn: isVacationActive(vac) };
   }, []);
   if (!prefs || !data) return null;
-  const r = resolvePhase(prefs.phase, data.events, new Date(), data.ov);
+  const r = resolvePhase(prefs.phase, data.events, new Date(), data.ov, data.vacOn);
   const ph = PHASES[r.phase];
   const applied = prefs.extraPerWeek === ph.extraPerWeek && prefs.runsPerWeek === ph.runsPerWeek;
   return (
@@ -69,13 +72,14 @@ function RunGoalCard() {
   return (
     <div className="card">
       <h2>Laufziel</h2>
-      <div className="grid2">
+      <div>
         <div><label>Strecke</label>
           <select value={g.distance} onChange={(e) => save({ distance: e.target.value as RunGoal['distance'] })}>
             {Object.entries(DIST).map(([k, v]) => <option key={k} value={k}>{v.name}</option>)}
           </select></div>
-        <div><label>Zielzeit (h:mm:ss)</label><input value={g.time} placeholder={g.distance === 'm' ? '3:30:00' : g.distance === 'hm' ? '1:35:00' : '22:00'} onChange={(e) => save({ time: e.target.value })} /></div>
       </div>
+      <label>Zielzeit</label>
+      <TimeInput value={g.time} onChange={(v) => save({ time: v })} label="Zielzeit" />
       <label>Datum des Laufs (optional)</label>
       <input type="date" value={g.date ?? ''} onChange={(e) => save({ date: e.target.value || undefined })} />
       {secs && <p className="small" style={{ marginBottom: 4 }}>Zielpace: <b>{fmtPace(secs / (d.meters / 1000))} /km</b> ({fmtTime(secs)} / {(d.meters / 1000).toLocaleString('de-DE')} km)</p>}
@@ -87,23 +91,31 @@ function RunGoalCard() {
   );
 }
 
-function TestCard({ t, goal }: { t: TestDef; goal?: number }) {
+function TestCard({ t, goal: goalIn }: { t: TestDef; goal?: number }) {
+  let goal = goalIn;
   const results = useLiveQuery(() => db.testResults.where('testId').equals(t.id).sortBy('date'), [t.id]);
   const [val, setVal] = useState('');
+  const [valL, setValL] = useState('');
+  const [valR, setValR] = useState('');
+  const sides = 'sides' in t && !!t.sides;
+  const unitOf = (x: number) => `${num(x, t.decimals)} ${t.unit}`;
   const [date, setDate] = useState(dateKey(new Date()));
   const [open, setOpen] = useState(false);
   if (!results) return null;
   const parse = (s: string) => (t.unit === 'Zeit' ? parseTime(s) : Number(s.replace(',', '.')));
-  const v = parse(val);
+  const L = Number(valL.replace(',', '.')), R = Number(valR.replace(',', '.'));
+  const v = sides ? (L > 0 && R > 0 ? Math.round((Math.min(L, R) / Math.max(L, R)) * 1000) / 10 : null) : parse(val);
   const add = async () => {
     if (v == null || !Number.isFinite(v) || v <= 0) return;
-    await db.testResults.add({ testId: t.id, date, value: v });
+    await db.testResults.add({ testId: t.id, date, value: v, ...(sides ? { left: L, right: R } : {}) });
+    setValL(''); setValR('');
     if (t.id === 'bodyweight') await db.profile.update('me', { bodyWeightKg: v });
     setVal('');
   };
   const last = results[results.length - 1];
   const vals = results.map((r) => r.value);
-  const best = t.better === 'lower' ? Math.min(...vals) : t.better === 'higher' ? Math.max(...vals) : undefined;
+  const best = sides ? undefined : t.better === 'lower' ? Math.min(...vals) : t.better === 'higher' ? Math.max(...vals) : undefined;
+  if (sides) goal = 90;
   const reached = goal != null && last && (t.better === 'lower' ? last.value <= goal : last.value >= goal);
   const setGoal = async (s: string) => {
     const cur = ((await db.settings.get('testGoals'))?.value as Record<string, number> | undefined) ?? {};
@@ -116,18 +128,25 @@ function TestCard({ t, goal }: { t: TestDef; goal?: number }) {
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
         <h2 style={{ margin: 0 }}>{t.name}</h2><span className="pill">{t.area}</span>
       </div>
+      {last && sides && <p className="small" style={{ margin: '8px 0 0' }}>Links <b>{unitOf(last.left ?? 0)}</b> · Rechts <b>{unitOf(last.right ?? 0)}</b></p>}
+      {last && sides && last.value < 90 && <div className="notice small" style={{ margin: '6px 0' }}>Seitenverhältnis unter 90 %: Sprung- und Sprintpläne zeigt die App mit Vorsicht an. Die 90-%-Marke kommt aus der Kreuzband-Reha; auch Unverletzte erreichen sie oft nicht (Markström 2022). Bei Schmerzen oder nach Verletzungen mit Physio besprechen.</div>}
       {last
-        ? <p className="small" style={{ margin: '8px 0' }}>Zuletzt <b>{fmtTest(t, last.value)}</b>{best != null && results.length > 1 ? ` · Bestwert ${fmtTest(t, best)}` : ''}{goal != null ? ` · Ziel ${fmtTest(t, goal)}${reached ? ' ✓ erreicht' : ''}` : ''}</p>
+        ? <p className="small" style={{ margin: '8px 0' }}>{sides ? 'Seitenverhältnis' : 'Zuletzt'} <b>{fmtTest(t, last.value)}</b>{best != null && results.length > 1 ? ` · Bestwert ${fmtTest(t, best)}` : ''}{goal != null ? ` · Ziel ${fmtTest(t, goal)}${reached ? ' ✓ erreicht' : ''}` : ''}</p>
         : <p className="small muted" style={{ margin: '8px 0' }}>Noch kein Ergebnis. Ablauf unten antippen.</p>}
       {results.length > 0 && <LineChart points={results.map((r) => ({ date: r.date, value: r.value }))} goal={goal} format={(x) => fmtTest(t, x)} label={t.name} />}
       <div className="grid2" style={{ marginTop: 8 }}>
         <div><label>Datum</label><input type="date" value={date} onChange={(e) => setDate(e.target.value)} /></div>
-        <div><label>Ergebnis ({t.unit === 'Zeit' ? 'mm:ss' : t.unit})</label><input inputMode={t.unit === 'Zeit' ? 'text' : 'decimal'} value={val} placeholder={t.unit === 'Zeit' ? '21:30' : ''} onChange={(e) => setVal(e.target.value)} /></div>
+
+        {!sides && t.unit !== 'Zeit' && <div><label>Ergebnis ({t.unit})</label><input inputMode="decimal" value={val} onChange={(e) => setVal(e.target.value)} /></div>}
       </div>
+      {sides && <div className="grid2"><div><label>Links ({t.unit})</label><input inputMode="decimal" value={valL} onChange={(e) => setValL(e.target.value)} /></div><div><label>Rechts ({t.unit})</label><input inputMode="decimal" value={valR} onChange={(e) => setValR(e.target.value)} /></div></div>}
+      {t.unit === 'Zeit' && <><label>Ergebnis</label><TimeInput key={`r${results.length}`} value={val} onChange={setVal} hours={false} label="Ergebnis" /></>}
       <button className="btn primary block" style={{ marginTop: 8 }} disabled={v == null || !Number.isFinite(v) || v <= 0} onClick={add}>Eintragen</button>
-      {t.better !== 'none' && (
-        <><label>Ziel ({t.unit === 'Zeit' ? 'mm:ss' : t.unit}, optional)</label>
-          <input key={goal ?? 'none'} inputMode={t.unit === 'Zeit' ? 'text' : 'decimal'} defaultValue={goal != null ? (t.unit === 'Zeit' ? fmtTime(goal) : String(goal).replace('.', ',')) : ''} onBlur={(e) => setGoal(e.target.value)} /></>
+      {t.better !== 'none' && !sides && (
+        <><label>Ziel ({t.unit === 'Zeit' ? 'Zeit' : t.unit}, optional)</label>
+          {t.unit === 'Zeit'
+            ? <TimeInput key={goal ?? 'none'} value={goal != null ? fmtTime(goal) : ''} onChange={() => undefined} onBlur={setGoal} hours={false} label="Ziel" />
+            : <input key={goal ?? 'none'} inputMode="decimal" defaultValue={goal != null ? String(goal).replace('.', ',') : ''} onBlur={(e) => setGoal(e.target.value)} />}</>
       )}
       {t.id === 'run5k' && last && <button className="btn block" style={{ marginTop: 8 }} onClick={() => setPaceBase({ meters: 5000, seconds: last.value, label: `5-km-Test ${new Date(last.date).toLocaleDateString('de-DE')}` })}>Letzte Zeit als Pace-Basis übernehmen</button>}
       <button className="linklike small" style={{ marginTop: 10, textDecoration: 'underline' }} onClick={() => setOpen(!open)}>{open ? 'Ablauf und Einträge ausblenden' : 'Ablauf und Einträge'}</button>
@@ -137,7 +156,7 @@ function TestCard({ t, goal }: { t: TestDef; goal?: number }) {
           <ol style={{ margin: 0, paddingLeft: 18 }}>{t.protocol.map((p) => <li key={p} className="small" style={{ marginBottom: 4 }}>{p}</li>)}</ol>
           {t.sources.includes('mann2015timing') && <p className="small muted">Kleinste sinnvolle Veränderung bei Handstoppung: etwa 0,14 s (Mann 2015). Kleinere Unterschiede sind eher Messrauschen.</p>}
           {results.length > 0 && <ul className="list small" style={{ marginTop: 8 }}>{[...results].reverse().map((r) => (
-            <li key={r.id}><span>{new Date(r.date).toLocaleDateString('de-DE')}</span><span>{fmtTest(t, r.value)} <button className="linklike" aria-label="Eintrag löschen" style={{ marginLeft: 10, color: 'var(--danger)' }} onClick={() => db.testResults.delete(r.id!)}>✕</button></span></li>
+            <li key={r.id}><span>{new Date(r.date).toLocaleDateString('de-DE')}</span><span>{sides ? `L ${unitOf(r.left ?? 0)} · R ${unitOf(r.right ?? 0)} · ` : ''}{fmtTest(t, r.value)} <button className="linklike" aria-label="Eintrag löschen" style={{ marginLeft: 10, color: 'var(--danger)' }} onClick={() => db.testResults.delete(r.id!)}>✕</button></span></li>
           ))}</ul>}
         </>
       )}
