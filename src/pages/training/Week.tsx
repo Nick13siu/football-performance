@@ -7,7 +7,7 @@ import type { EventType } from '../../db/types';
 import { planWeek } from '../../engine/weekPlan';
 import { PHASES, resolvePhase } from '../../engine/phase';
 import { loadReadiness } from '../../ui/readinessData';
-import { isVacationActive, loadVacation, vacationPlanOk } from '../../ui/useVacation';
+import { isVacationActive, loadVacation, skiWorkouts, vacationPlanOk } from '../../ui/useVacation';
 import { startWorkout } from '../../db/workouts';
 import { VerdictPill } from '../../ui/bits';
 import { useTrainingPrefs } from '../../ui/useTrainingPrefs';
@@ -30,7 +30,7 @@ export default function Week() {
   }, []);
   if (!data || !prefs) return null;
   const vacOn = isVacationActive(data.vacation);
-  const days = planWeek({ events: data.events, overrides: data.ov, workouts: data.workouts, plans: data.plans, prefs, readinessToday: data.readiness, teamLoads: data.teamLoads, planOk: vacOn ? vacationPlanOk(data.vacation!, data.plans, data.exercises) : undefined });
+  const days = planWeek({ events: data.events, overrides: data.ov, workouts: [...data.workouts, ...skiWorkouts(data.vacation)], plans: data.plans, prefs, readinessToday: data.readiness, teamLoads: data.teamLoads, planOk: vacOn ? vacationPlanOk(data.vacation!, data.plans, data.exercises) : undefined });
   const planOf = (id?: string) => data.plans.find((p) => p.id === id);
   const start = async (planId?: string, sessionKey?: string) => {
     const plan = planOf(planId);

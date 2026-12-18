@@ -4,7 +4,7 @@ import { db } from '../db/db';
 import type { EventType } from '../db/types';
 import { buildLoadContext } from '../engine/rules';
 import { loadReadiness } from './readinessData';
-import { isVacationActive, loadVacation, vacationPlanOk } from './useVacation';
+import { isVacationActive, loadVacation, skiWorkouts, vacationPlanOk } from './useVacation';
 
 export function useLoadContext() {
   return useLiveQuery(async () => {
@@ -17,7 +17,7 @@ export function useLoadContext() {
     const ov = new Map<number, EventType>();
     overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));
     const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
-    return { ctx: { ...buildLoadContext(events, workouts, now, ov, readiness, teamLoads), lsi }, weekWorkouts: workouts.filter((w) => new Date(w.startedAt) >= monday), readiness, vacationOk };
+    return { ctx: { ...buildLoadContext(events, [...workouts, ...skiWorkouts(vac, now)], now, ov, readiness, teamLoads), lsi }, weekWorkouts: workouts.filter((w) => new Date(w.startedAt) >= monday), readiness, vacationOk };
   }, []);
 }
 

@@ -39,7 +39,7 @@ const SECTIONS: Sec[] = [
     'Nach jedem Vereinstraining oder Spiel fragt das Cockpit: Minuten und Anstrengung (1–10). Daraus entsteht deine Wochenbelastung unter Verlauf. Nach weniger als 30 Spielminuten schlägt die App am Tag danach ein Ausgleichstraining vor.',
     'Beim Krafttraining kannst du pro Satz RIR eintragen (Wiederholungen in Reserve, 0 = am Limit). Bei RIR 0 steigert die App das Gewicht nicht.',
     'Tests & Ziele (im Verlauf oder auf dem Cockpit): alle 4–6 Wochen testen, Ergebnisse eintragen, Ziele setzen und den Verlauf als Diagramm sehen. Dort stellst du auch die Trainingsphase und dein Laufziel ein.',
-    'Videos: Sascha-Huber- und andere Videos, laden erst beim Antippen.',
+    'Videos: Sascha-Huber- und andere Videos, laden erst beim Antippen. „Aus deiner Playlist“ zeigt die passenden Videos aus deiner YouTube-Playlist mit Einordnung. Mit „Link einfügen“ (in YouTube: Teilen → Link kopieren) spielst du sie direkt in der App ab. Unter „Meine Videos“ kannst du jedes YouTube-Video hinzufügen.',
     'Verlauf: alle Einheiten und Bestwerte.',
     'Während der Einheit: Pausentimer piept und vibriert, darunter ein Intervall-Timer (z. B. EMOM). Der Bildschirm bleibt an. Zwickt Knie oder Sprunggelenk oder fehlt ein Gerät, tippst du bei der Übung auf den Tausch-Knopf und wählst eine schonendere Alternative.',
   ] },
@@ -73,7 +73,7 @@ const SECTIONS: Sec[] = [
   { title: 'Daten und Quellen', to: '/sources', items: [
     'Alles bleibt auf deinem Gerät. Ein neues Gerät oder ein anderer Browser startet leer: dort das Backup laden und das Kalender-Passwort eingeben.',
     'Backup: Einstellungen → Backup exportieren öffnet auf dem iPhone das Teilen-Menü, dort „In Dateien sichern“ (z. B. iCloud). Das Cockpit erinnert nach 30 Tagen.',
-    'Urlaubsmodus (Einstellungen): Zeitraum und mitgenommenes Equipment, dann passen Wochenplan und Empfehlung dazu.',
+    'Urlaubsmodus (Einstellungen): Zeitraum und mitgenommenes Equipment, dann passen Wochenplan und Empfehlung dazu. Bei Skiurlaub den Haken setzen: Skitage zählen dann als starke Beinbelastung, Zusatzeinheiten nur Oberkörper, Core und Mobility.',
     'Push-Erinnerungen (Einstellungen): einmal aktivieren, den angezeigten Text als GitHub-Secret PUSH_CONFIG speichern.',
     'Alle Studien und Quellen mit Evidenzstufe findest du unter Quellen. „Planungsregel der App“ bedeutet: eigene Festlegung ohne direkte Studie.',
     'Alle Funktionen auf einen Blick: Einstellungen → Funktionsübersicht.',

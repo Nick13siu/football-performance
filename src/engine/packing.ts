@@ -38,7 +38,7 @@ export function packingList(ctx: PackContext, personal: PackItem[], bootLabel?: 
   if (ctx.weather === 'hot') extra.push({ id: 'x_hot', label: 'Cap und Kühltuch für die Bank', when: 'hot' });
   if (ctx.home === false) extra.push({ id: 'x_away', label: 'Duschzeug und Badelatschen', when: 'away' });
   const active = (w?: PackWhen) => !w || w === 'always' || (w === 'hot' && ctx.weather === 'hot') || (w === 'cold' && ctx.weather === 'cold') || (w === 'wet' && wet) || (w === 'away' && ctx.home === false);
-  const base = BASE_ITEMS.map((i) => (i.id === 'boots' && bootLabel ? { ...i, label: `Fußballschuhe: ${bootLabel}` } : i));
+  const base = BASE_ITEMS.map((i) => (i.id !== 'boots' ? i : ctx.surface === 'indoor' ? { ...i, label: 'Hallenschuhe (keine Stollen oder Nocken)' } : bootLabel ? { ...i, label: `Fußballschuhe: ${bootLabel}` } : i));
   return [...base, ...extra, ...personal.filter((p) => active(p.when))];
 }
 

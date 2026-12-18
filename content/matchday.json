@@ -69,6 +69,18 @@
         "boots_tf",
         "boots_mg"
       ]
+    },
+    {
+      "id": "indoor",
+      "label": "Halle",
+      "boot": "Hallenschuhe (IN) mit glatter Gummisohle",
+      "text": "Für die Halle nennt adidas Indoor-Schuhe mit glatter Gummisohle. Fußballschuhe mit Stollen oder Nocken gehören nicht auf Hallenboden.",
+      "sources": [
+        "adidas_surfaces"
+      ],
+      "prefer": [
+        "boots_in"
+      ]
     }
   ],
   "weather": [

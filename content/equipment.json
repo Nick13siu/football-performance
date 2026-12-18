@@ -88,5 +88,10 @@
     "id": "boots_ag",
     "name": "Fußballschuhe AG (Kunstrasen)",
     "available": false
+  },
+  {
+    "id": "boots_in",
+    "name": "Hallenschuhe (IN)",
+    "available": false
   }
 ]

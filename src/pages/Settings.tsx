@@ -106,6 +106,7 @@ function VacationCard() {
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [eq, setEq] = useState<string[]>(['band', 'mat']);
+  const [ski, setSki] = useState(false);
   if (v === undefined) return null;
   const toggle = (id: string) => setEq(eq.includes(id) ? eq.filter((x) => x !== id) : [...eq, id]);
   const fmt = (d: string) => new Date(d + 'T12:00').toLocaleDateString('de-DE');
@@ -114,7 +115,7 @@ function VacationCard() {
       <h2>Urlaubsmodus</h2>
       {v ? (
         <>
-          <p className="small" style={{ marginTop: 0 }}>{isVacationActive(v) ? 'Aktiv' : 'Geplant'}: {fmt(v.from)} bis {fmt(v.to)}. Equipment: Körpergewicht{v.equipment.length ? `, ${v.equipment.map((id) => VACATION_EQUIPMENT.find((e) => e.id === id)?.label ?? id).join(', ')}` : ''}.</p>
+          <p className="small" style={{ marginTop: 0 }}>{isVacationActive(v) ? 'Aktiv' : 'Geplant'}: {fmt(v.from)} bis {fmt(v.to)}. Equipment: Körpergewicht{v.equipment.length ? `, ${v.equipment.map((id) => VACATION_EQUIPMENT.find((e) => e.id === id)?.label ?? id).join(', ')}` : ''}.{v.ski ? ' Skiurlaub: Skitage zählen als starke Beinbelastung, Zusatzeinheiten nur Oberkörper, Core und Mobility.' : ''}</p>
           <button className="btn block" onClick={() => saveVacation(null)}>Urlaubsmodus beenden</button>
         </>
       ) : (
@@ -125,7 +126,8 @@ function VacationCard() {
           </div>
           <label>Was hast du dabei? (Körpergewicht und Laufen gehen immer)</label>
           <div className="chips" style={{ flexWrap: 'wrap' }}>{VACATION_EQUIPMENT.map((e) => <button key={e.id} className={`chip ${eq.includes(e.id) ? 'on' : ''}`} onClick={() => toggle(e.id)}>{e.label}</button>)}</div>
-          <button className="btn primary block" style={{ marginTop: 10 }} disabled={!from || !to || to < from} onClick={() => saveVacation({ from, to, equipment: eq })}>Urlaubsmodus speichern</button>
+          <label className="row" style={{ gap: 8, color: 'var(--text)' }}><input type="checkbox" style={{ width: 20, minHeight: 20 }} checked={ski} onChange={(e) => setSki(e.target.checked)} />Skiurlaub (Skitage zählen als starke Beinbelastung)</label>
+          <button className="btn primary block" style={{ marginTop: 10 }} disabled={!from || !to || to < from} onClick={() => saveVacation({ from, to, equipment: eq, ski })}>Urlaubsmodus speichern</button>
         </>
       )}
       <p className="small muted" style={{ marginBottom: 0 }}>Im Urlaub schlägt die App nur Pläne vor, die mit diesem Equipment gehen, stellt die Phase auf Pause (wenn sie automatisch ist) und fragt nicht nach Vereinsterminen. Push-Erinnerungen kommen weiter; die kannst du in den iPhone-Einstellungen kurz ausschalten.</p>

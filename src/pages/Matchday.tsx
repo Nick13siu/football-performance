@@ -22,7 +22,7 @@ async function shareIcs(steps: { key: string; at: Date; title: string; text: str
 }
 
 const KEY = 'matchdayInput';
-const BOOT_LABEL: Record<string, string> = { boots_sg: 'SG (Schraubstollen)', boots_mg: 'Multiground', boots_tf: 'Tausendfüßler', boots_fg: 'FG (feste Nocken)', boots_ag: 'AG (Kunstrasen)' };
+const BOOT_LABEL: Record<string, string> = { boots_sg: 'SG (Schraubstollen)', boots_mg: 'Multiground', boots_tf: 'Tausendfüßler', boots_fg: 'FG (feste Nocken)', boots_ag: 'AG (Kunstrasen)', boots_in: 'Hallenschuhe (IN)' };
 const hhmm = (d: Date) => d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 
 export default function Matchday() {

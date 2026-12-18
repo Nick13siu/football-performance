@@ -1,0 +1,36 @@
+{
+  "note": "Aus deiner YouTube-Playlist „Sport“, nach Titel ausgewählt. Ich konnte die Videos selbst nicht ansehen (YouTube ist in meiner Umgebung gesperrt). Prüf beim ersten Anschauen, ob der Inhalt zum Titel passt.",
+  "picks": [
+    { "title": "20 Min. Athletik Performance Workout für Anfänger Zuhause", "category": "Athletik", "why": "Allgemeine Athletik, gut in der Pause oder an MD-3/MD-4." },
+    { "title": "10 Min Athletik & Explosivität Workout | PLYO HIIT", "category": "Schnelligkeit", "why": "Sprünge: nur mit 48 h Abstand zum Spiel, zählt wie eine Sprungeinheit." },
+    { "title": "How To Pull Up High As F***", "category": "Klimmzüge", "why": "Explosive Klimmzüge, erst wenn saubere Klimmzüge sitzen." },
+    { "title": "TOP 22 Telescopic Pull-up Bar Exercises [All Levels]", "category": "Klimmzüge", "why": "Übungsideen für deine Klimmzugstange." },
+    { "title": "10 Min Stabilitäts-Workout | Hüfte, Knie und Wirbelsäule", "category": "Stabilität und Knie", "why": "Stabilität für Hüfte und Knie, passt fast an jedem Tag." },
+    { "title": "10 Min. Beine Workout ohne Springen (Knie & Rückenfreundlich)", "category": "Stabilität und Knie", "why": "Beine ohne Sprünge, wenn das Knie zwickt oder kein Platz zum Springen ist." },
+    { "title": "6 Minuten CORE Anfänger Workout für Zuhause", "category": "Core", "why": "Kurzer Core-Block, auch an MD-1 möglich." },
+    { "title": "20 Min. Sixpack Workout Challenge Extrem - Schaffst du es? | Sascha Huber", "category": "Core", "why": "Langer, harter Core-Block für freie Tage." },
+    { "title": "5 Min. Mobility für Anfänger Zuhause - Mache das jeden Morgen!", "category": "Mobility", "why": "Kurze Morgenroutine." },
+    { "title": "Animal Flow Workout für Anfänger – 5 Minuten für Kraft & Mobility", "category": "Mobility", "why": "Mobility mit etwas Kraft, gut als Aufwärmen." },
+    { "title": "20 Minuten OBERKÖRPER Mobility & Stretching Routine zum Nachmachen!🧘 | Arda Saatci", "category": "Mobility", "why": "Oberkörper-Mobility, z. B. am Ruhetag." },
+    { "title": "Dieses 30 Min. Lauftraining bringt deine VO₂max auf ein neues Level! Mitlaufen & durchziehen!", "category": "Laufen", "why": "Intervall-Lauf, zählt als harte Einheit." },
+    { "title": "Ich lauf mit dir! 30 Min. gemeinsam laufen - LISS Workout", "category": "Laufen", "why": "Lockerer Dauerlauf zum Mitlaufen (es gibt auch 45 und 60 Min)." },
+    { "title": "30 Min Pull Day ohne Geräte für Muskelaufbau Zuhause! Rücken, Bizeps, Hintere Schulter", "category": "Ohne Geräte (Urlaub)", "why": "Oberkörper ohne Geräte, z. B. im Skiurlaub." },
+    { "title": "30 Min Push Day ohne Geräte für Muskelaufbau Zuhause! Brust, Schulter, Trizeps", "category": "Ohne Geräte (Urlaub)", "why": "Oberkörper ohne Geräte, z. B. im Skiurlaub." },
+    { "title": "14 Min Calisthenics Workout für Anfänger Zuhause!", "category": "Ohne Geräte (Urlaub)", "why": "Ganzkörper mit Körpergewicht." }
+  ],
+  "alreadyIn": [
+    "4 Min Sixpack Workout für Zuhause | Achtung extrem!",
+    "Starkes, schmerzfreies Knie in 5 Minuten",
+    "5 Min Plyo Training für maximale Athletik!",
+    "10 Min. Mobility für Zuhause",
+    "25 Minuten Mobility & Stretching Routine (Arda Saatci)",
+    "Niemand rettet dich. Außer du selbst!"
+  ],
+  "skipped": [
+    { "why": "Lange Ganzkörper- oder Bein-Workouts bis zur Erschöpfung: in der Saison schwer mit Vereinstraining und Spiel vereinbar, höchstens in der Pause.", "titles": ["30 Min Leg Day ohne Geräte", "30 Minuten Ganzkörper Muskelaufbau", "60 Min Ganzkörper Muskelaufbau", "15 Min Ganzkörper Workout trennt Anfänger von Profis", "10 Minuten HIIT Anfänger", "10 Min HIIT mit Partner"] },
+    { "why": "Andere Sportart.", "titles": ["Muay Thai Shadowboxing", "Kraulschwimmen lernen", "3 Min Tanz Workout"] },
+    { "why": "Ernährungsaussagen, die ich nicht mit Quellen prüfen kann.", "titles": ["7 Tage Fitness-Einkauf bei Aldi", "Superfoods für Performance & Darmgesundheit"] },
+    { "why": "Russischsprachig, Inhalt kann ich ohne Ansehen nicht einordnen.", "titles": ["10 Videos (Bizeps, Bauch, HIIT, Brust/Trizeps, Liegestütze, Cindy, Beine, Haltung …)"] },
+    { "why": "Kurze Oberkörper-Videos, die sich mit vorhandenen überschneiden.", "titles": ["10 Minuten Brust + Trizeps", "10 Minuten Bizeps + Rücken", "30 Min Oberkörper Workout ohne Equipment"] }
+  ]
+}

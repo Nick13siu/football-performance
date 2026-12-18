@@ -21,7 +21,7 @@ export default function Features() {
       'Spieltag-Logik MD-4 bis MD+2: Ampel für jeden Plan mit Begründung, Empfehlung für heute.',
       'Täglicher Check-in fließt in die Empfehlung ein (grün, gelb, rot, krank), optional mit Ruhepuls.',
       'Nach Vereinstraining und Spiel: Minuten und Anstrengung eintragen. Daraus Wochenbelastung (Session-RPE) und Ausgleichstraining nach wenig Einsatzzeit.',
-      'Urlaubsmodus und Push-Erinnerungen (Check-in, Spieltag, Belastung, Backup).',
+      'Urlaubsmodus (auch Skiurlaub: Skitage zählen als starke Beinbelastung) und Push-Erinnerungen (Check-in, Spieltag, Belastung, Backup).',
       'Vereinspause (z. B. Winterpause): Trainings im Zeitraum gelten als ausgefallen, Spiele auf Wunsch auch. Einzelne Termine mit „Fällt aus“ abschalten, Spiel absagen mit einem Tippen auf der Startseite.',
       'Eigene Termine mit Beinbelastung (Schulsport, Volkslauf) zählen in der 48-h-Regel. Klausuren als eigener Termintyp: am Abend davor keine harte Einheit.',
       'Englische Woche, Rückkehr nach mindestens 14 Tagen Pause und starke Beinbelastung am nächsten Tag werden in der Ampel berücksichtigt.',
@@ -35,6 +35,7 @@ export default function Features() {
       `${videos.length} Videos (offline mit Hinweis statt leerem Fenster), Trainingsprotokoll mit Verlauf und Bestwerten, Nachtragen von Läufen, FPRO, Peloton und sonstigem Sport.`,
       'Im Training: Pausentimer mit Ton und Vibration, Intervall-Timer (z. B. EMOM), Bildschirm bleibt an. Übung tauschen, wenn Knie/Sprunggelenk zwicken oder keine Geräte da sind.',
       'Läufe aus Garmin Connect als TCX- oder GPX-Datei übernehmen (Datum, Dauer, Strecke, Puls).',
+      'Videos aus deiner YouTube-Playlist mit Einordnung, eigene Videos per Link hinzufügen (bleiben auf dem Gerät und im Backup).',
     ] },
     { title: 'Tests, Ziele und Phasen', to: '/progress', items: [
       `${testsContent.items.length} Tests (Sprint, Standweitsprung, Klimmzüge, Liegestütze, Unterarmstütz, 5 km, Körpergewicht) mit Ablauf, Zielen und Diagrammen.`,
@@ -61,6 +62,7 @@ export default function Features() {
     { title: 'Spieltag', to: '/matchday', items: [
       'Ablauf ab Anstoß mit Uhrzeiten, Lebensmittel-Mengen statt Gramm, Trinkmenge nach Körpergewicht, FIFA 11+, Platz und passende Schuhe, Hitze- und Kälte-Hinweise.',
       'Frühe Abfahrt verschiebt Mahlzeit und Snack nach vorn. Ablauf als Kalenderdatei mit Erinnerungen. Packliste nach Platz, Wetter und Auswärtsspiel mit eigenen Dingen zum Abhaken.',
+      'Platz „Halle“ für Hallenturniere mit Hallenschuhen.',
     ] },
     { title: 'Daten', to: '/sources', items: [
       `${c.src} geprüfte Quellen mit Evidenzstufe. Alle persönlichen Daten bleiben auf dem Gerät, Backup als Datei.`,
