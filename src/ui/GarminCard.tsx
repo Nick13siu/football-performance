@@ -2,9 +2,22 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { dateKey } from '../engine/readiness';
+import type { GarminDay } from '../garmin/extract';
 import { garminDay, loadImported, openActivities, syncGarmin, useGarmin } from '../garmin/sync';
 
 const fmt = (iso?: string) => iso ? new Date(iso).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
+
+/** Tageswerte der letzten 7 Tage als kleine Tabelle. */
+export function GarminDays({ days }: { days: GarminDay[] }) {
+  const last = days.slice(-7).reverse();
+  if (!last.length) return null;
+  return (
+    <table className="small" style={{ width: '100%', borderCollapse: 'collapse', marginTop: 6 }}>
+      <thead><tr className="muted"><th style={{ textAlign: 'left', fontWeight: 500 }}>Tag</th><th style={{ textAlign: 'right', fontWeight: 500 }}>Ruhepuls</th><th style={{ textAlign: 'right', fontWeight: 500 }}>Schlaf</th><th style={{ textAlign: 'right', fontWeight: 500 }}>HRV</th></tr></thead>
+      <tbody>{last.map((d) => <tr key={d.date}><td>{new Date(d.date + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' })}</td><td style={{ textAlign: 'right' }}>{d.restingHr ?? '–'}</td><td style={{ textAlign: 'right' }}>{d.sleepH != null ? `${String(d.sleepH).replace('.', ',')} h` : '–'}</td><td style={{ textAlign: 'right' }}>{d.hrv != null ? `${d.hrv} ms` : '–'}</td></tr>)}</tbody>
+    </table>
+  );
+}
 
 /** Garmin Connect über die offizielle Personal API, Abruf in GitHub Actions wie beim Kalender. */
 export default function GarminCard() {
@@ -18,11 +31,20 @@ export default function GarminCard() {
   const ready = !!g.data;
   return (
     <div className="card" id="garmin">
-      <h2>Garmin Connect</h2>
+      <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
+        <h2>Garmin Connect</h2>
+        <span className={`pill ${ready && !g.error ? 'ok' : g.error ? 'danger' : ''}`}>{ready && !g.error ? '✓ Gekoppelt' : g.error ? 'Fehler' : 'Nicht gekoppelt'}</span>
+      </div>
       {ready ? <>
-        <p className="small" style={{ marginTop: 0 }}>Verbunden. Daten von GitHub: {fmt(g.data!.createdAt)} · {g.data!.activities.length} Aktivitäten (21 Tage).</p>
+        <p className="small" style={{ marginTop: 0 }}>Zuletzt von Garmin geholt: {fmt(g.data!.createdAt)} · in der App aktualisiert: {fmt(g.lastSuccess)}.</p>
         {(today ?? last) && <p className="small" style={{ margin: '0 0 6px' }}>{today ? 'Heute' : `Zuletzt (${new Date((last!.date) + 'T12:00').toLocaleDateString('de-DE')})`}: {[(today ?? last)!.sleepH != null && `Schlaf ${String((today ?? last)!.sleepH).replace('.', ',')} h`, (today ?? last)!.restingHr != null && `Ruhepuls ${(today ?? last)!.restingHr}`, (today ?? last)!.hrv != null && `HRV ${(today ?? last)!.hrv} ms`].filter(Boolean).join(' · ') || 'keine Werte'}</p>}
         {open.length > 0 && <Link className="btn block" style={{ marginBottom: 8 }} to="/training/log?focus=garmin">{open.length} neue Aktivität{open.length === 1 ? '' : 'en'} übernehmen</Link>}
+        <GarminDays days={g.data!.days} />
+        {g.data!.activities.length > 0 && <>
+          <div className="small" style={{ fontWeight: 600, margin: '10px 0 4px' }}>Letzte Aktivitäten</div>
+          <ul className="list">{g.data!.activities.slice(0, 5).map((a) => <li key={a.id} className="small"><span style={{ flex: 1 }}>{a.name}<br /><span className="muted">{new Date(a.start).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' })} · {a.minutes} Min{a.km ? ` · ${String(a.km).replace('.', ',')} km` : ''}</span></span>{imported.has(a.id) && <span className="pill">erledigt</span>}</li>)}</ul>
+        </>}
+        <p className="small muted">Wo die Werte in der App stehen: Ruhepuls und Schlaf im Check-in (vorbelegt) und unter Gesundheit, Aktivitäten unter Training → Nachtragen („Neu von Garmin“) und in der Glocke. Schlaf und HRV liefert Garmin nur, wenn du die Uhr nachts trägst.</p>
         {g.data!.notes.length > 0 && <p className="small muted">{g.data!.notes.join(' ')}</p>}
       </> : (
         <>

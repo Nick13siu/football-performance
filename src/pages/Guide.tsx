@@ -14,6 +14,7 @@ const SECTIONS: Sec[] = [
   { title: 'Aktualisieren', items: [
     'Auf einer Seite ganz oben nach unten ziehen und loslassen: Die App holt neue Termine, sucht eine neue App-Version und lädt neu. Während eines laufenden Trainings ist das abgeschaltet.',
     'Am PC: Einstellungen → „Jetzt aktualisieren“.',
+    'Laptop und iPhone haben getrennte Speicher. Einstellungen → „Laptop und iPhone abgleichen“ verbindet sie: einmal einen GitHub-Token einfügen (auf beiden Geräten derselbe) und auf beiden Geräten dasselbe Kalender-Passwort eintragen.',
     'Gibt es eine neue Version, erscheint oben ein Banner „Neue Version verfügbar – Tippen zum Aktualisieren“. Die aktuelle Versionsnummer steht ganz unten in den Einstellungen. Hängt die App an einer alten Version: dort „Cache leeren“. Deine Daten bleiben dabei erhalten.',
   ] },
   { title: 'Name und Icon auf dem Home-Bildschirm', items: [

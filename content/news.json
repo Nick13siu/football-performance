@@ -1,5 +1,12 @@
 [
   {
+    "id": "n-2026-12-18-sync",
+    "date": "2026-12-18",
+    "title": "Laptop und iPhone abgleichen",
+    "text": "Einmal einrichten, dann haben beide Geräte dieselben Einträge.",
+    "to": "/settings?focus=sync"
+  },
+  {
     "id": "n-2026-12-18-garmin",
     "date": "2026-12-18",
     "title": "Garmin Connect verbinden",

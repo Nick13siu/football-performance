@@ -27,6 +27,7 @@ export default function Features() {
       'Englische Woche, Rückkehr nach mindestens 14 Tagen Pause und starke Beinbelastung am nächsten Tag werden in der Ampel berücksichtigt.',
       'Glocke oben rechts: offene Aufgaben (Check-in, Bewertungen, Profil, Tests, FIFA 11+ Teil 2, Wochenziel, Backup), empfangene Push-Mitteilungen und Neuigkeiten der App. Jeder Eintrag führt direkt an die richtige Stelle.',
       'Cockpit: „Noch zu erledigen“, Wochenziel mit Serie und Vorschläge nach Zeitbudget (10–45 Min), auch passende Videos aus deiner Playlist. Push: Anstoß an freien Tagen, Testtage, Wochenrückblick.',
+      'Abgleich zwischen Laptop und iPhone (Einstellungen → Laptop und iPhone abgleichen): verschlüsselt über einen geheimen GitHub-Gist, automatisch beim Öffnen und nach Änderungen.',
       'Update-Banner „Neue Version verfügbar“ und Versionsnummer unter Einstellungen, damit du nie unbemerkt mit einer alten Version trainierst.',
       'Vorbereitung erkennt die App automatisch: die ersten 5 Wochen nach einer Pause von mindestens 14 Tagen. Dein Rhythmus: Winterpause, Januar Vorbereitung, Saisonende meist Ende Mai, Sommerpause, etwa 1 Monat Vorbereitung.',
     ] },

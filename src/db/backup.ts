@@ -2,7 +2,9 @@ import { db } from './db';
 
 export async function exportBackup() {
   const data: Record<string, unknown[]> = {};
-  for (const t of db.tables) data[t.name] = await t.toArray();
+  // Abgleich-Token und -Zwischenstand gehören nicht in eine Datei
+  const skip = new Set(['syncToken', 'syncLast', 'syncState']);
+  for (const t of db.tables) data[t.name] = t.name === 'settings' ? (await db.settings.toArray()).filter((r) => !skip.has(r.key)) : await t.toArray();
   const json = JSON.stringify({ app: 'football-performance', version: db.verno, exportedAt: new Date().toISOString(), data }, null, 2);
   const name = `elevenx-backup-${new Date().toISOString().slice(0, 10)}.json`;
   const file = new File([json], name, { type: 'application/json' });
@@ -32,7 +34,10 @@ export async function importBackup(text: string) {
   await db.transaction('rw', db.tables, async () => {
     for (const t of db.tables) {
       const rows = parsed.data[t.name];
-      if (Array.isArray(rows)) { await t.clear(); await t.bulkPut(rows); }
+      if (!Array.isArray(rows)) continue;
+      // Abgleich-Token dieses Geräts behalten
+      const keep = t.name === 'settings' ? (await db.settings.toArray()).filter((r) => r.key === 'syncToken' || r.key === 'syncState') : [];
+      await t.clear(); await t.bulkPut(rows); if (keep.length) await db.settings.bulkPut(keep);
     }
   });
 }

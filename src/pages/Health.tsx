@@ -10,6 +10,7 @@ import symptoms from '../../content/symptoms.json';
 import SourceLine from '../ui/SourceLine';
 import TeamLoadPrompt from '../ui/TeamLoadPrompt';
 import { garminDay, useGarmin } from '../garmin/sync';
+import { GarminDays } from '../ui/GarminCard';
 import type { GarminDay } from '../garmin/extract';
 
 const ILLNESS: { id: Illness; label: string }[] = [
@@ -160,6 +161,13 @@ export default function Health() {
             </div>
             <p className="small muted" style={{ marginBottom: 0 }}>Wie die Stufen entstehen: Jede Angabe außerhalb des Normalbereichs ist ein Warnsignal (z. B. unter 7 h Schlaf, Müdigkeit ab 4/5). Ab 3 Signalen, bei Schmerz ab 6/10 oder Erkältung: nur leicht. Bei Fieber oder Beschwerden unterhalb des Halses: Pause. Ruhepuls mindestens 7 Schläge über deinem 14-Tage-Schnitt (ab 5 Messungen): Warnsignal, ab +10 nur leicht. Die Schwellen sind eigene Festlegungen der App.</p>
           </div>}
+      {garmin.data && garmin.data.days.length > 0 && (
+        <div className="card">
+          <h2>Von Garmin</h2>
+          <GarminDays days={garmin.data.days} />
+          <p className="small muted" style={{ marginBottom: 0 }}>Der Ruhepuls fließt über den Check-in in deinen Regenerationsstatus ein. <Link to="/settings?focus=garmin" style={{ textDecoration: 'underline' }}>Garmin-Einstellungen</Link></p>
+        </div>
+      )}
       <div className="card">
         <h2>Antibiotika</h2>
         <div className="row" style={{ justifyContent: 'space-between' }}>
