@@ -2,9 +2,9 @@
   "intro": "Das hier sind Routinen für Spiel und Lauf. Sie zählen nicht als dein Snack des Tages.",
   "match": {
     "title": "Während des Spiels",
-    "rule": "Der portugiesische Konsens nennt 30–60 g Kohlenhydrate während des Spiels; mehr als etwa 60 g pro Stunde braucht es im Fußball kaum. Er bezieht sich auf erwachsene Elite-Spieler. Übliche Formen: Getränke, Gels, Riegel, Fruchtprodukte. Getränke mit mehr als 8 % Zucker können den Magen langsamer leeren.",
+    "rule": "Im Spiel helfen schnelle Kohlenhydrate, z. B. dein Iso-Getränk oder ein kleiner Halbzeit-Snack. Gilt laut Konsens für erwachsene Elite-Spieler. Getränke mit mehr als 8 % Zucker können den Magen langsamer leeren.",
     "target": 30,
-    "targetNote": "Die App rechnet mit 30 g, dem unteren Ende der Spanne, für die Halbzeit. Planungsregel der App.",
+    "targetNote": "Jede Menge unten ist eine Halbzeit-Portion (30 g Kohlenhydrate, unteres Ende der Konsens-Spanne von 30–60 g; Planungsregel der App).",
     "sources": [
       "abreu2021nutrition",
       "matvaretabellen"
@@ -27,14 +27,14 @@
       {
         "id": "iso",
         "name": "Isotonisches Getränk (6–8 %)",
-        "grams": "500 ml mit 6 % enthalten 30 g Kohlenhydrate (500 × 0,06 = 30).",
+        "grams": "Halbzeit-Portion: ca. 500 ml (bei 6 % Kohlenhydraten auf dem Etikett).",
         "when": "Halbzeit und Trinkpausen",
         "note": "Deine Gewohnheit, passt zum Konsens (6–8 % Kohlenhydrate)."
       },
       {
         "id": "gel",
         "name": "Energiegel",
-        "grams": "Kohlenhydrate pro Gel stehen auf der Packung.",
+        "grams": "Halbzeit-Portion: 1 Gel (Kohlenhydrate stehen auf der Packung).",
         "when": "Halbzeit",
         "note": "Mit Wasser nehmen. Gels, Getränke und Riegel sind laut Jeukendrup austauschbar."
       }

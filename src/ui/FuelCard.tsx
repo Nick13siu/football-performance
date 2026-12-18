@@ -1,5 +1,5 @@
 import fuel from '../../content/fuel.json';
-import { fuelAmountText, type FuelItem } from '../engine/fuel';
+import { fuelAmountText, fuelCalcText, type FuelItem } from '../engine/fuel';
 
 /** Snacks während Spiel und Lauf (Routine, zählt nicht als Snack des Tages). */
 export default function FuelCard({ srcName }: { srcName: (id: string) => string }) {
@@ -20,6 +20,11 @@ export default function FuelCard({ srcName }: { srcName: (id: string) => string 
       <ul className="list small">{(m.popular.items as FuelItem[]).map((x) => (
         <li key={x.id}><span><b>{x.name}</b> <span className="pill warn">nicht geprüft</span><br />{fuelAmountText(x)}<br /><span className="muted">{x.note}</span></span></li>
       ))}</ul>
+      <details className="small muted" style={{ marginBottom: 10 }}>
+        <summary>Wie die App die Portionen rechnet</summary>
+        <p style={{ margin: '6px 0 0' }}>{m.target} g Kohlenhydrate ÷ Kohlenhydrate pro 100 g × 100 (Nährwerte: Matvaretabellen), auf 5 g gerundet.</p>
+        <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>{([...m.items, ...m.popular.items] as FuelItem[]).filter((x) => x.food).map((x) => <li key={x.id}>{fuelCalcText(x)}</li>)}</ul>
+      </details>
       <h3 style={{ fontSize: 16, margin: '8px 0 4px' }}>{m.before.name}</h3>
       <p className="small" style={{ margin: '0 0 6px' }}>{m.before.text}</p>
       <p className="small muted">{m.before.sources.map(srcName).join(' · ')}</p>

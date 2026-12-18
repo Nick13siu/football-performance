@@ -1,12 +1,16 @@
-import { useState } from 'react';
-import { enablePush, isStandalone, pushSupported, testNotification } from './push';
+import { useEffect, useState } from 'react';
+import { enablePush, isStandalone, pushStatus, pushSupported, testNotification } from './push';
 
 /** Einstellungen → Erinnerungen per Push. */
 export default function PushCard() {
   const [config, setConfig] = useState('');
   const [err, setErr] = useState('');
   const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<Awaited<ReturnType<typeof pushStatus>> | null>(null);
+  const [busy, setBusy] = useState(false);
   const ok = pushSupported();
+  useEffect(() => { if (ok) pushStatus().then(setStatus); }, [ok]);
+  const active = status?.permission === 'granted' && status.subscribed;
   return (
     <div className="card">
       <h2>Erinnerungen (Push)</h2>
@@ -14,7 +18,9 @@ export default function PushCard() {
       {!ok || !isStandalone()
         ? <div className="notice small">Push geht auf dem iPhone nur in der App auf dem Home-Bildschirm (ab iOS 16.4). Öffne ELEVENX über das Icon und komm hierher zurück.</div>
         : <>
-            <button className="btn primary block" onClick={async () => { setErr(''); try { setConfig(await enablePush()); } catch (e) { setErr((e as Error).message); } }}>Push aktivieren</button>
+            {active && <div className="notice ok small" style={{ marginBottom: 8 }}>✓ Push ist auf diesem iPhone aktiv{status?.enabledAt ? ` (seit ${new Date(status.enabledAt).toLocaleDateString('de-DE')})` : ''}. Damit die Erinnerungen kommen, muss der Text einmal als GitHub-Secret PUSH_CONFIG gespeichert sein.</div>}
+            <button className={`btn block ${active ? '' : 'primary'}`} disabled={busy} onClick={async () => { setErr(''); setBusy(true); try { setConfig(await enablePush()); setStatus(await pushStatus()); } catch (e) { setErr((e as Error).message); } finally { setBusy(false); } }}>{busy ? 'Wird verbunden …' : active ? 'Schlüssel-Text erneut anzeigen' : 'Push aktivieren'}</button>
+            {active && !config && <button className="btn block" style={{ marginTop: 8 }} onClick={testNotification}>Test-Mitteilung</button>}
             {err && <div className="notice error small" style={{ marginTop: 8 }}>{err}</div>}
             {config && <>
               <ol className="small" style={{ paddingLeft: 18 }}>

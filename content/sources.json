@@ -658,5 +658,16 @@
     "type": "Querschnittsstudie",
     "supports": "Ein Seitenverhältnis (LSI) von mindestens 90 % gilt als übliches Return-to-Sport-Kriterium nach Kreuzbandplastik. Aber auch unverletzte Sportler erreichen es oft nicht: nur 24 % bestanden alle 4 Tests (beim einbeinigen Weitsprung 93 %). Deshalb ist die 90-%-Marke in der App ein Hinweis, keine Sperre.",
     "evidence": "begrenzt"
+  },
+  {
+    "id": "athletesplate",
+    "authors": "Meyer NL, UCCS Sport Nutrition Graduate Program, mit Food and Nutrition Services des US-Olympiakomitees; Anteile beschrieben von Cunningham S (UCHealth Today)",
+    "title": "The Athlete's Plate® / ‘Performance Plates’: Boosting performance with balanced nutrition",
+    "journal": "UCCS (swell.uccs.edu/theathletesplate) und UCHealth Today",
+    "year": 0,
+    "url": "https://www.uchealth.org/today/performance-plates-boosting-performance-with-balanced-nutrition/",
+    "type": "Praxismodell",
+    "supports": "Teller-Anteile nach Belastung: leichter Tag ½ Gemüse/Obst, ¼ Beilage, ¼ Eiweiß; mittlerer Tag je ⅓; harter Tag ½ kohlenhydratreiche Beilage. Praxishilfe von Sport-Dietitians, keine Studie.",
+    "evidence": "begrenzt"
   }
 ]

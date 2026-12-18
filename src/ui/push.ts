@@ -41,3 +41,12 @@ export async function testNotification() {
   const reg = await navigator.serviceWorker.ready;
   await reg.showNotification('ELEVENX', { body: 'So sehen deine Erinnerungen aus.', icon: 'icon-192.png' });
 }
+
+/** Aktueller Stand auf diesem Gerät: Erlaubnis, Abo und wann aktiviert. */
+export async function pushStatus(): Promise<{ permission: NotificationPermission; subscribed: boolean; enabledAt?: string }> {
+  if (!pushSupported()) return { permission: 'denied', subscribed: false };
+  const reg = await navigator.serviceWorker.getRegistration();
+  const sub = reg ? await reg.pushManager.getSubscription() : null;
+  const enabledAt = (await db.settings.get('pushEnabledAt'))?.value as string | undefined;
+  return { permission: Notification.permission, subscribed: !!sub, enabledAt };
+}

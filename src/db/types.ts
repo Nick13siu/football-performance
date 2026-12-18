@@ -168,3 +168,24 @@ export interface TestResult { id?: number; testId: string; date: string; value: 
 
 /** Belastung nach Vereinstraining oder Spiel (nur lokal): Minuten × Anstrengung = Session-RPE-Last (Foster 2001). */
 export interface TeamLoad { eventId: number; date: string; kind: 'match' | 'club_training'; minutes: number; rpe: number; savedAt: string }
+
+/** Eigenes Rezept (nur auf dem Gerät gespeichert, im Backup enthalten). */
+export interface MyRecipe {
+  id?: number;
+  title: string;
+  /** Wofür: Snack-Situationen (pre_match, md_minus_1, post, pre_training, rest) und/oder 'meal' (Hauptmahlzeit). */
+  tags: string[];
+  servings?: number;
+  prepMin?: number;
+  /** Je Zeile eine Zutat mit Menge, z. B. "100 g Haferflocken" oder "1 Banane". */
+  ingredients: string[];
+  steps: string[];
+  notes?: string;
+  /** Herkunft, z. B. Buchtitel und Seite. */
+  source?: string;
+  /** Foto als verkleinertes JPEG (data-URL), damit es im Backup mitkommt. */
+  photo?: string;
+  favorite?: boolean;
+  createdAt: string;
+  updatedAt: string;
+}

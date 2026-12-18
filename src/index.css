@@ -68,6 +68,7 @@ label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 6px
 .ev.cancelled { opacity: .45; text-decoration: line-through; }
 .notice { padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; }
 .notice.error { border-color: var(--danger); color: #ffd0d0; }
+.notice.ok { border-color: var(--ok); }
 .switch { width: 52px; height: 32px; border-radius: 999px; background: var(--border); position: relative; border: 0; flex-shrink: 0; }
 .switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--text); transition: transform .2s; }
 .switch.on { background: var(--accent); } .switch.on::after { transform: translateX(20px); background: var(--accent-ink); }
@@ -108,3 +109,5 @@ ol.steps { padding-left: 20px; margin: 0; } ol.steps li { margin-bottom: 6px; fo
 .anim-dots { display: inline-flex; gap: 4px; flex-shrink: 0; }
 .anim-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--border); display: block; }
 .anim-dots i.on { background: var(--anim-arrow); }
+
+.plate-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }

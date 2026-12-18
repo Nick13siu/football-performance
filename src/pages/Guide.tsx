@@ -42,7 +42,7 @@ const SECTIONS: Sec[] = [
     'Verlauf: alle Einheiten und Bestwerte.',
   ] },
   { title: 'Ernährung', to: '/nutrition', items: [
-    'Genau ein Snack pro Tag, passend zum Tag (Spieltag, Tag davor, Trainingstag, Ruhetag). Rezepte antippen für Zutaten, Mengen, Nährwerte, Zubereitung und Alternativen.',
+    'Genau ein Snack pro Tag, passend zum Tag (Spieltag, Tag davor, Trainingstag, Ruhetag). Rezepte antippen für Zutaten, Mengen, Zubereitung und Alternativen. Die Teller-Regel zeigt, wie viel Beilage, Gemüse und Eiweiß heute auf den Teller gehört. Unter „Meine Rezepte“ legst du eigene Rezepte an, z. B. aus deinen Kochbüchern.',
     'Deine Routinen (Shake, isotonisches Getränk) und eine Einordnung deiner Nahrungsergänzung mit Höchstmengen.',
     'Während Spiel und Lauf: Mengen für Datteln, Gummibärchen, Gel oder isotonisches Getränk in der Halbzeit, Rote-Bete-Saft vor dem Spiel, Gels beim Laufen. Zählt nicht als Snack des Tages.',
   ] },

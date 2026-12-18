@@ -38,9 +38,10 @@ export default function Features() {
       'Links/Rechts-Tests (einbeiniger Weitsprung, Wadenheben) mit Seitenverhältnis.',
     ] },
     { title: 'Ernährung', to: '/nutrition', items: [
-      `Ein Snack pro Tag passend zum Tag, ${recipes.length} Rezepte mit Mengen und Nährwerten.`,
+      `Ein Snack pro Tag passend zum Tag, ${recipes.length} Rezepte mit Lebensmittel-Mengen (Nährwerte eingeklappt).`,
       `Während Spiel und Lauf: ${fuel.match.items.length} Optionen für die Halbzeit, ${fuel.match.popular.items.length} verbreitete, nicht eigens geprüfte Snacks, Rote-Bete-Saft vor dem Spiel, Gels beim Laufen.`,
-      'Tages-Kompass: Kohlenhydrate und Protein in Gramm nach Spieltags-Rhythmus und Gewicht; Schweißverlust-Check am Spieltag.',
+      'Teller-Regel je Tag (Athlete\'s Plate): Spiel rund ums Wochenende halber Teller Beilage, Trainingstag je ein Drittel, Ruhetag halber Teller Gemüse/Obst, mit Beispiel-Tag; Schweißverlust-Check am Spieltag.',
+      'Meine Rezepte: eigene Rezepte mit Mengen, Schritten, Quelle und Foto anlegen, nach Anlass markieren, Favoriten, Import/Export als Datei; bleiben auf dem Gerät und im Backup.',
       `Routinen (Shake, isotonisches Getränk) und ${supplements.items.length} Einordnungen zur Nahrungsergänzung.`,
     ] },
     { title: 'Mobility', to: '/mobility', items: [

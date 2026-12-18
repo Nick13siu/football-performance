@@ -4,7 +4,7 @@ import AnimGallery from './pages/AnimGallery';
 import Videos from './pages/training/Videos';
 import Nutrition from './pages/Nutrition';
 import Mobility from './pages/Mobility';
-import { HashRouter, NavLink, Route, Routes, useLocation, useNavigate, Link } from 'react-router-dom';
+import { HashRouter, NavLink, Route, Routes, useLocation, useNavigate, useNavigationType, Link } from 'react-router-dom';
 import { Icon } from './ui/icons';
 import Dashboard from './pages/Dashboard';
 import Calendar from './pages/Calendar';
@@ -16,6 +16,9 @@ import Matchday from './pages/Matchday';
 import Guide from './pages/Guide';
 import Features from './pages/Features';
 import SnackDetail from './pages/SnackDetail';
+import MyRecipes from './pages/MyRecipes';
+import MyRecipeDetail from './pages/MyRecipeDetail';
+import MyRecipeEdit from './pages/MyRecipeEdit';
 import Regions from './pages/training/Regions';
 import MuscleExercises from './pages/training/MuscleExercises';
 import ExerciseDetail from './pages/training/ExerciseDetail';
@@ -46,8 +49,15 @@ function AreaColor() {
   useEffect(() => { document.documentElement.dataset.area = areaOf(pathname); }, [pathname]);
   return null;
 }
+/** Neue Seite immer oben öffnen; beim Zurückgehen (POP) bleibt die alte Position. */
+function ScrollTop() {
+  const { pathname, search } = useLocation();
+  const type = useNavigationType();
+  useEffect(() => { if (type !== 'POP') window.scrollTo(0, 0); }, [pathname, search, type]);
+  return null;
+}
 const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/guide': 'So nutzt du ELEVENX', '/features': 'Funktionsübersicht', '/progress': 'Tests & Ziele', '/training/plans': 'Training', '/training/week': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
-const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : p.startsWith('/training/run/') ? 'Laufplan' : p.startsWith('/health/') ? 'Gesundheit' : p.startsWith('/nutrition/') ? 'Snack' : '');
+const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : p.startsWith('/training/run/') ? 'Laufplan' : p.startsWith('/health/') ? 'Gesundheit' : p.startsWith('/nutrition/recipes') ? 'Rezepte' : p.startsWith('/nutrition/') ? 'Snack' : '');
 const TOP_LEVEL = ['/training/week', '/training/plans', '/training/history', '/training/run'];
 
 function Topbar() {
@@ -74,6 +84,7 @@ export default function App() {
   return (
     <HashRouter>
       <AreaColor />
+      <ScrollTop />
       <PullToRefresh />
       <div className="app">
         <Topbar />
@@ -102,6 +113,10 @@ export default function App() {
           <Route path="/guide" element={<Guide />} />
           <Route path="/features" element={<Features />} />
           <Route path="/nutrition/snack/:id" element={<SnackDetail />} />
+          <Route path="/nutrition/recipes" element={<MyRecipes />} />
+          <Route path="/nutrition/recipes/new" element={<MyRecipeEdit />} />
+          <Route path="/nutrition/recipes/:id" element={<MyRecipeDetail />} />
+          <Route path="/nutrition/recipes/:id/edit" element={<MyRecipeEdit />} />
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/settings/spielerplus" element={<SpielerPlus />} />

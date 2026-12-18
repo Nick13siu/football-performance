@@ -14,10 +14,17 @@ export function gramsForCarbs(foodId: string, targetCarb: number) {
 
 export type FuelItem = { id: string; name: string; food?: string; unit?: string; grams?: string; when: string; note: string };
 
-/** Text zur Menge eines Spiel-Snacks inklusive Rechenweg. */
+/** Menge eines Spiel-Snacks als Lebensmittel-Portion. */
 export function fuelAmountText(item: FuelItem, target = fuel.match.target) {
   if (!item.food) return item.grams ?? '';
   const g = gramsForCarbs(item.food, target);
+  return `Halbzeit-Portion: ca. ${g.grams} ${item.unit ?? 'g'}`;
+}
+
+/** Rechenweg zur Portion (für Interessierte, eingeklappt). */
+export function fuelCalcText(item: FuelItem, target = fuel.match.target) {
+  if (!item.food) return '';
+  const g = gramsForCarbs(item.food, target);
   const u = item.unit ?? 'g';
-  return `ca. ${g.grams} ${u} für ${target} g Kohlenhydrate (${target} ÷ ${String(g.carbPer100).replace('.', ',')} × 100 = ${String(g.exact).replace('.', ',')} ${u})`;
+  return `${item.name}: ${target} ÷ ${String(g.carbPer100).replace('.', ',')} × 100 = ${String(g.exact).replace('.', ',')} ${u}`;
 }

@@ -7,8 +7,8 @@
       "when": [
         "MD"
       ],
-      "target": "30–60 g Kohlenhydrate, wenig Fett und Ballaststoffe",
-      "why": "Laut Konsens 30–60 g Kohlenhydrate in den 1–2 h vor Anstoß; Fett und Ballaststoffe vorher reduzieren, damit der Magen ruhig bleibt.",
+      "target": "Leicht verdauliche Kohlenhydrate, wenig Fett und Ballaststoffe",
+      "why": "Laut Konsens 1–2 h vor Anstoß etwas Kohlenhydratreiches essen; Fett und Ballaststoffe vorher weglassen, damit der Magen ruhig bleibt.",
       "options": [
         "Banane",
         "Toast mit Honig",
@@ -28,7 +28,7 @@
         "MD-2"
       ],
       "target": "Kohlenhydrat-Snack",
-      "why": "Laut Konsens an MD-2 und MD-1 insgesamt 6–8 g Kohlenhydrate pro kg und Tag; ein kohlenhydratreicher Snack hilft, das zu erreichen.",
+      "why": "Laut Konsens am Tag vor dem Spiel und am Tag davor besonders viele Kohlenhydrate (halber Teller Beilage); ein kohlenhydratreicher Snack hilft dabei.",
       "options": [
         "Maiswaffeln mit Honig",
         "Banane",
@@ -47,8 +47,8 @@
         "MD+1",
         "MD"
       ],
-      "target": "20–40 g Protein plus Kohlenhydrate",
-      "why": "Laut Konsens nach dem Spiel 20–40 g hochwertiges Protein und Kohlenhydrate in den ersten Stunden.",
+      "target": "Eiweiß plus Kohlenhydrate",
+      "why": "Laut Konsens nach dem Spiel in den ersten Stunden hochwertiges Eiweiß und Kohlenhydrate, z. B. Skyr mit Obst.",
       "options": [
         "Skyr mit Himbeeren und Banane",
         "Skyr mit Honig",
@@ -66,7 +66,7 @@
         "training"
       ],
       "target": "leicht verdauliche Kohlenhydrate",
-      "why": "Übertragen von der Spieltagsempfehlung (30–60 g Kohlenhydrate 1–2 h vorher, wenig Fett und Ballaststoffe). Für Trainingstage ist das eine Ableitung, keine eigene Studienaussage.",
+      "why": "Übertragen von der Spieltagsempfehlung: 1–2 h vorher etwas Kohlenhydratreiches, wenig Fett und Ballaststoffe. Für Trainingstage ist das eine Ableitung, keine eigene Studienaussage.",
       "options": [
         "Banane",
         "Toast mit Honig",
@@ -86,7 +86,7 @@
         "rest"
       ],
       "target": "Protein, Obst oder Gemüse",
-      "why": "Laut Konsens Protein über den Tag verteilt (etwa 1,6 g/kg/Tag, 10–40 g pro Mahlzeit). An freien Tagen spielt Verdaulichkeit vor Belastung keine Rolle.",
+      "why": "Laut Konsens Eiweiß über den Tag auf mehrere Mahlzeiten verteilen. An freien Tagen spielt die Verdaulichkeit vor Belastung keine Rolle.",
       "options": [
         "Skyr mit Himbeeren",
         "Rote Paprika mit Skyr-Dip",
@@ -122,7 +122,7 @@
       "id": "shake",
       "title": "Proteinshake nach dem Training",
       "verdict": "passt",
-      "text": "Der Konsens nennt nach dem Spiel 20–40 g Protein und über den Tag 10–40 g pro Mahlzeit. Prüfe auf dem Etikett, wie viel Protein deine Portion hat. Der Shake ist eine Routine und zählt in der App nicht als dein Snack des Tages.",
+      "text": "Der Konsens empfiehlt nach dem Spiel hochwertiges Eiweiß; dein Shake ist eine einfache Form davon. Der Shake ist eine Routine und zählt in der App nicht als dein Snack des Tages.",
       "sources": [
         "abreu2021nutrition"
       ],
@@ -132,7 +132,7 @@
       "id": "isotonic",
       "title": "Isotonisches Getränk im Spiel",
       "verdict": "passt",
-      "text": "Der Konsens nennt im Spiel 30–60 g Kohlenhydrate, Getränke mit 6–8 % Kohlenhydraten und in der Halbzeit Wasser oder isotonische Getränke; über 8 % wird nicht empfohlen. Schau auf dem Etikett nach dem Kohlenhydratgehalt pro 100 ml (6–8 g entspricht 6–8 %).",
+      "text": "Der Konsens empfiehlt im Spiel schnelle Kohlenhydrate, z. B. über ein isotonisches Getränk, und in der Halbzeit Wasser oder Iso-Getränk. Sehr süße Getränke (über 8 % Zucker) eher nicht. Auf dem Etikett: 6–8 g Kohlenhydrate pro 100 ml passt.",
       "sources": [
         "abreu2021nutrition"
       ],
