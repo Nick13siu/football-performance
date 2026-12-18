@@ -1,3 +1,4 @@
+import { loadEvents } from '../../ui/loadEvents';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -21,7 +22,7 @@ export default function Week() {
   const [open, setOpen] = useState<string | null>(null);
   const data = useLiveQuery(async () => {
     const now = new Date();
-    const [events, overrides, workouts, plans, rd, teamLoads, vacation, exercises] = await Promise.all([db.events.toArray(), db.eventOverrides.toArray(), db.workouts.toArray(), db.plans.toArray(), loadReadiness(now), db.teamLoads.toArray(), loadVacation(), db.exercises.toArray()]);
+    const [events, overrides, workouts, plans, rd, teamLoads, vacation, exercises] = await Promise.all([loadEvents(), db.eventOverrides.toArray(), db.workouts.toArray(), db.plans.toArray(), loadReadiness(now), db.teamLoads.toArray(), loadVacation(), db.exercises.toArray()]);
     const readiness = rd.readiness;
     const ov = new Map<number, EventType>();
     overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));

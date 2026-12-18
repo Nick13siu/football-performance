@@ -21,6 +21,13 @@ export interface LoadContext {
   lastMatchMinutes?: number;
   /** Seitenverhältnis (%) im letzten einbeinigen Weitsprung, wenn jünger als 8 Wochen. */
   lsi?: number;
+  /** Eigener Termin morgen mit starker Beinbelastung (z. B. Volkslauf, Schulsport). */
+  legEventTomorrow?: string;
+  /** Klausur/Prüfung morgen oder heute. */
+  examTomorrow?: string;
+  examToday?: string;
+  /** Erstes Teamtraining nach einer Pause von mindestens 14 Tagen, falls in den letzten 7 Tagen: Tage der Pause. */
+  returnAfterBreakDays?: number;
 }
 
 const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
@@ -30,18 +37,37 @@ const isHeavyLegs = (l: Load) => l === 'high';
 export function buildLoadContext(events: CalendarEvent[], workouts: Workout[], now = new Date(), overrides?: Map<number, EventType>, readiness?: Readiness, teamLoads: TeamLoad[] = []): LoadContext {
   const tomorrow = new Date(now); tomorrow.setDate(now.getDate() + 1);
   const active = events.filter((e) => !e.cancelled);
-  const isTraining = (e: CalendarEvent) => effectiveType(e, overrides) === 'club_training';
+  const typeOf = (e: CalendarEvent) => effectiveType(e, overrides);
+  const isTraining = (e: CalendarEvent) => typeOf(e) === 'club_training';
+  // Eigene Termine mit Beinbelastung zählen wie Einheiten (48-h-Regel), sobald sie vorbei sind.
+  const fromEvents: Workout[] = active
+    .filter((e) => e.legLoad && e.legLoad !== 'none' && new Date(e.end) <= now && now.getTime() - new Date(e.end).getTime() < 72 * 3600000)
+    .map((e) => ({ title: e.title, startedAt: e.start, finishedAt: e.end, legLoad: e.legLoad!, impact: e.legLoad === 'high' ? 'high' : 'low' }));
+  // Rückkehr nach Pause: Lücke von mindestens 14 Tagen zwischen Teamterminen, erster Termin danach höchstens 7 Tage her.
+  const team = active.filter((e) => ['club_training', 'match'].includes(typeOf(e)) && new Date(e.start) <= now).sort((a, b) => a.start.localeCompare(b.start));
+  let returnAfterBreakDays: number | undefined;
+  for (let i = team.length - 1; i > 0; i--) {
+    const cur = new Date(team[i].start), prev = new Date(team[i - 1].start);
+    if ((now.getTime() - cur.getTime()) / 864e5 > 7) break;
+    const gap = Math.round((cur.getTime() - prev.getTime()) / 864e5);
+    if (gap >= 14) { returnAfterBreakDays = gap; break; }
+  }
+  const examOn = (d: Date) => active.find((e) => typeOf(e) === 'exam' && sameDay(new Date(e.start), d))?.title;
   return {
     day: buildDayContext(events, now, overrides),
     clubTrainingToday: active.some((e) => isTraining(e) && sameDay(new Date(e.start), now)),
     clubTrainingTomorrow: active.some((e) => isTraining(e) && sameDay(new Date(e.start), tomorrow)),
-    recentWorkouts: workouts.filter((w) => w.finishedAt && now.getTime() - new Date(w.finishedAt).getTime() < 72 * 3600000),
+    recentWorkouts: [...workouts.filter((w) => w.finishedAt && now.getTime() - new Date(w.finishedAt).getTime() < 72 * 3600000), ...fromEvents],
     now,
     readiness,
     lastMatchMinutes: (() => {
-      const lastMatch = active.filter((e) => effectiveType(e, overrides) === 'match' && new Date(e.start) < now).sort((a, b) => b.start.localeCompare(a.start))[0];
+      const lastMatch = active.filter((e) => typeOf(e) === 'match' && new Date(e.start) < now).sort((a, b) => b.start.localeCompare(a.start))[0];
       return lastMatch?.id != null ? teamLoads.find((t) => t.eventId === lastMatch.id)?.minutes : undefined;
     })(),
+    legEventTomorrow: active.find((e) => e.legLoad === 'high' && sameDay(new Date(e.start), tomorrow))?.title,
+    examTomorrow: examOn(tomorrow),
+    examToday: examOn(now),
+    returnAfterBreakDays,
   };
 }
 
@@ -66,6 +92,14 @@ export function evaluate(plan: Plan, session: PlanSession | undefined, ctx: Load
     else if (legLoad === 'medium') add('caution', 'Spiel in 2 Tagen: Beinvolumen niedrig halten, nicht bis zur Ermüdung.');
     if (impact === 'high') add('caution', 'Spiel in 2 Tagen: Sprünge nur in kleiner Zahl und mit voller Pause.');
   }
+  // Englische Woche: zwei Spiele innerhalb von 4 Tagen. Das nächste Spiel hat Vorrang (Planungsregel der App).
+  if (daysSinceMatch !== undefined && daysToMatch !== undefined && daysSinceMatch <= 2 && daysToMatch >= 1 && daysToMatch <= 3 && daysSinceMatch + daysToMatch <= 4 && !lowKey) {
+    if (legLoad !== 'none' || impact !== 'none') add('avoid', `Englische Woche: Spiel vor ${daysSinceMatch === 1 ? 'einem Tag' : `${daysSinceMatch} Tagen`} und in ${daysToMatch === 1 ? 'einem Tag' : `${daysToMatch} Tagen`}. Zusätzlich nur Aktivierung, Mobility und Regeneration.`);
+    else add('caution', 'Englische Woche: Oberkörper nur kurz und locker, Erholung geht vor.');
+  }
+  if (ctx.returnAfterBreakDays && (isHeavyLegs(legLoad) || impact === 'high' || intensity === 'hoch') && !lowKey) add('caution', `Erste Woche nach ${ctx.returnAfterBreakDays} Tagen ohne Teamtraining: neben dem Teamtraining noch keine harten Bein-, Sprung- oder Sprinteinheiten. Der Körper muss sich erst wieder an die Belastung gewöhnen.`);
+  if (ctx.legEventTomorrow && (isHeavyLegs(legLoad) || impact === 'high')) add('caution', `Morgen „${ctx.legEventTomorrow}“ mit starker Beinbelastung: heute keine schweren Bein- oder Sprungeinheiten.`);
+  if (ctx.examTomorrow && intensity === 'hoch') add('caution', `Morgen „${ctx.examTomorrow}“: heute Abend keine harte Einheit, lieber kurze Mobility. Guter Schlaf geht vor.`);
   const bench = daysSinceMatch === 1 && ctx.lastMatchMinutes != null && ctx.lastMatchMinutes < 30;
   if (bench && !lowKey) add('ok', `Gestern ${ctx.lastMatchMinutes === 0 ? 'nicht eingesetzt' : 'weniger als 30 Min gespielt'}: ein Ausgleichsreiz ist heute möglich (Planungsregel der App).`);
   if (daysSinceMatch === 1 && !lowKey && !bench) {

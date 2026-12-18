@@ -85,3 +85,47 @@ export async function exportRecipes() {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(file); a.download = name; a.click(); URL.revokeObjectURL(a.href);
 }
+
+// ---- Text aus Foto oder Live Text übernehmen -------------------------------------------------
+const ING_HEAD = /^(zutaten|für\s+\d+\s*(personen|portionen|stück)|einkauf)/i;
+const STEP_HEAD = /^(zubereitung|so geht'?s|und so geht'?s|anleitung|schritte|zubereiten|so wird'?s gemacht)\b/i;
+const QTY = /^(\d+([,./]\d+)?|½|¼|¾|⅓|⅔|ca\.|etwas|einige|eine?n?\s|prise|nach belieben|evtl\.|je\s)/i;
+const NUMBERED = /^\s*(\d{1,2})[.)]\s+/;
+
+/**
+ * Macht aus erkanntem oder eingefügtem Rezepttext Titel, Zutaten und Schritte (einfache Regeln, keine KI).
+ * Erkennt Überschriften wie „Zutaten“ und „Zubereitung“; ohne Überschriften gelten Zeilen mit Mengenangabe als Zutat.
+ */
+export function parseRecipeText(raw: string): { title?: string; ingredients: string[]; steps: string[]; servings?: number; prepMin?: number } {
+  const rows = raw.replace(/\r/g, '').split('\n').map((l) => l.replace(/[|•·]/g, ' ').replace(/\s+/g, ' ').trim()).filter((l) => l.length > 1);
+  let title: string | undefined, servings: number | undefined, prepMin: number | undefined;
+  const ingredients: string[] = [], stepRows: string[] = [];
+  let mode: 'none' | 'ing' | 'steps' = 'none';
+  for (const line of rows) {
+    const sv = line.match(/(\d+)\s*(portionen|personen|stück)\b/i);
+    if (sv && !servings) servings = Number(sv[1]);
+    const tm = line.length < 60 && /(zeit|dauer|min)/i.test(line) ? line.match(/(\d+)\s*(min|minuten)\b/i) : null;
+    if (tm && !prepMin) { prepMin = Number(tm[1]); if (!/zutaten|zubereitung/i.test(line) || line.length < 30) continue; }
+    if (ING_HEAD.test(line)) { mode = 'ing'; continue; }
+    if (STEP_HEAD.test(line)) { mode = 'steps'; const rest = line.replace(STEP_HEAD, '').replace(/^[:\s]+/, ''); if (rest) stepRows.push(rest); continue; }
+    if (!title && mode === 'none' && !QTY.test(line) && line.length <= 70) { title = line; continue; }
+    if (NUMBERED.test(line) && line.length > 8) { mode = 'steps'; stepRows.push(line); continue; }
+    if (mode === 'ing') {
+      if (!QTY.test(line) && line.length > 55 && /[.!]$/.test(line)) { mode = 'steps'; stepRows.push(line); } else ingredients.push(line);
+      continue;
+    }
+    if (mode === 'steps') { stepRows.push(line); continue; }
+    if (QTY.test(line) && line.length <= 55) ingredients.push(line); else stepRows.push(line);
+  }
+  // Schritte: nummerierte Zeilen beginnen einen neuen Schritt, sonst Zeilen bis zum Satzende zusammenfassen.
+  const steps: string[] = [];
+  let cur = '';
+  const flush = () => { if (cur.trim()) steps.push(cur.trim()); cur = ''; };
+  for (const l of stepRows) {
+    if (NUMBERED.test(l)) { flush(); cur = l.replace(NUMBERED, ''); }
+    else cur = cur ? `${cur.endsWith('-') ? cur.slice(0, -1) : `${cur} `}${l}` : l;
+    if (/[.!?]$/.test(cur) && !NUMBERED.test(l) && stepRows.some((x) => NUMBERED.test(x)) === false) flush();
+  }
+  flush();
+  return { title, ingredients: ingredients.map((i) => i.replace(/^[-–*]\s*/, '')), steps, servings, prepMin };
+}

@@ -55,7 +55,7 @@
           "name": "Orangenschnitze",
           "food": "orange",
           "when": "Halbzeit",
-          "note": "Liefert vor allem Flüssigkeit und Frische, aber wenig Kohlenhydrate: für 30 g bräuchtest du eine große Menge. Eher als Ergänzung."
+          "note": "Liefert vor allem Flüssigkeit und Frische, aber wenig Energie: für eine Halbzeit-Portion bräuchtest du sehr viel. Eher als Ergänzung."
         },
         {
           "id": "banana",
@@ -108,11 +108,11 @@
       },
       {
         "label": "2–3 Stunden",
-        "text": "Bis etwa 60 g Kohlenhydrate pro Stunde, z. B. Gels mit Wasser oder ein Sportgetränk."
+        "text": "Regelmäßig Gels mit Wasser oder ein Sportgetränk; wie viel ein Gel liefert, steht auf der Packung (Obergrenze laut Quelle etwa 60 g pro Stunde)."
       },
       {
         "label": "länger als 2,5 Stunden",
-        "text": "Bis etwa 90 g pro Stunde, dann mit Gels aus mehreren Zuckerarten (Glukose und Fruktose)."
+        "text": "Mehr Gels pro Stunde, dann mit Gels aus mehreren Zuckerarten (Glukose und Fruktose); Obergrenze laut Quelle etwa 90 g pro Stunde."
       }
     ],
     "halfMarathon": "Halbmarathon: Mit deiner Pace-Basis liegst du zwischen 1 und 2 Stunden, also zwischen den ersten beiden Bereichen. Planungsregel der App: ein Gel um Kilometer 10–12, mit Wasser. Vorher in 2–3 langen Trainingsläufen testen, wie dein Magen es verträgt.",

@@ -1,3 +1,4 @@
+import { loadEvents } from '../ui/loadEvents';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -30,7 +31,7 @@ function fmtTest(t: TestDef, v: number) {
 function PhaseCard() {
   const prefs = useTrainingPrefs();
   const data = useLiveQuery(async () => {
-    const [events, overrides, vac] = await Promise.all([db.events.toArray(), db.eventOverrides.toArray(), loadVacation()]);
+    const [events, overrides, vac] = await Promise.all([loadEvents(), db.eventOverrides.toArray(), loadVacation()]);
     const ov = new Map<number, EventType>(); overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));
     return { events, ov, vacOn: isVacationActive(vac) };
   }, []);

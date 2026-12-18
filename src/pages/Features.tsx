@@ -22,6 +22,9 @@ export default function Features() {
       'Täglicher Check-in fließt in die Empfehlung ein (grün, gelb, rot, krank), optional mit Ruhepuls.',
       'Nach Vereinstraining und Spiel: Minuten und Anstrengung eintragen. Daraus Wochenbelastung (Session-RPE) und Ausgleichstraining nach wenig Einsatzzeit.',
       'Urlaubsmodus und Push-Erinnerungen (Check-in, Spieltag, Belastung, Backup).',
+      'Vereinspause (z. B. Winterpause): Trainings im Zeitraum gelten als ausgefallen, Spiele auf Wunsch auch. Einzelne Termine mit „Fällt aus“ abschalten, Spiel absagen mit einem Tippen auf der Startseite.',
+      'Eigene Termine mit Beinbelastung (Schulsport, Volkslauf) zählen in der 48-h-Regel. Klausuren als eigener Termintyp: am Abend davor keine harte Einheit.',
+      'Englische Woche, Rückkehr nach mindestens 14 Tagen Pause und starke Beinbelastung am nächsten Tag werden in der Ampel berücksichtigt.',
     ] },
     { title: 'Training', to: '/training', items: [
       `${c.ex} Übungen, jede mit Animation, Ausführungshinweisen, Fehlern, Dosierung und Quellen.`,
@@ -29,7 +32,9 @@ export default function Features() {
       `${runPlans.length} Laufpläne (Halbmarathon 12 Wochen, Marathon 16 Wochen) plus Fußball-Laufplan, Pace-Zonen aus deiner Bestzeit.`,
       'Wochenplanung: verteilt deine Zusatzeinheiten auf die nächsten 7 Tage um Spiel und Vereinstraining, mit Ampel je Tag.',
       'Belastungsgefüge je Übung (Umfang, Pause, Intensität, Gewicht, Tempo, Häufigkeit) und Gewichtsvorschlag aus deinem letzten Training (Steigerungsregel nach ACSM 2009).',
-      `${videos.length} Videos, Trainingsprotokoll mit Verlauf und Bestwerten, Nachtragen von Läufen, FPRO und Peloton.`,
+      `${videos.length} Videos (offline mit Hinweis statt leerem Fenster), Trainingsprotokoll mit Verlauf und Bestwerten, Nachtragen von Läufen, FPRO, Peloton und sonstigem Sport.`,
+      'Im Training: Pausentimer mit Ton und Vibration, Intervall-Timer (z. B. EMOM), Bildschirm bleibt an. Übung tauschen, wenn Knie/Sprunggelenk zwicken oder keine Geräte da sind.',
+      'Läufe aus Garmin Connect als TCX- oder GPX-Datei übernehmen (Datum, Dauer, Strecke, Puls).',
     ] },
     { title: 'Tests, Ziele und Phasen', to: '/progress', items: [
       `${testsContent.items.length} Tests (Sprint, Standweitsprung, Klimmzüge, Liegestütze, Unterarmstütz, 5 km, Körpergewicht) mit Ablauf, Zielen und Diagrammen.`,
@@ -42,6 +47,7 @@ export default function Features() {
       `Während Spiel und Lauf: ${fuel.match.items.length} Optionen für die Halbzeit, ${fuel.match.popular.items.length} verbreitete, nicht eigens geprüfte Snacks, Rote-Bete-Saft vor dem Spiel, Gels beim Laufen.`,
       'Teller-Regel je Tag (Athlete\'s Plate): Spiel rund ums Wochenende halber Teller Beilage, Trainingstag je ein Drittel, Ruhetag halber Teller Gemüse/Obst, mit Beispiel-Tag; Schweißverlust-Check am Spieltag.',
       'Meine Rezepte: eigene Rezepte mit Mengen, Schritten, Quelle und Foto anlegen, nach Anlass markieren, Favoriten, Import/Export als Datei; bleiben auf dem Gerät und im Backup.',
+      'Rezept aus Foto: Texterkennung auf dem Gerät füllt Titel, Zutaten und Schritte vor (beim ersten Mal etwa 15 MB Download). Alternativ Text mit Live Text kopieren und einfügen.',
       `Routinen (Shake, isotonisches Getränk) und ${supplements.items.length} Einordnungen zur Nahrungsergänzung.`,
     ] },
     { title: 'Mobility', to: '/mobility', items: [
@@ -53,7 +59,8 @@ export default function Features() {
       `${tips.tips.length} Tagestipps nach Jahreszeit. Vorbelastungen nur lokal im Hintergrund.`,
     ] },
     { title: 'Spieltag', to: '/matchday', items: [
-      'Ablauf ab Anstoß mit Uhrzeiten, Mengen nach Körpergewicht, FIFA 11+, Platz und passende Schuhe, Hitze- und Kälte-Hinweise.',
+      'Ablauf ab Anstoß mit Uhrzeiten, Lebensmittel-Mengen statt Gramm, Trinkmenge nach Körpergewicht, FIFA 11+, Platz und passende Schuhe, Hitze- und Kälte-Hinweise.',
+      'Frühe Abfahrt verschiebt Mahlzeit und Snack nach vorn. Ablauf als Kalenderdatei mit Erinnerungen. Packliste nach Platz, Wetter und Auswärtsspiel mit eigenen Dingen zum Abhaken.',
     ] },
     { title: 'Daten', to: '/sources', items: [
       `${c.src} geprüfte Quellen mit Evidenzstufe. Alle persönlichen Daten bleiben auf dem Gerät, Backup als Datei.`,

@@ -1,7 +1,7 @@
 import type { EventType } from '../db/types';
 export const TYPE_LABEL: Record<EventType, string> = {
   club_training: 'Vereinstraining', match: 'Spiel', strength: 'Krafttraining', explosive: 'Explosivkraft',
-  mobility: 'Mobility', recovery: 'Regeneration', other: 'Sonstiges',
+  mobility: 'Mobility', recovery: 'Regeneration', exam: 'Klausur/Prüfung', other: 'Sonstiges',
 };
 export const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 export const fmtDay = (iso: string) => new Date(iso).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' });

@@ -1,3 +1,4 @@
+import ClubBreakCard from '../ui/ClubBreakCard';
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
@@ -77,6 +78,7 @@ export default function SpielerPlus() {
         <p className="small muted">Nur nötig, wenn der Browser den Abruf blockiert. Präfix, an das die URL kodiert angehängt wird. Nur einen selbst betriebenen Dienst verwenden.</p>
         <input value={proxy ?? ''} placeholder="https://mein-worker.example/?url=" onChange={(e) => db.settings.put({ key: 'icsProxy', value: e.target.value })} />
       </details>
+      <ClubBreakCard />
     </>
   );
 }

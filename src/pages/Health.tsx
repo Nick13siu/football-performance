@@ -71,6 +71,10 @@ function CheckInForm({ initial, onDone }: { initial?: CheckIn; onDone: () => voi
         <label>Stärkster Schmerz: <b style={{ color: 'var(--text)' }}>{c.pain ?? 3}/10</b></label>
         <input type="range" min={0} max={10} value={c.pain ?? 3} onChange={(e) => set({ pain: Number(e.target.value) })} aria-label="Schmerz 0 bis 10" style={{ minHeight: 32, padding: 0 }} />
       </>}
+      <div className="row small" style={{ justifyContent: 'space-between', gap: 8, marginTop: 12, padding: '10px 12px', borderRadius: 12, background: 'var(--surface-2)' }}>
+        <span>Gestern noch Sport gemacht, der nicht eingetragen ist (Kicken, Peloton, Schulsport)?</span>
+        <Link className="btn" style={{ minHeight: 36, flexShrink: 0 }} to="/training/log?y=1">Nachtragen</Link>
+      </div>
       <button className="btn primary block" style={{ marginTop: 14 }} onClick={save}>Speichern</button>
       <p className="small muted" style={{ marginBottom: 0 }}>Bleibt nur auf diesem Gerät. Keine Diagnose: Die App zeigt nur, wie sie deine Angaben in der Trainingssteuerung berücksichtigt.</p>
     </div>

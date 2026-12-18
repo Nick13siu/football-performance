@@ -12,6 +12,7 @@ import { ReadinessCard } from './Health';
 import { dailyTip } from '../engine/tips';
 import TeamLoadPrompt from '../ui/TeamLoadPrompt';
 import CockpitNotices from '../ui/CockpitNotices';
+import { setEventSkipped } from '../ui/loadEvents';
 
 const TAG_TEXT: Record<string, string> = {
   MD: 'Spieltag', 'MD-1': 'Tag vor dem Spiel', 'MD-2': '2 Tage vor dem Spiel', 'MD-3': '3 Tage vor dem Spiel',
@@ -47,7 +48,9 @@ export default function Dashboard() {
       <div className="grid2">
         <div className="card">
           <h2>Nächstes Spiel</h2>
-          {ctx.nextMatch ? <><div className="big">{countdown(ctx.nextMatch.start)}</div><div className="muted small">{ctx.nextMatch.title}<br />{fmtDateTime(ctx.nextMatch.start)}</div></> : <div className="muted small">Kein Spiel eingetragen</div>}
+          {ctx.nextMatch ? <><div className="big">{countdown(ctx.nextMatch.start)}</div><div className="muted small">{ctx.nextMatch.title}<br />{fmtDateTime(ctx.nextMatch.start)}</div>
+            {new Date(ctx.nextMatch.start).getTime() - Date.now() < 3 * 864e5 && <button className="small" style={{ background: 'none', border: 0, padding: '6px 0 0', color: 'var(--warn)', textAlign: 'left' }} onClick={() => { if (window.confirm('Spiel entfällt (z. B. Platzsperre)? Die App plant dann ohne dieses Spiel. In SpielerPlus ändert sich nichts; im Kalender kannst du es wieder zulassen.')) setEventSkipped(ctx.nextMatch!.id!, true); }}>Spiel entfällt?</button>}
+          </> : <div className="muted small">Kein Spiel eingetragen</div>}
         </div>
         <div className="card">
           <h2>Nächstes Training</h2>

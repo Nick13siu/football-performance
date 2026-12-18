@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { db } from '../db/db';
 import type { MyRecipe } from '../db/types';
-import { RECIPE_TAGS, compressPhoto, lines, saveRecipe } from '../ui/myRecipes';
+import { RECIPE_TAGS, compressPhoto, lines, parseRecipeText, saveRecipe } from '../ui/myRecipes';
+import { recognizeText } from '../ui/ocr';
 
 /** Rezept anlegen oder bearbeiten. Zutaten und Schritte: je Zeile ein Eintrag. */
 export default function MyRecipeEdit() {
@@ -19,6 +20,32 @@ export default function MyRecipeEdit() {
   const [source, setSource] = useState('');
   const [photo, setPhoto] = useState<string | undefined>();
   const [err, setErr] = useState('');
+  const [raw, setRaw] = useState('');
+  const [ocr, setOcr] = useState<{ p: number; status: string } | null>(null);
+  const [filled, setFilled] = useState('');
+
+  /** Erkannten oder eingefügten Text in die Felder verteilen; vorhandene Eingaben werden nur ergänzt, wenn sie leer sind. */
+  const fill = (text: string) => {
+    const r = parseRecipeText(text);
+    if (r.title && !title.trim()) setTitle(r.title);
+    if (r.ingredients.length) setIngredients(r.ingredients.join('\n'));
+    if (r.steps.length) setSteps(r.steps.join('\n'));
+    if (r.servings && !servings) setServings(String(r.servings));
+    if (r.prepMin && !prepMin) setPrepMin(String(r.prepMin));
+    setFilled(`Erkannt: ${r.title ? 'Titel, ' : ''}${r.ingredients.length} Zutaten, ${r.steps.length} Schritte. Bitte kurz prüfen und korrigieren.`);
+  };
+  const fromPhoto = async (f: File) => {
+    setErr(''); setFilled('');
+    try {
+      const small = await compressPhoto(f, 2000, 0.9);
+      setPhoto(await compressPhoto(f));
+      setOcr({ p: 0, status: 'Starte' });
+      const text = await recognizeText(small, (p, status) => setOcr({ p, status }));
+      setRaw(text);
+      fill(text);
+    } catch (x) { setErr(`Texterkennung fehlgeschlagen: ${(x as Error).message}. Du kannst den Text auch über Live Text kopieren und unten einfügen.`); }
+    finally { setOcr(null); }
+  };
 
   useEffect(() => {
     if (!id) return;
@@ -46,6 +73,20 @@ export default function MyRecipeEdit() {
       <Link to={id ? `/nutrition/recipes/${id}` : '/nutrition/recipes'} className="small muted">← Abbrechen</Link>
       <div className="card" style={{ marginTop: 8 }}>
         <h2>{id ? 'Rezept bearbeiten' : 'Neues Rezept'}</h2>
+        {!id && <div className="notice small" style={{ marginBottom: 4 }}>
+          <b>Schnell aus dem Kochbuch:</b> Foto der Rezeptseite machen, die App liest Titel, Zutaten und Schritte selbst aus. Die Erkennung läuft nur auf deinem iPhone; beim ersten Mal lädt sie einmalig etwa 15 MB.
+          <label className="btn primary block" style={{ margin: '10px 0 0', color: 'var(--accent-ink)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            {ocr ? `Lese Text … ${Math.round(ocr.p * 100)} %` : 'Foto aufnehmen oder wählen'}
+            <input type="file" accept="image/*" style={{ display: 'none' }} disabled={!!ocr} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) fromPhoto(f); }} />
+          </label>
+          <details style={{ marginTop: 8 }}>
+            <summary>Oder Text einfügen (z. B. mit Live Text kopiert)</summary>
+            <p className="muted" style={{ margin: '6px 0' }}>iPhone: Foto öffnen, lange auf den Text drücken, „Alles auswählen“ und „Kopieren“, dann hier einfügen.</p>
+            <textarea rows={5} value={raw} onChange={(e) => setRaw(e.target.value)} placeholder="Rezepttext hier einfügen" />
+            <button className="btn block" type="button" style={{ marginTop: 6 }} disabled={!raw.trim()} onClick={() => fill(raw)}>Felder ausfüllen</button>
+          </details>
+          {filled && <div style={{ marginTop: 8, color: 'var(--ok)' }}>{filled}</div>}
+        </div>}
         <label>Titel</label>
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="z. B. Overnight Oats mit Beeren" />
         <label>Passt zu</label>

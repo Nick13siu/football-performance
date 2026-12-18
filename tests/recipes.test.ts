@@ -34,3 +34,30 @@ describe('Eigene Rezepte', () => {
     expect(parseRecipeFile('[{"title":"A","ingredients":["x"],"photo":"https://example.org/a.jpg"}]')[0].photo).toBeUndefined();
   });
 });
+
+import { parseRecipeText } from '../src/ui/myRecipes';
+describe('Rezepttext erkennen', () => {
+  it('mit Überschriften, umbrochenen Sätzen und Angaben', () => {
+    const r = parseRecipeText(`Bananen-Porridge
+Zubereitungszeit: 10 Min
+Zutaten für 2 Portionen
+160 g Haferflocken
+500 ml Milch
+2 Bananen
+1 Prise Salz
+Zubereitung
+Haferflocken mit Milch und Salz in einem Topf auf-
+kochen und unter Rühren 3 Minuten köcheln lassen.
+Bananen in Scheiben schneiden und darauf verteilen.`);
+    expect(r.title).toBe('Bananen-Porridge');
+    expect(r.prepMin).toBe(10);
+    expect(r.servings).toBe(2);
+    expect(r.ingredients).toEqual(['160 g Haferflocken', '500 ml Milch', '2 Bananen', '1 Prise Salz']);
+    expect(r.steps).toEqual(['Haferflocken mit Milch und Salz in einem Topf aufkochen und unter Rühren 3 Minuten köcheln lassen.', 'Bananen in Scheiben schneiden und darauf verteilen.']);
+  });
+  it('nummerierte Schritte ohne Überschriften', () => {
+    const r = parseRecipeText('Reis-Bowl\n125 g Reis\n1 Paprika\n1. Reis nach Packung kochen.\n2. Paprika würfeln und\nanbraten.');
+    expect(r.ingredients).toEqual(['125 g Reis', '1 Paprika']);
+    expect(r.steps).toEqual(['Reis nach Packung kochen.', 'Paprika würfeln und anbraten.']);
+  });
+});

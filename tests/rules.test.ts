@@ -71,3 +71,30 @@ describe('Inhalte', () => {
     expect(evaluate(plan('mobility_flow'), undefined, ctx).verdict).toBe('ok');
   });
 });
+
+describe('Regel-Engine: Zusatzregeln', () => {
+  it('englische Woche: Spiel vor 2 Tagen und in 2 Tagen → Beine vermeiden', () => {
+    const e = [ev('match', '2026-12-13T14:00'), ev('match', '2026-12-17T19:00')];
+    const ctx = buildLoadContext(e, [], new Date('2026-12-15T10:00'));
+    expect(evaluate(plan('lower_explosive'), undefined, ctx).verdict).toBe('avoid');
+  });
+  it('Rückkehr nach Pause wird erkannt', () => {
+    const e = [ev('club_training', '2026-11-20T19:00'), ev('club_training', '2026-12-14T19:00')];
+    const ctx = buildLoadContext(e, [], new Date('2026-12-15T10:00'));
+    expect(ctx.returnAfterBreakDays).toBe(24);
+    expect(evaluate(plan('lower_explosive'), undefined, ctx).verdict).not.toBe('ok');
+  });
+  it('eigener Termin mit starker Beinbelastung morgen und Klausur morgen', () => {
+    const run: CalendarEvent = { ...ev('other', '2026-12-16T10:00'), title: 'Volkslauf', legLoad: 'high' };
+    const exam: CalendarEvent = { ...ev('exam', '2026-12-16T08:00'), title: 'Mathe-Klausur' };
+    const ctx = buildLoadContext([run, exam], [], new Date('2026-12-15T10:00'));
+    expect(ctx.legEventTomorrow).toBe('Volkslauf');
+    expect(ctx.examTomorrow).toBe('Mathe-Klausur');
+    expect(evaluate(plan('lower_explosive'), undefined, ctx).verdict).not.toBe('ok');
+  });
+  it('vergangener Termin mit Beinbelastung zählt für die 48-h-Regel', () => {
+    const run: CalendarEvent = { ...ev('other', '2026-12-14T10:00'), title: 'Schulsport', legLoad: 'high' };
+    const ctx = buildLoadContext([run], [], new Date('2026-12-15T10:00'));
+    expect(ctx.recentWorkouts.length).toBe(1);
+  });
+});

@@ -8,6 +8,9 @@ import { usePace } from '../../ui/usePace';
 import { paceText } from '../../engine/pace';
 import { suggest } from '../../engine/progression';
 import { useTrainingPrefs } from '../../ui/useTrainingPrefs';
+import { beep, unlockAudio, useWakeLock } from '../../ui/workoutTools';
+import IntervalTimer from '../../ui/IntervalTimer';
+import { alternatives, type SwapMode } from '../../engine/swap';
 
 const parseRest = (rest?: string) => { const m = rest?.match(/(\d+(?:,\d+)?)/); if (!m) return 90; const n = Number(m[1].replace(',', '.')); return /min/i.test(rest!) ? Math.round(n * 60) : n; };
 
@@ -33,14 +36,25 @@ export default function Workout() {
   }, [exercises]);
   const pace = usePace();
   const prefs = useTrainingPrefs();
-  const [timer, setTimer] = useState<number | null>(null);
+  const [timerEnd, setTimerEnd] = useState<number | null>(null);
+  const [tick, setTick] = useState(Date.now());
+  const [swap, setSwap] = useState<{ eid: string; mode: SwapMode } | null>(null);
+  const allExercises = useLiveQuery(() => db.exercises.toArray(), []);
+  const timer = timerEnd == null ? null : Math.max(0, Math.ceil((timerEnd - tick) / 1000));
+  const setTimer = (sec: number | null) => { if (sec == null) setTimerEnd(null); else { unlockAudio(); setTick(Date.now()); setTimerEnd(Date.now() + sec * 1000); } };
+  useWakeLock(!!workout && !workout.finishedAt);
   const [rpe, setRpe] = useState<number | undefined>();
   const [notes, setNotes] = useState('');
+  // Pausen-Timer nach Uhrzeit statt Zählschritten: stimmt auch, wenn das iPhone kurz gesperrt war.
+  useEffect(() => {
+    if (timerEnd == null) return;
+    const t = setInterval(() => setTick(Date.now()), 250);
+    return () => clearInterval(t);
+  }, [timerEnd]);
   useEffect(() => {
     if (timer == null) return;
-    if (timer <= 0) { navigator.vibrate?.(300); setTimer(null); return; }
-    const t = setTimeout(() => setTimer(timer - 1), 1000);
-    return () => clearTimeout(t);
+    if (timer <= 0) { beep(500, 880); setTimerEnd(null); }
+    else if (timer <= 3) beep(100, 990);
   }, [timer]);
   if (!workout || !logs || !exercises) return null;
   const items = plan?.sessions.find((s) => s.key === workout.sessionKey)?.items;
@@ -69,6 +83,24 @@ export default function Workout() {
         return (
           <div className="card" key={eid}>
             <div className="row" style={{ justifyContent: 'space-between' }}><Link to={`/training/exercise/${eid}`}><b>{ex.name}</b></Link><span className="small muted">Pause {rest}</span></div>
+            {!finished && <div className="row small" style={{ gap: 12, margin: '4px 0 2px' }}>
+              {(ex.legLoad === 'medium' || ex.legLoad === 'high' || ex.impact !== 'none') && <button className="linkbtn" onClick={() => setSwap(swap?.eid === eid && swap.mode === 'joint' ? null : { eid, mode: 'joint' })}>Knie/Sprunggelenk zwickt</button>}
+              <button className="linkbtn" onClick={() => setSwap(swap?.eid === eid && swap.mode === 'equipment' ? null : { eid, mode: 'equipment' })}>Ohne Geräte</button>
+            </div>}
+            {swap?.eid === eid && allExercises && (() => {
+              const alts = alternatives(ex, allExercises, swap.mode);
+              return <div className="notice small" style={{ margin: '6px 0 10px' }}>
+                {alts.length === 0 ? 'Keine passende Ersatzübung gefunden. Lass die Übung heute weg.' : <>
+                  <b>{swap.mode === 'joint' ? 'Weniger Bein- und Sprungbelastung, ähnliche Muskeln:' : 'Nur Körpergewicht, Matte oder Band:'}</b>
+                  {alts.map((a) => <button key={a.id} className="btn block" style={{ marginTop: 6, minHeight: 40 }} onClick={async () => {
+                    const open = logs.filter((x) => x.exerciseId === eid && !x.done);
+                    await Promise.all(open.map((x) => db.setLogs.update(x.id!, { exerciseId: a.id, weightKg: undefined })));
+                    setSwap(null);
+                  }}>{a.name}</button>)}
+                  {swap.mode === 'joint' && <div className="muted" style={{ marginTop: 6 }}>Bei Schmerz gilt: nicht durchziehen. Wird es nicht besser, Check-in machen und unter Gesundheit nachsehen.</div>}
+                </>}
+              </div>;
+            })()}
             {ex.zone && paceText(ex.zone, pace?.zones ?? null) && <div className="small" style={{ color: 'var(--accent)', marginTop: 4 }}>Pace {paceText(ex.zone, pace?.zones ?? null)}</div>}
             <div className="small muted" style={{ margin: '4px 0 10px' }}>Ziel: {target}{item?.note ? ` · ${item.note}` : ''}{prev ? ` · Letztes Mal: ${prev.map((l) => `${toInput(l[primaryField] as number | undefined) || '–'}${l.weightKg ? `×${l.weightKg}kg` : ''}${l.meters && isRun ? ` (${l.meters / 1000} km)` : ''}`).join(', ')}` : ''}</div>
             {sug && <div className="notice small" style={{ marginBottom: 10 }}><b>Heute: {sugKg != null ? `${String(sugKg).replace('.', ',')} kg × ` : ''}{sug.target}</b><br /><span className="muted">{sug.text}</span></div>}
@@ -103,6 +135,7 @@ export default function Workout() {
           </div>
         );
       })}
+      {!finished && <IntervalTimer />}
       {!finished ? (
         <div className="card">
           <h2>Abschließen</h2>

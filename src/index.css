@@ -64,7 +64,7 @@ label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 6px
 .day.today .date b { color: var(--accent); }
 .ev { border-left: 3px solid var(--info); padding: 6px 10px; margin-bottom: 6px; background: var(--surface-2); border-radius: 8px; }
 .ev.match { border-color: var(--accent); } .ev.club_training { border-color: var(--info); }
-.ev.strength, .ev.explosive { border-color: var(--warn); } .ev.mobility, .ev.recovery { border-color: var(--ok); }
+.ev.strength, .ev.explosive { border-color: var(--warn); } .ev.mobility, .ev.recovery { border-color: var(--ok); } .ev.exam { border-color: var(--info); border-style: dashed; }
 .ev.cancelled { opacity: .45; text-decoration: line-through; }
 .notice { padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; }
 .notice.error { border-color: var(--danger); color: #ffd0d0; }
@@ -111,3 +111,4 @@ ol.steps { padding-left: 20px; margin: 0; } ol.steps li { margin-bottom: 6px; fo
 .anim-dots i.on { background: var(--anim-arrow); }
 
 .plate-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.linkbtn { background: none; border: 0; padding: 4px 0; color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; }

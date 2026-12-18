@@ -1,6 +1,6 @@
 export type EventType =
   | 'club_training' | 'match' | 'strength' | 'explosive'
-  | 'mobility' | 'recovery' | 'other';
+  | 'mobility' | 'recovery' | 'exam' | 'other';
 
 export type EventSource = 'spielerplus' | 'ics_file' | 'manual';
 
@@ -17,7 +17,11 @@ export interface CalendarEvent {
   description?: string;
   opponent?: string;
   homeAway?: 'home' | 'away';
+  /** Eigene Termine: wie stark die Beine belastet werden (z. B. Schulsport, Volkslauf). */
+  legLoad?: Load;
   cancelled?: boolean;
+  /** Grund, warum die App den Termin ignoriert (Vereinspause oder eigene Absage). */
+  skipReason?: string;
   importedAt?: string;
 }
 
@@ -26,6 +30,8 @@ export interface EventOverride {
   id?: number;
   eventId: number;
   typeOverride?: EventType;
+  /** Von dir abgesagt (z. B. Spiel entfällt, Training fällt aus), SpielerPlus bleibt unverändert. */
+  cancelled?: boolean;
   rpe?: number;
   notes?: string;
 }

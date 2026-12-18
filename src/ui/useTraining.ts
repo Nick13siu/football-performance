@@ -1,3 +1,4 @@
+import { loadEvents } from './loadEvents';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import type { EventType } from '../db/types';
@@ -8,7 +9,7 @@ import { isVacationActive, loadVacation, vacationPlanOk } from './useVacation';
 export function useLoadContext() {
   return useLiveQuery(async () => {
     const now = new Date();
-    const [events, overrides, workouts, rd, teamLoads, hops, vac] = await Promise.all([db.events.toArray(), db.eventOverrides.toArray(), db.workouts.toArray(), loadReadiness(now), db.teamLoads.toArray(), db.testResults.where('testId').equals('sl_hop').sortBy('date'), loadVacation()]);
+    const [events, overrides, workouts, rd, teamLoads, hops, vac] = await Promise.all([loadEvents(), db.eventOverrides.toArray(), db.workouts.toArray(), loadReadiness(now), db.teamLoads.toArray(), db.testResults.where('testId').equals('sl_hop').sortBy('date'), loadVacation()]);
     const vacationOk = isVacationActive(vac) ? vacationPlanOk(vac!, await db.plans.toArray(), await db.exercises.toArray()) : undefined;
     const hop = hops[hops.length - 1];
     const lsi = hop && now.getTime() - new Date(hop.date).getTime() < 56 * 864e5 ? hop.value : undefined;

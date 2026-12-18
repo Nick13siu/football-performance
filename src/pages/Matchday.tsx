@@ -8,6 +8,18 @@ import { dateKey, COMPLAINT_LABEL } from '../engine/readiness';
 import { useEquipment, useLoadContext } from '../ui/useTraining';
 import { rehydration } from '../engine/dayNutrition';
 import SourceLine from '../ui/SourceLine';
+import PackingCard from '../ui/PackingCard';
+import { timelineIcs } from '../engine/packing';
+
+async function shareIcs(steps: { key: string; at: Date; title: string; text: string }[], date?: string) {
+  const name = `elevenx-spieltag-${date ?? 'heute'}.ics`;
+  const file = new File([timelineIcs(steps)], name, { type: 'text/calendar' });
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'Spieltag-Ablauf' }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 
 const KEY = 'matchdayInput';
 const BOOT_LABEL: Record<string, string> = { boots_sg: 'SG (Schraubstollen)', boots_mg: 'Multiground', boots_tf: 'Tausendfüßler', boots_fg: 'FG (feste Nocken)', boots_ag: 'AG (Kunstrasen)' };
@@ -52,7 +64,7 @@ export default function Matchday() {
         <div className="seg">{md.weather.map((w) => <button key={w.id} className={(input.weather ?? 'normal') === w.id ? 'active' : ''} onClick={() => set({ weather: w.id as MatchInput['weather'] })}>{w.label}</button>)}</div>
         <label>Energielevel (1 leer, 5 voll)</label>
         <div className="seg">{[1, 2, 3, 4, 5].map((n) => <button key={n} className={input.energy === n ? 'active' : ''} onClick={() => set({ energy: n })}>{n}</button>)}</div>
-        <p className="small muted" style={{ marginBottom: 0 }}>{profile?.bodyWeightKg ? `Mengen gerechnet mit ${profile.bodyWeightKg} kg (Einstellungen).` : 'Trag in den Einstellungen dein Gewicht ein, dann rechnet die App Gramm und Milliliter aus.'}</p>
+        <p className="small muted" style={{ marginBottom: 0 }}>{profile?.bodyWeightKg ? `Trinkmenge gerechnet mit ${profile.bodyWeightKg} kg (Einstellungen).` : 'Trag in den Einstellungen dein Gewicht ein, dann rechnet die App die Trinkmenge aus.'}</p>
       </div>
 
       <div className="card">
@@ -80,7 +92,11 @@ export default function Matchday() {
           </li>
         ))}</ul>
         <SourceLine ids={[...new Set(steps.flatMap((s) => s.sources))]} />
+        <button className="btn" style={{ marginTop: 10 }} onClick={() => shareIcs(steps, input.date)}>Ablauf in den Kalender (mit Erinnerungen)</button>
+        <p className="small muted" style={{ margin: '6px 0 0' }}>Erstellt eine Kalenderdatei: jeder Schritt als kurzer Termin mit Erinnerung zur Uhrzeit. Ändert sich der Anstoß, die Datei neu erstellen und die alten Termine löschen.</p>
       </div>
+
+      <PackingCard ctx={{ surface: input.surface, weather: input.weather ?? 'normal', home: input.home }} date={input.date ?? dateKey()} bootLabel={(() => { const b = (surface as { prefer?: string[] } | undefined)?.prefer?.find((x) => owned.has(x)); return b ? BOOT_LABEL[b] : undefined; })()} />
 
       <div className="card">
         <h2>Platz und Schuhe</h2>

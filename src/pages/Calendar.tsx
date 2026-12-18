@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { db } from '../db/db';
-import type { EventType } from '../db/types';
+import type { EventType, Load } from '../db/types';
 import { useCalendar } from '../ui/useCalendar';
 import { fmtTime, TYPE_LABEL } from '../ui/format';
 import { effectiveType } from '../engine/dayContext';
+import ClubBreakCard from '../ui/ClubBreakCard';
+import { setEventSkipped } from '../ui/loadEvents';
 
 const startOfWeek = (d: Date) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
 
@@ -39,11 +41,12 @@ export default function Calendar() {
                         <span className="small muted">{fmtTime(e.start)}–{fmtTime(e.end)}</span>
                       </div>
                       <div className="row small muted" style={{ justifyContent: 'space-between' }}>
-                        <span>{e.source === 'manual' ? 'manuell' : 'SpielerPlus'}{e.cancelled ? ' · abgesagt' : ''}{e.homeAway ? ` · ${e.homeAway === 'home' ? 'Heim' : 'Auswärts'}` : ''}</span>
+                        <span>{e.source === 'manual' ? 'manuell' : 'SpielerPlus'}{e.cancelled ? ` · ${e.skipReason ?? 'abgesagt'}` : ''}{e.homeAway ? ` · ${e.homeAway === 'home' ? 'Heim' : 'Auswärts'}` : ''}</span>
                         <select style={{ width: 'auto', minHeight: 32, padding: '2px 6px' }} value={t} onChange={(ev) => setType(e.id!, e.source, ev.target.value as EventType)}>
                           {Object.entries(TYPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                         </select>
                       </div>
+                      {e.source !== 'manual' && (!e.cancelled || e.skipReason === 'von dir abgesagt') && <button className="small muted" style={{ background: 'none', border: 0, padding: '4px 0', color: 'var(--muted)' }} onClick={() => setEventSkipped(e.id!, !e.cancelled)}>{e.cancelled ? 'Findet doch statt' : 'Fällt aus'}</button>}
                       {e.source === 'manual' && <button className="small muted" style={{ background: 'none', border: 0, padding: '4px 0', color: 'var(--danger)' }} onClick={() => db.events.delete(e.id!)}>Löschen</button>}
                     </div>
                   );
@@ -54,6 +57,8 @@ export default function Calendar() {
         })}
       </div>
       {adding ? <AddEvent onDone={() => setAdding(false)} /> : <button className="btn primary block" onClick={() => setAdding(true)}>Termin hinzufügen</button>}
+      <div style={{ height: 12 }} />
+      <ClubBreakCard />
     </>
   );
 }
@@ -67,11 +72,11 @@ async function setType(eventId: number, source: string, type: EventType) {
 }
 
 function AddEvent({ onDone }: { onDone: () => void }) {
-  const [f, setF] = useState({ title: '', type: 'club_training' as EventType, date: new Date().toISOString().slice(0, 10), time: '19:00', duration: 90 });
+  const [f, setF] = useState({ title: '', type: 'club_training' as EventType, date: new Date().toISOString().slice(0, 10), time: '19:00', duration: 90, legLoad: 'none' as Load });
   const save = async () => {
     const start = new Date(`${f.date}T${f.time}`);
     const end = new Date(start.getTime() + f.duration * 60000);
-    await db.events.add({ source: 'manual', type: f.type, title: f.title || TYPE_LABEL[f.type], start: start.toISOString(), end: end.toISOString() });
+    await db.events.add({ source: 'manual', type: f.type, title: f.title || TYPE_LABEL[f.type], start: start.toISOString(), end: end.toISOString(), legLoad: ['other', 'strength', 'explosive'].includes(f.type) && f.legLoad !== 'none' ? f.legLoad : undefined });
     onDone();
   };
   return (
@@ -85,6 +90,11 @@ function AddEvent({ onDone }: { onDone: () => void }) {
         <div><label>Beginn</label><input type="time" value={f.time} onChange={(e) => setF({ ...f, time: e.target.value })} /></div>
       </div>
       <label>Dauer (Minuten)</label><input type="number" inputMode="numeric" value={f.duration} onChange={(e) => setF({ ...f, duration: Number(e.target.value) })} />
+      {['other', 'strength', 'explosive'].includes(f.type) && <>
+        <label>Beinbelastung (z. B. Schulsport, Volkslauf, Kicken)</label>
+        <div className="chips">{([['none', 'keine'], ['low', 'leicht'], ['medium', 'mittel'], ['high', 'stark']] as const).map(([v, l]) => <button key={v} className={`chip ${f.legLoad === v ? 'on' : ''}`} onClick={() => setF({ ...f, legLoad: v })}>{l}</button>)}</div>
+      </>}
+      {f.type === 'exam' && <p className="small muted">Am Vorabend empfiehlt die App dann keine harte Einheit, nur kurze Mobility.</p>}
       <div className="row" style={{ marginTop: 12 }}><button className="btn primary" onClick={save}>Speichern</button><button className="btn" onClick={onDone}>Abbrechen</button></div>
     </div>
   );

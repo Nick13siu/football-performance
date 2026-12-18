@@ -5,7 +5,7 @@ const SECTIONS: Sec[] = [
   { title: '1. Einmal einrichten (10 Minuten)', to: '/settings', items: [
     'iPhone: Seite in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Danach die App immer über dieses Icon öffnen. Safari und das Icon haben getrennte Speicher, Daten aus dem einen siehst du im anderen nicht.',
     'Einstellungen (Zahnrad oben rechts) → SpielerPlus: Kalender-Passwort eingeben. Spiele und Trainings kommen dann automatisch, die Liste wird etwa alle 2 Stunden aktualisiert.',
-    'Einstellungen → Profil: Position, Körpergewicht und Größe. Das Gewicht braucht der Spieltag für Gramm- und Milliliter-Angaben.',
+    'Einstellungen → Profil: Position, Körpergewicht und Größe. Das Gewicht braucht der Spieltag für die Trinkmenge.',
     'Einstellungen → Equipment: an- oder abschalten, was du hast, auch deine Fußballschuhe. Die App zeigt nur Übungen, die mit deinem Equipment gehen.',
     'Einstellungen → Vorbelastungen: frühere Beschwerden. Sie bleiben im Hintergrund und lösen erst wieder Hinweise aus, wenn du im Check-in Beschwerden im selben Bereich meldest.',
     'Training → Laufen → Pace-Basis: z. B. deinen Köhlbrandbrückenlauf eintragen, dann zeigt die App deine Tempobereiche.',
@@ -23,7 +23,8 @@ const SECTIONS: Sec[] = [
     'Morgens: Gesundheit → Check-in (Schlaf, Müdigkeit, Muskelkater, Wohlbefinden, Belastung gestern, Krankheitszeichen, Beschwerden).',
     'Cockpit: zeigt Regenerationsstatus, nächstes Spiel und Training, die empfohlene Zusatzeinheit, Snack, Mobility und den Gesundheitstipp.',
     'Empfehlung antippen → Plan ansehen → Einheit starten. Sätze, Wiederholungen und Gewicht eintragen, am Ende abschließen. Die App rechnet die Einheit in die nächsten 48 Stunden ein.',
-    'Läufe, FPRO-Einheiten oder Peloton: Training → Nachtragen.',
+    'Läufe, FPRO-Einheiten, Peloton oder sonstigen Sport (z. B. Schulsport): Training → Nachtragen. Garmin-Läufe als TCX- oder GPX-Datei aus Garmin Connect übernehmen.',
+    'Hast du gestern noch Sport gemacht, ohne ihn einzutragen? Der Check-in bietet „Nachtragen“ an.',
   ] },
   { title: 'Cockpit', to: '/', items: [
     'Die Ampel bei Plänen: grün passt, gelb mit Einschränkung, rot heute lieber nicht. Darunter steht immer der Grund (Spielnähe, Vereinstraining, letzte Einheiten, Check-in).',
@@ -40,9 +41,11 @@ const SECTIONS: Sec[] = [
     'Tests & Ziele (im Verlauf oder auf dem Cockpit): alle 4–6 Wochen testen, Ergebnisse eintragen, Ziele setzen und den Verlauf als Diagramm sehen. Dort stellst du auch die Trainingsphase und dein Laufziel ein.',
     'Videos: Sascha-Huber- und andere Videos, laden erst beim Antippen.',
     'Verlauf: alle Einheiten und Bestwerte.',
+    'Während der Einheit: Pausentimer piept und vibriert, darunter ein Intervall-Timer (z. B. EMOM). Der Bildschirm bleibt an. Zwickt Knie oder Sprunggelenk oder fehlt ein Gerät, tippst du bei der Übung auf den Tausch-Knopf und wählst eine schonendere Alternative.',
   ] },
   { title: 'Ernährung', to: '/nutrition', items: [
     'Genau ein Snack pro Tag, passend zum Tag (Spieltag, Tag davor, Trainingstag, Ruhetag). Rezepte antippen für Zutaten, Mengen, Zubereitung und Alternativen. Die Teller-Regel zeigt, wie viel Beilage, Gemüse und Eiweiß heute auf den Teller gehört. Unter „Meine Rezepte“ legst du eigene Rezepte an, z. B. aus deinen Kochbüchern.',
+    'Meine Rezepte: Rezept aus deinem Kochbuch fotografieren, die App liest Titel, Zutaten und Schritte selbst (beim ersten Mal etwa 15 MB Download, danach offline). Prüf das Ergebnis kurz, Brüche und Spalten liest die Erkennung nicht immer richtig. Alternative: Text im Foto lange drücken (Live Text), kopieren und unter „Oder Text einfügen“ einsetzen.',
     'Deine Routinen (Shake, isotonisches Getränk) und eine Einordnung deiner Nahrungsergänzung mit Höchstmengen.',
     'Während Spiel und Lauf: Mengen für Datteln, Gummibärchen, Gel oder isotonisches Getränk in der Halbzeit, Rote-Bete-Saft vor dem Spiel, Gels beim Laufen. Zählt nicht als Snack des Tages.',
   ] },
@@ -57,10 +60,14 @@ const SECTIONS: Sec[] = [
     'Anstoß kommt aus dem Kalender. Ergänze Treffpunkt, Anfahrt, Heim/Auswärts, Platz, Wetter und Energielevel.',
     'Die App baut den Ablauf: Hauptmahlzeit, Trinken, Losfahren, Snack, Beschwerden-Check, Aktivierung, FIFA 11+ (Teil 1 und 3), Halbzeit, Auslaufen, Shake, Nachtrinken.',
     'Platz und Schuhe: welche deiner Schuhe passen.',
+    'Fährst du früh los, rückt die Hauptmahlzeit nach vorn und der Snack wird zum Snack unterwegs.',
+    '„Ablauf in den Kalender“ erstellt eine Kalenderdatei mit Erinnerung zu jedem Schritt.',
+    'Packliste: passt sich an Platz, Wetter und Auswärtsspiel an. Unter „Eigene Dinge bearbeiten“ legst du fest, was du immer oder nur bei Hitze, Kälte, Nässe oder auswärts mitnimmst.',
   ] },
   { title: 'Kalender', to: '/calendar', items: [
     'Kalender-Symbol oben rechts. Termine aus SpielerPlus siehst du hier. Wenn ein Termin falsch erkannt wurde (z. B. Spiel statt Training), den Typ direkt ändern.',
-    'Eigene Termine (z. B. Läufe) mit „Termin hinzufügen“.',
+    'Eigene Termine (z. B. Läufe, Schulsport, Klausuren) mit „Termin hinzufügen“. Bei Schulsport oder Volkslauf die Beinbelastung wählen, dann zählt der Termin in der 48-h-Regel.',
+    'Winterpause oder Trainingsausfall: unten im Kalender „Vereinspause“ mit Zeitraum anlegen. Trainings darin gelten als ausgefallen, Spiele nur, wenn du „Auch Spiele“ anhakst. Einzelne Termine schaltest du mit „Fällt aus“ ab. Ein abgesagtes Spiel kannst du auf der Startseite mit „Spiel entfällt?“ streichen.',
     'GitHub schaltet die automatische Kalender-Aktualisierung in öffentlichen Repos ab, wenn 60 Tage lang nichts am Repo passiert. Solange ich an der App arbeite, passiert das nicht. Falls neue Termine einmal ausbleiben: GitHub → Repo → Actions → Workflow wieder aktivieren.',
   ] },
   { title: 'Daten und Quellen', to: '/sources', items: [
