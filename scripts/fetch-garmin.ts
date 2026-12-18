@@ -15,6 +15,16 @@ const tok = await fetch(`${BASE}/personalapitoken-service/personal-api/personal-
 if (!tok.ok) { console.error(`Garmin: Schlüssel abgelehnt (HTTP ${tok.status}). Abgelaufen oder falsch kopiert?`); process.exit(1); }
 const token = (await tok.text()).trim();
 
+/** Nur Feldnamen und Listenlängen, nie Werte (das Log ist öffentlich). */
+function skeleton(x: unknown, depth = 0): string {
+  if (Array.isArray(x)) return `[${x.length}${x.length ? ' × ' + skeleton(x[0], depth + 1) : ''}]`;
+  if (x && typeof x === 'object') {
+    if (depth >= 3) return '{…}';
+    const e = Object.entries(x as Record<string, unknown>).slice(0, 25);
+    return `{${e.map(([k, v]) => (v && typeof v === 'object' ? `${k}:${skeleton(v, depth + 1)}` : k)).join(', ')}}`;
+  }
+  return x === undefined || x === null ? 'leer' : typeof x;
+}
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const end = new Date(); const start = new Date(); start.setDate(end.getDate() - 21);
 async function get(path: string, params: Record<string, string | number> = {}) {
@@ -24,18 +34,21 @@ async function get(path: string, params: Record<string, string | number> = {}) {
   if (!r.ok) { console.log(`Garmin ${name}: HTTP ${r.status}`); return undefined; }
   const text = await r.text();
   let json: unknown; try { json = text ? JSON.parse(text) : undefined; } catch { console.log(`Garmin ${name}: keine JSON-Antwort`); return undefined; }
-  const shape = Array.isArray(json) ? `Liste mit ${json.length} Einträgen` : json && typeof json === 'object' ? `Felder: ${Object.keys(json).slice(0, 12).join(', ')}` : 'leer';
-  console.log(`Garmin ${name}: OK, ${shape}`);
+  console.log(`Garmin ${name}: OK, Aufbau (nur Feldnamen): ${skeleton(json)}`);
   return json;
 }
 const range = { startDate: iso(start), endDate: iso(end) };
-const [sleep, summaries, hrv, activities] = await Promise.all([
+const yesterday = new Date(); yesterday.setDate(end.getDate() - 1);
+const [sleep, summaries, hrv, activities, sleepToday, sleepYesterday] = await Promise.all([
   get('/sleep-service/sleep/dailySleepSummariesByDate', range),
   get('/usersummary-service/v2/dailysummaries', range),
   get(`/hrv-service/hrv/daily/${range.startDate}/${range.endDate}`),
-  get('/activitylist-service/activities/search/activities', { start: 0, limit: 40, startDate: range.startDate, endDate: range.endDate }),
+  // ohne Datumsfilter: die letzten 40 Aktivitäten; gefiltert wird in der App (14 Tage)
+  get('/activitylist-service/activities/search/activities', { start: 0, limit: 40 }),
+  get('/sleep-service/sleep/dailySleep', { date: iso(end) }),
+  get('/sleep-service/sleep/dailySleep', { date: iso(yesterday) }),
 ]);
-const data = summarizeGarmin({ sleep, summaries, hrv, activities });
+const data = summarizeGarmin({ sleep: [sleep, sleepToday, sleepYesterday], summaries, hrv, activities });
 writeFileSync('public/garmin.enc.json', JSON.stringify(await encryptCalendar(JSON.stringify(data), pass)));
 const n = (k: 'sleepH' | 'restingHr' | 'hrv') => data.days.filter((d) => d[k] != null).length;
 console.log(`Garmin verschlüsselt: ${data.activities.length} Aktivitäten, Schlaf an ${n('sleepH')}, Ruhepuls an ${n('restingHr')}, HRV an ${n('hrv')} Tagen.`);
