@@ -26,7 +26,7 @@ const SECTIONS: Sec[] = [
     'Das Cockpit zeigt unter „Noch einzutragen“, was fehlt. Unter „Dein Wochenziel“ wählst du, wie viel Zeit du heute hast, und bekommst passende kurze Einheiten.',
     'Cockpit: zeigt Regenerationsstatus, nächstes Spiel und Training, die empfohlene Zusatzeinheit, Snack, Mobility und den Gesundheitstipp.',
     'Empfehlung antippen → Plan ansehen → Einheit starten. Sätze, Wiederholungen und Gewicht eintragen, am Ende abschließen. Die App rechnet die Einheit in die nächsten 48 Stunden ein.',
-    'Läufe, FPRO-Einheiten, Peloton oder sonstigen Sport (z. B. Schulsport): Training → Nachtragen. Garmin-Läufe als TCX- oder GPX-Datei aus Garmin Connect übernehmen.',
+    'Läufe, FPRO-Einheiten, Peloton oder sonstigen Sport (z. B. Schulsport): Training → Nachtragen. Garmin-Aktivitäten stehen dort oben unter „Neu von Garmin“, sobald die Schnittstelle eingerichtet ist (Einstellungen → Garmin Connect). Sonst als TCX- oder GPX-Datei.',
     'Hast du gestern noch Sport gemacht, ohne ihn einzutragen? Im Check-in unter „Mehr Angaben“ → „Nachtragen“.',
   ] },
   { title: 'Cockpit', to: '/', items: [

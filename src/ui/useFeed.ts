@@ -14,6 +14,7 @@ import { weekProgress, weekStart } from '../engine/motivation';
 import { detectPhase } from '../engine/phase';
 import { dateKey } from '../engine/readiness';
 import { loadInbox, type InboxMessage } from './inbox';
+import { loadGarmin, loadImported, openActivities } from '../garmin/sync';
 
 export interface FeedTask extends OpenEntry { prio: number }
 export interface NewsItem { id: string; date: string; title: string; text: string; to: string }
@@ -45,6 +46,8 @@ export async function loadTasks(now = new Date()): Promise<FeedTask[]> {
     const p = weekProgress(workouts, prefs.extraPerWeek, now);
     if (p.done < p.target) tasks.push({ id: 'goal', text: `Wochenziel ${p.done}/${p.target} Zusatzeinheiten`, to: '/?focus=goal', label: 'Ziel', prio: 8 });
   }
+  const garminOpen = openActivities(await loadGarmin(), await loadImported(), now).length;
+  if (garminOpen) tasks.push({ id: 'garmin', text: `${garminOpen} neue Garmin-Aktivität${garminOpen === 1 ? '' : 'en'} übernehmen oder ignorieren`, to: '/training/log?focus=garmin', label: 'Garmin', prio: 4 });
   if ((nData > 0 || workouts.length > 0) && (backup == null || backup >= 30)) tasks.push({ id: 'backup', text: backup == null ? 'Noch kein Backup gespeichert' : `Letztes Backup vor ${backup} Tagen`, to: '/settings?focus=data', label: 'Sichern', prio: 9 });
   return tasks.sort((a, b) => a.prio - b.prio);
 }

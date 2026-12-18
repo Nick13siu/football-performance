@@ -10,6 +10,7 @@ import PushCard from '../ui/PushCard';
 import { HISTORY_OPTIONS } from '../engine/history';
 import { setHistory, setHistoryAlways, useHistory, useHistoryAlways } from '../ui/useHistory';
 import { APP_VERSION, BUILT_AT, hardReload } from '../ui/UpdateBanner';
+import GarminCard from '../ui/GarminCard';
 
 export default function Settings() {
   const equipment = useLiveQuery(() => db.equipment.toArray());
@@ -82,6 +83,7 @@ export default function Settings() {
       <Link className="btn block" style={{ marginBottom: 12 }} to="/features">Funktionsübersicht</Link>
       <button className="btn block" style={{ marginBottom: 12 }} onClick={() => { setMsg('Aktualisiere …'); refreshEverything(); }}>Jetzt aktualisieren (Termine und App-Version)</button>
       <p id="version" className="small muted" style={{ margin: '-4px 0 12px', textAlign: 'center' }}>Version {APP_VERSION} · gebaut {new Date(BUILT_AT).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })} · <button className="linkbtn small" onClick={() => { if (window.confirm('App-Cache leeren und neu laden? Deine Daten bleiben erhalten.')) hardReload(); }}>Hängt an alter Version? Cache leeren</button></p>
+      <GarminCard />
       <div className="card" id="data">
         <h2>Daten & Datenschutz</h2>
         <p className="small muted">Alle Daten liegen nur lokal auf diesem Gerät. Es gibt keinen Server und kein Konto. Gesundheitsangaben (Check-ins, Vorbelastungen) verlassen das Gerät nur, wenn du selbst ein Backup exportierst.</p>

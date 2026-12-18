@@ -29,6 +29,13 @@ jobs:
         env:
           SPIELERPLUS_ICS_URL: ${{ secrets.SPIELERPLUS_ICS_URL }}
           CALENDAR_PASSPHRASE: ${{ secrets.CALENDAR_PASSPHRASE }}
+      - name: Garmin Connect (Personal API) holen und verschlüsseln
+        # Ein Garmin-Fehler soll Kalender und App-Update nicht blockieren.
+        continue-on-error: true
+        run: npx tsx scripts/fetch-garmin.ts
+        env:
+          GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
+          CALENDAR_PASSPHRASE: ${{ secrets.CALENDAR_PASSPHRASE }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

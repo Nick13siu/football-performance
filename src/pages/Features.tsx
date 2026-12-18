@@ -38,7 +38,7 @@ export default function Features() {
       'Belastungsgefüge je Übung (Umfang, Pause, Intensität, Gewicht, Tempo, Häufigkeit) und Gewichtsvorschlag aus deinem letzten Training (Steigerungsregel nach ACSM 2009).',
       `${videos.length} Videos (offline mit Hinweis statt leerem Fenster), Trainingsprotokoll mit Verlauf und Bestwerten, Nachtragen von Läufen, FPRO, Peloton und sonstigem Sport.`,
       'Im Training: Pausentimer mit Ton und Vibration, Intervall-Timer (z. B. EMOM), Bildschirm bleibt an. Übung tauschen, wenn Knie/Sprunggelenk zwicken oder keine Geräte da sind.',
-      'Läufe aus Garmin Connect als TCX- oder GPX-Datei übernehmen (Datum, Dauer, Strecke, Puls).',
+      'Garmin Connect über die offizielle Personal API (Abruf alle 2 Stunden über GitHub, verschlüsselt): Schlaf und Ruhepuls landen im Check-in, neue Aktivitäten erscheinen zum Übernehmen oder Ignorieren. Ohne Schnittstelle: TCX- oder GPX-Datei.',
       'Nach mehr als 14 Tagen Pause schlägt die App bei einer Übung etwa 20 % weniger Gewicht vor; nach 3 Einheiten ohne Fortschritt einen Reizwechsel. Laufpläne machen nach einer Pause dort weiter, wo du aufgehört hast.',
       'FIFA 11+ Teil 2 als 12-Minuten-Block mit Wochenzähler (2× pro Woche).',
       'Alle 48 Videos aus deiner YouTube-Playlist in 10 Gruppen (russische Titel übersetzt), mit Minuten und Hinweis „hart“. Sie erscheinen auch in Plänen, bei Beschwerden, Mobility, Laufen, Urlaub, Essen und in Pause und Vorbereitung. Eigene Videos per Link hinzufügen (bleiben auf dem Gerät und im Backup).',

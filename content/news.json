@@ -1,5 +1,12 @@
 [
   {
+    "id": "n-2026-12-18-garmin",
+    "date": "2026-12-18",
+    "title": "Garmin Connect verbinden",
+    "text": "Über die offizielle Personal API: Schlaf und Ruhepuls im Check-in, Aktivitäten zum Übernehmen. Einmal einrichten unter Einstellungen.",
+    "to": "/settings?focus=garmin"
+  },
+  {
     "id": "n-2026-12-18-bell",
     "date": "2026-12-18",
     "title": "Neu: Glocke mit Aufgaben und Mitteilungen",

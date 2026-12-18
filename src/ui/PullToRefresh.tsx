@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { db } from '../db/db';
+import { syncGarmin } from '../garmin/sync';
 import { syncSpielerPlus } from '../calendar/sync';
 
 const THRESHOLD = 80; // Pixel, ab denen beim Loslassen aktualisiert wird
@@ -24,6 +25,7 @@ async function syncCalendar() {
   const viaGitHub = await db.settings.get('calendarPassphrase').catch(() => undefined);
   const s = await db.syncStatus.get('spielerplus').catch(() => undefined);
   if (viaGitHub?.value || s?.url) await syncSpielerPlus().catch(() => {});
+  if (viaGitHub?.value) await syncGarmin().catch(() => {});
 }
 
 export async function refreshEverything() {

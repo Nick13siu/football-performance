@@ -9,6 +9,8 @@ import { dailyTip } from '../engine/tips';
 import symptoms from '../../content/symptoms.json';
 import SourceLine from '../ui/SourceLine';
 import TeamLoadPrompt from '../ui/TeamLoadPrompt';
+import { garminDay, useGarmin } from '../garmin/sync';
+import type { GarminDay } from '../garmin/extract';
 
 const ILLNESS: { id: Illness; label: string }[] = [
   { id: 'none', label: 'Gesund' },
@@ -61,8 +63,9 @@ function YesNo({ label, value, onChange }: { label: string; value: boolean; onCh
 const QUICK = SCALES.filter((s) => s.key === 'fatigue' || s.key === 'soreness' || s.key === 'wellbeing');
 const MORE = SCALES.filter((s) => s.key === 'sleepQuality' || s.key === 'load');
 
-function CheckInForm({ initial, onDone }: { initial?: CheckIn; onDone: () => void }) {
-  const [c, setC] = useState<CheckIn>(initial ?? { date: dateKey(), illness: 'none', complaints: [], sleepHours: 8, savedAt: '' });
+function CheckInForm({ initial, onDone, garmin }: { initial?: CheckIn; onDone: () => void; garmin?: GarminDay }) {
+  const [c, setC] = useState<CheckIn>(initial ?? { date: dateKey(), illness: 'none', complaints: [], sleepHours: garmin?.sleepH ?? 8, restingHr: garmin?.restingHr, savedAt: '' });
+  const fromGarmin = !initial && garmin && (garmin.sleepH != null || garmin.restingHr != null);
   const [ill, setIll] = useState(!!initial && initial.illness !== 'none');
   const [pain, setPain] = useState(!!initial && initial.complaints.length > 0);
   const [more, setMore] = useState(!!initial && (initial.sleepQuality != null || initial.load != null || !!initial.sitting || initial.restingHr != null));
@@ -77,6 +80,7 @@ function CheckInForm({ initial, onDone }: { initial?: CheckIn; onDone: () => voi
   return (
     <div className="card" id="checkin">
       <h2>Check-in heute <span className="small muted" style={{ fontWeight: 400 }}>· ca. 30 Sekunden</span></h2>
+      {fromGarmin && <p className="small muted" style={{ margin: '0 0 4px' }}>Von Garmin übernommen: {[garmin!.sleepH != null && `Schlaf ${String(garmin!.sleepH).replace('.', ',')} h`, garmin!.restingHr != null && `Ruhepuls ${garmin!.restingHr}`].filter(Boolean).join(', ')}. Bitte kurz prüfen.</p>}
       <label>Schlafdauer: <b style={{ color: 'var(--text)' }}>{c.sleepHours} h</b></label>
       <input type="range" min={3} max={12} step={0.5} value={c.sleepHours ?? 8} onChange={(e) => set({ sleepHours: Number(e.target.value) })} aria-label="Schlafdauer in Stunden" style={{ minHeight: 32, padding: 0 }} />
       {QUICK.map((s) => (
@@ -128,7 +132,8 @@ export default function Health() {
     return { all, list: all.filter((c) => c.date >= dateKey(d7)), today: all.find((c) => c.date === key), history, antibiotics: await loadAntibiotics() };
   }, [key]);
   const [editing, setEditing] = useState(false);
-  if (!data) return null;
+  const garmin = useGarmin();
+  if (!data || !garmin) return null;
   const prev = data.all.filter((c) => c.date !== key);
   const ab = data.antibiotics;
   const r = assessReadiness(data.today, prev, data.history, ab);
@@ -144,7 +149,7 @@ export default function Health() {
         <SourceLine ids={tip.sources} />
       </div>
       {(!data.today || editing)
-        ? <><CheckInForm key={data.today?.savedAt ?? 'new'} initial={data.today} onDone={() => setEditing(false)} /><TeamLoadPrompt /></>
+        ? <><CheckInForm key={data.today?.savedAt ?? 'new'} initial={data.today} garmin={garminDay(garmin, key)} onDone={() => setEditing(false)} /><TeamLoadPrompt /></>
         : r && <div className="card">
             <h2>Regenerationsstatus heute</h2>
             <ReadinessCard r={r} />
