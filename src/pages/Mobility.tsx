@@ -8,6 +8,8 @@ import { effectiveType } from '../engine/dayContext';
 import mob from '../../content/mobility.json';
 import SourceLine from '../ui/SourceLine';
 import type { Exercise } from '../db/types';
+import PlaylistPicks from '../ui/PlaylistPicks';
+import { dateKey } from '../engine/readiness';
 
 const TYPES = mob.types as Record<string, string>;
 const dose = (e?: Exercise) => (e ? Object.values(e.methods)[0]?.reps : '');
@@ -22,12 +24,14 @@ export default function Mobility() {
   const exercises = useLiveQuery(() => db.exercises.toArray());
   const plans = useLiveQuery(() => db.plans.bulkGet(['regen_roll', 'mobility_flow', 'ankle_stability', 'foot_ankle']));
   const cal = useCalendar();
+  const sitting = useLiveQuery(async () => !!(await db.checkins.get(dateKey()))?.sitting, []);
   const [sitSel, setSit] = useState<string | null>(null);
   const [region, setRegion] = useState('hip');
   if (!exercises || !plans) return null;
   const tag = cal?.ctx.matchdayTag;
   const tip = tag === 'MD+1' ? 'Gestern war Spiel: heute lockeres Rollen und Mobility statt hartem Training.'
     : tag === 'MD' ? 'Spieltag: kurz Mobility im Aufwärmen (z. B. World’s Greatest Stretch), ausgiebiges Rollen lieber nach dem Spiel.'
+    : sitting ? 'Heute viel Sitzen laut Check-in: vor dem Training 3–5 Min Hüftbeuger und Brustwirbelsäule öffnen (Routine „Allgemein“), auch zwischendurch in Pausen.'
     : 'Nach dem Training: 10–15 Min Rollen. An freien Tagen: Mobility-Routine.';
   return (
     <>
@@ -37,7 +41,7 @@ export default function Mobility() {
         <p className="small" style={{ marginBottom: 0 }}>{tip}</p>
       </div>
       {(() => {
-        const auto = tag === 'MD' ? 'pre_match' : tag === 'MD+1' ? 'rest' : cal?.ctx.eventsToday.some((e) => effectiveType(e, cal.overrides) === 'club_training') ? 'pre_training' : 'general';
+        const auto = tag === 'MD' ? 'pre_match' : tag === 'MD+1' ? 'rest' : sitting ? 'general' : cal?.ctx.eventsToday.some((e) => effectiveType(e, cal.overrides) === 'club_training') ? 'pre_training' : 'general';
         const sit = mob.situations.find((x) => x.id === (sitSel ?? auto))!;
         return (
           <div className="card">
@@ -79,6 +83,7 @@ export default function Mobility() {
         <p><b>Massagepistole:</b> Konnte ich nicht prüfen. Für die App wurde keine Studie dazu ausgewertet, deshalb gibt es nur Sicherheitsregeln, keine Wirkversprechen.</p>
         <p style={{ marginBottom: 0 }}><Link to="/sources" style={{ textDecoration: 'underline' }}>Alle Quellen</Link></p>
       </div>
+      <PlaylistPicks use="mobility" />
     </>
   );
 }

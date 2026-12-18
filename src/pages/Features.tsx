@@ -25,6 +25,8 @@ export default function Features() {
       'Vereinspause (z. B. Winterpause): Trainings im Zeitraum gelten als ausgefallen, Spiele auf Wunsch auch. Einzelne Termine mit „Fällt aus“ abschalten, Spiel absagen mit einem Tippen auf der Startseite.',
       'Eigene Termine mit Beinbelastung (Schulsport, Volkslauf) zählen in der 48-h-Regel. Klausuren als eigener Termintyp: am Abend davor keine harte Einheit.',
       'Englische Woche, Rückkehr nach mindestens 14 Tagen Pause und starke Beinbelastung am nächsten Tag werden in der Ampel berücksichtigt.',
+      'Cockpit: „Noch einzutragen“ (Check-in, Bewertungen, Profil, Tests), Wochenziel mit Serie und Vorschläge nach Zeitbudget (10–45 Min). Push: Anstoß an freien Tagen, Testtage, Wochenrückblick.',
+      'Vorbereitung erkennt die App automatisch: die ersten 5 Wochen nach einer Pause von mindestens 14 Tagen.',
     ] },
     { title: 'Training', to: '/training', items: [
       `${c.ex} Übungen, jede mit Animation, Ausführungshinweisen, Fehlern, Dosierung und Quellen.`,
@@ -35,6 +37,8 @@ export default function Features() {
       `${videos.length} Videos (offline mit Hinweis statt leerem Fenster), Trainingsprotokoll mit Verlauf und Bestwerten, Nachtragen von Läufen, FPRO, Peloton und sonstigem Sport.`,
       'Im Training: Pausentimer mit Ton und Vibration, Intervall-Timer (z. B. EMOM), Bildschirm bleibt an. Übung tauschen, wenn Knie/Sprunggelenk zwicken oder keine Geräte da sind.',
       'Läufe aus Garmin Connect als TCX- oder GPX-Datei übernehmen (Datum, Dauer, Strecke, Puls).',
+      'Nach mehr als 14 Tagen Pause schlägt die App bei einer Übung etwa 20 % weniger Gewicht vor; nach 3 Einheiten ohne Fortschritt einen Reizwechsel. Laufpläne machen nach einer Pause dort weiter, wo du aufgehört hast.',
+      'FIFA 11+ Teil 2 als 12-Minuten-Block mit Wochenzähler (2× pro Woche).',
       'Videos aus deiner YouTube-Playlist mit Einordnung, eigene Videos per Link hinzufügen (bleiben auf dem Gerät und im Backup).',
     ] },
     { title: 'Tests, Ziele und Phasen', to: '/progress', items: [
@@ -58,11 +62,14 @@ export default function Features() {
       'Check-in, Regenerationsstatus mit Gründen, 7-Tage-Verlauf, Ruhepuls-Abweichung, Antibiotika-Schalter mit Ruhetagen.',
       `${symptoms.items.length} Beschwerden-Themen mit Warnzeichen, rezeptfreien Mitteln laut Quelle und wann zum Arzt.`,
       `${tips.tips.length} Tagestipps nach Jahreszeit. Vorbelastungen nur lokal im Hintergrund.`,
+      'Kopfstoß im Check-in: Sperre und Rückkehr in 6 Stufen nach dem Konsens 2022. Schlafschuld über 3 Nächte. „Viel sitzen“ schaltet eine kurze Hüft- und BWS-Routine vor.',
+      'Kurzbericht für Arzt oder Physio (Krankheitstage, Beschwerden, Trainingsumfang). Jahresbilanz unter Tests & Ziele.',
     ] },
     { title: 'Spieltag', to: '/matchday', items: [
       'Ablauf ab Anstoß mit Uhrzeiten, Lebensmittel-Mengen statt Gramm, Trinkmenge nach Körpergewicht, FIFA 11+, Platz und passende Schuhe, Hitze- und Kälte-Hinweise.',
       'Frühe Abfahrt verschiebt Mahlzeit und Snack nach vorn. Ablauf als Kalenderdatei mit Erinnerungen. Packliste nach Platz, Wetter und Auswärtsspiel mit eigenen Dingen zum Abhaken.',
       'Platz „Halle“ für Hallenturniere mit Hallenschuhen.',
+      'Turnier-Modus (mehrere kurze Spiele, Essen und Trinken dazwischen), Bank-Modus mit Einwechsel-Aktivierung, Koffein-Hinweis bei Abendspielen, 5-Minuten-Essen nach späten Spielen, Schweißrate pro Stunde.',
     ] },
     { title: 'Daten', to: '/sources', items: [
       `${c.src} geprüfte Quellen mit Evidenzstufe. Alle persönlichen Daten bleiben auf dem Gerät, Backup als Datei.`,

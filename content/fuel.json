@@ -41,9 +41,10 @@
     ],
     "before": {
       "name": "Rote-Bete-Saft (Nitrat), optional vor dem Spiel",
-      "text": "Laut Konsens sind Shots mit etwa 400 mg Nitrat (6–8 mmol) im Fußball verbreitet, eingenommen 2–3 Stunden vor dem Anstoß. Ob das bei Trainierten etwas bringt, ist unsicher. Nebenwirkungen sind nicht bekannt, manche bekommen Magen-Darm-Probleme. Der Urin kann sich rot färben, dann taugt die Urinfarbe nicht als Trinkkontrolle. Nur nach Test im Training einsetzen.",
+      "text": "Laut Konsens sind Shots mit etwa 400 mg Nitrat (6–8 mmol) im Fußball verbreitet, eingenommen 2–3 Stunden vor dem Anstoß. Ob das bei Trainierten etwas bringt, ist unsicher. Nebenwirkungen sind nicht bekannt, manche bekommen Magen-Darm-Probleme. Der Urin kann sich rot färben, dann taugt die Urinfarbe nicht als Trinkkontrolle. Nur nach Test im Training einsetzen. Am Spieltag keine antiseptische Mundspülung: Erst Bakterien im Mund machen aus dem Nitrat Nitrit, Mundspülung senkt das deutlich. Zähneputzen ist davon nicht betroffen.",
       "sources": [
-        "abreu2021nutrition"
+        "abreu2021nutrition",
+        "kapil2013mouthwash"
       ]
     },
     "popular": {

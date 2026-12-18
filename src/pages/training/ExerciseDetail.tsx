@@ -14,7 +14,7 @@ import { useEquipment } from '../../ui/useTraining';
 import { useActiveHistory } from '../../ui/useHistory';
 import { exerciseNotes } from '../../engine/history';
 import HistoryNotes from '../../ui/HistoryNotes';
-import { lastSessionSets, suggest } from '../../engine/progression';
+import { exerciseHistory, suggest } from '../../engine/progression';
 import { useTrainingPrefs } from '../../ui/useTrainingPrefs';
 import type { Exercise } from '../../db/types';
 
@@ -47,7 +47,8 @@ export default function ExerciseDetail() {
   const pace = usePace();
   const history = useActiveHistory();
   const prefs = useTrainingPrefs();
-  const last = useLiveQuery(async () => lastSessionSets(await db.setLogs.where('exerciseId').equals(id).toArray()), [id]);
+  const hist = useLiveQuery(async () => exerciseHistory(await db.setLogs.where('exerciseId').equals(id).toArray(), new Map((await db.workouts.toArray()).map((w) => [w.id!, w.startedAt]))), [id]);
+  const last = hist?.last;
   if (!ex || !groups || !equipment) return null;
   const gName = (m: string) => groups.find((g) => g.id === m)?.name ?? m;
   const missing = ex.equipment.filter((q) => eq && !eq.has(q));
@@ -82,7 +83,7 @@ export default function ExerciseDetail() {
       {Object.entries(ex.methods).map(([k, d]) => (
         <div className="card" key={k}>
           <h2>{METHOD_LABEL[k]}</h2>
-          {(() => { const sg = suggest(ex, d!.reps, last ?? [], prefs?.stepKg ?? 2, k, prefs?.maxKg); const f = frequency(ex, k); return (<>
+          {(() => { const sg = suggest(ex, d!.reps, last ?? [], prefs?.stepKg ?? 2, k, prefs?.maxKg, { daysSince: hist?.daysSince, earlier: hist?.earlier }); const f = frequency(ex, k); return (<>
           <div className="grid2 small">
             <div><span className="muted">Umfang</span><br /><b>{d!.sets} Sätze × {d!.reps}</b></div>
             <div><span className="muted">Pause (Dichte)</span><br /><b>{d!.rest}</b></div>

@@ -98,3 +98,14 @@ describe('Regel-Engine: Zusatzregeln', () => {
     expect(ctx.recentWorkouts.length).toBe(1);
   });
 });
+
+describe('48-h-Regel nach Uhrzeit', () => {
+  it('hartes Vereinstraining Do bis 21:30 zählt Sa 9:30 noch (36 h)', () => {
+    const tr: CalendarEvent = { id: 7, source: 'spielerplus', type: 'club_training', title: 'Training', start: new Date('2027-01-07T20:00').toISOString(), end: new Date('2027-01-07T21:30').toISOString() };
+    const tl = [{ eventId: 7, date: '2027-01-07', kind: 'club_training' as const, minutes: 90, rpe: 8, savedAt: '' }];
+    const ctx = buildLoadContext([tr], [], new Date('2027-01-09T09:30'), undefined, undefined, tl);
+    expect(evaluate(plan('lower_explosive'), undefined, ctx).reasons.some((r) => r.text.includes('48 h'))).toBe(true);
+    const later = buildLoadContext([tr], [], new Date('2027-01-09T22:00'), undefined, undefined, tl);
+    expect(evaluate(plan('lower_explosive'), undefined, later).reasons.some((r) => r.text.includes('48 h'))).toBe(false);
+  });
+});

@@ -11,6 +11,7 @@ import { snackSituation } from '../engine/snack';
 import { ReadinessCard } from './Health';
 import { dailyTip } from '../engine/tips';
 import TeamLoadPrompt from '../ui/TeamLoadPrompt';
+import { MotivationCard, OpenEntriesCard } from '../ui/MotivationCards';
 import CockpitNotices from '../ui/CockpitNotices';
 import { setEventSkipped } from '../ui/loadEvents';
 
@@ -45,6 +46,7 @@ export default function Dashboard() {
       </div>
       <CockpitNotices />
       <TeamLoadPrompt />
+      <OpenEntriesCard />
       <div className="grid2">
         <div className="card">
           <h2>Nächstes Spiel</h2>
@@ -80,6 +82,7 @@ export default function Dashboard() {
         {ctx.matchdayTag === 'MD' && <Link className="btn primary" to="/matchday">Spieltag-Ablauf</Link>}
         <p className="small muted" style={{ marginBottom: 0 }}>Regelbasiert aus Kalender, deinen letzten Einheiten{lc.readiness ? ' und deinem Check-in' : '. Mit Check-in fließen auch Schlaf, Muskelkater und Beschwerden ein'}.</p>
       </div>
+      {ctx.matchdayTag !== 'MD' && !lc.readiness?.noTraining && <MotivationCard ctx={lc.ctx} planOk={vacOk} />}
       <div className="grid2">
         <Link to="/nutrition" className="card" style={{ display: 'block' }}>
           <h2>Snack heute</h2>
@@ -88,7 +91,7 @@ export default function Dashboard() {
         </Link>
         <Link to="/mobility" className="card" style={{ display: 'block' }}>
           <h2>Mobility heute</h2>
-          <div className="small">{ctx.matchdayTag === 'MD+1' ? 'Blackroll + Mobility (Regeneration)' : ctx.matchdayTag === 'MD' ? 'Kurz im Aufwärmen' : 'Nach dem Training 10–15 Min rollen'}</div>
+          <div className="small">{lc.sitting && ctx.matchdayTag !== 'MD' ? '3–5 Min Hüftbeuger und Brustwirbelsäule (viel Sitzen)' : ctx.matchdayTag === 'MD+1' ? 'Blackroll + Mobility (Regeneration)' : ctx.matchdayTag === 'MD' ? 'Kurz im Aufwärmen' : 'Nach dem Training 10–15 Min rollen'}</div>
         </Link>
       </div>
       <div className="grid2">

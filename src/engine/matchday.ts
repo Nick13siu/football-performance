@@ -12,6 +12,10 @@ export interface MatchInput {
   weather?: 'normal' | 'cold' | 'hot';
   energy?: number;          // 1 leer … 5 voll
   weightKg?: number;        // nur lokal, für die Trinkmenge
+  /** Bank: Einwechselspieler-Ablauf. */
+  bench?: boolean;
+  /** Turnier (z. B. Halle): mehrere kurze Spiele. */
+  tournament?: { games: number; gameMin: number; end?: string };
 }
 export interface Step { at: Date; title: string; text: string; sources: string[]; link?: { to: string; label: string }; key: string; }
 
@@ -47,11 +51,26 @@ export function buildTimeline(input: MatchInput, base = new Date()): Step[] {
   s('check', arrive, 'Beschwerden-Check', 'Kurz durchgehen, ob du schmerzfrei sprinten, stoppen und schießen kannst (siehe unten). Gesundheit geht vor: Bei Warnzeichen nicht spielen und dem Trainer Bescheid geben.', ['heuristic']);
   s('activate', add(ko, -45), 'Eigene Aktivierung (5 Min)', 'Locker einlaufen und ein paar Übungen aus dem Lauf-ABC (Skippings, Anfersen), dazu Hüftmobilität. Danach Team-Aufwärmen.', ['heuristic'], { to: '/training/plan/running_technique', label: 'Lauf-ABC' });
   s('warmup', add(ko, -35), 'Aufwärmen: FIFA 11+ Teil 1 und 3', 'Vor Spielen laut Handbuch nur die Laufübungen: Teil 1 (ca. 8 Min) zu Beginn, Teil 3 (ca. 2 Min) am Ende. Wenn das Team ein eigenes Programm hat, gilt das.', ['fifa11_manual']);
-  s('kickoff', ko, 'Anstoß', 'Im Spiel: dein isotonisches Getränk (auf dem Etikett 6–8 % Kohlenhydrate).', ['abreu2021nutrition']);
-  s('half', add(ko, 45), 'Halbzeit', 'Wasser oder isotonisches Getränk. Wenn du magst, eine Halbzeit-Portion Datteln, Gummibärchen oder 1 Gel (Mengen unter Ernährung → Während Spiel und Lauf). Bei Kälte Jacke an.', ['abreu2021nutrition']);
-  const end = add(ko, 105);
+  const late = ko.getHours() >= 17;
+  const caffeine = late ? ' Abendspiel: ab dem Nachmittag lieber ohne Koffein (Cola, Energydrink, Kaffee, Koffein-Gel), damit du danach schlafen kannst.' : '';
+  let end: Date;
+  if (input.tournament) {
+    const t = input.tournament;
+    const games = Math.max(1, Math.min(10, t.games || 1));
+    end = t.end ? parseKickoff({ ...input, kickoff: t.end }, base) : add(ko, games * ((t.gameMin || 12) + 30));
+    s('kickoff', ko, 'Erstes Spiel', `Turnier mit ${games} Spielen à ${t.gameMin || 12} Min. Im Spiel und dazwischen dein isotonisches Getränk.${caffeine}`, ['abreu2021nutrition']);
+    s('between', add(ko, (t.gameMin || 12) + 5), 'Zwischen den Spielen', 'Nach jedem Spiel: ein paar Schlucke trinken, eine kleine Portion essen (½ Banane, 1 Reiswaffel, ein paar Datteln oder Gummibärchen), Jacke an und warm bleiben. 5 Min vor dem nächsten Spiel 2–3 kurze Antritte und Richtungswechsel. Bei langen Pausen (über 1 h) etwas mehr essen, z. B. ein belegtes Brötchen.', ['abreu2021nutrition', 'heuristic']);
+  } else {
+    end = add(ko, 105);
+    s('kickoff', ko, 'Anstoß', `Im Spiel: dein isotonisches Getränk (auf dem Etikett 6–8 % Kohlenhydrate).${caffeine}`, ['abreu2021nutrition']);
+    s('half', add(ko, 45), 'Halbzeit', `${input.bench ? 'Mit aufs Feld und mitmachen, wenn sich die Ersatzspieler warm machen. ' : ''}Wasser oder isotonisches Getränk. Wenn du magst, eine Halbzeit-Portion Datteln, Gummibärchen oder 1 Gel (Mengen unter Ernährung → Während Spiel und Lauf). Bei Kälte Jacke an.`, ['abreu2021nutrition']);
+    if (input.bench) {
+      s('bench', add(ko, 60), 'Auf der Bank: warm bleiben', 'Jacke an. In der 2. Halbzeit etwa alle 10–15 Min 2–3 Min locker bewegen (Traben, Skippings, Hüftkreisen).', ['hills2018substitutes', 'heuristic']);
+      s('subin', add(ko, 65), 'Wenn du eingewechselt wirst', '3–5 Min Aktivierung an der Seitenlinie: locker laufen, Ausfallschritte, Beinpendel, dann 2–3 kurze Antritte über 10–15 m. Ein paar Schlucke isotonisches Getränk. Sofort ins Tempo kommen, du bist frischer als die anderen.', ['hills2018substitutes', 'heuristic']);
+    }
+  }
   s('cooldown', end, 'Abpfiff: Auslaufen', '5–10 Min locker auslaufen und leichte Mobility. Blackroll lieber am Abend oder am Tag danach.', ['heuristic'], { to: '/mobility', label: 'Mobility' });
-  s('shake', add(end, 15), 'Proteinshake und etwas Kohlenhydratreiches', 'Dein Proteinshake, dazu z. B. 1 Banane oder ein belegtes Brötchen. Danach eine normale Mahlzeit nach Teller-Regel (halber Teller Beilage).', ['abreu2021nutrition', 'athletesplate']);
+  s('shake', add(end, 15), 'Proteinshake und etwas Kohlenhydratreiches', `Dein Proteinshake, dazu z. B. 1 Banane oder ein belegtes Brötchen. Danach eine normale Mahlzeit nach Teller-Regel (halber Teller Beilage).${end.getHours() >= 20 || end.getHours() < 4 ? ' Spät zu Hause? 5-Minuten-Essen: 2–3 Scheiben Brot mit Käse, Ei oder Putenaufschnitt und ein Glas Milch, oder eine Portion Haferflocken mit Milch und Banane.' : ''}`, ['abreu2021nutrition', 'athletesplate']);
   s('rehydrate', add(end, 30), 'Nachtrinken', 'Pro kg Gewichtsverlust etwa 1,5 l, am besten innerhalb von 2–4 h. Dafür vor und nach dem Spiel wiegen.', ['abreu2021nutrition']);
   return steps.sort((a, b) => a.at.getTime() - b.at.getTime());
 }

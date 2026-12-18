@@ -44,6 +44,11 @@ export default function Week() {
       <div className="card">
         <h2>Deine nächsten 7 Tage</h2>
         <p className="small" style={{ marginTop: 0 }}>{total} Zusatzeinheiten verteilt um Spiel und Vereinstraining. Ziel: {prefs.extraPerWeek} Einheiten + {prefs.runsPerWeek} Lauf pro Woche (<Link to="/settings" style={{ textDecoration: 'underline' }}>ändern</Link>).</p>
+        {!vacOn && ph.phase !== 'break' && (() => {
+          const mon = new Date(); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7)); mon.setHours(0, 0, 0, 0);
+          const n = data.workouts.filter((w) => w.planId === 'fifa11_part2' && w.finishedAt && new Date(w.finishedAt) >= mon).length;
+          return <div className="notice small" style={{ marginBottom: 8 }}><b>Verletzungsschutz: FIFA 11+ Teil 2 diese Woche {n}/2.</b> 12 Min Kraft und Balance (Plank, Nordics, Copenhagen), am besten an MD-4/MD-3 oder vor dem Vereinstraining. Laut FIFA-11+-Handbuch mindestens 2× pro Woche, wenn das Team es nicht schon im Training macht. <Link to="/training/plan/fifa11_part2" style={{ textDecoration: 'underline' }}>Zum Block</Link></div>;
+        })()}
         {vacOn && <div className="notice small" style={{ marginBottom: 8 }}>Urlaubsmodus bis {new Date(data.vacation!.to + 'T12:00').toLocaleDateString('de-DE')}: nur Pläne, die mit deinem Urlaubs-Equipment gehen.</div>}
         <p className="small" style={{ marginTop: 0 }}>Phase: <b>{PHASES[ph.phase].name}</b>{ph.auto ? ' (automatisch)' : ''} · <Link to="/progress" style={{ textDecoration: 'underline' }}>Phase und Ziele</Link></p>
         <p className="small muted" style={{ marginBottom: 0 }}>Die Ampel ist dieselbe wie bei der Tagesempfehlung. Reihenfolge und Abstände sind Planungsregeln der App. 1–2 Kraft-Einheiten pro Woche in der Saison stützen sich auf Silva 2015 (<Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link>). Der Plan rechnet sich bei jedem Öffnen neu, z. B. nach einem Check-in oder neuen Terminen.</p>

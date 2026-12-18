@@ -6,14 +6,13 @@ import picks from '../../../content/playlistPicks.json';
 import VideoEmbed from '../../ui/VideoEmbed';
 import { db } from '../../db/db';
 import { parseYouTube } from '../../engine/youtube';
+import { PickRow, MY_VIDEOS, type MyVideo } from '../../ui/PlaylistPicks';
 
 type Cat = { category: string; videos: { id: string; title: string | null }[] };
-export interface MyVideo { id: string; start?: number; title: string; category: string; addedAt: string }
-const MY = 'myVideos';
+const MY = MY_VIDEOS;
 const PLAYLIST = '__playlist';
 const MINE = '__mine';
 const PLAYLIST_URL = 'https://www.youtube.com/playlist?list=PLD1wLiCIfVNvJl1X2YHMpQKC81N2uXgK0';
-const search = (t: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(t)}`;
 
 export default function Videos() {
   const cats = videos as Cat[];
@@ -24,7 +23,6 @@ export default function Videos() {
   const save = (list: MyVideo[]) => db.settings.put({ key: MY, value: list });
   const parsed = form ? parseYouTube(form.link) : null;
   const current = cats.find((c) => c.category === cat);
-  const mineByTitle = new Map(mine.map((v) => [v.title, v]));
   const groups = [...new Set(picks.picks.map((p) => p.category))];
 
   const addForm = form && (
@@ -81,21 +79,7 @@ export default function Videos() {
           {groups.map((g) => (
             <div className="card" key={g}>
               <h2>{g}</h2>
-              <ul className="list">{picks.picks.filter((p) => p.category === g).map((p) => {
-                const saved = mineByTitle.get(p.title);
-                return (
-                  <li key={p.title} style={{ display: 'block' }}>
-                    <b className="small">{p.title}</b>
-                    <div className="small muted">{p.why}</div>
-                    {saved ? <div style={{ marginTop: 8 }}><VideoEmbed id={saved.id} start={saved.start} title={saved.title} /></div> : (
-                      <div className="row small" style={{ gap: 14, marginTop: 4 }}>
-                        <a href={search(p.title)} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>Auf YouTube suchen</a>
-                        <button className="linkbtn small" onClick={() => { setForm({ link: '', title: p.title, category: p.category }); window.scrollTo(0, 0); }}>Link einfügen</button>
-                      </div>
-                    )}
-                  </li>
-                );
-              })}</ul>
+              <ul className="list">{picks.picks.filter((p) => p.category === g).map((p) => <PickRow key={p.title} title={p.title} why={p.why} category={p.category} mine={mine} />)}</ul>
             </div>
           ))}
           <div className="card">

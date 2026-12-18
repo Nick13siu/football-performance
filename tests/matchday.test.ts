@@ -38,3 +38,22 @@ describe('Spieltag', () => {
     ids.forEach((id) => expect(src.has(id), id).toBe(true));
   });
 });
+
+describe('Turnier, Bank und Abendspiel', () => {
+  it('Turnier: Zwischen-den-Spielen-Schritt, keine Halbzeit', () => {
+    const st = buildTimeline({ kickoff: '10:00', date: '2027-01-02', tournament: { games: 4, gameMin: 12, end: '15:00' } });
+    expect(st.some((s) => s.key === 'between')).toBe(true);
+    expect(st.some((s) => s.key === 'half')).toBe(false);
+    expect(st.find((s) => s.key === 'cooldown')!.at.getHours()).toBe(15);
+  });
+  it('Bank: Einwechsel-Schritte', () => {
+    const st = buildTimeline({ kickoff: '15:00', date: '2027-01-10', bench: true });
+    expect(st.some((s) => s.key === 'subin')).toBe(true);
+  });
+  it('Abendspiel: Koffein-Hinweis und spätes Essen', () => {
+    const st = buildTimeline({ kickoff: '19:30', date: '2027-01-10' });
+    expect(st.find((s) => s.key === 'kickoff')!.text).toContain('Koffein');
+    expect(st.find((s) => s.key === 'shake')!.text).toContain('5-Minuten-Essen');
+    expect(buildTimeline({ kickoff: '15:00', date: '2027-01-10' }).find((s) => s.key === 'kickoff')!.text).not.toContain('Koffein');
+  });
+});

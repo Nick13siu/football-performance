@@ -56,6 +56,14 @@ export default function Matchday() {
           <div><label>Treffpunkt (optional)</label><input type="time" value={input.meet ?? ''} onChange={(e) => set({ meet: e.target.value || undefined })} /></div>
           <div><label>Anfahrt (Min)</label><input type="number" inputMode="numeric" min={0} value={input.travelMin ?? ''} onChange={(e) => set({ travelMin: e.target.value ? Number(e.target.value) : undefined })} /></div>
         </div>
+        <label>Art</label>
+        <div className="seg"><button className={!input.tournament ? 'active' : ''} onClick={() => set({ tournament: undefined })}>Spiel</button><button className={input.tournament ? 'active' : ''} onClick={() => set({ tournament: input.tournament ?? { games: 4, gameMin: 12 }, surface: input.surface ?? 'indoor' })}>Turnier</button></div>
+        {input.tournament && <div className="grid2">
+          <div><label>Spiele</label><input type="number" inputMode="numeric" min={1} max={10} value={input.tournament.games} onChange={(e) => set({ tournament: { ...input.tournament!, games: Number(e.target.value) || 1 } })} /></div>
+          <div><label>Min pro Spiel</label><input type="number" inputMode="numeric" min={5} max={45} value={input.tournament.gameMin} onChange={(e) => set({ tournament: { ...input.tournament!, gameMin: Number(e.target.value) || 12 } })} /></div>
+          <div><label>Ende (ca., optional)</label><input type="time" value={input.tournament.end ?? ''} onChange={(e) => set({ tournament: { ...input.tournament!, end: e.target.value || undefined } })} /></div>
+        </div>}
+        {!input.tournament && <label className="row" style={{ gap: 8, color: 'var(--text)' }}><input type="checkbox" style={{ width: 20, minHeight: 20 }} checked={!!input.bench} onChange={(e) => set({ bench: e.target.checked })} />Ich sitze voraussichtlich auf der Bank</label>}
         <label>Spielort</label>
         <div className="seg"><button className={input.home ? 'active' : ''} onClick={() => set({ home: true })}>Heim</button><button className={input.home === false ? 'active' : ''} onClick={() => set({ home: false })}>Auswärts</button></div>
         <label>Platz</label>
@@ -135,6 +143,7 @@ function SweatCheck() {
   const [b, setB] = useState('');
   const [a, setA] = useState('');
   const [d, setD] = useState('');
+  const [mins, setMins] = useState('');
   const n = (x: string) => Number(x.replace(',', '.'));
   const ok = n(b) > 30 && n(a) > 30 && n(b) >= n(a);
   const r = ok ? rehydration(n(b), n(a), d ? n(d) : 0) : null;
@@ -142,15 +151,18 @@ function SweatCheck() {
   return (
     <div className="card">
       <h2>Schweißverlust-Check</h2>
-      <p className="small" style={{ marginTop: 0 }}>Vor und nach dem Spiel wiegen (gleiche Kleidung, abgetrocknet).</p>
+      <p className="small" style={{ marginTop: 0 }}>Vor und nach dem Spiel oder Training wiegen (gleiche Kleidung, abgetrocknet).</p>
       <div className="grid2">
         <div><label>Vorher (kg)</label><input inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} /></div>
         <div><label>Nachher (kg)</label><input inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} /></div>
       </div>
-      <label>Im Spiel getrunken (Liter, optional)</label>
-      <input inputMode="decimal" value={d} onChange={(e) => setD(e.target.value)} />
+      <div className="grid2">
+        <div><label>Getrunken (Liter, optional)</label><input inputMode="decimal" value={d} onChange={(e) => setD(e.target.value)} /></div>
+        <div><label>Dauer (Min, optional)</label><input inputMode="numeric" value={mins} onChange={(e) => setMins(e.target.value)} /></div>
+      </div>
       {r && <div className="notice small" style={{ marginTop: 10 }}>
         Verlust {f(r.lossKg)} kg ({f(r.pct)} % deines Gewichts){d ? `, geschwitzt etwa ${f(r.sweatL)} l` : ''}.<br />
+        {d && n(mins) > 10 && <>Deine Schweißrate: etwa <b>{f(r.sweatL / (n(mins) / 60))} l pro Stunde</b> ((Gewichtsverlust + Getrunkenes) ÷ Stunden). Einmal im Winter und einmal im Sommer messen, dann weißt du, wie viel du pro Stunde trinken solltest.<br /></>}
         <b>Nachtrinken: etwa {f(r.drinkL)} l</b> in den nächsten 2–4 Stunden ({f(r.lossKg)} kg × 1,5 l), am besten mit etwas Natrium (0,46–1,15 g pro Liter, z. B. isotonisches Getränk oder salzige Mahlzeit dazu).
         {r.pct >= 2 && <><br />Mehr als 2 % verloren: beim nächsten Spiel mehr trinken. Etwa 2 % Verlust verschlechtern die Leistung in der Hitze (Racinais 2015).</>}
       </div>}

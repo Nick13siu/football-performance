@@ -8,6 +8,7 @@ import { useLoadContext } from '../../ui/useTraining';
 import { VerdictPill } from '../../ui/bits';
 import { usePace } from '../../ui/usePace';
 import { paceText } from '../../engine/pace';
+import { planPosition } from '../../engine/planProgress';
 
 export default function RunPlanDetail() {
   const { id = '' } = useParams();
@@ -15,12 +16,15 @@ export default function RunPlanDetail() {
   const plan = useLiveQuery(() => db.runPlans.get(id), [id]);
   const exercises = useLiveQuery(() => db.exercises.toArray());
   const start = useLiveQuery(async () => ((await db.settings.get(`${id}Start`))?.value as string) ?? '', [id]);
-  const done = useLiveQuery(async () => new Set((await db.workouts.where('planId').equals(id).toArray()).filter((w) => w.finishedAt).map((w) => w.sessionKey)), [id]);
+  const finished = useLiveQuery(async () => (await db.workouts.where('planId').equals(id).toArray()).filter((w) => w.finishedAt), [id]);
+  const done = finished && new Set(finished.map((w) => w.sessionKey));
   const sources = useLiveQuery(async () => (plan ? (await db.sources.bulkGet(plan.sources)).filter(Boolean) : []), [plan]);
   const lc = useLoadContext();
   const pace = usePace();
   if (!plan || !exercises || !done || !lc || start === undefined || !pace) return null;
-  const current = start ? Math.floor((Date.now() - new Date(start).getTime()) / (7 * 86400000)) + 1 : undefined;
+  const lastDone = finished!.map((w) => w.finishedAt!).sort().pop();
+  const pos = planPosition(plan.weeks, done, start || undefined, lastDone);
+  const current = done.size || start ? pos.week : undefined;
   const total = plan.weeks.reduce((n, w) => n + w.runs.length, 0);
   return (
     <>
@@ -31,7 +35,10 @@ export default function RunPlanDetail() {
         <ul style={{ margin: 0, paddingLeft: 18 }}>{plan.principles.map((p, i) => <li key={i} className="small">{p}</li>)}</ul>
         <label>Startdatum (Montag von Woche 1)</label>
         <input type="date" value={start} onChange={(e) => db.settings.put({ key: `${id}Start`, value: e.target.value })} />
-        <p className="small muted" style={{ marginBottom: 0 }}>{done.size} von {total} Läufen erledigt{current && current >= 1 && current <= plan.weeks.length ? ` · aktuell Woche ${current}` : ''}</p>
+        <p className="small muted" style={{ marginBottom: 0 }}>{done.size} von {total} Läufen erledigt{current && current >= 1 && current <= plan.weeks.length ? ` · weiter mit Woche ${current}` : ''}</p>
+        {pos.repeat && <div className="notice small" style={{ marginTop: 8 }}>{pos.pauseDays} Tage ohne Lauf aus diesem Plan: Wiederhole zuerst Woche {pos.week}, dann geht es normal weiter.</div>}
+        {!pos.repeat && pos.behind >= 1 && <div className="notice small" style={{ marginTop: 8 }}>Nach Kalender wärst du in Woche {pos.calendarWeek}. Der Plan springt nach einer Pause nicht weiter, sondern macht bei Woche {pos.week} weiter. Ein Zieltermin verschiebt sich dann entsprechend.</div>}
+        <p className="small muted" style={{ marginBottom: 0 }}>Spiele und Vereinstrainings haben Vorrang: Die Ampel an jedem Lauf rechnet sie ein. Planungsregel der App.</p>
       </div>
       {plan.weeks.map((w) => (
         <div key={w.n} className="card" style={current === w.n ? { borderColor: 'var(--accent)' } : undefined}>

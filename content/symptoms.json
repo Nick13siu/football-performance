@@ -389,6 +389,41 @@
       "sources": [
         "cheung2003doms"
       ]
+    },
+    {
+      "id": "head",
+      "kind": "complaint",
+      "title": "Kopfstoß / Verdacht auf Gehirnerschütterung",
+      "causes": "Ein Schlag gegen den Kopf (Zusammenprall, Ellbogen, Sturz, auch ein harter Ball) kann eine Gehirnerschütterung auslösen. Sichtbare Zeichen laut CRT6: regungslos liegen bleiben, langsam aufstehen, Verwirrtheit, leerer Blick, Gleichgewichtsprobleme, Verletzung im Gesicht. Dazu können Kopfschmerz, Schwindel, Übelkeit oder Gedächtnislücken kommen. Ob es eine Gehirnerschütterung ist, kann nur eine ärztliche Untersuchung klären.",
+      "everyday": [
+        "Bei Verdacht sofort raus aus Spiel oder Training und nicht am selben Tag zurück, auch wenn es sich besser anfühlt.",
+        "Die ersten 24–48 h ruhig angehen, aber keine strikte Bettruhe. Leichter Alltag und Spazierengehen sind laut Konsens in Ordnung, Bildschirmzeit begrenzen.",
+        "Nicht selbst Auto fahren, solange Beschwerden bestehen."
+      ],
+      "recovery": [
+        "Schule zuerst: Lesen und Lernen in kurzen Blöcken, dann Teilzeit, dann voller Schultag. Bei mehr als leichter Verstärkung der Beschwerden langsamer machen."
+      ],
+      "training": {
+        "status": "pause",
+        "text": "Rückkehr in 6 Stufen, jede meist mindestens 24 h: 1. Alltag ohne Verstärkung der Beschwerden, 2. lockeres bis moderates Ausdauertraining (z. B. Rad), 3. Laufen und Übungen allein ohne Kopfkontakt, 4. Training ohne Zweikampf, 5. volles Training, 6. Spiel. Werden die Beschwerden in Stufe 1–3 mehr als leicht stärker: Pause und am nächsten Tag neu versuchen. Stufe 4–6 erst, wenn alle Beschwerden weg sind, und vor dem vollen Training ärztliche Freigabe."
+      },
+      "doctor": [
+        "Immer ärztlich abklären lassen, auch bei leichten Beschwerden.",
+        "Vor der Rückkehr ins volle Training ärztliche Freigabe."
+      ],
+      "urgent": [
+        "Nackenschmerz oder Druckschmerz im Nacken.",
+        "Doppelbilder.",
+        "Schwäche, Kribbeln oder Brennen in Armen oder Beinen.",
+        "Starke oder zunehmende Kopfschmerzen.",
+        "Krampfanfall, Bewusstlosigkeit (auch kurz) oder zunehmende Benommenheit.",
+        "Erbrechen.",
+        "Zunehmende Unruhe, Aggressivität oder Verwirrtheit."
+      ],
+      "sources": [
+        "patricios2023concussion",
+        "crt6"
+      ]
     }
   ]
 }

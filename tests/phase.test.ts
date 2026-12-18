@@ -19,3 +19,14 @@ describe('phase', () => {
     expect(resolvePhase('prep', [ev('club_training', 1)], now).phase).toBe('prep');
   });
 });
+
+describe('Vorbereitung nach Pause', () => {
+  it('erste 5 Wochen nach mindestens 14 Tagen Pause = Vorbereitung', () => {
+    const evs = [ev('club_training', -30), ev('club_training', -10), ev('club_training', -8), ev('club_training', 2)];
+    expect(detectPhase(evs).phase).toBe('prep');
+    const old = [ev('club_training', -60), ev('club_training', -40), ev('club_training', -3), ev('club_training', 2)];
+    expect(detectPhase(old).phase).toBe('prep');
+    const normal = [ev('club_training', -7), ev('club_training', -5), ev('club_training', -3), ev('club_training', 2)];
+    expect(detectPhase(normal).phase).toBe('season');
+  });
+});

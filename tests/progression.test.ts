@@ -49,3 +49,21 @@ describe('Progression', () => {
     expect(s.weightKg).toBe(12);
   });
 });
+
+describe('Wiedereinstieg und Plateau', () => {
+  const s = (w: number, reps: number[], wid = 1): SetLog[] => reps.map((r, i) => ({ workoutId: wid, exerciseId: 'x', setIndex: i, done: true, reps: r, weightKg: w }));
+  it('nach mehr als 14 Tagen Pause etwa 20 % leichter', () => {
+    const sg = suggest(ex(), '8–12', s(12, [13, 13, 13]), 2, 'h', 13, { daysSince: 21 })!;
+    expect(sg.kind).toBe('reduce');
+    expect(sg.weightKg).toBe(10);
+    expect(sg.text).toContain('21 Tagen');
+    expect(suggest(ex(), '8–12', s(12, [13, 13, 13]), 2, 'h', 13, { daysSince: 5 })!.kind).not.toBe('reduce');
+  });
+  it('3 Einheiten ohne Fortschritt: Reizwechsel-Hinweis', () => {
+    const last = s(10, [9, 9, 9], 4);
+    const earlier = [s(10, [9, 9, 9], 3), s(10, [9, 9, 9], 2), s(10, [10, 9, 9], 1)];
+    expect(suggest(ex(), '8–12', last, 2, 'h', 13, { earlier })!.text).toContain('Reiz wechseln');
+    const better = [s(10, [9, 9, 8], 3), s(10, [8, 8, 8], 2), s(10, [8, 8, 8], 1)];
+    expect(suggest(ex(), '8–12', last, 2, 'h', 13, { earlier: better })!.text).not.toContain('Reiz wechseln');
+  });
+});

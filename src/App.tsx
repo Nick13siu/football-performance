@@ -25,6 +25,8 @@ import ExerciseDetail from './pages/training/ExerciseDetail';
 import Plans from './pages/training/Plans';
 import Week from './pages/training/Week';
 import Progress from './pages/Progress';
+import Summary from './pages/Summary';
+import HealthReport from './pages/HealthReport';
 import PlanDetail from './pages/training/PlanDetail';
 import Workout from './pages/training/Workout';
 import History from './pages/training/History';
@@ -56,7 +58,7 @@ function ScrollTop() {
   useEffect(() => { if (type !== 'POP') window.scrollTo(0, 0); }, [pathname, search, type]);
   return null;
 }
-const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/guide': 'So nutzt du ELEVENX', '/features': 'Funktionsübersicht', '/progress': 'Tests & Ziele', '/training/plans': 'Training', '/training/week': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
+const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/guide': 'So nutzt du ELEVENX', '/features': 'Funktionsübersicht', '/progress': 'Tests & Ziele', '/progress/year': 'Jahresbilanz', '/health/report': 'Kurzbericht', '/training/plans': 'Training', '/training/week': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
 const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : p.startsWith('/training/run/') ? 'Laufplan' : p.startsWith('/health/') ? 'Gesundheit' : p.startsWith('/nutrition/recipes') ? 'Rezepte' : p.startsWith('/nutrition/') ? 'Snack' : '');
 const TOP_LEVEL = ['/training/week', '/training/plans', '/training/history', '/training/run'];
 
@@ -94,6 +96,7 @@ export default function App() {
           <Route path="/training/plans" element={<Plans />} />
           <Route path="/training/week" element={<Week />} />
           <Route path="/progress" element={<Progress />} />
+          <Route path="/progress/year" element={<Summary />} />
           <Route path="/training/history" element={<History />} />
           <Route path="/training/muscle/:id" element={<MuscleExercises />} />
           <Route path="/training/exercise/:id" element={<ExerciseDetail />} />
@@ -108,6 +111,7 @@ export default function App() {
           <Route path="/nutrition" element={<Nutrition />} />
           <Route path="/mobility" element={<Mobility />} />
           <Route path="/health" element={<Health />} />
+          <Route path="/health/report" element={<HealthReport />} />
           <Route path="/health/:id" element={<SymptomDetail />} />
           <Route path="/matchday" element={<Matchday />} />
           <Route path="/guide" element={<Guide />} />

@@ -17,3 +17,19 @@ describe('Erinnerungen', () => {
     expect(dueReminders([t], new Date('2026-12-17T21:05:00Z'))).toHaveLength(0);
   });
 });
+
+describe('Anstöße', () => {
+  const plan = { quiet: [{ from: '2026-12-19', to: '2027-01-01' }], nudgeHourWeekday: 16, nudgeHourWeekend: 11, testDates: ['2027-01-05'], weeklyReview: { weekday: 0, hour: 18 } };
+  const ev = (type: CalendarEvent['type'], iso: string): CalendarEvent => ({ source: 'spielerplus', type, title: type, start: new Date(iso).toISOString(), end: new Date(new Date(iso).getTime() + 5400000).toISOString() });
+  it('freier Wochentag 16 Uhr: Anstoß; mit Training nicht; im Urlaub nicht', () => {
+    expect(dueReminders([], new Date('2027-01-12T15:10:00Z'), plan).map((r) => r.tag)).toContain('nudge');
+    expect(dueReminders([ev('club_training', '2027-01-12T19:00:00+01:00')], new Date('2027-01-12T15:10:00Z'), plan).map((r) => r.tag)).not.toContain('nudge');
+    expect(dueReminders([ev('match', '2027-01-13T15:00:00+01:00')], new Date('2027-01-12T15:10:00Z'), plan).map((r) => r.tag)).not.toContain('nudge');
+    expect(dueReminders([], new Date('2026-12-22T15:10:00Z'), plan).map((r) => r.tag)).not.toContain('nudge');
+  });
+  it('Testtag und Wochenrückblick', () => {
+    expect(dueReminders([], new Date('2027-01-05T16:10:00Z'), plan).map((r) => r.tag)).toContain('tests');
+    expect(dueReminders([], new Date('2027-01-10T17:10:00Z'), plan).map((r) => r.tag)).toContain('week');
+    expect(dueReminders([], new Date('2027-01-10T10:10:00Z'), plan).map((r) => r.tag)).toContain('nudge');
+  });
+});

@@ -19,7 +19,7 @@ export interface Readiness {
 }
 
 export const LEVEL_LABEL: Record<ReadinessLevel, string> = { green: 'Bereit', yellow: 'Eingeschränkt', red: 'Nur leicht', sick: 'Krank: Pause' };
-export const COMPLAINT_LABEL: Record<Complaint, string> = { back: 'Rücken', knee: 'Knie', ankle: 'Sprunggelenk', groin: 'Leiste/Adduktoren', hamstring: 'Oberschenkel hinten', other: 'Sonstiges' };
+export const COMPLAINT_LABEL: Record<Complaint, string> = { back: 'Rücken', knee: 'Knie', ankle: 'Sprunggelenk', groin: 'Leiste/Adduktoren', hamstring: 'Oberschenkel hinten', head: 'Kopfstoß', other: 'Sonstiges' };
 const LOWER: Complaint[] = ['knee', 'ankle', 'groin', 'hamstring'];
 
 export function dateKey(d = new Date()) {
@@ -75,6 +75,25 @@ export function assessReadiness(today: CheckIn | undefined, previous: CheckIn[] 
     f.push({ effect: 'caution', text: 'In den letzten Tagen krank: schrittweise einsteigen, noch keine hochintensive Einheit. Die Dauer der Stufen ist eine Planungsregel der App.', sources: ['mayo_illness', 'heuristic'] });
   }
 
+  // Kopfstoß / Verdacht auf Gehirnerschütterung (Konsens Amsterdam 2022): raus, ärztlich abklären, stufenweise zurück.
+  if (today.complaints.includes('head')) {
+    r.noTraining = true;
+    f.push({ effect: 'avoid', text: 'Kopfstoß oder Verdacht auf Gehirnerschütterung: heute kein Training und kein Spiel, ärztlich abklären lassen. Danach Rückkehr in 6 Stufen, je mindestens 24 h. Warnzeichen unter Beschwerden → Kopfstoß.', sources: ['patricios2023concussion', 'crt6'] });
+  } else {
+    const lastHead = previous.filter((c) => c.complaints?.includes('head')).map((c) => c.date).sort().pop();
+    if (lastHead && daysBetween(lastHead, today.date) <= 14) {
+      cap('niedrig'); r.avoidImpact = true; r.avoidLegHeavy = true;
+      f.push({ effect: 'caution', text: `Kopfstoß vor ${daysBetween(lastHead, today.date)} Tagen: nur Stufe für Stufe zurück (Alltag, lockeres Rad, Laufen allein, Training ohne Zweikampf, volles Training, Spiel). Volles Training erst ohne Beschwerden und mit ärztlicher Freigabe.`, sources: ['patricios2023concussion'] });
+    }
+  }
+
+  // Schlafschuld über 3 Nächte (Planungsregel der App, gestützt auf walsh2021sleep und milewski2014sleep).
+  const nights = [today, ...[...recent].sort((a, b) => b.date.localeCompare(a.date))].filter((c) => c.sleepHours !== undefined).slice(0, 3);
+  if (nights.length === 3 && (today.sleepHours ?? 0) >= 7) {
+    const avg = nights.reduce((a, c) => a + (c.sleepHours ?? 0), 0) / 3;
+    if (avg < 7) { cap('mittel'); f.push({ effect: 'caution', text: `Die letzten 3 Nächte im Schnitt ${avg.toFixed(1).replace('.', ',')} h Schlaf. Dauerhaft zu wenig Schlaf hängt mit mehr Verletzungen zusammen. Heute keine Ausbelastung, früher ins Bett.`, sources: ['walsh2021sleep', 'milewski2014sleep', 'heuristic'] }); }
+  }
+
   const ab = antibioticsBlock(antibiotics, today.date);
   if (ab?.blocked) {
     r.noTraining = true;
@@ -115,8 +134,9 @@ export function assessReadiness(today: CheckIn | undefined, previous: CheckIn[] 
     f.push({ effect: 'caution', text: 'Gestern sehr hohe Belastung: heute keine schwere Beineinheit.', sources: ['heuristic'] });
   }
   const pain = today.pain ?? 0;
-  if (today.complaints.length) {
-    const names = today.complaints.map((c) => COMPLAINT_LABEL[c]).join(', ');
+  const body = today.complaints.filter((c) => c !== 'head');
+  if (body.length) {
+    const names = body.map((c) => COMPLAINT_LABEL[c]).join(', ');
     const lower = today.complaints.some((c) => LOWER.includes(c));
     if (lower) { r.avoidImpact = true; if (pain >= 4) r.avoidLegHeavy = true; }
     if (today.complaints.includes('back')) r.avoidLegHeavy = true;

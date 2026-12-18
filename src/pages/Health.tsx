@@ -24,7 +24,7 @@ const SCALES: { key: 'sleepQuality' | 'fatigue' | 'soreness' | 'wellbeing' | 'lo
 ];
 export const LEVEL_CLASS: Record<Readiness['level'], string> = { green: 'ok', yellow: 'warn', red: 'danger', sick: 'danger' };
 const ILL_TO_SYMPTOM: Record<Illness, string | undefined> = { none: undefined, above: 'cold', below: 'cough', fever: 'fever' };
-const COMPLAINT_TO_SYMPTOM: Partial<Record<Complaint, string>> = { back: 'back', knee: 'knee', ankle: 'ankle', groin: 'groin', hamstring: 'hamstring' };
+const COMPLAINT_TO_SYMPTOM: Partial<Record<Complaint, string>> = { back: 'back', knee: 'knee', ankle: 'ankle', groin: 'groin', hamstring: 'hamstring', head: 'head' };
 
 function Scale({ value, onChange }: { value?: number; onChange: (v: number) => void }) {
   return <div className="seg" style={{ marginBottom: 4 }}>{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" className={value === n ? 'active' : ''} onClick={() => onChange(n)}>{n}</button>)}</div>;
@@ -65,6 +65,7 @@ function CheckInForm({ initial, onDone }: { initial?: CheckIn; onDone: () => voi
       <div className="chips" style={{ flexWrap: 'wrap' }}>{ILLNESS.map((o) => <button key={o.id} type="button" className={`chip ${c.illness === o.id ? 'on' : ''}`} onClick={() => set({ illness: o.id })}>{o.label}</button>)}</div>
       <label>Beschwerden</label>
       <div className="chips" style={{ flexWrap: 'wrap' }}>{(Object.keys(COMPLAINT_LABEL) as Complaint[]).map((k) => <button key={k} type="button" className={`chip ${c.complaints.includes(k) ? 'on' : ''}`} onClick={() => toggle(k)}>{COMPLAINT_LABEL[k]}</button>)}</div>
+      <label className="row" style={{ gap: 8, color: 'var(--text)' }}><input type="checkbox" style={{ width: 20, minHeight: 20 }} checked={!!c.sitting} onChange={(e) => set({ sitting: e.target.checked })} />Heute mehr als 5 h sitzen (Schule, Lernen)</label>
       <label>Ruhepuls morgens (optional, z. B. von der Uhr)</label>
       <input type="number" inputMode="numeric" min={30} max={120} value={c.restingHr ?? ''} placeholder="Schläge pro Minute" onChange={(e) => set({ restingHr: e.target.value ? Number(e.target.value) : undefined })} />
       {c.complaints.length > 0 && <>
@@ -145,6 +146,10 @@ export default function Health() {
         <p className="small muted" style={{ marginTop: 0 }}>{symptoms.disclaimer}</p>
         <div className="grid2">{symptoms.items.map((s) => <Link key={s.id} className="tile" to={`/health/${s.id}`}><b>{s.title}</b><span>{s.kind === 'illness' ? 'Krankheit' : 'Beschwerden'}</span></Link>)}</div>
       </div>
+      <Link to="/health/report" className="card" style={{ display: 'block' }}>
+        <h2>Kurzbericht für Arzt oder Physio</h2>
+        <div className="small muted">Krankheitstage, Beschwerden und Trainingsumfang der letzten Wochen auf einen Blick.</div>
+      </Link>
     </>
   );
 }

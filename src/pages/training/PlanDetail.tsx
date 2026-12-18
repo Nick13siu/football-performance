@@ -12,6 +12,7 @@ import { planNotes } from '../../engine/history';
 import HistoryNotes from '../../ui/HistoryNotes';
 import VideoEmbed from '../../ui/VideoEmbed';
 import videoLib from '../../../content/videos.json';
+import PlaylistPicks from '../../ui/PlaylistPicks';
 
 const VIDEO_TITLES = new Map(videoLib.flatMap((c) => c.videos.map((v) => [v.id, v.title ?? 'Video'] as const)));
 
@@ -66,6 +67,7 @@ export default function PlanDetail() {
           {plan.videos.map((v) => <VideoEmbed key={v} id={v} title={VIDEO_TITLES.get(v)} />)}
         </div>
       )}
+      <PlaylistPicks use={plan.id} />
       {sources && <div className="card"><h2>Grundlage</h2>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}><b>{s!.authors} ({s!.year || 'o. J.'})</b>: {s!.supports}</p>)}</div>}
     </>
   );

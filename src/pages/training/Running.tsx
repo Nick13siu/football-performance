@@ -4,6 +4,7 @@ import { db } from '../../db/db';
 import TrainingTabs from './TrainingTabs';
 import { EvidenceBadge } from '../../ui/bits';
 import PaceCard from './PaceCard';
+import PlaylistPicks from '../../ui/PlaylistPicks';
 
 export default function Running() {
   const runPlans = useLiveQuery(() => db.runPlans.toArray());
@@ -33,6 +34,7 @@ export default function Running() {
           <li key={e.id}><Link to={`/training/exercise/${e.id}`} style={{ flex: 1 }}><b className="small">{e.name}</b><div className="small muted">{e.methods.r?.intensity}</div></Link><span className="muted">›</span></li>
         ))}</ul>
       </div>
+      <PlaylistPicks use="running" title="Zum Mitlaufen aus deiner Playlist" />
     </>
   );
 }

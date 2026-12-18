@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import symptoms from '../../content/symptoms.json';
 import SourceLine from '../ui/SourceLine';
+import PlaylistPicks from '../ui/PlaylistPicks';
 
 const STATUS: Record<string, { label: string; cls: string }> = {
   pause: { label: 'Training pausieren', cls: 'danger' },
@@ -54,6 +55,7 @@ export default function SymptomDetail() {
         <p className="small muted" style={{ marginTop: 0 }}>{symptoms.disclaimer}</p>
         <SourceLine ids={s.sources} />
       </div>
+      <PlaylistPicks use={`symptom:${s.id}`} title="Aus deiner Playlist (nur wenn schmerzfrei)" />
     </>
   );
 }

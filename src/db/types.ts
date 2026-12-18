@@ -153,7 +153,7 @@ export interface RunPlan {
 
 /** Täglicher Check-in. Bleibt nur auf dem Gerät (IndexedDB), geht nie ins Repo. */
 export type Illness = 'none' | 'above' | 'below' | 'fever';
-export type Complaint = 'back' | 'knee' | 'ankle' | 'groin' | 'hamstring' | 'other';
+export type Complaint = 'back' | 'knee' | 'ankle' | 'groin' | 'hamstring' | 'head' | 'other';
 export interface CheckIn {
   date: string;            // lokales Datum YYYY-MM-DD
   sleepHours?: number;
@@ -166,6 +166,8 @@ export interface CheckIn {
   complaints: Complaint[];
   pain?: number;           // stärkster Schmerz 0–10
   restingHr?: number;      // Ruhepuls morgens (optional, z. B. von der Uhr)
+  /** Heute voraussichtlich viel sitzen (Schule, Lernen). */
+  sitting?: boolean;
   savedAt: string;
 }
 

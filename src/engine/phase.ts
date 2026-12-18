@@ -52,8 +52,8 @@ export const PHASES: Record<Phase, PhaseInfo> = {
 /**
  * Erkennung aus dem Kalender (Planungsregel):
  * - Kein Spiel und kein Vereinstraining in den nächsten 10 Tagen → Pause.
- * - Sonst Saison. Die Vorbereitung lässt sich aus dem Kalender nicht sicher von der Saison trennen,
- *   weil auch dort Testspiele stattfinden; sie wird deshalb von Hand gewählt.
+ * - Bis 5 Wochen nach einer Pause von mindestens 14 Tagen → Vorbereitung.
+ * - Sonst Saison. Eine Vorbereitung ohne vorherige Pause im Kalender lässt sich von Hand wählen.
  */
 export function detectPhase(events: CalendarEvent[], now = new Date(), overrides?: Map<number, EventType>): { phase: Phase; reason: string } {
   const until = new Date(now); until.setDate(now.getDate() + 10);
@@ -61,6 +61,12 @@ export function detectPhase(events: CalendarEvent[], now = new Date(), overrides
   const next = team.filter((e) => new Date(e.start) >= now && new Date(e.start) <= until);
   if (team.length === 0) return { phase: 'season', reason: 'Keine Termine im Kalender, deshalb Standard: Saison.' };
   if (next.length === 0) return { phase: 'break', reason: 'In den nächsten 10 Tagen steht kein Spiel und kein Vereinstraining im Kalender.' };
+  // Nach einer Pause von mindestens 14 Tagen: die ersten 5 Wochen gelten als Vorbereitung.
+  const past = team.filter((e) => new Date(e.start) <= now).map((e) => new Date(e.start).getTime()).sort((a, b) => a - b);
+  for (let i = past.length - 1; i > 0; i--) {
+    if ((now.getTime() - past[i]) / 864e5 > 35) break;
+    if ((past[i] - past[i - 1]) / 864e5 >= 14) return { phase: 'prep', reason: `Erste Wochen nach der Pause (Wiedereinstieg am ${new Date(past[i]).toLocaleDateString('de-DE')}). Nach 5 Wochen stellt die App automatisch auf Saison.` };
+  }
   return { phase: 'season', reason: `${next.length} Vereinstermine in den nächsten 10 Tagen.` };
 }
 

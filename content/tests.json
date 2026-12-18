@@ -45,6 +45,25 @@
       ]
     },
     {
+      "id": "cmj",
+      "name": "Sprunghöhe (Countermovement Jump)",
+      "unit": "cm",
+      "decimals": 1,
+      "better": "higher",
+      "area": "Sprungkraft",
+      "equipment": "iPhone mit Zeitlupe (240 Bilder/s), fester Boden",
+      "protocol": [
+        "Hände in die Hüften, kurz in die Knie und sofort maximal hoch springen, Beine in der Luft gestreckt lassen.",
+        "Gleich landen wie abspringen (gestreckte Füße), nicht anziehen, sonst wird die Höhe zu groß.",
+        "Zeitlupe filmen, Bild beim Abheben und bei der ersten Bodenberührung suchen, die Zeit dazwischen ist die Flugzeit.",
+        "Flugzeit in Millisekunden unten in den Rechner eintragen: Höhe = 9,81 × Flugzeit² / 8.",
+        "3 Versuche, je 1 Min Pause, der beste zählt. Immer gleich ausgeruht testen, z. B. vor dem Training."
+      ],
+      "sources": [
+        "heuristic"
+      ]
+    },
+    {
       "id": "sl_hop",
       "name": "Einbeiniger Weitsprung (links/rechts)",
       "unit": "cm",

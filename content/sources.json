@@ -669,5 +669,71 @@
     "type": "Praxismodell",
     "supports": "Teller-Anteile nach Belastung: leichter Tag ½ Gemüse/Obst, ¼ Beilage, ¼ Eiweiß; mittlerer Tag je ⅓; harter Tag ½ kohlenhydratreiche Beilage. Praxishilfe von Sport-Dietitians, keine Studie.",
     "evidence": "begrenzt"
+  },
+  {
+    "id": "kapil2013mouthwash",
+    "authors": "Kapil V, Haydar SMA, Pearl V, Lundberg JO, Weitzberg E, Ahluwalia A",
+    "title": "Physiological role for nitrate-reducing oral bacteria in blood pressure control",
+    "journal": "Free Radical Biology & Medicine 55:93–100",
+    "year": 2013,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3605573",
+    "type": "Interventionsstudie (19 Gesunde, nicht randomisiert)",
+    "supports": "Antiseptische Mundspülung (Chlorhexidin, 7 Tage) senkte die Nitrit-Bildung im Mund um etwa 90 % und das Plasma-Nitrit um etwa 25 %. Bakterien im Mund wandeln Nitrat aus der Nahrung in Nitrit um.",
+    "evidence": "begrenzt"
+  },
+  {
+    "id": "drake2013caffeine",
+    "authors": "Drake C, Roehrs T, Shambroom J, Roth T",
+    "title": "Caffeine Effects on Sleep Taken 0, 3, or 6 Hours before Going to Bed",
+    "journal": "Journal of Clinical Sleep Medicine 9(11):1195–1200",
+    "year": 2013,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807",
+    "type": "Randomisierte Cross-over-Studie (12 Personen, 400 mg Koffein)",
+    "supports": "400 mg Koffein 0 oder 3 h vor dem Schlafen verkürzten den Schlaf um etwa 1 h; 6 h vorher etwa 41 Min (knapp nicht signifikant).",
+    "evidence": "begrenzt"
+  },
+  {
+    "id": "patricios2023concussion",
+    "authors": "Patricios JS et al.",
+    "title": "Consensus statement on concussion in sport: the 6th International Conference on Concussion in Sport – Amsterdam, October 2022",
+    "journal": "British Journal of Sports Medicine",
+    "year": 2023,
+    "url": "https://dam.assets.ohio.gov/image/upload/chirobd.ohio.gov/Policies/6th_consensus_statement_on_concussion.pdf",
+    "type": "Internationaler Konsens",
+    "supports": "Bei Verdacht auf Gehirnerschütterung sofort raus und nicht am selben Tag zurück. Erste 24–48 h relative Ruhe, aber keine strikte Bettruhe. Rückkehr in 6 Stufen (je meist mindestens 24 h): Alltag, Ausdauer locker/moderat, sportartspezifisch allein, Training ohne Kontakt, volles Training, Spiel. Stufen 4–6 erst ohne Beschwerden, vorher ärztliche Freigabe. Schule zuerst (Return to Learn).",
+    "evidence": "hoch"
+  },
+  {
+    "id": "milewski2014sleep",
+    "authors": "Milewski MD et al.",
+    "title": "Chronic lack of sleep is associated with increased sports injuries in adolescent athletes",
+    "journal": "Journal of Pediatric Orthopaedics (Kongressbeitrag 2012)",
+    "year": 2014,
+    "url": "https://www.eurekalert.org/news-releases/775980",
+    "type": "Querschnittsstudie (112 Schüler-Sportler)",
+    "supports": "Wer regelmäßig 8 h oder mehr schlief, hatte laut Mitteilung 68 % seltener eine Sportverletzung. Zusammenhang, kein Beweis für Ursache.",
+    "evidence": "begrenzt"
+  },
+  {
+    "id": "hills2018substitutes",
+    "authors": "Hills SP, Barwood MJ, Radcliffe JN, Cooke CB, Kilduff LP, Cook CJ, Russell M",
+    "title": "Profiling the Responses of Soccer Substitutes: A Review of Current Literature",
+    "journal": "Sports Medicine 48:2255–2269",
+    "year": 2018,
+    "url": "https://link.springer.com/doi/10.1007/s40279-018-0962-9",
+    "type": "Übersichtsarbeit",
+    "supports": "Ersatzspieler wärmen sich vor der Einwechslung nur sporadisch wieder auf; ob das die Leistung danach verbessert, ist noch unklar.",
+    "evidence": "begrenzt"
+  },
+  {
+    "id": "crt6",
+    "authors": "Concussion in Sport Group",
+    "title": "Concussion Recognition Tool 6 (CRT6)",
+    "journal": "BJSM / Konsens Amsterdam 2022 (hier: Version der FIS)",
+    "year": 2023,
+    "url": "https://assets.fis-ski.com/f/252177/x/b3ffcf0345/crt6_fis.pdf",
+    "type": "Erkennungshilfe für Laien",
+    "supports": "Warnzeichen für sofortige Notfallhilfe: Nackenschmerz oder Druckschmerz, Doppelbilder, Schwäche oder Kribbeln/Brennen in Armen oder Beinen, starke oder zunehmende Kopfschmerzen, Krampfanfall, Bewusstlosigkeit, zunehmende Bewusstseinstrübung, Erbrechen, zunehmende Unruhe oder Aggressivität. Sichtbare Zeichen: regungslos liegen, langsam aufstehen, Verwirrtheit, leerer Blick, Gleichgewichtsstörungen, Gesichtsverletzung.",
+    "evidence": "hoch"
   }
 ]

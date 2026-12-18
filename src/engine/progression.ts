@@ -24,7 +24,43 @@ export interface Suggestion { kind: SuggestionKind; weightKg?: number; target: s
 
 const fmtKg = (n: number) => `${String(Math.round(n * 10) / 10).replace('.', ',')} kg`;
 
-export function suggest(ex: Exercise, repsText: string, last: SetLog[], stepKg = 2, method?: string, maxKg = Infinity): Suggestion | null {
+export interface SuggestOpts {
+  /** Tage seit der letzten Einheit dieser Übung. */
+  daysSince?: number;
+  /** Ältere Einheiten dieser Übung (neueste zuerst, ohne die letzte). */
+  earlier?: SetLog[][];
+}
+
+/** Wiedereinstieg nach mehr als 14 Tagen Pause (Planungsregel der App). */
+export const COMEBACK_DAYS = 14;
+
+/** Fortschritts-Kennzahl einer Einheit: schwerstes Gewicht, dann Summe der Wdh./Sekunden. */
+function score(sets: SetLog[]): number {
+  const w = Math.max(0, ...sets.map((l) => l.weightKg ?? 0));
+  return w * 10000 + sets.reduce((a, l) => a + (l.reps ?? l.seconds ?? 0), 0);
+}
+/** Drei Einheiten in Folge nicht besser als die davor. */
+export function isPlateau(last: SetLog[], earlier: SetLog[][] = []): boolean {
+  if (earlier.length < 3 || !last.length) return false;
+  const recent = [last, earlier[0], earlier[1]].map(score);
+  return Math.max(...recent) <= score(earlier[2]);
+}
+const PLATEAU = ' Seit 3 Einheiten kein Fortschritt: Reiz wechseln, z. B. 3 s langsam absenken, Pause auf 2 Min. verlängern oder eine Woche mit weniger Sätzen. Planungsregel der App.';
+
+export function suggest(ex: Exercise, repsText: string, last: SetLog[], stepKg = 2, method?: string, maxKg = Infinity, opts: SuggestOpts = {}): Suggestion | null {
+  const base = suggestBase(ex, repsText, last, stepKg, method, maxKg);
+  if (!base || base.kind === 'start') return base;
+  if (opts.daysSince !== undefined && opts.daysSince > COMEBACK_DAYS) {
+    const w = base.weightKg !== undefined ? Math.max(...last.filter((l) => l.done).map((l) => l.weightKg ?? 0)) : undefined;
+    const back = w ? Math.max(0, Math.round((w * 0.8) / stepKg) * stepKg) : undefined;
+    return { kind: 'reduce', weightKg: back, target: base.target, sources: [],
+      text: `Wiedereinstieg nach ${opts.daysSince} Tagen Pause: ${back !== undefined && w ? `etwa 20 % leichter (${fmtKg(back)} statt ${fmtKg(w)}), ` : ''}1 Satz weniger und mit 2–3 Wdh. Reserve. Nächstes Mal geht es normal weiter. Planungsregel der App.` };
+  }
+  if (base.kind !== 'increase' && base.kind !== 'next' && isPlateau(last, opts.earlier)) return { ...base, text: base.text + PLATEAU };
+  return base;
+}
+
+function suggestBase(ex: Exercise, repsText: string, last: SetLog[], stepKg: number, method?: string, maxKg = Infinity): Suggestion | null {
   if (ex.unit === 'run' || ex.unit === 'distance') return null;
   const r = parseRange(repsText);
   if (!r) return null;
@@ -72,6 +108,16 @@ export function suggest(ex: Exercise, repsText: string, last: SetLog[], stepKg =
     return { kind: 'next', target: span, sources: [], text: nextStep && idx >= 0 ? `Obergrenze in allen Sätzen geschafft: nächste Stufe „${nextStep}“${usesWeight ? ' oder mit Kurzhantel' : ''}.` : `Obergrenze in allen Sätzen geschafft: schwerere Variante wählen (siehe Steigerung) oder Zusatzgewicht.` };
   }
   return { kind: 'hold', target: span, sources: [], text: `Letztes Mal ${vals.join(', ')} ${unitWord}: heute in jedem Satz 1 ${r.unit === 's' ? '–5 s' : 'Wdh.'} mehr, bis ${r.max + 1} ${unitWord} in allen Sätzen klappen.` };
+}
+
+/** Einheiten einer Übung, neueste zuerst, mit Tagen seit der letzten. */
+export function exerciseHistory(all: SetLog[], workoutDates: Map<number, string>, excludeWorkoutId?: number, now = new Date()) {
+  const done = all.filter((l) => l.done && l.workoutId !== excludeWorkoutId);
+  const ids = [...new Set(done.map((l) => l.workoutId))].sort((a, b) => (workoutDates.get(b) ?? '').localeCompare(workoutDates.get(a) ?? '') || b - a);
+  const sessions = ids.map((id) => done.filter((l) => l.workoutId === id).sort((a, b) => a.setIndex - b.setIndex));
+  const lastDate = ids.length ? workoutDates.get(ids[0]) : undefined;
+  const daysSince = lastDate ? Math.floor((now.getTime() - new Date(lastDate).getTime()) / 864e5) : undefined;
+  return { last: sessions[0] ?? [], earlier: sessions.slice(1), daysSince };
 }
 
 /** Letzte abgeschlossene Einheit einer Übung (ohne die laufende). */

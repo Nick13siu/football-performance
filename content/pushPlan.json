@@ -1,0 +1,7 @@
+{
+  "quiet": [{ "from": "2026-12-19", "to": "2027-01-01", "label": "Skiurlaub" }],
+  "nudgeHourWeekday": 16,
+  "nudgeHourWeekend": 11,
+  "testDates": ["2027-01-05", "2027-02-16", "2027-03-30", "2027-05-11"],
+  "weeklyReview": { "weekday": 0, "hour": 18 }
+}

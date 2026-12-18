@@ -13,6 +13,8 @@ import { setPaceBase, usePace } from '../ui/usePace';
 import LineChart from '../ui/LineChart';
 import TimeInput from '../ui/TimeInput';
 import { isVacationActive, loadVacation } from '../ui/useVacation';
+/** Sprunghöhe aus der Flugzeit: h = g·t²/8 (Steig- und Fallzeit je t/2). */
+export const flightHeightCm = (ms: number) => (9.81 * (ms / 1000) ** 2 / 8) * 100;
 
 type TestDef = (typeof testsContent.items)[number];
 interface RunGoal { distance: 'k5' | 'k10' | 'hm' | 'm'; time: string; date?: string }
@@ -142,6 +144,7 @@ function TestCard({ t, goal: goalIn }: { t: TestDef; goal?: number }) {
       </div>
       {sides && <div className="grid2"><div><label>Links ({t.unit})</label><input inputMode="decimal" value={valL} onChange={(e) => setValL(e.target.value)} /></div><div><label>Rechts ({t.unit})</label><input inputMode="decimal" value={valR} onChange={(e) => setValR(e.target.value)} /></div></div>}
       {t.unit === 'Zeit' && <><label>Ergebnis</label><TimeInput key={`r${results.length}`} value={val} onChange={setVal} hours={false} label="Ergebnis" /></>}
+      {t.id === 'cmj' && <><label>Flugzeit aus der Zeitlupe (ms)</label><input inputMode="numeric" placeholder="z. B. 520" onChange={(e) => { const ms = Number(e.target.value); if (ms > 100 && ms < 1500) setVal(String(Math.round(flightHeightCm(ms) * 10) / 10).replace('.', ',')); }} /><p className="small muted" style={{ margin: '4px 0 0' }}>Höhe = 9,81 × Flugzeit² / 8 (freier Fall). Füllt das Ergebnis oben aus.</p></>}
       <button className="btn primary block" style={{ marginTop: 8 }} disabled={v == null || !Number.isFinite(v) || v <= 0} onClick={add}>Eintragen</button>
       {t.better !== 'none' && !sides && (
         <><label>Ziel ({t.unit === 'Zeit' ? 'Zeit' : t.unit}, optional)</label>
@@ -170,6 +173,7 @@ export default function Progress() {
   if (!goals) return null;
   return (
     <>
+      <Link to="/progress/year" className="card" style={{ display: 'block' }}><h2>Jahresbilanz</h2><div className="small muted">Einheiten, Kilometer, bewegte kg, Spielminuten und Check-in-Serie.</div></Link>
       <PhaseCard />
       <RunGoalCard />
       <div className="card">

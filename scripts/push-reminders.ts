@@ -6,6 +6,7 @@ import { parseIcs } from '../src/calendar/ics';
 import { dueReminders } from '../src/engine/reminders';
 import { applySkips, type ClubBreak } from '../src/engine/clubBreak';
 import clubBreaks from '../content/clubBreaks.json';
+import pushPlan from '../content/pushPlan.json';
 import type { CalendarEvent } from '../src/db/types';
 
 const raw = process.env.PUSH_CONFIG?.trim();
@@ -21,7 +22,7 @@ if (url) {
   else console.log(`Kalender nicht erreichbar (HTTP ${res.status}), nur Termin-unabhängige Erinnerungen.`);
 }
 // Vereinspausen aus content/clubBreaks.json (die Einstellung in der App liegt nur auf dem Gerät).
-const due = dueReminders(applySkips(events, clubBreaks as ClubBreak[]), new Date());
+const due = dueReminders(applySkips(events, clubBreaks as ClubBreak[]), new Date(), pushPlan);
 for (const r of due) {
   try {
     await webpush.sendNotification(cfg.subscription, JSON.stringify(r), { TTL: 3600, urgency: 'normal' });

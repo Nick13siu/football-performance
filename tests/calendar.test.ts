@@ -40,4 +40,18 @@ describe('Abgleich', () => {
     expect(r.removed).toBe(1);
     expect((await db.events.where('externalUid').equals('m1@test').first())?.cancelled).toBe(true);
   });
+
+  it('eigene Typ-Korrektur und Absage bleiben nach Sync mit verschobener Uhrzeit erhalten', async () => {
+    const evs = parseIcs(ics, 'spielerplus');
+    await mergeEvents(evs, 'spielerplus', db, now);
+    const first = (await db.events.toArray())[0];
+    await db.eventOverrides.add({ eventId: first.id!, typeOverride: 'match', cancelled: true });
+    const shifted = evs.map((e) => e.externalUid === first.externalUid ? { ...e, start: new Date(new Date(e.start).getTime() + 30 * 60000).toISOString(), contentHash: 'neu' } : e);
+    const r = await mergeEvents(shifted, 'spielerplus', db, now);
+    expect(r.updated).toBe(1);
+    const after = await db.events.where('externalUid').equals(first.externalUid!).first();
+    expect(after?.id).toBe(first.id);
+    const ov = await db.eventOverrides.where('eventId').equals(first.id!).first();
+    expect(ov).toMatchObject({ typeOverride: 'match', cancelled: true });
+  });
 });

@@ -20,7 +20,8 @@ const SECTIONS: Sec[] = [
     'So bekommst du den neuen Namen und das neue Icon: 1. In der App: Einstellungen → „Backup exportieren“. 2. App-Icon löschen (dabei löscht iOS die Daten dieser Home-Bildschirm-App). 3. Seite in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Den Namen kannst du dort auch selbst ändern. 4. Neue App öffnen → Einstellungen → „Backup laden“ und Kalender-Passwort eingeben.',
   ] },
   { title: '2. Jeden Tag (1–2 Minuten)', to: '/health', items: [
-    'Morgens: Gesundheit → Check-in (Schlaf, Müdigkeit, Muskelkater, Wohlbefinden, Belastung gestern, Krankheitszeichen, Beschwerden).',
+    'Morgens: Gesundheit → Check-in (Schlaf, Müdigkeit, Muskelkater, Wohlbefinden, Belastung gestern, Krankheitszeichen, Beschwerden, viel Sitzen). Nach einem Schlag auf den Kopf „Kopfstoß“ wählen.',
+    'Das Cockpit zeigt unter „Noch einzutragen“, was fehlt. Unter „Dein Wochenziel“ wählst du, wie viel Zeit du heute hast, und bekommst passende kurze Einheiten.',
     'Cockpit: zeigt Regenerationsstatus, nächstes Spiel und Training, die empfohlene Zusatzeinheit, Snack, Mobility und den Gesundheitstipp.',
     'Empfehlung antippen → Plan ansehen → Einheit starten. Sätze, Wiederholungen und Gewicht eintragen, am Ende abschließen. Die App rechnet die Einheit in die nächsten 48 Stunden ein.',
     'Läufe, FPRO-Einheiten, Peloton oder sonstigen Sport (z. B. Schulsport): Training → Nachtragen. Garmin-Läufe als TCX- oder GPX-Datei aus Garmin Connect übernehmen.',
@@ -60,6 +61,7 @@ const SECTIONS: Sec[] = [
     'Anstoß kommt aus dem Kalender. Ergänze Treffpunkt, Anfahrt, Heim/Auswärts, Platz, Wetter und Energielevel.',
     'Die App baut den Ablauf: Hauptmahlzeit, Trinken, Losfahren, Snack, Beschwerden-Check, Aktivierung, FIFA 11+ (Teil 1 und 3), Halbzeit, Auslaufen, Shake, Nachtrinken.',
     'Platz und Schuhe: welche deiner Schuhe passen.',
+    'Hallenturnier: Art „Turnier“ wählen, Anzahl und Länge der Spiele eintragen. Sitzt du auf der Bank, den Haken setzen: dann kommt ein Ablauf zum Warmbleiben und für die Einwechslung.',
     'Fährst du früh los, rückt die Hauptmahlzeit nach vorn und der Snack wird zum Snack unterwegs.',
     '„Ablauf in den Kalender“ erstellt eine Kalenderdatei mit Erinnerung zu jedem Schritt.',
     'Packliste: passt sich an Platz, Wetter und Auswärtsspiel an. Unter „Eigene Dinge bearbeiten“ legst du fest, was du immer oder nur bei Hitze, Kälte, Nässe oder auswärts mitnimmst.',

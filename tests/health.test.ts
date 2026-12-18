@@ -95,3 +95,19 @@ describe('Anpassungen ELEVENX', () => {
     expect(JSON.stringify([symptoms, tips, md])).not.toMatch(/\b(112|116117)\b/);
   });
 });
+
+describe('Kopfstoß und Schlafschuld', () => {
+  it('Kopfstoß sperrt Training, danach stufenweise', () => {
+    expect(assessReadiness(ci({ complaints: ['head'] }))!.noTraining).toBe(true);
+    const r = assessReadiness(ci(), [ci({ date: '2026-12-12', complaints: ['head'] })])!;
+    expect(r.noTraining).toBe(false);
+    expect(r.maxIntensity).toBe('niedrig');
+    expect(r.factors.some((f) => f.text.includes('Kopfstoß vor 3 Tagen'))).toBe(true);
+  });
+  it('3 Nächte im Schnitt unter 7 h deckelt die Intensität, auch wenn die letzte Nacht reichte', () => {
+    const r = assessReadiness(ci({ sleepHours: 7.2 }), [ci({ date: '2026-12-14', sleepHours: 6 }), ci({ date: '2026-12-13', sleepHours: 6.2 })])!;
+    expect(r.maxIntensity).toBe('mittel');
+    expect(r.factors.some((f) => f.text.includes('letzten 3 Nächte'))).toBe(true);
+    expect(assessReadiness(ci({ sleepHours: 8 }), [ci({ date: '2026-12-14', sleepHours: 7.5 }), ci({ date: '2026-12-13', sleepHours: 7 })])!.factors.some((f) => f.text.includes('letzten 3 Nächte'))).toBe(false);
+  });
+});

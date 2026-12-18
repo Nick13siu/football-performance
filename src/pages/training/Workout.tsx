@@ -6,7 +6,7 @@ import type { Exercise, SetLog } from '../../db/types';
 import { deleteWorkout, finishWorkout } from '../../db/workouts';
 import { usePace } from '../../ui/usePace';
 import { paceText } from '../../engine/pace';
-import { suggest } from '../../engine/progression';
+import { exerciseHistory, suggest } from '../../engine/progression';
 import { useTrainingPrefs } from '../../ui/useTrainingPrefs';
 import { beep, unlockAudio, useWakeLock } from '../../ui/workoutTools';
 import IntervalTimer from '../../ui/IntervalTimer';
@@ -25,15 +25,16 @@ export default function Workout() {
     return (await db.exercises.bulkGet(ids)).filter(Boolean) as Exercise[];
   }, [logs]);
   const plan = useLiveQuery(async () => (workout?.planId ? db.plans.get(workout.planId) : undefined), [workout]);
-  const previous = useLiveQuery(async () => {
-    const out = new Map<string, SetLog[]>();
+  const history = useLiveQuery(async () => {
+    const out = new Map<string, ReturnType<typeof exerciseHistory>>();
+    const dates = new Map((await db.workouts.toArray()).map((w) => [w.id!, w.startedAt]));
     for (const e of exercises ?? []) {
-      const all = (await db.setLogs.where('exerciseId').equals(e.id).toArray()).filter((l) => l.done && l.workoutId !== wid);
-      const last = Math.max(-1, ...all.map((l) => l.workoutId));
-      if (last >= 0) out.set(e.id, all.filter((l) => l.workoutId === last).sort((a, b) => a.setIndex - b.setIndex));
+      const h = exerciseHistory(await db.setLogs.where('exerciseId').equals(e.id).toArray(), dates, wid);
+      if (h.last.length) out.set(e.id, h);
     }
     return out;
   }, [exercises]);
+  const previous = history && new Map([...history].map(([k, h]) => [k, h.last]));
   const pace = usePace();
   const prefs = useTrainingPrefs();
   const [timerEnd, setTimerEnd] = useState<number | null>(null);
@@ -73,7 +74,8 @@ export default function Workout() {
         const target = item ? `${item.sets} × ${item.reps}` : Object.values(ex.methods)[0] ? `${Object.values(ex.methods)[0]!.sets} × ${Object.values(ex.methods)[0]!.reps}` : '';
         const rest = item?.rest ?? Object.values(ex.methods)[0]?.rest;
         const prev = previous?.get(eid);
-        const sug = suggest(ex, item?.reps ?? Object.values(ex.methods)[0]?.reps ?? '', prev ?? [], prefs?.stepKg ?? 2, Object.keys(ex.methods)[0], prefs?.maxKg);
+        const h = history?.get(ex.id);
+        const sug = suggest(ex, item?.reps ?? Object.values(ex.methods)[0]?.reps ?? '', prev ?? [], prefs?.stepKg ?? 2, Object.keys(ex.methods)[0], prefs?.maxKg, { daysSince: h?.daysSince, earlier: h?.earlier });
         const sugKg = sug?.weightKg;
         const isRun = ex.unit === 'run';
         const primaryField = ex.unit === 'time' || isRun ? 'seconds' : ex.unit === 'distance' ? 'meters' : 'reps';

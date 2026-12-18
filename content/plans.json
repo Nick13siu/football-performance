@@ -1645,9 +1645,10 @@
     "intensity": "niedrig",
     "legLoad": "none",
     "impact": "none",
-    "recovery": "Jederzeit möglich.",
+    "recovery": "Jederzeit möglich. Nicht auf frische Prellungen (Pferdekuss), Zerrungen, geschwollene Stellen oder schmerzende Sehnenansätze rollen oder mit der Massagepistole arbeiten: Laut NHS in den ersten Tagen nach Zerrung oder Verstauchung keine Massage.",
     "sources": [
-      "wiewelhove2019foam"
+      "wiewelhove2019foam",
+      "nhs_sprains"
     ],
     "sessions": [
       {
@@ -1848,6 +1849,79 @@
             "sets": 2,
             "reps": "30 s je Fuß",
             "rest": "30 s"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fifa11_part2",
+    "name": "FIFA 11+ Teil 2 (Kraft und Balance)",
+    "method": "prevention",
+    "goal": "Kraft-, Balance- und Sprungblock nach dem Muster von Teil 2 des FIFA 11+, plus Copenhagen für die Adduktoren. Laut Handbuch an Trainingstagen, mindestens 2× pro Woche. Am besten an MD-4 und MD-3 oder vor dem Vereinstraining.",
+    "durationMin": 12,
+    "intensity": "mittel",
+    "legLoad": "medium",
+    "impact": "low",
+    "recovery": "Nicht an MD-1 und nicht am Tag nach dem Spiel. Nordics können am Anfang Muskelkater machen: mit wenigen Wiederholungen starten.",
+    "sources": [
+      "fifa11_manual",
+      "sadigursky2017fifa",
+      "vanderhorst2015nordic",
+      "haroy2019adductor"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Block",
+        "legLoad": "medium",
+        "items": [
+          {
+            "exerciseId": "plank",
+            "sets": 3,
+            "reps": "20–30 s",
+            "rest": "20 s"
+          },
+          {
+            "exerciseId": "side_plank",
+            "sets": 2,
+            "reps": "20–30 s",
+            "rest": "20 s",
+            "note": "je Seite"
+          },
+          {
+            "exerciseId": "nordic",
+            "sets": 1,
+            "reps": "3–5",
+            "rest": "1 Min",
+            "note": "langsam ablassen; Wiederholungen über Wochen steigern"
+          },
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 2,
+            "reps": "30 s je Bein",
+            "rest": "20 s"
+          },
+          {
+            "exerciseId": "reverse_lunge",
+            "sets": 2,
+            "reps": "8 je Bein",
+            "rest": "30 s",
+            "note": "ohne Hantel"
+          },
+          {
+            "exerciseId": "squat_jump",
+            "sets": 2,
+            "reps": "5",
+            "rest": "1 Min",
+            "note": "weich landen, Knie über den Füßen"
+          },
+          {
+            "exerciseId": "copenhagen",
+            "sets": 2,
+            "reps": "3–8 je Seite",
+            "rest": "30 s",
+            "note": "leichte Stufe wählen"
           }
         ]
       }
