@@ -1,4 +1,4 @@
-import type { Anim, Bend, Pose, V } from './engine';
+import type { Anim, Bend, Guide, Pose, V } from './engine';
 
 // Hilfen --------------------------------------------------------------------------------------
 const stand = (o: Partial<Pose> = {}): Pose => ({ hip: [0, 92], torso: 0, hands: [[3, 88], [-3, 88]], feet: [[3, 5], [-3, 5]], ...o });
@@ -78,7 +78,8 @@ export const ANIMS: Record<string, Anim> = {
     frames: [lab(hang, 'Aushängen', 400, 1000), lab({ hip: [4, 114], torso: -6, hands: [[2, 213], [-2, 213]], feet: [[42, 74], [40, 76]], knee: ['u', 'u'], toe: [-60, -60] }, 'Knie zur Brust, Becken einrollen', 400, 1200)],
   },
   db_row: {
-    props: [{ t: 'box', x: -28, y: 0, w: 60, h: 45, label: 'Box' }],
+    props: [{ t: 'box', x: -28, y: 0, w: 60, h: 45, label: 'Bank' }],
+    arrow: 'hand',
     db: ['h0'],
     frames: [
       lab({ hip: [-5, 85], torso: 78, hands: [[46, 42], [52, 47]], feet: [[-14, 5], [-22, 49]], knee: ['f', 'f'], toe: [0, 180] }, 'Arm lang, Rücken gerade', 300, 900),
@@ -273,8 +274,8 @@ export const ANIMS: Record<string, Anim> = {
   sl_hip_thrust: {
     props: [{ t: 'box', x: -45, y: 0, w: 40, h: 40, label: 'Box' }],
     frames: [
-      lab({ hip: [30, 15], torso: -49, hands: [[26, 24], [24, 24]], elbow: ['u', 'u'], feet: [[75, 5], [66, 52]], knee: ['u', 'u'], toe: [0, 30] }, 'Schultern an der Box', 300, 1100),
-      lab({ hip: [45, 46], torso: -90, hands: [[40, 54], [38, 54]], elbow: ['u', 'u'], feet: [[75, 5], [88, 78]], knee: ['u', 'u'], toe: [0, 30] }, 'Hüfte strecken, Gesäß fest', 600, 1100),
+      lab({ hip: [30, 15], torso: -49, hands: [[-60, 43], [-58, 43]], elbow: ['u', 'u'], feet: [[75, 5], [66, 52]], knee: ['u', 'u'], toe: [0, 30] }, 'Schultern an der Box', 300, 1100),
+      lab({ hip: [45, 46], torso: -90, hands: [[-60, 43], [-58, 43]], elbow: ['u', 'u'], feet: [[75, 5], [88, 78]], knee: ['u', 'u'], toe: [0, 30] }, 'Hüfte strecken, Gesäß fest', 600, 1100),
     ],
   },
   step_up: {
@@ -678,8 +679,8 @@ export const ANIMS: Record<string, Anim> = {
   cat_cow: {
     props: [{ t: 'mat', x: -70, w: 140 }],
     frames: [
-      lab({ hip: [-6, 56], torso: 84, head: 40, hands: [[44, 5], [44, 5]], feet: [[-50, 5], [-50, 5]], knee: ['d', 'd'], toe: [180, 180] }, 'Ausatmen: Rücken rund, Kinn zur Brust', 600, 1500),
-      lab({ hip: [-6, 52], torso: 94, head: -35, hands: [[44, 5], [44, 5]], feet: [[-50, 5], [-50, 5]], knee: ['d', 'd'], toe: [180, 180] }, 'Einatmen: Brust nach vorne, Blick hoch', 600, 1500),
+      lab({ hip: [-6, 56], torso: 84, head: 40, hands: [[44, 5], [44, 5]], feet: [[-50, 5], [-50, 5]], knee: ['d', 'd'], toe: [180, 180], spine: 9 }, 'Ausatmen: Rücken rund, Kinn zur Brust', 600, 1500),
+      lab({ hip: [-6, 52], torso: 94, head: -35, hands: [[44, 5], [44, 5]], feet: [[-50, 5], [-50, 5]], knee: ['d', 'd'], toe: [180, 180], spine: -7 }, 'Einatmen: Brust nach vorne, Blick hoch', 600, 1500),
     ],
   },
   childs_pose: {
@@ -788,6 +789,14 @@ export const ANIMS: Record<string, Anim> = {
     ],
   },
 };
+
+// Technik-Hilfen: Pfeil auf den Punkt, um den es geht, und gestrichelte Linien für die Körperhaltung.
+const BODY_LINE: Guide = { a: 'ankle0', b: 'shoulder' };
+const HIP_LINE: Guide = { a: 'knee0', b: 'shoulder' };
+const patch = (ids: string[], add: Partial<Anim>) => ids.forEach((id) => { if (ANIMS[id]) ANIMS[id] = { ...ANIMS[id], ...add }; });
+patch(['plank', 'long_lever_plank', 'pushup', 'close_pushup', 'deficit_pushup', 'feet_elevated_pushup', 'plyo_pushup', 'side_plank', 'inverted_row'], { guides: [BODY_LINE] });
+patch(['sl_hip_thrust'], { guides: [HIP_LINE] });
+patch(['goblet_squat', 'bss', 'step_down', 'childs_pose', 'soleus_raise'], { arrow: 'hip' });
 
 ANIMS.skater_hop = { ...ANIMS.lateral_bound, frames: ANIMS.lateral_bound.frames.map((f, i) => ({ ...f, hold: i % 2 === 0 ? 120 : 0, label: i % 2 === 0 ? 'Landen und rhythmisch weiter' : 'Seitlich abspringen' })) };
 

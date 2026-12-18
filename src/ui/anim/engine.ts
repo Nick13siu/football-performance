@@ -21,6 +21,8 @@ export interface Pose {
   elbow?: [Bend, Bend];
   knee?: [Bend, Bend];
   ball?: V;
+  /** Rückenkrümmung: + = rund (Katzenbuckel), − = Hohlkreuz. Etwa −10 bis 10. */
+  spine?: number;
   /** Blickrichtung: 1 = nach +x (Standard), -1 = nach -x (gespiegelt). Bestimmt die natürliche Beugerichtung von Knie und Ellbogen. */
   face?: 1 | -1;
   /** Gliedmaßen, die aus der Bildebene herauszeigen: gerade und verkürzt zeichnen statt zu beugen. */
@@ -48,6 +50,10 @@ export type Prop =
   | { t: 'roller'; x: number; r: number; ball?: boolean }
   | { t: 'mark'; x: number };
 
+export type JointName = 'ankle0' | 'ankle1' | 'knee0' | 'knee1' | 'hip' | 'shoulder' | 'head' | 'hand0' | 'hand1' | 'toe0' | 'elbow0';
+/** Gestrichelte Linie zwischen zwei Gelenken (ab Bildnummer from, optional nur bis to). */
+export interface Guide { a: JointName; b: JointName; label?: string; extend?: number }
+
 export interface Anim {
   frames: Pose[];
   /** Frontansicht: Schultern und Hüfte in der Breite versetzt (nah = rechts im Bild). */
@@ -65,6 +71,10 @@ export interface Anim {
   note?: string;
   /** 'authored': Beugerichtungen aus den Posen statt anatomisch (Gelenke drehen aus der Bildebene). */
   ik?: 'authored';
+  /** Welcher Punkt den Bewegungspfeil bekommt ('none' = kein Pfeil). Standard: automatisch. */
+  arrow?: 'hand' | 'foot' | 'hip' | 'head' | 'none';
+  /** Hilfslinien für Technik-Hinweise, z. B. Körperlinie Knöchel–Schulter. */
+  guides?: Guide[];
 }
 
 export const L = { torso: 50, neck: 7, headR: 9, upper: 28, fore: 27, thigh: 44, shin: 44, foot: 13 };
@@ -116,6 +126,8 @@ export interface Skeleton {
   armRoot: [V, V]; legRoot: [V, V];
   elbow: [V, V]; hand: [V, V];
   knee: [V, V]; ankle: [V, V]; toe: [V, V];
+  /** Kontrollpunkt für einen gekrümmten Rücken (nur wenn Pose.spine gesetzt). */
+  spineCtl?: V;
 }
 
 /**
@@ -150,10 +162,17 @@ export function solve(p: Pose, front = false, authored = false): Skeleton {
   const legs = [0, 1].map((i) => (front || p.fore?.legs?.[i] ? straight(legRoot[i], p.feet[i], L.thigh + L.shin) : ik(legRoot[i], p.feet[i], L.thigh, L.shin, kb[i], anat ? face : undefined)));
   const toeAng = p.toe ?? [0, 0];
   const toe = [0, 1].map((i) => add(legs[i].end, [Math.cos(rad(toeAng[i])) * L.foot, Math.sin(rad(toeAng[i])) * L.foot] as V)) as [V, V];
+  let spineCtl: V | undefined;
+  if (p.spine) {
+    const d = mul(td, 1);
+    // Rückenseite: bei Blick nach +x links der Rumpfrichtung, gespiegelt rechts.
+    const n: V = face === -1 ? [d[1], -d[0]] : [-d[1], d[0]];
+    spineCtl = add(mul(add(p.hip, shoulder), 0.5), mul(n, p.spine * 2));
+  }
   return {
     hip: p.hip, shoulder, neck, head, armRoot, legRoot,
     elbow: [arms[0].mid, arms[1].mid], hand: [arms[0].end, arms[1].end],
-    knee: [legs[0].mid, legs[1].mid], ankle: [legs[0].end, legs[1].end], toe,
+    knee: [legs[0].mid, legs[1].mid], ankle: [legs[0].end, legs[1].end], toe, spineCtl,
   };
 }
 
@@ -191,6 +210,7 @@ export function blend(a: Pose, b: Pose, t: number): Pose {
     hip,
     torso,
     head: lerp(a.head ?? 0, b.head ?? 0, e),
+    spine: a.spine || b.spine ? lerp(a.spine ?? 0, b.spine ?? 0, e) : undefined,
     hands: [blendHand(a, b, 0, e, hip, torso), blendHand(a, b, 1, e, hip, torso)],
     feet: [lerpV(a.feet[0], b.feet[0], e), lerpV(a.feet[1], b.feet[1], e)],
     toe: [lerp(a.toe?.[0] ?? 0, b.toe?.[0] ?? 0, e), lerp(a.toe?.[1] ?? 0, b.toe?.[1] ?? 0, e)],
@@ -227,7 +247,7 @@ export function framesOf(anim: Anim): Pose[] {
 }
 
 /** Zeitplan: Liste von Segmenten (Halten oder Übergang). */
-export function timeline(anim: Anim): { total: number; at: (ms: number) => Pose } {
+export function timeline(anim: Anim): { total: number; at: (ms: number) => Pose; index: (ms: number) => number } {
   const fr = framesOf(anim);
   const order = fr.length < 2 ? [0] : anim.cycle ? [...fr.keys(), 0] : [...fr.keys(), ...[...fr.keys()].reverse().slice(1)];
   type Seg = { from: number; to: number; dur: number };
@@ -251,7 +271,74 @@ export function timeline(anim: Anim): { total: number; at: (ms: number) => Pose 
       }
       return fr[0];
     },
+    /** Nummer der Position, die gerade gezeigt wird oder als Nächstes erreicht wird. */
+    index(ms: number) {
+      let t = ((ms % total) + total) % total;
+      for (const s of segs) {
+        if (t <= s.dur) return s.from === s.to ? s.from : t / s.dur < 0.5 ? s.from : s.to;
+        t -= s.dur;
+      }
+      return 0;
+    },
   };
+}
+
+/** Schlüsselpunkte für Bewegungspfeil und Geisterbild. Rumpfpunkte zählen etwas mehr (zeigen die Hauptbewegung). */
+const KEYS = (s: Skeleton): { name: 'hand' | 'foot' | 'hip' | 'head'; p: V; w: number }[] => [
+  { name: 'hand', p: s.hand[0], w: 1 }, { name: 'hand', p: s.hand[1], w: 0.95 },
+  { name: 'foot', p: s.ankle[0], w: 1 }, { name: 'foot', p: s.ankle[1], w: 0.95 },
+  { name: 'hip', p: s.hip, w: 1.15 }, { name: 'head', p: s.head, w: 1.1 },
+];
+
+export function joint(s: Skeleton, j: JointName): V {
+  switch (j) {
+    case 'ankle0': return s.ankle[0];
+    case 'ankle1': return s.ankle[1];
+    case 'knee0': return s.knee[0];
+    case 'knee1': return s.knee[1];
+    case 'hip': return s.hip;
+    case 'shoulder': return s.shoulder;
+    case 'head': return s.head;
+    case 'hand0': return s.hand[0];
+    case 'hand1': return s.hand[1];
+    case 'toe0': return s.toe[0];
+    case 'elbow0': return s.elbow[0];
+  }
+}
+
+/**
+ * Start- und Endposition für das Geisterbild sowie der Punkt, der sich am stärksten bewegt (für den Pfeil).
+ * Endposition = die Position mit der größten Abweichung von der Startposition.
+ * away = Richtung (Einheitsvektor), in die der Pfeil von der Figur weg versetzt wird.
+ */
+export function motionSummary(anim: Anim): { start: number; end: number; from: V; to: V; dist: number; away: V } | null {
+  const fr = framesOf(anim);
+  if (fr.length < 2 || anim.arrow === 'none') return null;
+  const sk = fr.map((p) => solve(p, anim.front, anim.ik === 'authored'));
+  const k0 = KEYS(sk[0]);
+  let best = { end: 1, i: 0, d: -1 };
+  sk.forEach((s, j) => {
+    if (j === 0) return;
+    KEYS(s).forEach((k, i) => {
+      if (anim.arrow && k0[i].name !== anim.arrow) return;
+      const d = len(sub(k.p, k0[i].p)) * k0[i].w;
+      if (d > best.d) best = { end: j, i, d };
+    });
+  });
+  if (best.d < 12) return null;
+  // Laufzyklen u. Ä.: Endposition = Startposition mit getauschten Seiten -> Geisterbild und Pfeil wären nur Unruhe.
+  const e = sk[best.end], s0 = sk[0];
+  const swapped = len(sub(s0.ankle[0], e.ankle[1])) < 12 && len(sub(s0.ankle[1], e.ankle[0])) < 12 && len(sub(s0.hip, e.hip)) < 10 && len(sub(s0.ankle[0], e.ankle[0])) > 20;
+  if (swapped && !anim.arrow) return null;
+  const from = k0[best.i].p, to = KEYS(sk[best.end])[best.i].p;
+  // Schwerpunkt der übrigen Punkte -> Pfeil auf die abgewandte Seite legen.
+  const others = [...KEYS(sk[0]), ...KEYS(sk[best.end])].filter((_, i) => i % 6 !== best.i).map((k) => k.p);
+  const c: V = [others.reduce((a, p) => a + p[0], 0) / others.length, others.reduce((a, p) => a + p[1], 0) / others.length];
+  const dx = to[0] - from[0], dy = to[1] - from[1], l = Math.hypot(dx, dy) || 1;
+  let n: V = [-dy / l, dx / l];
+  const mid: V = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+  if ((mid[0] - c[0]) * n[0] + (mid[1] - c[1]) * n[1] < 0) n = [-n[0], -n[1]];
+  return { start: 0, end: best.end, from, to, dist: best.d, away: n };
 }
 
 export function attachPoint(a: Attach, s: Skeleton): V {
@@ -260,7 +347,7 @@ export function attachPoint(a: Attach, s: Skeleton): V {
 }
 
 /** Begrenzungsrahmen über viele Zeitpunkte, damit die Ansicht nicht springt. */
-export function bounds(anim: Anim): { x: number; y: number; w: number; h: number } {
+export function bounds(anim: Anim): { x: number; y: number; w: number; h: number; tall: boolean } {
   const tl = timeline(anim);
   let x0 = Infinity, x1 = -Infinity, y0 = 0, y1 = -Infinity;
   const take = (p: V, r = 0) => { x0 = Math.min(x0, p[0] - r); x1 = Math.max(x1, p[0] + r); y0 = Math.min(y0, p[1] - r); y1 = Math.max(y1, p[1] + r); };
@@ -273,7 +360,7 @@ export function bounds(anim: Anim): { x: number; y: number; w: number; h: number
     if (pose.ball) take(pose.ball, 8);
   }
   for (const p of anim.props ?? []) {
-    if (p.t === 'bar') take([p.x, p.y], 6);
+    if (p.t === 'bar') { take([p.x, p.y], 6); take([p.x - 16, p.y + 30]); take([p.x + 16, p.y + 30]); }
     if (p.t === 'box') { take([p.x, p.y]); take([p.x + p.w, p.y + p.h]); }
     if (p.t === 'table') { take([p.x, p.y + 3]); take([p.x + p.w, 0]); }
     if (p.t === 'net') { take([p.x - 15, 0]); take([p.x + 10, 60]); }
@@ -291,9 +378,10 @@ export function bounds(anim: Anim): { x: number; y: number; w: number; h: number
   let x = x0 - pad, y = y0 - pad;
   if (w < minW) { x -= (minW - w) / 2; w = minW; }
   if (h < minH) { h = minH; }
-  // Seitenverhältnis 4:3 anstreben.
-  const ratio = 4 / 3;
+  // Seitenverhältnis 4:3 anstreben, bei hohen Motiven (z. B. Klimmzug) 1:1.
+  const tall = (x1 - x0) / (y1 - y0) < 0.6;
+  const ratio = tall ? 1 : 4 / 3;
   if (w / h < ratio) { const nw = h * ratio; x -= (nw - w) / 2; w = nw; }
   else { const nh = w / ratio; h = nh; }
-  return { x, y, w, h };
+  return { x, y, w, h, tall };
 }

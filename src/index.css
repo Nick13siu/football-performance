@@ -5,7 +5,7 @@
   --c-home: #c6f432; --c-training: #ff8a3d; --c-nutrition: #34d399; --c-mobility: #22d3ee; --c-health: #fb7185; --c-match: #60a5fa; --c-other: #a78bfa;
   --warn: #ffb547; --danger: #ff5d5d; --ok: #4ade80; --info: #60a5fa;
   --radius: 16px; --nav-h: 68px;
-  --anim-near: var(--accent); --anim-far: color-mix(in srgb, var(--accent) 50%, #0b0f17); --anim-body: #dfe8c8; --anim-prop: #8b94a3; --anim-box: #232831; --anim-ground: #3a414c; --anim-band: #ff7ab6;
+  --anim-near: var(--accent); --anim-far: color-mix(in srgb, var(--accent) 50%, #0b0f17); --anim-body: #dfe8c8; --anim-prop: #8b94a3; --anim-box: #232831; --anim-ground: #3a414c; --anim-band: #ff7ab6; --anim-ghost: #c9d2e0; --anim-joint: #0b0f17; --anim-arrow: #ffd34d; --anim-guide: #5ee0a0;
   color-scheme: dark;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -101,3 +101,10 @@ ol.steps { padding-left: 20px; margin: 0; } ol.steps li { margin-bottom: 6px; fo
 .seg.many { grid-auto-columns: auto; gap: 2px; }
 .seg.many a { font-size: 13px; padding: 0 6px; white-space: nowrap; }
 .setrow.rir { grid-template-columns: 22px minmax(0,1fr) minmax(0,1fr) 52px 44px; gap: 6px; }
+.anim-step { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.anim-hint { white-space: nowrap; flex-shrink: 0; }
+.anim-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; }
+.anim-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.anim-dots { display: inline-flex; gap: 4px; flex-shrink: 0; }
+.anim-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--border); display: block; }
+.anim-dots i.on { background: var(--anim-arrow); }

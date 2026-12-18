@@ -55,7 +55,7 @@ export default function ExerciseDetail() {
   return (
     <>
       <h2 style={{ fontSize: 24, margin: '0 0 12px' }}>{ex.name}</h2>
-      {animFor(ex.id) ? <ExerciseAnim anim={animFor(ex.id)!} height={220} caption={`Bewegungsablauf: ${ex.name}`} /> : <MediaPlaceholder name={ex.name} region={gName(ex.primary[0])} />}
+      {animFor(ex.id) ? <ExerciseAnim anim={animFor(ex.id)!} height={220} legend caption={`Bewegungsablauf: ${ex.name}`} /> : <MediaPlaceholder name={ex.name} region={gName(ex.primary[0])} />}
       {ex.video && <VideoEmbed id={ex.video.id} start={ex.video.start} title={ex.video.title} />}
       {ex.zone && (
         <div className="notice small" style={{ marginBottom: 12 }}>
