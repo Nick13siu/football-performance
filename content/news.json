@@ -1,0 +1,58 @@
+[
+  {
+    "id": "n-2026-12-18-bell",
+    "date": "2026-12-18",
+    "title": "Neu: Glocke mit Aufgaben und Mitteilungen",
+    "text": "Hier siehst du, was noch einzutragen ist, deine Push-Mitteilungen und Neuigkeiten. Antippen führt direkt zur richtigen Stelle.",
+    "to": "/inbox"
+  },
+  {
+    "id": "n-2026-12-18-update",
+    "date": "2026-12-18",
+    "title": "Update-Banner und Versionsnummer",
+    "text": "Bei einer neuen Version erscheint oben ein Banner. Die Versionsnummer steht unten in den Einstellungen.",
+    "to": "/settings?focus=version"
+  },
+  {
+    "id": "n-2026-12-18-checkin",
+    "date": "2026-12-18",
+    "title": "Check-in in 30 Sekunden",
+    "text": "Standardmäßig nur Schlaf und 3 Regler, dazu „Krank?“ und „Beschwerden?“. Details klappen nur bei Ja auf.",
+    "to": "/health?focus=checkin"
+  },
+  {
+    "id": "n-2026-12-18-videos",
+    "date": "2026-12-18",
+    "title": "Alle 48 Videos aus deiner Playlist",
+    "text": "Eingeordnet nach Einsatz: Pläne, Beschwerden, Mobility, Laufen, Urlaub, Pause und Vorbereitung, Essen. Beim Zeitbudget im Cockpit schlägt die App kurze Videos vor.",
+    "to": "/training/videos"
+  },
+  {
+    "id": "n-2026-12-18-goal",
+    "date": "2026-12-18",
+    "title": "Wochenziel und Zeitbudget",
+    "text": "Im Cockpit: Ring mit Serie und kurze Einheiten für 10 bis 45 Minuten.",
+    "to": "/?focus=goal"
+  },
+  {
+    "id": "n-2026-12-18-tournament",
+    "date": "2026-12-18",
+    "title": "Turnier- und Bank-Modus am Spieltag",
+    "text": "Für Hallenturniere mehrere kurze Spiele mit Essen dazwischen; auf der Bank ein Ablauf zur Einwechslung.",
+    "to": "/matchday"
+  },
+  {
+    "id": "n-2026-12-18-fifa",
+    "date": "2026-12-18",
+    "title": "FIFA 11+ Teil 2 als 12-Minuten-Block",
+    "text": "2× pro Woche, mit Zähler in der Wochenansicht.",
+    "to": "/training/plan/fifa11_part2"
+  },
+  {
+    "id": "n-2026-12-18-season",
+    "date": "2026-12-18",
+    "title": "Dein Saisonrhythmus ist hinterlegt",
+    "text": "Winterpause, Januar Vorbereitung, Saisonende Ende Mai, Sommerpause, 1 Monat Vorbereitung. Zu Beginn der Vorbereitung erinnert die Glocke an die Tests.",
+    "to": "/progress"
+  }
+]

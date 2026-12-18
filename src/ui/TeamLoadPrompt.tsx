@@ -38,7 +38,7 @@ export default function TeamLoadPrompt() {
   }, []);
   if (!data || data.open.length === 0) return null;
   return (
-    <div className="card" style={{ borderColor: 'var(--accent)' }}>
+    <div className="card" id="team" style={{ borderColor: 'var(--accent)' }}>
       <h2>Wie hart war es?</h2>
       <p className="small" style={{ margin: 0 }}>10 Sekunden je Termin. Daraus rechnet die App deine echte Belastung (Minuten × Anstrengung).</p>
       {data.open.map((e) => <Rate key={e.id} e={e} type={effectiveType(e, data.ov)} />)}

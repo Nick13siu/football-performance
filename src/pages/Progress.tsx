@@ -5,7 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import type { EventType } from '../db/types';
 import testsContent from '../../content/tests.json';
-import { PHASES, resolvePhase, type PhaseSetting } from '../engine/phase';
+import { PHASES, SEASON_RHYTHM, resolvePhase, type PhaseSetting } from '../engine/phase';
 import { equivalentTime, fmtPace, fmtTime, parseTime, vdot } from '../engine/pace';
 import { dateKey } from '../engine/readiness';
 import { setPrefs, useTrainingPrefs } from '../ui/useTrainingPrefs';
@@ -57,7 +57,12 @@ function PhaseCard() {
       {applied
         ? <p className="small muted" style={{ margin: 0 }}>Deine Wochenplanung nutzt diese Werte ({ph.extraPerWeek} Einheiten + {ph.runsPerWeek} {ph.runsPerWeek === 1 ? 'Lauf' : 'Läufe'}).</p>
         : <button className="btn primary block" onClick={() => setPrefs({ extraPerWeek: ph.extraPerWeek, runsPerWeek: ph.runsPerWeek })}>Für die Wochenplanung übernehmen ({ph.extraPerWeek} Einheiten + {ph.runsPerWeek} {ph.runsPerWeek === 1 ? 'Lauf' : 'Läufe'})</button>}
-      <p className="small muted" style={{ marginBottom: 0 }}>Erkennung und Wochenwerte sind Planungsregeln der App, die Krafthäufigkeit stützt sich auf Silva 2015 (<Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link>). Die Vorbereitung lässt sich aus dem Kalender nicht sicher erkennen, bitte dann von Hand wählen.</p>
+      <details style={{ marginTop: 10 }}>
+        <summary className="small" style={{ cursor: 'pointer' }}>Dein Saisonrhythmus</summary>
+        <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>{SEASON_RHYTHM.map((t) => <li key={t} className="small">{t}</li>)}</ul>
+        <p className="small muted" style={{ margin: '6px 0 0' }}>Die App erkennt Pause und Vorbereitung aus SpielerPlus: Stehen 10 Tage keine Vereinstermine an, gilt Pause. Nach mindestens 14 Tagen Pause gelten die ersten 5 Wochen als Vorbereitung. Zu Beginn der Vorbereitung erinnert die Glocke an die Tests.</p>
+      </details>
+      <p className="small muted" style={{ marginBottom: 0 }}>Erkennung und Wochenwerte sind Planungsregeln der App, die Krafthäufigkeit stützt sich auf Silva 2015 (<Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link>). Eine Vorbereitung ohne vorherige Pause im Kalender bitte von Hand wählen.</p>
     </div>
   );
 }
@@ -176,7 +181,7 @@ export default function Progress() {
       <Link to="/progress/year" className="card" style={{ display: 'block' }}><h2>Jahresbilanz</h2><div className="small muted">Einheiten, Kilometer, bewegte kg, Spielminuten und Check-in-Serie.</div></Link>
       <PhaseCard />
       <RunGoalCard />
-      <div className="card">
+      <div className="card" id="tests">
         <h2>Tests</h2>
         <ul style={{ margin: 0, paddingLeft: 18 }}>{testsContent.general.map((g) => <li key={g} className="small" style={{ marginBottom: 4 }}>{g}</li>)}</ul>
       </div>

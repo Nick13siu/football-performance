@@ -1,33 +1,379 @@
 {
-  "note": "Aus deiner YouTube-Playlist „Sport“, nach Titel ausgewählt. Ich konnte die Videos selbst nicht ansehen (YouTube ist in meiner Umgebung gesperrt). Prüf beim ersten Anschauen, ob der Inhalt zum Titel passt.",
+  "note": "Alle 48 Videos aus deiner YouTube-Playlist „Sport“, nach Titel eingeordnet. Ich konnte die Videos nicht ansehen (YouTube ist in meiner Umgebung gesperrt), Minuten stammen aus dem Titel. Die 10 russischen Titel habe ich übersetzt. Prüf beim ersten Anschauen, ob der Inhalt zum Titel passt.",
+  "order": [
+    "Athletik und Schnelligkeit",
+    "Laufen",
+    "Core",
+    "Mobility und Stabilität",
+    "Oberkörper ohne Geräte",
+    "Klimmzüge",
+    "Pause und Vorbereitung (lang und hart)",
+    "Ausgleichssport",
+    "Ernährung (Ideen, nicht geprüft)",
+    "Motivation"
+  ],
   "picks": [
     {
-      "title": "20 Min. Athletik Performance Workout für Anfänger Zuhause",
-      "category": "Athletik",
-      "why": "Allgemeine Athletik, gut in der Pause oder an MD-3/MD-4.",
+      "n": 1,
+      "title": "20 Min. Sixpack Workout Challenge Extrem - Schaffst du es? | Sascha Huber",
+      "category": "Core",
+      "why": "Lange Core-Einheit, ersetzt den Core-Zirkel an freien Tagen.",
       "use": [
-        "football_athletic"
-      ]
+        "core_huber",
+        "core_stability",
+        "phase:break"
+      ],
+      "min": 20
     },
     {
-      "title": "10 Min Athletik & Explosivität Workout | PLYO HIIT",
-      "category": "Schnelligkeit",
-      "why": "Sprünge: nur mit 48 h Abstand zum Spiel, zählt wie eine Sprungeinheit.",
+      "n": 2,
+      "title": "20 Min. Athletik Performance Workout für Anfänger Zuhause",
+      "category": "Athletik und Schnelligkeit",
+      "why": "Allgemeine Athletik, gut in der Pause und in der Vorbereitung (MD-3/MD-4).",
+      "use": [
+        "football_athletic",
+        "phase:prep",
+        "phase:break"
+      ],
+      "min": 20
+    },
+    {
+      "n": 3,
+      "title": "10 Min. Mobility für Zuhause",
+      "category": "Mobility und Stabilität",
+      "why": "Kurze Mobility, passt an fast jedem Tag, auch MD+1.",
+      "use": [
+        "mobility",
+        "mobility_flow"
+      ],
+      "min": 10,
+      "id": "wTwn24Hm_d0"
+    },
+    {
+      "n": 4,
+      "title": "Ich lauf mit dir! 30 Min. gemeinsam laufen - LISS Workout",
+      "category": "Laufen",
+      "why": "Lockerer Dauerlauf zum Mitlaufen (LISS = niedrige, gleichmäßige Intensität). Gut für MD+1 oder als Grundlage in der Pause.",
+      "use": [
+        "running",
+        "phase:break"
+      ],
+      "min": 30
+    },
+    {
+      "n": 5,
+      "title": "10 Minuten Brust + Trizeps Workout für Zuhause ohne Equipment",
+      "category": "Oberkörper ohne Geräte",
+      "why": "Oberkörper ohne Geräte: im Urlaub oder wenn die Beine Pause brauchen.",
+      "use": [
+        "vacation",
+        "upper_physis"
+      ],
+      "min": 10
+    },
+    {
+      "n": 6,
+      "title": "10 Min. Beine Workout ohne Springen (Knie & Rückenfreundlich)",
+      "category": "Mobility und Stabilität",
+      "why": "Beine ohne Sprünge, wenn das Knie zwickt oder kein Platz zum Springen ist.",
+      "use": [
+        "symptom:knee",
+        "running_strength"
+      ],
+      "min": 10
+    },
+    {
+      "n": 7,
+      "title": "Niemand rettet dich. Außer du selbst!",
+      "category": "Motivation",
+      "why": "Für Tage ohne Lust auf die Extra-Einheit.",
+      "use": [
+        "motivation"
+      ],
+      "id": "YRRHkKz4s8c"
+    },
+    {
+      "n": 8,
+      "title": "10 Minuten Bizeps + Rücken Anfänger Workout für Zuhause!",
+      "category": "Oberkörper ohne Geräte",
+      "why": "Zug-Übungen ohne Geräte, gut als Gegenstück zu Liegestützen.",
+      "use": [
+        "vacation",
+        "upper_physis"
+      ],
+      "min": 10
+    },
+    {
+      "n": 9,
+      "title": "6 Minuten CORE Anfänger Workout für Zuhause",
+      "category": "Core",
+      "why": "Kurzer Core-Block, auch nach dem Vereinstraining.",
+      "use": [
+        "core_stability",
+        "core_huber"
+      ],
+      "min": 6
+    },
+    {
+      "n": 10,
+      "title": "10 Minuten HIIT Anfänger Workout für Zuhause!",
+      "category": "Pause und Vorbereitung (lang und hart)",
+      "why": "Intervalle mit Sprüngen: zählt wie eine harte Einheit, in der Saison nicht in den 48 h vor dem Spiel.",
+      "use": [
+        "phase:break",
+        "phase:prep"
+      ],
+      "min": 10,
+      "hard": true
+    },
+    {
+      "n": 11,
+      "title": "5 Min. Mobility für Anfänger Zuhause - Mache das jeden Morgen!",
+      "category": "Mobility und Stabilität",
+      "why": "5 Minuten am Morgen, auch an Schultagen mit viel Sitzen.",
+      "use": [
+        "mobility",
+        "mobility_flow",
+        "sitting"
+      ],
+      "min": 5
+    },
+    {
+      "n": 12,
+      "title": "30 Minuten. Ganzkörper Muskelaufbau Workout für Zuhause",
+      "category": "Pause und Vorbereitung (lang und hart)",
+      "why": "Ganzkörper bis zur Erschöpfung: nur in Pause oder früher Vorbereitung.",
+      "use": [
+        "phase:break"
+      ],
+      "min": 30,
+      "hard": true
+    },
+    {
+      "n": 13,
+      "title": "Lauf mit mir! 45 Min. Gemeinsam Laufen – LISS Workout",
+      "category": "Laufen",
+      "why": "Längerer lockerer Lauf zum Mitlaufen, gut für den Halbmarathon-Plan in der Pause.",
+      "use": [
+        "running",
+        "phase:break"
+      ],
+      "min": 45
+    },
+    {
+      "n": 14,
+      "title": "Animal Flow Workout für Anfänger – 5 Minuten für Kraft & Mobility",
+      "category": "Mobility und Stabilität",
+      "why": "Kurz, verbindet Kraft und Beweglichkeit.",
+      "use": [
+        "mobility_flow",
+        "mobility"
+      ],
+      "min": 5
+    },
+    {
+      "n": 15,
+      "title": "30 Min OBERKÖRPER WORKOUT Zuhause - Muskelaufbau OHNE EQUIPMENT | Mitmachen!",
+      "category": "Oberkörper ohne Geräte",
+      "why": "Langer Oberkörper-Block ohne Geräte, im Urlaub statt Hanteltraining.",
+      "use": [
+        "vacation",
+        "upper_physis"
+      ],
+      "min": 30
+    },
+    {
+      "n": 16,
+      "title": "Dieses 30 Min. Lauftraining bringt deine VO₂max auf ein neues Level! Mitlaufen & durchziehen!",
+      "category": "Laufen",
+      "why": "Intervalllauf: hart, nicht in den 48 h vor dem Spiel. Gut in der Vorbereitung.",
+      "use": [
+        "run_football",
+        "running",
+        "phase:prep"
+      ],
+      "min": 30,
+      "hard": true
+    },
+    {
+      "n": 17,
+      "title": "Starkes, schmerzfreies Knie in 5 Minuten | Workout für Zuhause (perfekt fürs Laufen)",
+      "category": "Mobility und Stabilität",
+      "why": "Kurzer Knie-Block, gut vor dem Laufen.",
+      "use": [
+        "symptom:knee",
+        "running_strength",
+        "running"
+      ],
+      "min": 5,
+      "id": "LLG6D0Rtyoo"
+    },
+    {
+      "n": 18,
+      "title": "Dieses 15 Min. Ganzkörper Workout trennt Anfänger von Profis! Zuhause zum Mitmachen",
+      "category": "Pause und Vorbereitung (lang und hart)",
+      "why": "Kurz, aber intensiv: in der Pause oder als Vorbereitungs-Einheit, nicht vor dem Spiel.",
+      "use": [
+        "phase:break",
+        "phase:prep"
+      ],
+      "min": 15,
+      "hard": true
+    },
+    {
+      "n": 19,
+      "title": "30 Min Push Day ohne Geräte für Muskelaufbau Zuhause! Brust, Schulter, Trizeps",
+      "category": "Oberkörper ohne Geräte",
+      "why": "Druck-Tag ohne Geräte, im Urlaub mit Pull Day abwechseln.",
+      "use": [
+        "vacation",
+        "upper_physis"
+      ],
+      "min": 30
+    },
+    {
+      "n": 20,
+      "title": "30 Min Pull Day ohne Geräte für Muskelaufbau Zuhause! Rücken, Bizeps, Hintere Schulter",
+      "category": "Oberkörper ohne Geräte",
+      "why": "Zug-Tag ohne Geräte, im Urlaub mit Push Day abwechseln.",
+      "use": [
+        "vacation",
+        "upper_physis"
+      ],
+      "min": 30
+    },
+    {
+      "n": 21,
+      "title": "5 Min Plyo Training für maximale Athletik!",
+      "category": "Athletik und Schnelligkeit",
+      "why": "Kurzer Sprungblock: zählt wie eine Sprungeinheit, 48 h Abstand zum Spiel.",
       "use": [
         "speed_stages",
-        "lower_explosive",
-        "explosive_split"
-      ]
+        "lower_explosive"
+      ],
+      "min": 5,
+      "id": "hhn5BQ_Qfic",
+      "hard": true
     },
     {
-      "title": "How To Pull Up High As F***",
-      "category": "Klimmzüge",
-      "why": "Explosive Klimmzüge, erst wenn saubere Klimmzüge sitzen.",
+      "n": 22,
+      "title": "30 Min Leg Day ohne Geräte für maximalen Muskelaufbau Zuhause!",
+      "category": "Pause und Vorbereitung (lang und hart)",
+      "why": "Beine bis zur Erschöpfung: nur in der Pause, nicht in der Saison.",
       "use": [
-        "pullup_program"
+        "phase:break"
+      ],
+      "min": 30,
+      "hard": true
+    },
+    {
+      "n": 23,
+      "title": "1 Stunde locker laufen - gemeinsam | LISS Training",
+      "category": "Laufen",
+      "why": "Langer lockerer Lauf, passt zum langen Lauf im Halbmarathon-Plan in der Sommerpause.",
+      "use": [
+        "running",
+        "phase:break"
+      ],
+      "min": 60
+    },
+    {
+      "n": 24,
+      "title": "3 Min Tanz Workout – perfektes Warm up!",
+      "category": "Ausgleichssport",
+      "why": "3 Minuten zum Warmwerden vor einer Heimeinheit, wenn die Lust fehlt.",
+      "use": [
+        "motivation"
+      ],
+      "min": 3
+    },
+    {
+      "n": 25,
+      "title": "4 Min Sixpack Workout für Zuhause | Achtung extrem!",
+      "category": "Core",
+      "why": "4 Minuten Core als Abschluss.",
+      "use": [
+        "core_huber",
+        "core_stability"
+      ],
+      "min": 4,
+      "id": "4P51PxhiQTw"
+    },
+    {
+      "n": 26,
+      "title": "14 Min Calisthenics Workout für Anfänger Zuhause!",
+      "category": "Oberkörper ohne Geräte",
+      "why": "Ganzkörper ohne Geräte, gut im Urlaub.",
+      "use": [
+        "vacation"
+      ],
+      "min": 14
+    },
+    {
+      "n": 27,
+      "title": "60 Min Ganzkörper Muskelaufbau Workout für Zuhause ohne Geräte!",
+      "category": "Pause und Vorbereitung (lang und hart)",
+      "why": "Sehr lang: nur in der Pause, wenn kein Vereinstraining ansteht.",
+      "use": [
+        "phase:break"
+      ],
+      "min": 60,
+      "hard": true
+    },
+    {
+      "n": 28,
+      "title": "BEGINNER MUAY THAI WORKOUT | 30 Min Shadowboxing Class (No Equipment)",
+      "category": "Ausgleichssport",
+      "why": "Ausgleich für Ausdauer und Rumpf, ohne Stoßbelastung beim Laufen. Gut in der Pause.",
+      "use": [
+        "phase:break"
+      ],
+      "min": 30
+    },
+    {
+      "n": 29,
+      "title": "25 Minuten Mobility & Stretching Routine zum Nachmachen!🧘 | Arda Saatci",
+      "category": "Mobility und Stabilität",
+      "why": "Lange Dehnroutine für Ruhetage.",
+      "use": [
+        "mobility",
+        "regen_roll"
+      ],
+      "min": 25,
+      "id": "dASt0QILjaQ"
+    },
+    {
+      "n": 30,
+      "title": "Mein echter 7 Tage Fitness Einkauf für Muskelaufbau | Gesund & Günstig bei Aldi",
+      "category": "Ernährung (Ideen, nicht geprüft)",
+      "why": "Einkaufsideen. Aussagen und Mengen habe ich nicht geprüft, die App-Empfehlungen gehen vor.",
+      "use": [
+        "nutrition"
       ]
     },
     {
+      "n": 31,
+      "title": "SUPERFOODS für Performance & Darmgesundheit! | Arda Saatci",
+      "category": "Ernährung (Ideen, nicht geprüft)",
+      "why": "Ideen für Lebensmittel. Die Wirkversprechen habe ich nicht geprüft.",
+      "use": [
+        "nutrition"
+      ]
+    },
+    {
+      "n": 32,
+      "title": "20 Minuten OBERKÖRPER Mobility & Stretching Routine zum Nachmachen!🧘 | Arda Saatci",
+      "category": "Mobility und Stabilität",
+      "why": "Schultern und Brustwirbelsäule, gut nach langem Sitzen oder Oberkörpertraining.",
+      "use": [
+        "mobility",
+        "regen_roll",
+        "sitting"
+      ],
+      "min": 20
+    },
+    {
+      "n": 33,
       "title": "TOP 22 Telescopic Pull-up Bar Exercises [All Levels]",
       "category": "Klimmzüge",
       "why": "Übungsideen für deine Klimmzugstange.",
@@ -37,162 +383,184 @@
       ]
     },
     {
+      "n": 34,
+      "title": "So würden wir Kraulschwimmen lernen, wenn wir nochmal komplett von vorne anfangen müssten!",
+      "category": "Ausgleichssport",
+      "why": "Schwimmen als gelenkschonender Ausgleich in der Sommerpause.",
+      "use": [
+        "phase:break"
+      ]
+    },
+    {
+      "n": 35,
+      "title": "Прожарка БИЦЕПСА с Гантелями за 4 минуты! Дикое Жжение",
+      "category": "Oberkörper ohne Geräte",
+      "why": "Kurzer Bizeps-Abschluss mit Kurzhanteln nach einer Oberkörper-Einheit.",
+      "use": [
+        "upper_physis"
+      ],
+      "min": 4,
+      "titleDe": "Bizeps mit Kurzhanteln in 4 Minuten",
+      "lang": "ru"
+    },
+    {
+      "n": 36,
+      "title": "Прожарка Пресса за 6 Минут!",
+      "category": "Core",
+      "why": "Kurzer Bauch-Abschluss.",
+      "use": [
+        "core_stability"
+      ],
+      "min": 6,
+      "titleDe": "Bauch in 6 Minuten",
+      "lang": "ru"
+    },
+    {
+      "n": 37,
+      "title": "20 Минут Жиросжигающей Высокоинтенсивной Тренировки",
+      "category": "Pause und Vorbereitung (lang und hart)",
+      "why": "Hochintensive Intervalle: nur in Pause oder Vorbereitung, nicht vor dem Spiel.",
+      "use": [
+        "phase:break"
+      ],
+      "min": 20,
+      "titleDe": "20 Minuten hochintensives Training zur Fettverbrennung",
+      "lang": "ru",
+      "hard": true
+    },
+    {
+      "n": 38,
+      "title": "Сделай Супер Пресс. Активная Тренировка Пресса Без Отдыха",
+      "category": "Core",
+      "why": "Bauch ohne Pausen.",
+      "use": [
+        "core_stability"
+      ],
+      "titleDe": "Bauchtraining ohne Pause",
+      "lang": "ru"
+    },
+    {
+      "n": 39,
+      "title": "ПРОКАЧКА ГРУДЬ И ТРИЦЕПС за 4 МИНУТЫ!! Без Железа",
+      "category": "Oberkörper ohne Geräte",
+      "why": "4 Minuten Brust und Trizeps ohne Geräte, z. B. im Urlaub.",
+      "use": [
+        "vacation",
+        "upper_physis"
+      ],
+      "min": 4,
+      "titleDe": "Brust und Trizeps in 4 Minuten ohne Geräte",
+      "lang": "ru"
+    },
+    {
+      "n": 40,
+      "title": "Отжимания, которые прокачают по полной (100% результат)",
+      "category": "Oberkörper ohne Geräte",
+      "why": "Liegestütz-Varianten ohne Geräte.",
+      "use": [
+        "vacation",
+        "upper_physis"
+      ],
+      "titleDe": "Liegestütze für den ganzen Oberkörper",
+      "lang": "ru"
+    },
+    {
+      "n": 41,
+      "title": "Лучшая Тренировка с Собственным Весом. Комплекс Синди",
+      "category": "Pause und Vorbereitung (lang und hart)",
+      "why": "„Cindy“ ist ein bekanntes Körpergewichts-Workout mit Klimmzügen, Liegestützen und Kniebeugen im Wechsel. Hart, deshalb in der Pause.",
+      "use": [
+        "phase:break",
+        "pullup_program"
+      ],
+      "titleDe": "Bestes Körpergewichts-Training: Cindy-Komplex",
+      "lang": "ru",
+      "hard": true
+    },
+    {
+      "n": 42,
+      "title": "Самый эффективный способ получить рельефное тело",
+      "category": "Pause und Vorbereitung (lang und hart)",
+      "why": "Allgemeines Training für einen definierten Körper. Inhalt nicht angesehen, deshalb nur für die Pause.",
+      "use": [
+        "phase:break"
+      ],
+      "titleDe": "Der effektivste Weg zu einem definierten Körper",
+      "lang": "ru"
+    },
+    {
+      "n": 43,
+      "title": "Прокачать НОГИ за 5 Минут Дома до ЖЖЕНИЯ",
+      "category": "Pause und Vorbereitung (lang und hart)",
+      "why": "5 Minuten Beine bis zum Brennen: in der Saison nicht in den 48 h vor dem Spiel.",
+      "use": [
+        "phase:break"
+      ],
+      "min": 5,
+      "titleDe": "Beine in 5 Minuten zu Hause bis zum Brennen",
+      "lang": "ru",
+      "hard": true
+    },
+    {
+      "n": 44,
+      "title": "Улучшить Осанку и Избавиться от Болей в Спине",
+      "category": "Mobility und Stabilität",
+      "why": "Haltung und Rücken, gut nach langem Sitzen. Bei Rückenschmerzen nur, wenn die Bewegung nicht weh tut.",
+      "use": [
+        "mobility",
+        "symptom:back",
+        "sitting"
+      ],
+      "titleDe": "Haltung verbessern und Rückenschmerzen loswerden",
+      "lang": "ru"
+    },
+    {
+      "n": 45,
+      "title": "10 Min Athletik & Explosivität Workout | PLYO HIIT",
+      "category": "Athletik und Schnelligkeit",
+      "why": "Sprünge: nur mit 48 h Abstand zum Spiel, zählt wie eine Sprungeinheit.",
+      "use": [
+        "speed_stages",
+        "lower_explosive",
+        "explosive_split",
+        "phase:prep"
+      ],
+      "min": 10,
+      "hard": true
+    },
+    {
+      "n": 46,
+      "title": "How To Pull Up High As F***",
+      "category": "Klimmzüge",
+      "why": "Explosive Klimmzüge, erst wenn saubere Klimmzüge sitzen.",
+      "use": [
+        "pullup_program"
+      ]
+    },
+    {
+      "n": 47,
+      "title": "10 Min. HIIT Workout für Zuhause | Alleine oder mit Partner | Sascha Huber + Paulina Wallner",
+      "category": "Pause und Vorbereitung (lang und hart)",
+      "why": "Intervalle, allein oder zu zweit: in der Pause oder Vorbereitung.",
+      "use": [
+        "phase:break",
+        "phase:prep"
+      ],
+      "min": 10,
+      "hard": true
+    },
+    {
+      "n": 48,
       "title": "10 Min Stabilitäts-Workout | Hüfte, Knie und Wirbelsäule",
-      "category": "Stabilität und Knie",
+      "category": "Mobility und Stabilität",
       "why": "Stabilität für Hüfte und Knie, passt fast an jedem Tag.",
       "use": [
         "fifa11_part2",
         "ankle_stability",
         "symptom:knee",
         "symptom:back"
-      ]
-    },
-    {
-      "title": "10 Min. Beine Workout ohne Springen (Knie & Rückenfreundlich)",
-      "category": "Stabilität und Knie",
-      "why": "Beine ohne Sprünge, wenn das Knie zwickt oder kein Platz zum Springen ist.",
-      "use": [
-        "symptom:knee",
-        "running_strength"
-      ]
-    },
-    {
-      "title": "6 Minuten CORE Anfänger Workout für Zuhause",
-      "category": "Core",
-      "why": "Kurzer Core-Block, auch an MD-1 möglich.",
-      "use": [
-        "core_stability",
-        "core_huber"
-      ]
-    },
-    {
-      "title": "20 Min. Sixpack Workout Challenge Extrem - Schaffst du es? | Sascha Huber",
-      "category": "Core",
-      "why": "Langer, harter Core-Block für freie Tage.",
-      "use": [
-        "core_huber",
-        "core_stability"
-      ]
-    },
-    {
-      "title": "5 Min. Mobility für Anfänger Zuhause - Mache das jeden Morgen!",
-      "category": "Mobility",
-      "why": "Kurze Morgenroutine.",
-      "use": [
-        "mobility_flow",
-        "mobility"
-      ]
-    },
-    {
-      "title": "Animal Flow Workout für Anfänger – 5 Minuten für Kraft & Mobility",
-      "category": "Mobility",
-      "why": "Mobility mit etwas Kraft, gut als Aufwärmen.",
-      "use": [
-        "mobility_flow",
-        "mobility"
-      ]
-    },
-    {
-      "title": "20 Minuten OBERKÖRPER Mobility & Stretching Routine zum Nachmachen!🧘 | Arda Saatci",
-      "category": "Mobility",
-      "why": "Oberkörper-Mobility, z. B. am Ruhetag.",
-      "use": [
-        "mobility",
-        "regen_roll"
-      ]
-    },
-    {
-      "title": "Dieses 30 Min. Lauftraining bringt deine VO₂max auf ein neues Level! Mitlaufen & durchziehen!",
-      "category": "Laufen",
-      "why": "Intervall-Lauf, zählt als harte Einheit.",
-      "use": [
-        "run_football",
-        "running"
-      ]
-    },
-    {
-      "title": "Ich lauf mit dir! 30 Min. gemeinsam laufen - LISS Workout",
-      "category": "Laufen",
-      "why": "Lockerer Dauerlauf zum Mitlaufen (es gibt auch 45 und 60 Min).",
-      "use": [
-        "running"
-      ]
-    },
-    {
-      "title": "30 Min Pull Day ohne Geräte für Muskelaufbau Zuhause! Rücken, Bizeps, Hintere Schulter",
-      "category": "Ohne Geräte (Urlaub)",
-      "why": "Oberkörper ohne Geräte, z. B. im Skiurlaub.",
-      "use": [
-        "vacation",
-        "upper_physis"
-      ]
-    },
-    {
-      "title": "30 Min Push Day ohne Geräte für Muskelaufbau Zuhause! Brust, Schulter, Trizeps",
-      "category": "Ohne Geräte (Urlaub)",
-      "why": "Oberkörper ohne Geräte, z. B. im Skiurlaub.",
-      "use": [
-        "vacation",
-        "upper_physis"
-      ]
-    },
-    {
-      "title": "14 Min Calisthenics Workout für Anfänger Zuhause!",
-      "category": "Ohne Geräte (Urlaub)",
-      "why": "Ganzkörper mit Körpergewicht.",
-      "use": [
-        "vacation"
-      ]
-    }
-  ],
-  "alreadyIn": [
-    "4 Min Sixpack Workout für Zuhause | Achtung extrem!",
-    "Starkes, schmerzfreies Knie in 5 Minuten",
-    "5 Min Plyo Training für maximale Athletik!",
-    "10 Min. Mobility für Zuhause",
-    "25 Minuten Mobility & Stretching Routine (Arda Saatci)",
-    "Niemand rettet dich. Außer du selbst!"
-  ],
-  "skipped": [
-    {
-      "why": "Lange Ganzkörper- oder Bein-Workouts bis zur Erschöpfung: in der Saison schwer mit Vereinstraining und Spiel vereinbar, höchstens in der Pause.",
-      "titles": [
-        "30 Min Leg Day ohne Geräte",
-        "30 Minuten Ganzkörper Muskelaufbau",
-        "60 Min Ganzkörper Muskelaufbau",
-        "15 Min Ganzkörper Workout trennt Anfänger von Profis",
-        "10 Minuten HIIT Anfänger",
-        "10 Min HIIT mit Partner"
-      ]
-    },
-    {
-      "why": "Andere Sportart.",
-      "titles": [
-        "Muay Thai Shadowboxing",
-        "Kraulschwimmen lernen",
-        "3 Min Tanz Workout"
-      ]
-    },
-    {
-      "why": "Ernährungsaussagen, die ich nicht mit Quellen prüfen kann.",
-      "titles": [
-        "7 Tage Fitness-Einkauf bei Aldi",
-        "Superfoods für Performance & Darmgesundheit"
-      ]
-    },
-    {
-      "why": "Russischsprachig, Inhalt kann ich ohne Ansehen nicht einordnen.",
-      "titles": [
-        "10 Videos (Bizeps, Bauch, HIIT, Brust/Trizeps, Liegestütze, Cindy, Beine, Haltung …)"
-      ]
-    },
-    {
-      "why": "Kurze Oberkörper-Videos, die sich mit vorhandenen überschneiden.",
-      "titles": [
-        "10 Minuten Brust + Trizeps",
-        "10 Minuten Bizeps + Rücken",
-        "30 Min Oberkörper Workout ohne Equipment"
-      ]
+      ],
+      "min": 10
     }
   ]
 }

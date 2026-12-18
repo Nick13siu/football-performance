@@ -6,6 +6,7 @@ import { db } from '../../db/db';
 import type { EventType } from '../../db/types';
 import { planWeek } from '../../engine/weekPlan';
 import { PHASES, resolvePhase } from '../../engine/phase';
+import PlaylistPicks from '../../ui/PlaylistPicks';
 import { loadReadiness } from '../../ui/readinessData';
 import { isVacationActive, loadVacation, skiWorkouts, vacationPlanOk } from '../../ui/useVacation';
 import { startWorkout } from '../../db/workouts';
@@ -53,6 +54,7 @@ export default function Week() {
         <p className="small" style={{ marginTop: 0 }}>Phase: <b>{PHASES[ph.phase].name}</b>{ph.auto ? ' (automatisch)' : ''} · <Link to="/progress" style={{ textDecoration: 'underline' }}>Phase und Ziele</Link></p>
         <p className="small muted" style={{ marginBottom: 0 }}>Die Ampel ist dieselbe wie bei der Tagesempfehlung. Reihenfolge und Abstände sind Planungsregeln der App. 1–2 Kraft-Einheiten pro Woche in der Saison stützen sich auf Silva 2015 (<Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link>). Der Plan rechnet sich bei jedem Öffnen neu, z. B. nach einem Check-in oder neuen Terminen.</p>
       </div>
+      {!vacOn && ph.phase !== 'season' && <PlaylistPicks use={`phase:${ph.phase}`} title={ph.phase === 'break' ? 'Für die Pause aus deiner Playlist' : 'Für die Vorbereitung aus deiner Playlist'} note={ph.phase === 'break' ? 'Jetzt ist Zeit für längere Einheiten, Laufen und Ausgleichssport. Die erste Woche nach der Saison locker angehen.' : 'Athletik und Intervalle für die Vorbereitung. Harte Videos nicht am Tag vor einem Testspiel.'} />}
       {days.map((d, i) => {
         const isToday = i === 0;
         return (

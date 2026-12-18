@@ -42,12 +42,21 @@ export const PHASES: Record<Phase, PhaseInfo> = {
     extraPerWeek: 2, runsPerWeek: 3,
     points: [
       'Erste Woche locker: Regeneration, Mobility, Blackroll.',
+      'Sommerpause nach Saisonende (meist Ende Mai): gute Zeit für den Halbmarathon-Plan und Ausgleichssport wie Schwimmen.',
       'Dann gute Zeit für den Laufplan (3 Läufe pro Woche) und 2 Krafteinheiten.',
       'Gegen Ende der Pause testen, damit du für die Vorbereitung eine Ausgangslage hast.',
     ],
     sources: ['heuristic'],
   },
 };
+
+/** Nicks Saisonrhythmus (seine Angabe vom 18.12.2026), Grundlage für Hinweise und Tests. */
+export const SEASON_RHYTHM = [
+  'Winterpause ab Mitte Dezember, Vereinstraining wieder ab Anfang Januar.',
+  'Januar: Vorbereitung auf die Rückserie.',
+  'Saisonende meist Ende Mai, danach Sommerpause.',
+  'Nach der Sommerpause etwa 1 Monat Vorbereitung.',
+];
 
 /**
  * Erkennung aus dem Kalender (Planungsregel):

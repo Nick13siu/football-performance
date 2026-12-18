@@ -14,18 +14,20 @@ const SECTIONS: Sec[] = [
   { title: 'Aktualisieren', items: [
     'Auf einer Seite ganz oben nach unten ziehen und loslassen: Die App holt neue Termine, sucht eine neue App-Version und lädt neu. Während eines laufenden Trainings ist das abgeschaltet.',
     'Am PC: Einstellungen → „Jetzt aktualisieren“.',
+    'Gibt es eine neue Version, erscheint oben ein Banner „Neue Version verfügbar – Tippen zum Aktualisieren“. Die aktuelle Versionsnummer steht ganz unten in den Einstellungen. Hängt die App an einer alten Version: dort „Cache leeren“. Deine Daten bleiben dabei erhalten.',
   ] },
   { title: 'Name und Icon auf dem Home-Bildschirm', items: [
     'iOS übernimmt Name und Icon nur beim Hinzufügen. Ein Update ändert beides nicht.',
     'So bekommst du den neuen Namen und das neue Icon: 1. In der App: Einstellungen → „Backup exportieren“. 2. App-Icon löschen (dabei löscht iOS die Daten dieser Home-Bildschirm-App). 3. Seite in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Den Namen kannst du dort auch selbst ändern. 4. Neue App öffnen → Einstellungen → „Backup laden“ und Kalender-Passwort eingeben.',
   ] },
   { title: '2. Jeden Tag (1–2 Minuten)', to: '/health', items: [
-    'Morgens: Gesundheit → Check-in (Schlaf, Müdigkeit, Muskelkater, Wohlbefinden, Belastung gestern, Krankheitszeichen, Beschwerden, viel Sitzen). Nach einem Schlag auf den Kopf „Kopfstoß“ wählen.',
+    'Morgens: Gesundheit → Check-in in etwa 30 Sekunden: Schlafdauer, Müdigkeit, Muskelkater, Wohlbefinden, dann „Krank?“ und „Beschwerden?“ mit Nein oder Ja. Nur bei Ja klappen die Details auf. Schlafqualität, Belastung gestern, Sitzen und Ruhepuls stehen unter „Mehr Angaben“. Nach einem Schlag auf den Kopf bei Beschwerden „Kopfstoß“ wählen.',
+    'Die Glocke oben rechts zeigt mit einer roten Zahl, was noch offen ist. Antippen führt direkt zur richtigen Stelle.',
     'Das Cockpit zeigt unter „Noch einzutragen“, was fehlt. Unter „Dein Wochenziel“ wählst du, wie viel Zeit du heute hast, und bekommst passende kurze Einheiten.',
     'Cockpit: zeigt Regenerationsstatus, nächstes Spiel und Training, die empfohlene Zusatzeinheit, Snack, Mobility und den Gesundheitstipp.',
     'Empfehlung antippen → Plan ansehen → Einheit starten. Sätze, Wiederholungen und Gewicht eintragen, am Ende abschließen. Die App rechnet die Einheit in die nächsten 48 Stunden ein.',
     'Läufe, FPRO-Einheiten, Peloton oder sonstigen Sport (z. B. Schulsport): Training → Nachtragen. Garmin-Läufe als TCX- oder GPX-Datei aus Garmin Connect übernehmen.',
-    'Hast du gestern noch Sport gemacht, ohne ihn einzutragen? Der Check-in bietet „Nachtragen“ an.',
+    'Hast du gestern noch Sport gemacht, ohne ihn einzutragen? Im Check-in unter „Mehr Angaben“ → „Nachtragen“.',
   ] },
   { title: 'Cockpit', to: '/', items: [
     'Die Ampel bei Plänen: grün passt, gelb mit Einschränkung, rot heute lieber nicht. Darunter steht immer der Grund (Spielnähe, Vereinstraining, letzte Einheiten, Check-in).',
@@ -40,7 +42,7 @@ const SECTIONS: Sec[] = [
     'Nach jedem Vereinstraining oder Spiel fragt das Cockpit: Minuten und Anstrengung (1–10). Daraus entsteht deine Wochenbelastung unter Verlauf. Nach weniger als 30 Spielminuten schlägt die App am Tag danach ein Ausgleichstraining vor.',
     'Beim Krafttraining kannst du pro Satz RIR eintragen (Wiederholungen in Reserve, 0 = am Limit). Bei RIR 0 steigert die App das Gewicht nicht.',
     'Tests & Ziele (im Verlauf oder auf dem Cockpit): alle 4–6 Wochen testen, Ergebnisse eintragen, Ziele setzen und den Verlauf als Diagramm sehen. Dort stellst du auch die Trainingsphase und dein Laufziel ein.',
-    'Videos: Sascha-Huber- und andere Videos, laden erst beim Antippen. „Aus deiner Playlist“ zeigt die passenden Videos aus deiner YouTube-Playlist mit Einordnung. Mit „Link einfügen“ (in YouTube: Teilen → Link kopieren) spielst du sie direkt in der App ab. Unter „Meine Videos“ kannst du jedes YouTube-Video hinzufügen.',
+    'Videos: Sascha-Huber- und andere Videos, laden erst beim Antippen. „Deine Playlist“ zeigt alle 48 Videos aus deiner YouTube-Playlist mit Einordnung. Mit „Link einfügen“ (in YouTube: Teilen → Link kopieren) spielst du sie direkt in der App ab. Unter „Meine Videos“ kannst du jedes YouTube-Video hinzufügen.',
     'Verlauf: alle Einheiten und Bestwerte.',
     'Während der Einheit: Pausentimer piept und vibriert, darunter ein Intervall-Timer (z. B. EMOM). Der Bildschirm bleibt an. Zwickt Knie oder Sprunggelenk oder fehlt ein Gerät, tippst du bei der Übung auf den Tausch-Knopf und wählst eine schonendere Alternative.',
   ] },

@@ -10,6 +10,7 @@ import { EvidenceBadge } from '../ui/bits';
 import FuelCard from '../ui/FuelCard';
 import { plate, plateDay, type Plate } from '../engine/dayNutrition';
 import MyRecipesCard from '../ui/MyRecipesCard';
+import PlaylistPicks from '../ui/PlaylistPicks';
 import type { Evidence } from '../db/types';
 
 type Situation = { id: string; title: string; target: string; why: string; options: string[]; sources: string[]; evidence: string };
@@ -83,6 +84,7 @@ export default function Nutrition() {
         <h2>Bewusst nicht als Snack</h2>
         <ul className="list small">{snacks.notUsed.map((n) => <li key={n.item}><span><b>{n.item}</b><br /><span className="muted">{n.reason}</span></span></li>)}</ul>
       </div>
+      <PlaylistPicks use="nutrition" title="Ideen aus deiner Playlist" note="Zum Einkaufen und Ausprobieren. Die Aussagen in den Videos habe ich nicht geprüft. Bei Widerspruch gelten Teller-Regel und Snack-Vorgabe der App." />
       <p className="small muted">{snacks.note} Keine medizinische Beratung. <Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link></p>
     </>
   );

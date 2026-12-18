@@ -3,10 +3,11 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import TrainingTabs from './TrainingTabs';
 import videos from '../../../content/videos.json';
 import picks from '../../../content/playlistPicks.json';
+import { useSearchParams } from 'react-router-dom';
 import VideoEmbed from '../../ui/VideoEmbed';
 import { db } from '../../db/db';
 import { parseYouTube } from '../../engine/youtube';
-import { PickRow, MY_VIDEOS, type MyVideo } from '../../ui/PlaylistPicks';
+import { PickRow, MY_VIDEOS, PICKS, PICK_ORDER, type MyVideo } from '../../ui/PlaylistPicks';
 
 type Cat = { category: string; videos: { id: string; title: string | null }[] };
 const MY = MY_VIDEOS;
@@ -17,13 +18,14 @@ const PLAYLIST_URL = 'https://www.youtube.com/playlist?list=PLD1wLiCIfVNvJl1X2YH
 export default function Videos() {
   const cats = videos as Cat[];
   const mine = useLiveQuery(async () => ((await db.settings.get(MY))?.value as MyVideo[] | undefined) ?? [], []);
-  const [cat, setCat] = useState(cats[1]?.category ?? cats[0].category);
+  const [params] = useSearchParams();
+  const [cat, setCat] = useState(params.get('focus')?.startsWith('pick-') || params.get('cat') === 'playlist' ? PLAYLIST : cats[1]?.category ?? cats[0].category);
   const [form, setForm] = useState<{ link: string; title: string; category: string } | null>(null);
   if (!mine) return null;
   const save = (list: MyVideo[]) => db.settings.put({ key: MY, value: list });
   const parsed = form ? parseYouTube(form.link) : null;
   const current = cats.find((c) => c.category === cat);
-  const groups = [...new Set(picks.picks.map((p) => p.category))];
+  const groups = PICK_ORDER.filter((g) => PICKS.some((p) => p.category === g));
 
   const addForm = form && (
     <div className="card">
@@ -49,7 +51,7 @@ export default function Videos() {
       <TrainingTabs />
       <p className="small muted">Videos werden erst beim Antippen geladen und brauchen Internet.</p>
       <div className="row" style={{ flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
-        <button className={`chip ${cat === PLAYLIST ? 'on' : ''}`} onClick={() => setCat(PLAYLIST)}>Aus deiner Playlist ({picks.picks.length})</button>
+        <button className={`chip ${cat === PLAYLIST ? 'on' : ''}`} onClick={() => setCat(PLAYLIST)}>Deine Playlist ({PICKS.length})</button>
         <button className={`chip ${cat === MINE ? 'on' : ''}`} onClick={() => setCat(MINE)}>Meine Videos ({mine.length})</button>
         {cats.map((c) => <button key={c.category} className={`chip ${c.category === cat ? 'on' : ''}`} onClick={() => setCat(c.category)}>{c.category} ({c.videos.length})</button>)}
       </div>
@@ -78,23 +80,11 @@ export default function Videos() {
           {addForm}
           {groups.map((g) => (
             <div className="card" key={g}>
-              <h2>{g}</h2>
-              <ul className="list">{picks.picks.filter((p) => p.category === g).map((p) => <PickRow key={p.title} title={p.title} why={p.why} category={p.category} mine={mine} />)}</ul>
+              <h2>{g} <span className="small muted" style={{ fontWeight: 400 }}>({PICKS.filter((p) => p.category === g).length})</span></h2>
+              <ul className="list">{PICKS.filter((p) => p.category === g).map((p) => <PickRow key={p.n} pick={p} mine={mine} />)}</ul>
             </div>
           ))}
-          <div className="card">
-            <h2>Schon in der App</h2>
-            <ul style={{ margin: 0, paddingLeft: 18 }}>{picks.alreadyIn.map((t) => <li key={t} className="small">{t}</li>)}</ul>
-          </div>
-          <div className="card">
-            <h2>Nicht übernommen</h2>
-            {picks.skipped.map((s) => (
-              <div key={s.why} style={{ marginBottom: 8 }}>
-                <div className="small"><b>{s.why}</b></div>
-                <div className="small muted">{s.titles.join(' · ')}</div>
-              </div>
-            ))}
-          </div>
+          <p className="small muted">„Hart“ heißt: Sprünge, Intervalle oder Beine bis zur Erschöpfung. Das zählt wie eine harte Einheit, deshalb nicht in den 48 Stunden vor dem Spiel (Planungsregel der App). In der Pause und in der Vorbereitung zeigt die Wochenplanung die passenden Videos automatisch.</p>
         </>
       )}
 

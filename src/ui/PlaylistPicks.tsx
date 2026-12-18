@@ -12,17 +12,31 @@ export const saveMyVideos = (list: MyVideo[]) => db.settings.put({ key: MY_VIDEO
 export const useMyVideos = () => useLiveQuery(loadMyVideos, []);
 const search = (t: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(t)}`;
 
-/** Ein Video aus der Playlist: abspielen, wenn der Link gespeichert ist, sonst suchen und Link einfügen. */
-export function PickRow({ title, why, category, mine }: { title: string; why?: string; category: string; mine: MyVideo[] }) {
+export interface Pick { n: number; title: string; titleDe?: string; lang?: string; category: string; why: string; use: string[]; min?: number; id?: string; hard?: boolean }
+export const PICKS = picks.picks as Pick[];
+export const PICK_ORDER = picks.order as string[];
+export const picksFor = (use: string | string[]) => { const u = Array.isArray(use) ? use : [use]; return PICKS.filter((p) => p.use.some((x) => u.includes(x))); };
+/** Kurze, nicht harte Videos für ein Zeitbudget (Motivation „Wie viel Zeit hast du heute?“). */
+export const quickVideos = (budget: number, allowHard = false) => PICKS.filter((p) => p.min && p.min <= budget && (allowHard || !p.hard) && !['Ernährung (Ideen, nicht geprüft)', 'Ausgleichssport', 'Motivation'].includes(p.category)).sort((a, b) => (b.min ?? 0) - (a.min ?? 0));
+export const pickTitle = (p: Pick) => p.titleDe ?? p.title;
+
+/** Ein Video aus der Playlist: abspielen, wenn die ID bekannt oder der Link gespeichert ist, sonst suchen und Link einfügen. */
+export function PickRow({ pick, mine }: { pick: Pick; mine: MyVideo[] }) {
   const [open, setOpen] = useState(false);
   const [link, setLink] = useState('');
-  const saved = mine.find((v) => v.title === title);
+  const { title, why, category } = pick;
+  const saved = pick.id ? { id: pick.id, start: undefined, title } : mine.find((v) => v.title === title);
   const parsed = parseYouTube(link);
   return (
-    <li style={{ display: 'block' }}>
-      <b className="small">{title}</b>
+    <li style={{ display: 'block' }} id={`pick-${pick.n}`}>
+      <b className="small">{pickTitle(pick)}</b>
+      {pick.titleDe && <div className="small muted">Original (russisch): {title}</div>}
+      <div className="row small" style={{ gap: 6, flexWrap: 'wrap', marginTop: 2 }}>
+        {pick.min && <span className="pill">{pick.min} Min</span>}
+        {pick.hard && <span className="pill warn">hart: 48 h vor dem Spiel nicht</span>}
+      </div>
       {why && <div className="small muted">{why}</div>}
-      {saved ? <div style={{ marginTop: 8 }}><VideoEmbed id={saved.id} start={saved.start} title={saved.title} /></div> : (
+      {saved ? <div style={{ marginTop: 8 }}><VideoEmbed id={saved.id} start={saved.start} title={pickTitle(pick)} /></div> : (
         <>
           <div className="row small" style={{ gap: 14, marginTop: 4 }}>
             <a href={search(title)} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>Auf YouTube suchen</a>
@@ -39,16 +53,17 @@ export function PickRow({ title, why, category, mine }: { title: string; why?: s
   );
 }
 
-/** Passende Videos aus Nicks Playlist für einen Plan, eine Beschwerde oder einen Bereich. */
-export default function PlaylistPicks({ use, title = 'Passend aus deiner Playlist' }: { use: string; title?: string }) {
+/** Passende Videos aus Nicks Playlist für einen Plan, eine Beschwerde, eine Phase oder einen Bereich. */
+export default function PlaylistPicks({ use, title = 'Passend aus deiner Playlist', note }: { use: string | string[]; title?: string; note?: string }) {
   const mine = useMyVideos();
-  const list = picks.picks.filter((p) => p.use.includes(use));
+  const list = picksFor(use);
   if (!mine || list.length === 0) return null;
   return (
     <div className="card">
       <h2>{title}</h2>
-      <ul className="list">{list.map((p) => <PickRow key={p.title} title={p.title} why={p.why} category={p.category} mine={mine} />)}</ul>
-      <p className="small muted" style={{ marginBottom: 0 }}>Nach Titel ausgewählt, Inhalt nicht von mir angesehen. Einmal Link einfügen, dann läuft das Video direkt hier.</p>
+      {note && <p className="small" style={{ marginTop: 0 }}>{note}</p>}
+      <ul className="list">{list.map((p) => <PickRow key={p.n} pick={p} mine={mine} />)}</ul>
+      <p className="small muted" style={{ marginBottom: 0 }}>Nach Titel eingeordnet, Inhalt nicht von mir angesehen. Ohne gespeicherten Link: einmal Link einfügen, dann läuft das Video direkt hier.</p>
     </div>
   );
 }

@@ -2,7 +2,17 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+
+/** Versionsnummer = kurzer Commit-Hash; version.json liegt außerhalb des Offline-Caches und verrät neue Versionen. */
+const APP_VERSION = (() => { try { return execSync('git rev-parse --short HEAD').toString().trim(); } catch { return 'dev'; } })();
+const BUILT_AT = new Date().toISOString();
+const versionFile = () => ({
+  name: 'version-file',
+  apply: 'build' as const,
+  writeBundle(opts: { dir?: string }) { writeFileSync(`${opts.dir ?? 'dist'}/version.json`, JSON.stringify({ version: APP_VERSION, builtAt: BUILT_AT })); },
+});
 
 /**
  * Texterkennung für Rezeptfotos (Tesseract, läuft komplett auf dem Gerät): Worker, Kern und deutsche Sprachdaten
@@ -27,9 +37,11 @@ const ocrAssets = () => ({
 
 export default defineConfig({
   base: './',
+  define: { __APP_VERSION__: JSON.stringify(APP_VERSION), __BUILT_AT__: JSON.stringify(BUILT_AT) },
   plugins: [
     react(),
     ocrAssets(),
+    versionFile(),
     VitePWA({
       registerType: 'autoUpdate',
       // Push-Erinnerungen: eigener Handler, wird in den generierten Service Worker geladen.

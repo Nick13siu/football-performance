@@ -8,6 +8,7 @@ import { loadAntibiotics, saveAntibiotics } from '../ui/readinessData';
 import { dailyTip } from '../engine/tips';
 import symptoms from '../../content/symptoms.json';
 import SourceLine from '../ui/SourceLine';
+import TeamLoadPrompt from '../ui/TeamLoadPrompt';
 
 const ILLNESS: { id: Illness; label: string }[] = [
   { id: 'none', label: 'Gesund' },
@@ -45,38 +46,73 @@ export function ReadinessCard({ r, compact }: { r: Readiness; compact?: boolean 
   );
 }
 
+function YesNo({ label, value, onChange }: { label: string; value: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <div className="row" style={{ justifyContent: 'space-between', gap: 8, marginTop: 10 }}>
+      <span style={{ fontWeight: 600 }}>{label}</span>
+      <div className="seg" style={{ width: 150, flexShrink: 0 }}>
+        <button type="button" className={!value ? 'active' : ''} onClick={() => onChange(false)}>Nein</button>
+        <button type="button" className={value ? 'active' : ''} onClick={() => onChange(true)}>Ja</button>
+      </div>
+    </div>
+  );
+}
+
+const QUICK = SCALES.filter((s) => s.key === 'fatigue' || s.key === 'soreness' || s.key === 'wellbeing');
+const MORE = SCALES.filter((s) => s.key === 'sleepQuality' || s.key === 'load');
+
 function CheckInForm({ initial, onDone }: { initial?: CheckIn; onDone: () => void }) {
   const [c, setC] = useState<CheckIn>(initial ?? { date: dateKey(), illness: 'none', complaints: [], sleepHours: 8, savedAt: '' });
+  const [ill, setIll] = useState(!!initial && initial.illness !== 'none');
+  const [pain, setPain] = useState(!!initial && initial.complaints.length > 0);
+  const [more, setMore] = useState(!!initial && (initial.sleepQuality != null || initial.load != null || !!initial.sitting || initial.restingHr != null));
   const set = (p: Partial<CheckIn>) => setC((o) => ({ ...o, ...p }));
   const toggle = (k: Complaint) => set({ complaints: c.complaints.includes(k) ? c.complaints.filter((x) => x !== k) : [...c.complaints, k] });
-  const save = async () => { await db.checkins.put({ ...c, pain: c.complaints.length ? c.pain ?? 3 : undefined, savedAt: new Date().toISOString() }); onDone(); };
+  const missing = QUICK.filter((s) => c[s.key] == null).length;
+  const save = async () => {
+    const complaints = pain ? c.complaints : [];
+    await db.checkins.put({ ...c, illness: ill ? c.illness : 'none', complaints, pain: complaints.length ? c.pain ?? 3 : undefined, savedAt: new Date().toISOString() });
+    onDone();
+  };
   return (
-    <div className="card">
-      <h2>Check-in heute</h2>
+    <div className="card" id="checkin">
+      <h2>Check-in heute <span className="small muted" style={{ fontWeight: 400 }}>· ca. 30 Sekunden</span></h2>
       <label>Schlafdauer: <b style={{ color: 'var(--text)' }}>{c.sleepHours} h</b></label>
       <input type="range" min={3} max={12} step={0.5} value={c.sleepHours ?? 8} onChange={(e) => set({ sleepHours: Number(e.target.value) })} aria-label="Schlafdauer in Stunden" style={{ minHeight: 32, padding: 0 }} />
-      {SCALES.map((s) => (
+      {QUICK.map((s) => (
         <div key={s.key}>
           <label>{s.label} <span className="small">(1 = {s.low}, 5 = {s.high})</span></label>
           <Scale value={c[s.key]} onChange={(v) => set({ [s.key]: v })} />
         </div>
       ))}
-      <label>Krankheitszeichen</label>
-      <div className="chips" style={{ flexWrap: 'wrap' }}>{ILLNESS.map((o) => <button key={o.id} type="button" className={`chip ${c.illness === o.id ? 'on' : ''}`} onClick={() => set({ illness: o.id })}>{o.label}</button>)}</div>
-      <label>Beschwerden</label>
-      <div className="chips" style={{ flexWrap: 'wrap' }}>{(Object.keys(COMPLAINT_LABEL) as Complaint[]).map((k) => <button key={k} type="button" className={`chip ${c.complaints.includes(k) ? 'on' : ''}`} onClick={() => toggle(k)}>{COMPLAINT_LABEL[k]}</button>)}</div>
-      <label className="row" style={{ gap: 8, color: 'var(--text)' }}><input type="checkbox" style={{ width: 20, minHeight: 20 }} checked={!!c.sitting} onChange={(e) => set({ sitting: e.target.checked })} />Heute mehr als 5 h sitzen (Schule, Lernen)</label>
-      <label>Ruhepuls morgens (optional, z. B. von der Uhr)</label>
-      <input type="number" inputMode="numeric" min={30} max={120} value={c.restingHr ?? ''} placeholder="Schläge pro Minute" onChange={(e) => set({ restingHr: e.target.value ? Number(e.target.value) : undefined })} />
-      {c.complaints.length > 0 && <>
-        <label>Stärkster Schmerz: <b style={{ color: 'var(--text)' }}>{c.pain ?? 3}/10</b></label>
-        <input type="range" min={0} max={10} value={c.pain ?? 3} onChange={(e) => set({ pain: Number(e.target.value) })} aria-label="Schmerz 0 bis 10" style={{ minHeight: 32, padding: 0 }} />
+      <YesNo label="Krank?" value={ill} onChange={setIll} />
+      {ill && <div className="chips" style={{ flexWrap: 'wrap', marginTop: 6 }}>{ILLNESS.filter((o) => o.id !== 'none').map((o) => <button key={o.id} type="button" className={`chip ${c.illness === o.id ? 'on' : ''}`} onClick={() => set({ illness: o.id })}>{o.label}</button>)}</div>}
+      {ill && c.illness === 'none' && <p className="small muted" style={{ margin: '4px 0 0' }}>Tippe an, was am ehesten passt.</p>}
+      <YesNo label="Beschwerden oder Schmerzen?" value={pain} onChange={setPain} />
+      {pain && <>
+        <div className="chips" style={{ flexWrap: 'wrap', marginTop: 6 }}>{(Object.keys(COMPLAINT_LABEL) as Complaint[]).map((k) => <button key={k} type="button" className={`chip ${c.complaints.includes(k) ? 'on' : ''}`} onClick={() => toggle(k)}>{COMPLAINT_LABEL[k]}</button>)}</div>
+        {c.complaints.length > 0 && <>
+          <label>Stärkster Schmerz: <b style={{ color: 'var(--text)' }}>{c.pain ?? 3}/10</b></label>
+          <input type="range" min={0} max={10} value={c.pain ?? 3} onChange={(e) => set({ pain: Number(e.target.value) })} aria-label="Schmerz 0 bis 10" style={{ minHeight: 32, padding: 0 }} />
+        </>}
       </>}
-      <div className="row small" style={{ justifyContent: 'space-between', gap: 8, marginTop: 12, padding: '10px 12px', borderRadius: 12, background: 'var(--surface-2)' }}>
-        <span>Gestern noch Sport gemacht, der nicht eingetragen ist (Kicken, Peloton, Schulsport)?</span>
-        <Link className="btn" style={{ minHeight: 36, flexShrink: 0 }} to="/training/log?y=1">Nachtragen</Link>
-      </div>
-      <button className="btn primary block" style={{ marginTop: 14 }} onClick={save}>Speichern</button>
+      <button type="button" className="linklike small" style={{ marginTop: 12, textDecoration: 'underline' }} aria-expanded={more} onClick={() => setMore(!more)}>{more ? 'Weniger Angaben' : 'Mehr Angaben (optional): Schlafqualität, Belastung gestern, Sitzen, Ruhepuls'}</button>
+      {more && <>
+        {MORE.map((s) => (
+          <div key={s.key}>
+            <label>{s.label} <span className="small">(1 = {s.low}, 5 = {s.high})</span></label>
+            <Scale value={c[s.key]} onChange={(v) => set({ [s.key]: v })} />
+          </div>
+        ))}
+        <label className="row" style={{ gap: 8, color: 'var(--text)' }}><input type="checkbox" style={{ width: 20, minHeight: 20 }} checked={!!c.sitting} onChange={(e) => set({ sitting: e.target.checked })} />Heute mehr als 5 h sitzen (Schule, Lernen)</label>
+        <label>Ruhepuls morgens (z. B. von der Uhr)</label>
+        <input type="number" inputMode="numeric" min={30} max={120} value={c.restingHr ?? ''} placeholder="Schläge pro Minute" onChange={(e) => set({ restingHr: e.target.value ? Number(e.target.value) : undefined })} />
+        <div className="row small" style={{ justifyContent: 'space-between', gap: 8, marginTop: 12, padding: '10px 12px', borderRadius: 12, background: 'var(--surface-2)' }}>
+          <span>Gestern noch Sport gemacht, der nicht eingetragen ist (Kicken, Peloton, Schulsport)?</span>
+          <Link className="btn" style={{ minHeight: 36, flexShrink: 0 }} to="/training/log?y=1">Nachtragen</Link>
+        </div>
+      </>}
+      <button className="btn primary block" style={{ marginTop: 14 }} onClick={save}>{missing ? `Speichern (${missing} Regler offen)` : 'Speichern'}</button>
       <p className="small muted" style={{ marginBottom: 0 }}>Bleibt nur auf diesem Gerät. Keine Diagnose: Die App zeigt nur, wie sie deine Angaben in der Trainingssteuerung berücksichtigt.</p>
     </div>
   );
@@ -108,7 +144,7 @@ export default function Health() {
         <SourceLine ids={tip.sources} />
       </div>
       {(!data.today || editing)
-        ? <CheckInForm key={data.today?.savedAt ?? 'new'} initial={data.today} onDone={() => setEditing(false)} />
+        ? <><CheckInForm key={data.today?.savedAt ?? 'new'} initial={data.today} onDone={() => setEditing(false)} /><TeamLoadPrompt /></>
         : r && <div className="card">
             <h2>Regenerationsstatus heute</h2>
             <ReadinessCard r={r} />

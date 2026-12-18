@@ -9,6 +9,7 @@ import { saveVacation, useVacation, VACATION_EQUIPMENT, isVacationActive } from 
 import PushCard from '../ui/PushCard';
 import { HISTORY_OPTIONS } from '../engine/history';
 import { setHistory, setHistoryAlways, useHistory, useHistoryAlways } from '../ui/useHistory';
+import { APP_VERSION, BUILT_AT, hardReload } from '../ui/UpdateBanner';
 
 export default function Settings() {
   const equipment = useLiveQuery(() => db.equipment.toArray());
@@ -26,7 +27,7 @@ export default function Settings() {
         <h2>SpielerPlus</h2><div className="row" style={{ justifyContent: 'space-between' }}><span>Kalender-Verbindung</span><span className="muted">›</span></div>
       </Link>
       {profile && (
-        <div className="card">
+        <div className="card" id="profile">
           <h2>Athletenprofil</h2>
           <label>Name</label><input value={profile.name} onChange={(e) => db.profile.update('me', { name: e.target.value })} />
           <label>Spielniveau</label><input value={profile.level} onChange={(e) => db.profile.update('me', { level: e.target.value })} />
@@ -80,7 +81,8 @@ export default function Settings() {
       <Link className="btn block" style={{ marginBottom: 12 }} to="/guide">Anleitung: So nutzt du ELEVENX</Link>
       <Link className="btn block" style={{ marginBottom: 12 }} to="/features">Funktionsübersicht</Link>
       <button className="btn block" style={{ marginBottom: 12 }} onClick={() => { setMsg('Aktualisiere …'); refreshEverything(); }}>Jetzt aktualisieren (Termine und App-Version)</button>
-      <div className="card">
+      <p id="version" className="small muted" style={{ margin: '-4px 0 12px', textAlign: 'center' }}>Version {APP_VERSION} · gebaut {new Date(BUILT_AT).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })} · <button className="linkbtn small" onClick={() => { if (window.confirm('App-Cache leeren und neu laden? Deine Daten bleiben erhalten.')) hardReload(); }}>Hängt an alter Version? Cache leeren</button></p>
+      <div className="card" id="data">
         <h2>Daten & Datenschutz</h2>
         <p className="small muted">Alle Daten liegen nur lokal auf diesem Gerät. Es gibt keinen Server und kein Konto. Gesundheitsangaben (Check-ins, Vorbelastungen) verlassen das Gerät nur, wenn du selbst ein Backup exportierst.</p>
         <p className="small">Dauerhafter Speicher: {persisted === null ? 'unbekannt' : persisted ? <span className="pill ok">aktiv</span> : <span className="pill warn">nicht garantiert</span>}</p>

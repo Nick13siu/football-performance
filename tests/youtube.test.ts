@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { parseYouTube } from '../src/engine/youtube';
 import picks from '../content/playlistPicks.json';
+import plans from '../content/plans.json';
 
 describe('YouTube-Links', () => {
   it('liest geteilte Links', () => {
@@ -14,5 +15,16 @@ describe('YouTube-Links', () => {
   });
   it('Playlist-Auswahl hat Titel, Kategorie und Begründung', () => {
     for (const p of picks.picks) { expect(p.title.length).toBeGreaterThan(5); expect(p.category).toBeTruthy(); expect(p.why).toBeTruthy(); }
+  });
+  it('alle 48 Playlist-Videos sind eingeordnet, Plan-Bezüge existieren', () => {
+    expect(picks.picks.length).toBe(48);
+    expect(new Set(picks.picks.map((p) => p.n)).size).toBe(48);
+    const ids = new Set((plans as { id: string }[]).map((p) => p.id));
+    const contexts = /^(phase:(break|prep)|symptom:\w+|mobility|motivation|nutrition|running|sitting|vacation)$/;
+    for (const p of picks.picks) {
+      expect(picks.order).toContain(p.category);
+      for (const u of p.use) expect(ids.has(u) || contexts.test(u)).toBe(true);
+      if (/[а-яА-Я]/.test(p.title)) expect((p as { titleDe?: string }).titleDe).toBeTruthy();
+    }
   });
 });

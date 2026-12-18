@@ -4,6 +4,9 @@ import AnimGallery from './pages/AnimGallery';
 import Videos from './pages/training/Videos';
 import Nutrition from './pages/Nutrition';
 import Mobility from './pages/Mobility';
+import UpdateBanner from './ui/UpdateBanner';
+import { useFeed } from './ui/useFeed';
+import Inbox from './pages/Inbox';
 import { HashRouter, NavLink, Route, Routes, useLocation, useNavigate, useNavigationType, Link } from 'react-router-dom';
 import { Icon } from './ui/icons';
 import Dashboard from './pages/Dashboard';
@@ -55,12 +58,35 @@ function AreaColor() {
 function ScrollTop() {
   const { pathname, search } = useLocation();
   const type = useNavigationType();
-  useEffect(() => { if (type !== 'POP') window.scrollTo(0, 0); }, [pathname, search, type]);
+  useEffect(() => {
+    const focus = new URLSearchParams(search).get('focus');
+    if (!focus) { if (type !== 'POP') window.scrollTo(0, 0); return; }
+    // Ziel-Abschnitt anspringen, sobald er geladen ist (Daten kommen asynchron).
+    let tries = 0;
+    const t = window.setInterval(() => {
+      const el = document.getElementById(focus);
+      if (el || ++tries > 30) {
+        window.clearInterval(t);
+        if (el) { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -12); el.classList.add('flash'); window.setTimeout(() => el.classList.remove('flash'), 1600); }
+        else window.scrollTo(0, 0);
+      }
+    }, 100);
+    return () => window.clearInterval(t);
+  }, [pathname, search, type]);
   return null;
 }
-const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/guide': 'So nutzt du ELEVENX', '/features': 'Funktionsübersicht', '/progress': 'Tests & Ziele', '/progress/year': 'Jahresbilanz', '/health/report': 'Kurzbericht', '/training/plans': 'Training', '/training/week': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
+const SUB: Record<string, string> = { '/calendar': 'Wochenkalender', '/inbox': 'Mitteilungen', '/settings': 'Einstellungen', '/settings/spielerplus': 'SpielerPlus', '/sources': 'Quellen', '/guide': 'So nutzt du ELEVENX', '/features': 'Funktionsübersicht', '/progress': 'Tests & Ziele', '/progress/year': 'Jahresbilanz', '/health/report': 'Kurzbericht', '/training/plans': 'Training', '/training/week': 'Training', '/training/history': 'Training', '/training/run': 'Training', '/training/log': 'Nachtragen' };
 const subTitle = (p: string) => SUB[p] ?? (p.startsWith('/training/muscle') ? 'Übungen' : p.startsWith('/training/exercise') ? 'Übung' : p.startsWith('/training/plan') ? 'Trainingsplan' : p.startsWith('/training/workout') ? 'Training' : p.startsWith('/training/run/') ? 'Laufplan' : p.startsWith('/health/') ? 'Gesundheit' : p.startsWith('/nutrition/recipes') ? 'Rezepte' : p.startsWith('/nutrition/') ? 'Snack' : '');
 const TOP_LEVEL = ['/training/week', '/training/plans', '/training/history', '/training/run'];
+
+function Bell() {
+  const { count } = useFeed();
+  return (
+    <Link className="iconbtn bell" to="/inbox" aria-label={`Mitteilungen und Aufgaben${count ? `, ${count} offen` : ''}`}>
+      <Icon.bell />{count > 0 && <span className="badge">{count > 9 ? '9+' : count}</span>}
+    </Link>
+  );
+}
 
 function Topbar() {
   const { pathname } = useLocation();
@@ -74,10 +100,11 @@ function Topbar() {
         {!top && <button className="iconbtn" aria-label="Zurück" onClick={() => nav(-1)}><Icon.back /></button>}
         <div><div className="eyebrow">ELEVENX</div><h1>{title}</h1></div>
       </div>
-      {top && <div className="row" style={{ gap: 8 }}>
-        <Link className="iconbtn" to="/calendar" aria-label="Kalender"><Icon.calendar /></Link>
-        <Link className="iconbtn" to="/settings" aria-label="Einstellungen"><Icon.settings /></Link>
-      </div>}
+      <div className="row" style={{ gap: 8 }}>
+        <Bell />
+        {top && <><Link className="iconbtn" to="/calendar" aria-label="Kalender"><Icon.calendar /></Link>
+        <Link className="iconbtn" to="/settings" aria-label="Einstellungen"><Icon.settings /></Link></>}
+      </div>
     </header>
   );
 }
@@ -90,6 +117,7 @@ export default function App() {
       <PullToRefresh />
       <div className="app">
         <Topbar />
+        <UpdateBanner />
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/training" element={<Regions />} />
@@ -122,8 +150,10 @@ export default function App() {
           <Route path="/nutrition/recipes/:id" element={<MyRecipeDetail />} />
           <Route path="/nutrition/recipes/:id/edit" element={<MyRecipeEdit />} />
           <Route path="/calendar" element={<Calendar />} />
+          <Route path="/inbox" element={<Inbox />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/settings/spielerplus" element={<SpielerPlus />} />
+          <Route path="*" element={<div className="card" data-notfound="1"><h2>Seite nicht gefunden</h2><p className="small">Dieser Link führt ins Leere. Bitte gib mir Bescheid, wo du ihn gefunden hast.</p><Link className="btn primary" to="/">Zum Cockpit</Link></div>} />
         </Routes>
       </div>
       <nav className="nav"><div className="nav-inner">

@@ -26,7 +26,7 @@ export default function PaceCard() {
     setErr(''); await setPaceBase({ meters, seconds, label: label.trim() }); setEdit(false);
   };
   return (
-    <div className="card">
+    <div className="card" id="pace">
       <h2>Deine Pace-Vorgaben</h2>
       {pace.zones && pace.base && !edit ? (
         <>

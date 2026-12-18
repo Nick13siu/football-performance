@@ -2,34 +2,26 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
-import type { EventType } from '../db/types';
-import { loadEvents } from './loadEvents';
 import { loadPrefs } from './useTrainingPrefs';
-import { isVacationActive, loadVacation } from './useVacation';
-import { unratedTeamEvents } from '../engine/load';
-import { openEntries } from '../engine/openEntries';
+import { loadVacation } from './useVacation';
+import { loadTasks } from './useFeed';
 import { NUDGES, quickOptions, weekProgress } from '../engine/motivation';
-import { detectPhase } from '../engine/phase';
+import { pickTitle, quickVideos } from './PlaylistPicks';
 import { dateKey } from '../engine/readiness';
 import type { LoadContext } from '../engine/rules';
 import { VerdictPill } from './bits';
 
-/** Was noch eingetragen werden muss. */
+/** Was noch zu tun ist (dieselbe Liste wie in der Glocke). */
 export function OpenEntriesCard() {
-  const list = useLiveQuery(async () => {
-    const now = new Date();
-    const [events, loads, overrides, vac, profile, pace, tests, checkin] = await Promise.all([loadEvents(), db.teamLoads.toArray(), db.eventOverrides.toArray(), loadVacation(), db.profile.get('me'), db.settings.get('paceBase'), db.testResults.orderBy('date').reverse().first(), db.checkins.get(dateKey(now))]);
-    const ov = new Map<number, EventType>();
-    overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));
-    return openEntries({ now, checkinToday: !!checkin, unratedTeamEvents: unratedTeamEvents(events, loads, now, ov, vac).length, profile: profile ?? undefined, paceBase: !!pace?.value, lastTestDate: tests?.date, vacation: isVacationActive(vac), inBreak: detectPhase(events, now, ov).phase === 'break' });
-  }, []);
+  const list = useLiveQuery(() => loadTasks(), []);
   if (!list || list.length === 0) return null;
   return (
     <div className="card">
-      <h2>Noch einzutragen <span className="small muted">{list.length}</span></h2>
-      <ul className="list">{list.map((e) => (
-        <li key={e.id}><span className="small" style={{ flex: 1 }}>{e.text}</span><Link className="small" style={{ textDecoration: 'underline', whiteSpace: 'nowrap' }} to={e.to}>{e.label}</Link></li>
+      <h2>Noch zu erledigen <span className="small muted">{list.length}</span></h2>
+      <ul className="list">{list.slice(0, 4).map((e) => (
+        <li key={e.id}><Link to={e.to} className="small" style={{ flex: 1, display: 'flex', justifyContent: 'space-between', gap: 10 }}><span>{e.text}</span><span style={{ textDecoration: 'underline', whiteSpace: 'nowrap', color: 'var(--accent)' }}>{e.label} ›</span></Link></li>
       ))}</ul>
+      {list.length > 4 && <Link to="/inbox" className="small" style={{ textDecoration: 'underline' }}>Alle {list.length} in der Glocke</Link>}
     </div>
   );
 }
@@ -48,7 +40,7 @@ export function MotivationCard({ ctx, planOk }: { ctx: LoadContext; planOk?: (id
   const nudge = NUDGES[new Date().getDate() % NUDGES.length];
   const options = budget ? quickOptions(d.plans, ctx, budget, planOk) : [];
   return (
-    <div className="card">
+    <div className="card" id="goal">
       <h2>Dein Wochenziel</h2>
       <div className="row" style={{ gap: 14, alignItems: 'center' }}>
         <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
@@ -68,6 +60,14 @@ export function MotivationCard({ ctx, planOk }: { ctx: LoadContext; planOk?: (id
             <li key={o.plan.id}><Link to={`/training/plan/${o.plan.id}`} className="small" style={{ flex: 1 }}><b>{o.plan.name}</b><br /><span className="muted">ca. {o.plan.durationMin} Min</span></Link>{o.verdict !== 'ok' && <VerdictPill v={o.verdict} />}</li>
           ))}</ul>
         : <p className="small muted">Heute passt in dieses Zeitfenster nichts. Dann lieber 10 Min Mobility.</p>)}
+      {budget && (() => {
+        const vids = quickVideos(budget).slice(0, 3);
+        return vids.length > 0 && <>
+          <div className="small muted" style={{ marginTop: 8 }}>Oder ein Video aus deiner Playlist zum Mitmachen:</div>
+          <ul className="list">{vids.map((v) => <li key={v.n}><Link to={`/training/videos?focus=pick-${v.n}`} className="small" style={{ flex: 1 }}><b>{pickTitle(v)}</b><br /><span className="muted">{v.min} Min · {v.category}</span></Link></li>)}</ul>
+        </>;
+      })()}
+      {p.done < p.target && <p className="small" style={{ marginBottom: 0 }}>Keine Lust? <Link to="/training/videos?focus=pick-7" style={{ textDecoration: 'underline' }}>„Niemand rettet dich“ ansehen</Link> oder mit <Link to="/training/videos?focus=pick-24" style={{ textDecoration: 'underline' }}>3 Min Tanz-Warm-up</Link> anfangen.</p>}
       <p className="small muted" style={{ marginBottom: 0 }}>Ziel pro Woche unter Einstellungen → Training. Wochenziel und Serie sind Planungsregeln der App.</p>
     </div>
   );

@@ -25,8 +25,10 @@ export default function Features() {
       'Vereinspause (z. B. Winterpause): Trainings im Zeitraum gelten als ausgefallen, Spiele auf Wunsch auch. Einzelne Termine mit „Fällt aus“ abschalten, Spiel absagen mit einem Tippen auf der Startseite.',
       'Eigene Termine mit Beinbelastung (Schulsport, Volkslauf) zählen in der 48-h-Regel. Klausuren als eigener Termintyp: am Abend davor keine harte Einheit.',
       'Englische Woche, Rückkehr nach mindestens 14 Tagen Pause und starke Beinbelastung am nächsten Tag werden in der Ampel berücksichtigt.',
-      'Cockpit: „Noch einzutragen“ (Check-in, Bewertungen, Profil, Tests), Wochenziel mit Serie und Vorschläge nach Zeitbudget (10–45 Min). Push: Anstoß an freien Tagen, Testtage, Wochenrückblick.',
-      'Vorbereitung erkennt die App automatisch: die ersten 5 Wochen nach einer Pause von mindestens 14 Tagen.',
+      'Glocke oben rechts: offene Aufgaben (Check-in, Bewertungen, Profil, Tests, FIFA 11+ Teil 2, Wochenziel, Backup), empfangene Push-Mitteilungen und Neuigkeiten der App. Jeder Eintrag führt direkt an die richtige Stelle.',
+      'Cockpit: „Noch zu erledigen“, Wochenziel mit Serie und Vorschläge nach Zeitbudget (10–45 Min), auch passende Videos aus deiner Playlist. Push: Anstoß an freien Tagen, Testtage, Wochenrückblick.',
+      'Update-Banner „Neue Version verfügbar“ und Versionsnummer unter Einstellungen, damit du nie unbemerkt mit einer alten Version trainierst.',
+      'Vorbereitung erkennt die App automatisch: die ersten 5 Wochen nach einer Pause von mindestens 14 Tagen. Dein Rhythmus: Winterpause, Januar Vorbereitung, Saisonende meist Ende Mai, Sommerpause, etwa 1 Monat Vorbereitung.',
     ] },
     { title: 'Training', to: '/training', items: [
       `${c.ex} Übungen, jede mit Animation, Ausführungshinweisen, Fehlern, Dosierung und Quellen.`,
@@ -39,7 +41,7 @@ export default function Features() {
       'Läufe aus Garmin Connect als TCX- oder GPX-Datei übernehmen (Datum, Dauer, Strecke, Puls).',
       'Nach mehr als 14 Tagen Pause schlägt die App bei einer Übung etwa 20 % weniger Gewicht vor; nach 3 Einheiten ohne Fortschritt einen Reizwechsel. Laufpläne machen nach einer Pause dort weiter, wo du aufgehört hast.',
       'FIFA 11+ Teil 2 als 12-Minuten-Block mit Wochenzähler (2× pro Woche).',
-      'Videos aus deiner YouTube-Playlist mit Einordnung, eigene Videos per Link hinzufügen (bleiben auf dem Gerät und im Backup).',
+      'Alle 48 Videos aus deiner YouTube-Playlist in 10 Gruppen (russische Titel übersetzt), mit Minuten und Hinweis „hart“. Sie erscheinen auch in Plänen, bei Beschwerden, Mobility, Laufen, Urlaub, Essen und in Pause und Vorbereitung. Eigene Videos per Link hinzufügen (bleiben auf dem Gerät und im Backup).',
     ] },
     { title: 'Tests, Ziele und Phasen', to: '/progress', items: [
       `${testsContent.items.length} Tests (Sprint, Standweitsprung, Klimmzüge, Liegestütze, Unterarmstütz, 5 km, Körpergewicht) mit Ablauf, Zielen und Diagrammen.`,
