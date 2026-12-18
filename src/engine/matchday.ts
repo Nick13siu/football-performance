@@ -2,6 +2,7 @@
  * Spieltags-Ablauf ab Anstoß. Mengen aus dem Ernährungskonsens (abreu2021nutrition),
  * Aufwärmen nach FIFA 11+ (fifa11_manual). Uhrzeiten, die der Konsens nicht festlegt, sind App-Vorschläge (heuristic).
  */
+import { carbMealExample, mealName } from './dayNutrition';
 export interface MatchInput {
   kickoff: string;          // HH:MM
   date?: string;            // YYYY-MM-DD
@@ -43,7 +44,8 @@ export function buildTimeline(input: MatchInput, base = new Date()): Step[] {
   // Frühe Abfahrt: Hauptmahlzeit mindestens 1 h vor dem Losfahren, Snack dann unterwegs (Planungsregel der App).
   const mealAt = leave && add(leave, -60) < add(ko, -210) ? add(leave, -60) : add(ko, -210);
   const snackOnRoad = !!leave && leave < add(ko, -90);
-  s('meal', mealAt, 'Hauptmahlzeit', `Leicht verdaulich und kohlenhydratreich: ein halber Teller Beilage (Nudeln, Reis, Kartoffeln oder helles Brot), dazu etwas mageres Eiweiß, wenig Fett und wenig Rohkost. Zum Beispiel ein großer Teller Nudeln mit Tomatensoße und etwas Hähnchen.${mealAt < add(ko, -210) ? ' Früher als sonst, weil du früh losfährst.' : ' 3–4 h vor Anstoß ist ein App-Vorschlag; der Konsens nennt keinen festen Zeitpunkt.'}`, ['abreu2021nutrition', 'athletesplate', 'heuristic']);
+  const early = mealAt.getHours() < 7;
+  s('meal', mealAt, `Hauptmahlzeit: ${mealName(mealAt)}`, `Leicht verdaulich und kohlenhydratreich, dazu etwas mageres Eiweiß, wenig Fett und wenig Rohkost. Zum Beispiel: ${carbMealExample(mealAt)}${early ? ' Sehr früh? Wenn so früh nichts reingeht, etwas später ein kleineres Frühstück und den Snack davor etwas größer (App-Vorschlag).' : ''}${mealAt < add(ko, -210) ? ' Früher als sonst, weil du früh losfährst.' : ' 3–4 h vor Anstoß ist ein App-Vorschlag; der Konsens nennt keinen festen Zeitpunkt.'}`, ['abreu2021nutrition', 'athletesplate', 'heuristic']);
   s('drink', add(ko, -150), 'Trinken in kleinen Portionen', `In den 2–3 h vor dem Spiel 5–7 ml pro kg Körpergewicht, verteilt.${ml(5, 7)} Beim Aufwärmen weiter trinken.`, ['abreu2021nutrition']);
   if (leave) s('leave', leave, input.home ? 'Losfahren (Heimspiel)' : 'Losfahren (Auswärtsspiel)', `Anfahrt ${travel} Min plus 10 Min Puffer. Tasche: siehe Packliste weiter unten.`, ['heuristic']);
   s('snack', add(ko, -90), snackOnRoad ? 'Snack unterwegs' : 'Snack vor dem Spiel', `1–2 h vor Anstoß etwas Schnelles, z. B. 1 Banane, 2 Reiswaffeln mit Honig oder ein Müsliriegel.${snackOnRoad ? ' Pack ihn ein und iss ihn auf der Fahrt.' : ''} Das ist dein Snack des Tages.`, ['abreu2021nutrition'], { to: '/nutrition', label: 'Snack-Ideen' });
@@ -70,7 +72,7 @@ export function buildTimeline(input: MatchInput, base = new Date()): Step[] {
     }
   }
   s('cooldown', end, 'Abpfiff: Auslaufen', '5–10 Min locker auslaufen und leichte Mobility. Blackroll lieber am Abend oder am Tag danach.', ['heuristic'], { to: '/mobility', label: 'Mobility' });
-  s('shake', add(end, 15), 'Proteinshake und etwas Kohlenhydratreiches', `Dein Proteinshake, dazu z. B. 1 Banane oder ein belegtes Brötchen. Danach eine normale Mahlzeit nach Teller-Regel (halber Teller Beilage).${end.getHours() >= 20 || end.getHours() < 4 ? ' Spät zu Hause? 5-Minuten-Essen: 2–3 Scheiben Brot mit Käse, Ei oder Putenaufschnitt und ein Glas Milch, oder eine Portion Haferflocken mit Milch und Banane.' : ''}`, ['abreu2021nutrition', 'athletesplate']);
+  s('shake', add(end, 15), 'Proteinshake und etwas Kohlenhydratreiches', `Dein Proteinshake, dazu z. B. 1 Banane oder ein belegtes Brötchen. Danach ${mealName(add(end, 60)) === 'Frühstück' ? 'eine normale Mahlzeit' : `ein ${mealName(add(end, 60)) === 'Mahlzeit am Nachmittag' ? 'Essen am Nachmittag' : mealName(add(end, 60))}`} nach Teller-Regel (halber Teller Beilage).${end.getHours() >= 20 || end.getHours() < 4 ? ' Spät zu Hause? 5-Minuten-Essen: 2–3 Scheiben Brot mit Käse, Ei oder Putenaufschnitt und ein Glas Milch, oder eine Portion Haferflocken mit Milch und Banane.' : ''}`, ['abreu2021nutrition', 'athletesplate']);
   s('rehydrate', add(end, 30), 'Nachtrinken', 'Pro kg Gewichtsverlust etwa 1,5 l, am besten innerhalb von 2–4 h. Dafür vor und nach dem Spiel wiegen.', ['abreu2021nutrition']);
   return steps.sort((a, b) => a.at.getTime() - b.at.getTime());
 }

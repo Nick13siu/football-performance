@@ -51,6 +51,39 @@ export function plate(day: PlateDay): Plate {
   };
 }
 
+/** Name der Mahlzeit nach Uhrzeit (Planungsregel der App). */
+export function mealName(d: Date): 'Frühstück' | 'Mittagessen' | 'Mahlzeit am Nachmittag' | 'Abendessen' {
+  const h = d.getHours() + d.getMinutes() / 60;
+  if (h < 10.5) return 'Frühstück';
+  if (h < 15) return 'Mittagessen';
+  if (h < 17.5) return 'Mahlzeit am Nachmittag';
+  return 'Abendessen';
+}
+
+/** Kohlenhydratreiche, leicht verdauliche Beispiele, passend zur Tageszeit. */
+export function carbMealExample(d: Date): string {
+  return mealName(d) === 'Frühstück'
+    ? 'Porridge aus Haferflocken mit Milch und 1 Banane, oder 2–3 Brötchen bzw. Toast mit Honig oder Marmelade, dazu ein Joghurt. Wenig Fett, also eher keine Wurst, Speck oder viel Käse.'
+    : 'ein halber Teller Beilage, etwa Nudeln mit Tomatensoße und etwas Hähnchen oder Reis mit Gemüse und Hähnchen.';
+}
+
+/** Mahlzeiten am Spieltag nach Anstoßzeit. Rahmen: Mahlzeit 3–4 h vorher, Snack 1–2 h vorher (Abreu 2021); Zuordnung zur Tageszeit ist eine Planungsregel der App. */
+export function matchDayMeals(ko: Date): string[] {
+  const at = (h: number) => new Date(ko.getTime() - h * 3600e3);
+  const pre = at(3.5);
+  const time = (d: Date) => d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  const end = new Date(ko.getTime() + 105 * 60e3);
+  const preName = mealName(pre);
+  const out: string[] = [];
+  if (preName !== 'Frühstück') out.push('Frühstück: normal und kohlenhydratbetont, z. B. Porridge mit Banane oder Brot mit Honig und Quark');
+  if (preName === 'Mahlzeit am Nachmittag' || preName === 'Abendessen') out.push('Mittagessen: kohlenhydratreich, z. B. Nudeln oder Reis mit Hähnchen');
+  out.push(`${preName} gegen ${time(pre)} (Hauptmahlzeit vor dem Spiel): ${carbMealExample(pre)}`);
+  out.push(`Gegen ${time(at(1.5))}: dein Snack des Tages (siehe oben)`);
+  const after = mealName(new Date(end.getTime() + 60 * 60e3));
+  out.push(`Nach dem Spiel: Proteinshake, danach ${after} mit halbem Teller Beilage${after === 'Abendessen' && end.getHours() >= 20 ? ' (spät zu Hause: belegte Brote und ein Glas Milch reichen)' : ''}`);
+  return out;
+}
+
 export const gramRange = (r: [number, number], kg: number) => (r[0] === r[1] ? `${Math.round(r[0] * kg)} g` : `${Math.round(r[0] * kg)}–${Math.round(r[1] * kg)} g`);
 
 /** Nachtrinken nach dem Spiel: 1,5 l je kg Gewichtsverlust (Abreu 2021), Getränke im Spiel zählen mit. */

@@ -8,7 +8,7 @@ import { useCalendar } from '../ui/useCalendar';
 import { snackSituation } from '../engine/snack';
 import { EvidenceBadge } from '../ui/bits';
 import FuelCard from '../ui/FuelCard';
-import { plate, plateDay, type Plate } from '../engine/dayNutrition';
+import { matchDayMeals, plate, plateDay, type Plate } from '../engine/dayNutrition';
 import MyRecipesCard from '../ui/MyRecipesCard';
 import PlaylistPicks from '../ui/PlaylistPicks';
 import type { Evidence } from '../db/types';
@@ -23,6 +23,9 @@ export default function Nutrition() {
   const id = snackSituation(data.ctx, data.overrides);
   const today = all.find((s) => s.id === id)!;
   const pl = plate(plateDay(data.ctx.matchdayTag, id === 'pre_training'));
+  // Spieltag: Mahlzeiten nach Anstoßzeit statt allgemeiner Beispiele
+  const match = data.ctx.matchdayTag === 'MD' ? data.ctx.nextMatch : undefined;
+  if (match) pl.meals = matchDayMeals(new Date(match.start));
   const srcName = (sid: string) => { const s = sources.find((x) => x.id === sid); return s ? `${s.authors} (${s.year || 'o. J.'})` : sid; };
   return (
     <>
