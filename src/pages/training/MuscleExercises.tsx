@@ -5,6 +5,7 @@ import { db } from '../../db/db';
 import type { MethodKey } from '../../db/types';
 import { useEquipment } from '../../ui/useTraining';
 import { METHOD_LABEL, LOAD_LABEL } from '../../ui/bits';
+import PlaylistPicks from '../../ui/PlaylistPicks';
 
 const LEGS = ['quads', 'hamstrings', 'glutes', 'calves', 'adductors', 'hip_flexors', 'legs'];
 
@@ -38,6 +39,7 @@ export default function MuscleExercises() {
           </Link><span className="muted">›</span></li>
         ))}</ul>
       </div>
+      <PlaylistPicks use={(id === 'legs' ? LEGS : [id]).map((m) => `muscle:${m}`)} title={`Videos aus deiner Playlist: ${group?.name ?? ''}`} note="Nach Titel zugeordnet (z. B. „Push Day“ → Brust, Schultern, Trizeps; „Ganzkörper“ → Beine, Brust, Rücken, Core)." />
     </>
   );
 }

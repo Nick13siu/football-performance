@@ -21,7 +21,9 @@
       "use": [
         "core_huber",
         "core_stability",
-        "phase:break"
+        "phase:break",
+        "muscle:abs",
+        "muscle:core"
       ],
       "min": 20,
       "kind": "core"
@@ -34,7 +36,8 @@
       "use": [
         "football_athletic",
         "phase:prep",
-        "phase:break"
+        "phase:break",
+        "muscle:legs"
       ],
       "min": 20,
       "kind": "legs",
@@ -75,7 +78,9 @@
       "why": "Oberkörper ohne Geräte: im Urlaub oder wenn die Beine Pause brauchen.",
       "use": [
         "vacation",
-        "upper_physis"
+        "upper_physis",
+        "muscle:chest",
+        "muscle:triceps"
       ],
       "min": 10,
       "kind": "upper",
@@ -88,7 +93,10 @@
       "why": "Beine ohne Sprünge, wenn das Knie zwickt oder kein Platz zum Springen ist.",
       "use": [
         "symptom:knee",
-        "running_strength"
+        "running_strength",
+        "muscle:legs",
+        "muscle:quads",
+        "muscle:glutes"
       ],
       "min": 10,
       "kind": "legs"
@@ -110,7 +118,9 @@
       "why": "Zug-Übungen ohne Geräte, gut als Gegenstück zu Liegestützen.",
       "use": [
         "vacation",
-        "upper_physis"
+        "upper_physis",
+        "muscle:biceps",
+        "muscle:back"
       ],
       "min": 10,
       "kind": "upper"
@@ -122,7 +132,9 @@
       "why": "Kurzer Core-Block, auch nach dem Vereinstraining.",
       "use": [
         "core_stability",
-        "core_huber"
+        "core_huber",
+        "muscle:core",
+        "muscle:abs"
       ],
       "min": 6,
       "kind": "core"
@@ -134,7 +146,11 @@
       "why": "Intervalle mit Sprüngen: zählt wie eine harte Einheit, in der Saison nicht in den 48 h vor dem Spiel.",
       "use": [
         "phase:break",
-        "phase:prep"
+        "phase:prep",
+        "muscle:legs",
+        "muscle:chest",
+        "muscle:back",
+        "muscle:core"
       ],
       "min": 10,
       "hard": true,
@@ -163,7 +179,11 @@
       "category": "Pause und Vorbereitung (lang und hart)",
       "why": "Ganzkörper bis zur Erschöpfung: nur in Pause oder früher Vorbereitung.",
       "use": [
-        "phase:break"
+        "phase:break",
+        "muscle:legs",
+        "muscle:chest",
+        "muscle:back",
+        "muscle:core"
       ],
       "min": 30,
       "hard": true,
@@ -192,7 +212,9 @@
       "why": "Kurz, verbindet Kraft und Beweglichkeit.",
       "use": [
         "mobility_flow",
-        "mobility"
+        "mobility",
+        "muscle:core",
+        "muscle:shoulders"
       ],
       "min": 5,
       "kind": "mobility"
@@ -204,7 +226,12 @@
       "why": "Langer Oberkörper-Block ohne Geräte, im Urlaub statt Hanteltraining.",
       "use": [
         "vacation",
-        "upper_physis"
+        "upper_physis",
+        "muscle:chest",
+        "muscle:back",
+        "muscle:shoulders",
+        "muscle:biceps",
+        "muscle:triceps"
       ],
       "min": 30,
       "kind": "upper",
@@ -231,7 +258,9 @@
       "use": [
         "symptom:knee",
         "running_strength",
-        "running"
+        "running",
+        "muscle:quads",
+        "muscle:legs"
       ],
       "min": 5,
       "id": "LLG6D0Rtyoo",
@@ -244,7 +273,11 @@
       "why": "Kurz, aber intensiv: in der Pause oder als Vorbereitungs-Einheit, nicht vor dem Spiel.",
       "use": [
         "phase:break",
-        "phase:prep"
+        "phase:prep",
+        "muscle:legs",
+        "muscle:chest",
+        "muscle:back",
+        "muscle:core"
       ],
       "min": 15,
       "hard": true,
@@ -261,7 +294,10 @@
       "why": "Druck-Tag ohne Geräte, im Urlaub mit Pull Day abwechseln.",
       "use": [
         "vacation",
-        "upper_physis"
+        "upper_physis",
+        "muscle:chest",
+        "muscle:shoulders",
+        "muscle:triceps"
       ],
       "min": 30,
       "kind": "upper",
@@ -274,7 +310,10 @@
       "why": "Zug-Tag ohne Geräte, im Urlaub mit Push Day abwechseln.",
       "use": [
         "vacation",
-        "upper_physis"
+        "upper_physis",
+        "muscle:back",
+        "muscle:biceps",
+        "muscle:shoulders"
       ],
       "min": 30,
       "kind": "upper",
@@ -287,7 +326,9 @@
       "why": "Kurzer Sprungblock: zählt wie eine Sprungeinheit, 48 h Abstand zum Spiel.",
       "use": [
         "speed_stages",
-        "lower_explosive"
+        "lower_explosive",
+        "muscle:legs",
+        "muscle:calves"
       ],
       "min": 5,
       "id": "hhn5BQ_Qfic",
@@ -300,7 +341,11 @@
       "category": "Pause und Vorbereitung (lang und hart)",
       "why": "Beine bis zur Erschöpfung: nur in der Pause, nicht in der Saison.",
       "use": [
-        "phase:break"
+        "phase:break",
+        "muscle:legs",
+        "muscle:quads",
+        "muscle:hamstrings",
+        "muscle:glutes"
       ],
       "min": 30,
       "hard": true,
@@ -326,7 +371,9 @@
       "why": "4 Minuten Core als Abschluss.",
       "use": [
         "core_huber",
-        "core_stability"
+        "core_stability",
+        "muscle:abs",
+        "muscle:core"
       ],
       "min": 4,
       "id": "4P51PxhiQTw",
@@ -338,7 +385,10 @@
       "category": "Oberkörper ohne Geräte",
       "why": "Ganzkörper ohne Geräte, gut im Urlaub.",
       "use": [
-        "vacation"
+        "vacation",
+        "muscle:chest",
+        "muscle:back",
+        "muscle:core"
       ],
       "min": 14,
       "kind": "upper"
@@ -349,7 +399,11 @@
       "category": "Pause und Vorbereitung (lang und hart)",
       "why": "Sehr lang: nur in der Pause, wenn kein Vereinstraining ansteht.",
       "use": [
-        "phase:break"
+        "phase:break",
+        "muscle:legs",
+        "muscle:chest",
+        "muscle:back",
+        "muscle:core"
       ],
       "min": 60,
       "hard": true
@@ -404,7 +458,9 @@
       "use": [
         "mobility",
         "regen_roll",
-        "sitting"
+        "sitting",
+        "muscle:shoulders",
+        "muscle:back"
       ],
       "min": 20,
       "kind": "mobility"
@@ -416,7 +472,10 @@
       "why": "Übungsideen für deine Klimmzugstange.",
       "use": [
         "pullup_program",
-        "upper_physis"
+        "upper_physis",
+        "muscle:back",
+        "muscle:biceps",
+        "muscle:abs"
       ]
     },
     {
@@ -434,7 +493,8 @@
       "category": "Oberkörper ohne Geräte",
       "why": "Kurzer Bizeps-Abschluss mit Kurzhanteln nach einer Oberkörper-Einheit.",
       "use": [
-        "upper_physis"
+        "upper_physis",
+        "muscle:biceps"
       ],
       "min": 4,
       "titleDe": "Bizeps mit Kurzhanteln in 4 Minuten",
@@ -450,7 +510,8 @@
       "category": "Core",
       "why": "Kurzer Bauch-Abschluss.",
       "use": [
-        "core_stability"
+        "core_stability",
+        "muscle:abs"
       ],
       "min": 6,
       "titleDe": "Bauch in 6 Minuten",
@@ -463,7 +524,9 @@
       "category": "Pause und Vorbereitung (lang und hart)",
       "why": "Hochintensive Intervalle: nur in Pause oder Vorbereitung, nicht vor dem Spiel.",
       "use": [
-        "phase:break"
+        "phase:break",
+        "muscle:legs",
+        "muscle:core"
       ],
       "min": 20,
       "titleDe": "20 Minuten hochintensives Training zur Fettverbrennung",
@@ -481,7 +544,8 @@
       "category": "Core",
       "why": "Bauch ohne Pausen.",
       "use": [
-        "core_stability"
+        "core_stability",
+        "muscle:abs"
       ],
       "titleDe": "Bauchtraining ohne Pause",
       "lang": "ru"
@@ -493,7 +557,9 @@
       "why": "4 Minuten Brust und Trizeps ohne Geräte, z. B. im Urlaub.",
       "use": [
         "vacation",
-        "upper_physis"
+        "upper_physis",
+        "muscle:chest",
+        "muscle:triceps"
       ],
       "min": 4,
       "titleDe": "Brust und Trizeps in 4 Minuten ohne Geräte",
@@ -508,7 +574,10 @@
       "why": "Liegestütz-Varianten ohne Geräte.",
       "use": [
         "vacation",
-        "upper_physis"
+        "upper_physis",
+        "muscle:chest",
+        "muscle:triceps",
+        "muscle:shoulders"
       ],
       "titleDe": "Liegestütze für den ganzen Oberkörper",
       "lang": "ru"
@@ -520,7 +589,10 @@
       "why": "„Cindy“ ist ein bekanntes Körpergewichts-Workout mit Klimmzügen, Liegestützen und Kniebeugen im Wechsel. Hart, deshalb in der Pause.",
       "use": [
         "phase:break",
-        "pullup_program"
+        "pullup_program",
+        "muscle:back",
+        "muscle:chest",
+        "muscle:legs"
       ],
       "titleDe": "Bestes Körpergewichts-Training: Cindy-Komplex",
       "lang": "ru",
@@ -543,7 +615,10 @@
       "category": "Pause und Vorbereitung (lang und hart)",
       "why": "5 Minuten Beine bis zum Brennen: in der Saison nicht in den 48 h vor dem Spiel.",
       "use": [
-        "phase:break"
+        "phase:break",
+        "muscle:legs",
+        "muscle:quads",
+        "muscle:glutes"
       ],
       "min": 5,
       "titleDe": "Beine in 5 Minuten zu Hause bis zum Brennen",
@@ -559,7 +634,8 @@
       "use": [
         "mobility",
         "symptom:back",
-        "sitting"
+        "sitting",
+        "muscle:back"
       ],
       "titleDe": "Haltung verbessern und Rückenschmerzen loswerden",
       "lang": "ru"
@@ -573,7 +649,9 @@
         "speed_stages",
         "lower_explosive",
         "explosive_split",
-        "phase:prep"
+        "phase:prep",
+        "muscle:legs",
+        "muscle:calves"
       ],
       "min": 10,
       "hard": true,
@@ -585,7 +663,9 @@
       "category": "Klimmzüge",
       "why": "Explosive Klimmzüge, erst wenn saubere Klimmzüge sitzen.",
       "use": [
-        "pullup_program"
+        "pullup_program",
+        "muscle:back",
+        "muscle:biceps"
       ]
     },
     {
@@ -597,7 +677,9 @@
         "fifa11_part2",
         "ankle_stability",
         "symptom:knee",
-        "symptom:back"
+        "symptom:back",
+        "muscle:core",
+        "muscle:glutes"
       ],
       "min": 10,
       "kind": "core"

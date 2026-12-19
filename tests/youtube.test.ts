@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import muscleGroups from '../content/muscleGroups.json';
 import { parseYouTube } from '../src/engine/youtube';
 import picks from '../content/playlistPicks.json';
 import plans from '../content/plans.json';
@@ -21,9 +22,10 @@ describe('YouTube-Links', () => {
     expect(new Set(picks.picks.map((p) => p.n)).size).toBe(46);
     const ids = new Set((plans as { id: string }[]).map((p) => p.id));
     const contexts = /^(phase:(break|prep)|symptom:\w+|mobility|motivation|nutrition|running|sitting|vacation)$/;
+    const muscles = new Set((muscleGroups as { id: string }[]).map((m) => `muscle:${m.id}`));
     for (const p of picks.picks) {
       expect(picks.order).toContain(p.category);
-      for (const u of p.use) expect(ids.has(u) || contexts.test(u)).toBe(true);
+      for (const u of p.use) expect(ids.has(u) || contexts.test(u) || muscles.has(u)).toBe(true);
       if (/[а-яА-Я]/.test(p.title)) expect((p as { titleDe?: string }).titleDe).toBeTruthy();
     }
   });
