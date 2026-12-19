@@ -34,7 +34,10 @@ export interface EventOverride {
   cancelled?: boolean;
   rpe?: number;
   notes?: string;
+  /** Erwartete Intensität eines Vereinstrainings aus dem Wochen-Briefing, bis die echte Anstrengung eingetragen ist. */
+  expected?: Expected;
 }
+export type Expected = 'light' | 'normal' | 'hard';
 
 export interface Equipment { id: string; name: string; available: boolean; }
 export interface MuscleGroup { id: string; name: string; region: 'upper' | 'lower' | 'core'; }

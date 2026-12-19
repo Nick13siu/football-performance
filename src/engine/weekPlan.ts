@@ -1,113 +1,374 @@
-import type { CalendarEvent, EventType, Plan, TeamLoad, Workout } from '../db/types';
+import type { CalendarEvent, EventType, Expected, Plan, TeamLoad, Workout } from '../db/types';
 import { effectiveType } from './dayContext';
-import { buildLoadContext, evaluate, type Verdict } from './rules';
+import { buildLoadContext, evaluate, type LoadContext, type Verdict } from './rules';
 import type { Readiness } from './readiness';
+import { BUDGET_KINDS, type Budget, type BudgetKind } from './phase';
 
 /**
- * Wochenplanung: verteilt Zusatzeinheiten auf die nächsten 7 Tage um Spiel und Vereinstraining.
- * Nutzt dieselbe Ampel wie die Tagesempfehlung (evaluate). Reihenfolge und Abstände sind Planungsregeln der App;
- * "1 Krafteinheit pro Woche in der Saison" stützt sich auf Silva 2015.
+ * Wochenplaner V2: verteilt das Wochenbudget (Speed, Beine, Oberkörper, Zone 2, Core) rückwärts um Spiele und Vereinstraining.
+ * Nutzt dieselbe Ampel wie die Tagesempfehlung (evaluate). Reihenfolge, Abstände (48 h), Kapazitätspunkte und
+ * Zeitgrenzen sind Planungsregeln der App, nicht wissenschaftlich belegt. "1–2 Krafteinheiten pro Woche" stützt sich auf Silva 2015.
  */
-export interface PlannedSession { title: string; planId: string; sessionKey: string; verdict: Verdict; reasons: string[]; kind: 'legs' | 'upper' | 'core' | 'speed' | 'run' | 'technique' }
+export type Kind = BudgetKind | 'mobility';
+export interface PlannedSession {
+  title: string; planId: string; sessionKey: string; kind: Kind; minutes: number;
+  verdict: Verdict; reasons: string[];
+  /** Von dir festgelegt (z. B. getauscht), bleibt beim Neuberechnen stehen. */
+  pinned?: boolean;
+  /** Schon erledigt (heute). */
+  done?: boolean;
+}
+export interface Pin { planId: string; sessionKey: string; kind: Kind; title: string; minutes: number }
+/** Festgelegte Tage: Einheit oder 'none' (bewusst frei). Schlüssel = Datum JJJJ-MM-TT. */
+export type Pins = Record<string, Pin | 'none'>;
 export interface PlanDay {
   date: Date;
   key: string;
+  weekKey: string;
   tag?: string;
   match?: CalendarEvent;
   club?: CalendarEvent;
+  clubExpected?: Expected;
   fixed?: { title: string; planId?: string; sessionKey?: string; text: string };
   sessions: PlannedSession[];
   doneTitles: string[];
+  /** Tag von dir festgelegt. */
+  pinned?: boolean;
+  /** Zeitbudget des Wochentags in Minuten (undefined = keine Grenze). */
+  minutes?: number;
 }
-export interface WeekPrefs { extraPerWeek: number; runsPerWeek: number }
+export interface WeekInfo {
+  key: string; monday: Date;
+  points: number; limit: number; full: boolean;
+  /** Budget, das in dieser Woche noch verteilt wird (nach Kapazitätsgrenze und angeschnittener Vorschau). */
+  budget: Budget & { mobility: number };
+  target: Budget;
+  done: Record<Kind, number>;
+  planned: Record<Kind, number>;
+  /** Nur ein Teil der Woche ist in der Vorschau. */
+  partial: boolean;
+  /** Nicht untergebrachte Einheiten (kein passender Tag). */
+  missing: Kind[];
+}
+export interface WeekPlanResult { days: PlanDay[]; weeks: WeekInfo[]; replanNote?: string }
 
-const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const at = (d: Date, h: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), h);
+/** Kapazitätsgrenze der Teamwoche (Planungsregel der App, nicht belegt, einstellbar). */
+export interface Capacity { limit: number; light: number; normal: number; hard: number; match: number }
+export const DEFAULT_CAPACITY: Capacity = { limit: 12, light: 1, normal: 2, hard: 3, match: 4 };
+
+export interface WeekPrefs { budget: Budget; dayMinutes?: (number | null)[]; capacity?: Capacity }
+
+export const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const at = (d: Date, h: number, m = 0) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m);
+const mondayOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
 const rank: Record<Verdict, number> = { ok: 0, caution: 1, avoid: 2 };
+const H = 3600000;
+const ALL_KINDS: Kind[] = ['speed', 'legs', 'upper', 'zone2', 'core', 'mobility'];
+const zero = (): Record<Kind, number> => ({ speed: 0, legs: 0, upper: 0, zone2: 0, core: 0, mobility: 0 });
+const WEIGHT: Record<Kind, number> = { speed: 5, legs: 4, upper: 3, zone2: 2, core: 1, mobility: 1 };
 
-interface Candidate { kind: PlannedSession['kind']; planId: string; sessionKey: string; title: string }
+const KIND_OF_PLAN: Record<string, Kind> = {
+  speed_stages: 'speed', speed_pre_training: 'speed', agility_markers: 'speed', running_technique: 'speed',
+  lower_explosive: 'legs', explosive_split: 'legs', football_athletic: 'legs', running_strength: 'legs', fullbody: 'legs', hypertrophy_split: 'legs',
+  upper_physis: 'upper', pullup_program: 'upper', upper_emom: 'upper',
+  run_football: 'zone2', hm12: 'zone2', m16: 'zone2',
+  core_stability: 'core', core_huber: 'core', ankle_stability: 'core', foot_ankle: 'core',
+  recovery: 'mobility', mobility_flow: 'mobility', regen_roll: 'mobility',
+};
+/** Art einer erledigten Einheit (für Soll-Ist). extra: Art für frei eingetragene Einheiten ohne Plan (z. B. Lauf, Peloton). */
+export function workoutKind(w: Workout, extra?: Map<number, Kind>): Kind | undefined {
+  if (w.planId === 'upper_lower') return w.sessionKey === 'L' ? 'legs' : 'upper';
+  if (w.planId === 'ppl') return w.sessionKey === 'LEGS' ? 'legs' : 'upper';
+  if (w.planId) return KIND_OF_PLAN[w.planId];
+  return w.id != null ? extra?.get(w.id) : undefined;
+}
 
-export function planWeek(opts: {
+/** Anstrengung eines Vereinstrainings: echte Bewertung vor Briefing-Erwartung. */
+export function clubIntensity(e: CalendarEvent, teamLoads: TeamLoad[] = [], expected?: Map<number, Expected>): Expected | undefined {
+  const rpe = e.id != null ? teamLoads.find((t) => t.eventId === e.id)?.rpe : undefined;
+  if (rpe !== undefined) return rpe >= 7 ? 'hard' : rpe <= 4 ? 'light' : 'normal';
+  return e.id != null ? expected?.get(e.id) : undefined;
+}
+
+interface Candidate { kind: Kind; planId: string; sessionKey: string; title: string; minutes: number }
+interface State { sessions: Map<string, PlannedSession[]>; simulated: Workout[]; legsExplosiveNext: boolean; used: Set<string> }
+const clone = (s: State): State => ({ sessions: new Map([...s.sessions].map(([k, v]) => [k, [...v]])), simulated: [...s.simulated], legsExplosiveNext: s.legsExplosiveNext, used: new Set(s.used) });
+
+const FALLBACK: Candidate[] = [
+  { kind: 'core', planId: 'core_huber', sessionKey: 'A', title: 'Core-Zirkel', minutes: 15 },
+  { kind: 'speed', planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC', minutes: 15 },
+  { kind: 'core', planId: 'ankle_stability', sessionKey: 'W1', title: 'Sprunggelenk', minutes: 15 },
+];
+
+export function planDays(opts: {
   events: CalendarEvent[]; overrides?: Map<number, EventType>; workouts: Workout[]; plans: Plan[];
   prefs: WeekPrefs; today?: Date; readinessToday?: Readiness; teamLoads?: TeamLoad[];
+  expected?: Map<number, Expected>; pins?: Pins; horizon?: number;
+  /** Art frei eingetragener Einheiten ohne Plan (Workout-ID → Art). */
+  workoutKinds?: Map<number, Kind>;
   /** Darf der Plan genutzt werden (z. B. Equipment im Urlaub)? */
   planOk?: (planId: string) => boolean;
-}): PlanDay[] {
+}): WeekPlanResult {
   const today = opts.today ?? new Date();
+  const todayKey = dayKey(today);
+  const horizon = opts.horizon ?? 10;
+  const cap = opts.prefs.capacity ?? DEFAULT_CAPACITY;
   const plans = new Map(opts.plans.map((p) => [p.id, p]));
+  const teamLoads = opts.teamLoads ?? [];
   const active = opts.events.filter((e) => !e.cancelled);
   const typeOf = (e: CalendarEvent) => effectiveType(e, opts.overrides);
-  const days: PlanDay[] = Array.from({ length: 7 }, (_, i) => {
+  const matches = active.filter((e) => typeOf(e) === 'match').sort((a, b) => a.start.localeCompare(b.start));
+  const clubs = active.filter((e) => typeOf(e) === 'club_training');
+  const pins = opts.pins ?? {};
+  const finished = opts.workouts.filter((w) => w.finishedAt);
+
+  const days: PlanDay[] = Array.from({ length: horizon }, (_, i) => {
     const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
     const key = dayKey(date);
     const onDay = active.filter((e) => dayKey(new Date(e.start)) === key);
-    const done = opts.workouts.filter((w) => w.finishedAt && dayKey(new Date(w.finishedAt)) === key).map((w) => w.title);
-    return { date, key, match: onDay.find((e) => typeOf(e) === 'match'), club: onDay.find((e) => typeOf(e) === 'club_training'), sessions: [], doneTitles: done };
+    const done = finished.filter((w) => dayKey(new Date(w.finishedAt!)) === key).map((w) => w.title);
+    const club = onDay.find((e) => typeOf(e) === 'club_training');
+    const m = opts.prefs.dayMinutes?.[date.getDay()];
+    return {
+      date, key, weekKey: dayKey(mondayOf(date)), match: onDay.find((e) => typeOf(e) === 'match'), club,
+      clubExpected: club ? clubIntensity(club, teamLoads, opts.expected) : undefined,
+      sessions: [], doneTitles: done, minutes: m == null ? undefined : m,
+    };
   });
+  const idx = new Map(days.map((d, i) => [d.key, i]));
 
-  // Simulierte Einheiten, damit die 48-h-Regeln auch für geplante Tage greifen.
-  const simulated: Workout[] = [...opts.workouts];
-  const ctxFor = (d: PlanDay) => {
+  const ctxFor = (d: PlanDay, simulated: Workout[]): LoadContext => {
     const noon = at(d.date, 12);
-    const before = simulated.filter((w) => w.finishedAt && new Date(w.finishedAt) < noon);
-    return buildLoadContext(opts.events, before, noon, opts.overrides, dayKey(today) === d.key ? opts.readinessToday : undefined, opts.teamLoads);
+    return buildLoadContext(opts.events, simulated.filter((w) => w.finishedAt && new Date(w.finishedAt) < noon), noon, opts.overrides, d.key === todayKey ? opts.readinessToday : undefined, teamLoads, opts.expected);
   };
+  const mdPlus1 = new Set<string>();
   for (const d of days) {
-    const ctx = ctxFor(d);
+    const ctx = ctxFor(d, finished);
     d.tag = ctx.day.matchdayTag;
     if (ctx.day.daysToMatch === 0) d.fixed = { title: 'Spiel', text: 'Spieltagsroutine statt Zusatzeinheit.' };
     else if (ctx.day.daysSinceMatch === 1 && ctx.lastMatchMinutes != null && ctx.lastMatchMinutes < 30) d.fixed = { title: 'Ausgleichstraining', planId: 'run_football', sessionKey: '4X4', text: `Gestern ${ctx.lastMatchMinutes === 0 ? 'nicht eingesetzt' : 'weniger als 30 Min gespielt'}: Ausgleichsreiz statt Regeneration.` };
-    else if (ctx.day.daysSinceMatch === 1) d.fixed = { title: 'Regeneration', planId: 'recovery', sessionKey: 'A', text: 'Tag nach dem Spiel: lockere Bewegung.' };
+    else if (ctx.day.daysSinceMatch === 1) { d.fixed = { title: 'Regeneration', planId: 'recovery', sessionKey: 'A', text: 'Tag nach dem Spiel: lockere Bewegung, z. B. 20–30 Min Peloton locker und Mobility. Oberkörper nur, wenn du dich frisch fühlst.' }; mdPlus1.add(d.key); }
     else if (ctx.day.daysToMatch === 1) d.fixed = { title: 'Aktivierung / Mobility', planId: 'mobility_flow', sessionKey: 'A', text: 'Tag vor dem Spiel: keine Zusatzbelastung.' };
   }
 
-  const lastLeg = [...opts.workouts].filter((w) => w.finishedAt && (w.planId === 'lower_explosive' || (w.planId === 'upper_lower' && w.sessionKey === 'L'))).sort((a, b) => b.finishedAt!.localeCompare(a.finishedAt!))[0];
-  const legs: Candidate = lastLeg?.planId === 'lower_explosive'
-    ? { kind: 'legs', planId: 'upper_lower', sessionKey: 'L', title: 'Unterkörper Kraft' }
-    : { kind: 'legs', planId: 'lower_explosive', sessionKey: 'A', title: 'Unterkörper Explosivkraft' };
-  const extras = ([
-    legs,
-    { kind: 'upper', planId: 'upper_physis', sessionKey: 'A', title: 'Oberkörper Physis' },
-    { kind: 'core', planId: 'core_stability', sessionKey: 'A', title: 'Core & Stabilität' },
-    { kind: 'speed', planId: 'speed_stages', sessionKey: 'S1', title: 'Schnelligkeit S1' },
-    { kind: 'technique', planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC' },
-  ] as Candidate[]).slice(0, Math.max(0, Math.min(5, opts.prefs.extraPerWeek)));
-  const runs: Candidate[] = Array.from({ length: Math.max(0, Math.min(4, opts.prefs.runsPerWeek)) }, () => ({ kind: 'run' as const, planId: 'run_football', sessionKey: 'EASY', title: 'Lockerer Lauf' }));
-
-  const FALLBACK: Candidate[] = [
-    { kind: 'core', planId: 'core_huber', sessionKey: 'A', title: 'Core-Zirkel' },
-    { kind: 'technique', planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC' },
-    { kind: 'core', planId: 'ankle_stability', sessionKey: 'W1', title: 'Sprunggelenk' },
-  ];
-  const used = new Set<string>();
-  const place = (c0: Candidate) => {
-    let c = c0;
-    if (opts.planOk && !opts.planOk(c.planId)) {
-      const alt = FALLBACK.find((f) => !used.has(f.planId) && opts.planOk!(f.planId));
-      if (!alt) return;
-      c = alt;
-    }
-    if (c.kind !== 'run') used.add(c.planId);
-    const plan = plans.get(c.planId);
-    if (!plan) return;
-    const session = plan.sessions.find((s) => s.key === c.sessionKey);
-    let best: { d: PlanDay; v: Verdict; reasons: string[]; score: number } | undefined;
-    for (const d of days) {
-      if (d.fixed || d.sessions.length > 0) continue;
-      if (c.kind === 'run' && d.club) continue; // Lauf nicht zusätzlich zum Vereinstraining (Planungsregel)
-      const ev = evaluate(plan, session, ctxFor(d));
-      if (ev.verdict === 'avoid') continue;
-      const dist = c.kind === 'legs' || c.kind === 'speed' ? (ctxFor(d).day.daysToMatch ?? 7) : 0;
-      // Niedriger ist besser: erst Ampel, dann Abstand zum Spiel (für Beine/Sprints), dann früher in der Woche.
-      const score = rank[ev.verdict] * 100 - dist * 10 + days.indexOf(d) + (d.club ? 5 : 0);
-      if (!best || score < best.score) best = { d, v: ev.verdict, reasons: ev.reasons.map((r) => r.text), score };
-    }
-    if (!best) return;
-    best.d.sessions.push({ ...c, verdict: best.v, reasons: best.reasons });
-    simulated.push({ title: c.title, planId: c.planId, sessionKey: c.sessionKey, startedAt: at(best.d.date, 17).toISOString(), finishedAt: at(best.d.date, 18).toISOString(), legLoad: session?.legLoad ?? plan.legLoad, impact: plan.impact });
+  // Zeitpunkte für 48-h-Abstände
+  const slotTime = (d: PlanDay, kind: Kind) => (kind === 'speed' && d.club ? new Date(new Date(d.club.start).getTime() - 0.75 * H) : at(d.date, 17));
+  const hoursToMatch = (t: Date) => {
+    const next = matches.find((m) => new Date(m.start) > t);
+    return next ? (new Date(next.start).getTime() - t.getTime()) / H : Infinity;
   };
-  if (extras.length) place(extras[0]);
-  runs.forEach(place);
-  extras.slice(1).forEach(place);
-  return days;
+  const hoursSinceLeg = (t: Date, simulated: Workout[]) => {
+    const ends: number[] = [];
+    for (const m of matches) if (new Date(m.end) <= t) ends.push(new Date(m.end).getTime());
+    for (const c of clubs) if (new Date(c.end) <= t && clubIntensity(c, teamLoads, opts.expected) === 'hard') ends.push(new Date(c.end).getTime());
+    for (const w of simulated) if (w.finishedAt && new Date(w.finishedAt) <= t && (w.legLoad === 'high' || w.impact === 'high')) ends.push(new Date(w.finishedAt).getTime());
+    return ends.length ? (t.getTime() - Math.max(...ends)) / H : Infinity;
+  };
+  const near = (st: State, d: PlanDay, kinds: Kind[]) => {
+    const i = idx.get(d.key)!;
+    for (const j of [i - 1, i, i + 1]) {
+      const o = days[j];
+      if (o && (st.sessions.get(o.key) ?? []).some((s) => kinds.includes(s.kind))) return true;
+    }
+    // erledigte Einheiten gestern zählen auch
+    const y = dayKey(new Date(d.date.getFullYear(), d.date.getMonth(), d.date.getDate() - 1));
+    return finished.some((w) => { const k = workoutKind(w, opts.workoutKinds); return k && kinds.includes(k) && dayKey(new Date(w.finishedAt!)) === y; });
+  };
+
+  const candidateFor = (kind: Kind, d: PlanDay, st: State, short: boolean): Candidate | undefined => {
+    const avail = d.minutes ?? Infinity;
+    const list: Candidate[] = [];
+    if (kind === 'speed') {
+      list.push(d.club ? { kind, planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 } : { kind, planId: 'speed_stages', sessionKey: 'S1', title: 'Schnelligkeit S1', minutes: 35 });
+      list.push({ kind, planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC (kurz)', minutes: 15 });
+    } else if (kind === 'legs') {
+      const ex: Candidate = { kind, planId: 'lower_explosive', sessionKey: 'A', title: 'Unterkörper Explosivkraft', minutes: 40 };
+      const kr: Candidate = { kind, planId: 'upper_lower', sessionKey: 'L', title: 'Unterkörper Kraft', minutes: 45 };
+      list.push(...(st.legsExplosiveNext ? [ex, kr] : [kr, ex]));
+    } else if (kind === 'upper') {
+      if (!short) list.push({ kind, planId: 'upper_physis', sessionKey: 'A', title: 'Oberkörper Physis', minutes: 45 });
+      list.push({ kind, planId: 'upper_emom', sessionKey: 'A', title: 'Oberkörper-EMOM (kurz)', minutes: 15 });
+    } else if (kind === 'zone2') {
+      const m = Math.min(45, avail);
+      if (m >= 20) list.push({ kind, planId: 'run_football', sessionKey: 'EASY', title: `Zone 2: lockerer Lauf oder Peloton (${m} Min)`, minutes: m });
+    } else if (kind === 'core') {
+      list.push({ kind, planId: 'core_stability', sessionKey: 'A', title: 'Core & Stabilität', minutes: 25 }, { kind, planId: 'core_huber', sessionKey: 'A', title: 'Core-Zirkel', minutes: 15 });
+    } else {
+      list.push({ kind, planId: 'mobility_flow', sessionKey: 'A', title: 'Mobility', minutes: 10 });
+    }
+    for (const c of list) {
+      if (c.minutes > avail) continue;
+      if (opts.planOk && !opts.planOk(c.planId)) continue;
+      if (!plans.has(c.planId)) continue;
+      return c;
+    }
+    if (opts.planOk && kind !== 'zone2' && kind !== 'mobility') {
+      const alt = FALLBACK.find((f) => !st.used.has(f.planId) && f.minutes <= avail && opts.planOk!(f.planId) && plans.has(f.planId));
+      if (alt) return { ...alt, kind };
+    }
+    return undefined;
+  };
+
+  /** Bewertung eines Tages für eine Art; undefined = nicht erlaubt. Niedriger ist besser. */
+  const scoreFor = (kind: Kind, d: PlanDay, st: State, short: boolean): { c: Candidate; v: Verdict; reasons: string[]; score: number } | undefined => {
+    if (d.pinned || (st.sessions.get(d.key) ?? []).length > 0) return undefined;
+    if (d.minutes === 0) return undefined;
+    if (d.fixed && !mdPlus1.has(d.key)) return undefined; // Spiel, MD-1, Ausgleich: keine Zusatzeinheit
+    if (mdPlus1.has(d.key) && !['upper', 'core', 'mobility'].includes(kind)) return undefined; // Zone 2 steckt schon in der Regeneration (Peloton locker)
+    if (kind === 'zone2' && d.club) return undefined; // Lauf nicht zusätzlich zum Vereinstraining (Planungsregel)
+    const c = candidateFor(kind, d, st, short);
+    if (!c) return undefined;
+    const plan = plans.get(c.planId)!;
+    const ev = evaluate(plan, plan.sessions.find((s) => s.key === c.sessionKey), ctxFor(d, st.simulated));
+    if (ev.verdict === 'avoid') return undefined;
+    const i = idx.get(d.key)!;
+    const t = slotTime(d, kind);
+    let score = i * 0.1;
+    if (kind === 'speed') {
+      const since = hoursSinceLeg(t, st.simulated), to = hoursToMatch(t);
+      if (since < 48 || to < 48 || near(st, d, ['legs'])) return undefined;
+      score += rank[ev.verdict] * 100 + (d.club ? 0 : 40) + (d.clubExpected === 'hard' ? 60 : 0) - Math.min(since, to, 96) / 4;
+    } else if (kind === 'legs') {
+      if (near(st, d, ['speed', 'legs'])) return undefined;
+      score += rank[ev.verdict] * 100 + (d.club ? 30 : 0) - Math.min(hoursSinceLeg(t, st.simulated), hoursToMatch(t), 120) / 4;
+    } else if (kind === 'upper') {
+      const prev = days[i - 1];
+      const legRest = mdPlus1.has(d.key) || (prev && (st.sessions.get(prev.key) ?? []).some((s) => s.kind === 'legs'));
+      score += rank[ev.verdict] * 15 + (legRest ? 0 : 20) + (d.club ? 5 : 0);
+    } else if (kind === 'zone2') {
+      const next = days[i + 1];
+      const beforeLegs = next && (st.sessions.get(next.key) ?? []).some((s) => s.kind === 'legs');
+      score += rank[ev.verdict] * 30 + (beforeLegs ? 10 : 0);
+    } else {
+      score += rank[ev.verdict] * 30 + (d.club ? 5 : 0);
+    }
+    return { c, v: ev.verdict, reasons: ev.reasons.map((r) => r.text), score };
+  };
+
+  const commit = (st: State, d: PlanDay, c: Candidate, v: Verdict, reasons: string[], pinned = false) => {
+    st.sessions.set(d.key, [...(st.sessions.get(d.key) ?? []), { ...c, verdict: v, reasons, pinned }]);
+    if (c.kind !== 'zone2' && c.kind !== 'mobility') st.used.add(c.planId);
+    if (c.kind === 'legs') st.legsExplosiveNext = c.planId !== 'lower_explosive';
+    const plan = plans.get(c.planId);
+    const session = plan?.sessions.find((s) => s.key === c.sessionKey);
+    const start = slotTime(d, c.kind);
+    st.simulated.push({ title: c.title, planId: c.planId, sessionKey: c.sessionKey, startedAt: start.toISOString(), finishedAt: new Date(start.getTime() + c.minutes * 60000).toISOString(), legLoad: session?.legLoad ?? plan?.legLoad ?? 'none', impact: plan?.impact ?? 'none' });
+  };
+  const placeOne = (st: State, kind: Kind, wdays: PlanDay[], short: boolean) => {
+    let best: ReturnType<typeof scoreFor> & { d: PlanDay } | undefined;
+    for (const d of wdays) {
+      const s = scoreFor(kind, d, st, short);
+      if (s && (!best || s.score < best.score)) best = { ...s, d };
+    }
+    if (!best) return false;
+    commit(st, best.d, best.c, best.v, best.reasons);
+    return true;
+  };
+
+  // Startzustand: echte Einheiten, Beinfolge, erledigte Einheiten heute, festgelegte Tage
+  const lastLeg = [...finished].filter((w) => workoutKind(w) === 'legs').sort((a, b) => b.finishedAt!.localeCompare(a.finishedAt!))[0];
+  const state: State = { sessions: new Map(), simulated: [...finished], legsExplosiveNext: lastLeg?.planId !== 'lower_explosive', used: new Set() };
+  const today0 = days[0];
+  const doneToday = finished.filter((w) => dayKey(new Date(w.finishedAt!)) === todayKey && workoutKind(w, opts.workoutKinds) && workoutKind(w, opts.workoutKinds) !== 'mobility');
+  if (doneToday.length) state.sessions.set(today0.key, doneToday.map((w) => ({ title: w.title, planId: w.planId ?? '', sessionKey: w.sessionKey ?? '', kind: workoutKind(w, opts.workoutKinds)!, minutes: w.durationMin ?? 0, verdict: 'ok' as Verdict, reasons: [], done: true })));
+  const pinnedKeys: string[] = [];
+  for (const d of days) {
+    const p = pins[d.key];
+    if (!p || (d.key === todayKey && doneToday.length)) continue;
+    d.pinned = true;
+    if (p !== 'none' && plans.has(p.planId)) { commit(state, d, p, 'ok', [], true); pinnedKeys.push(d.key); }
+  }
+
+  // Wochen in der Vorschau
+  const weekKeys = [...new Set(days.map((d) => d.weekKey))];
+  const weeks: WeekInfo[] = [];
+  let st = state;
+  for (const wk of weekKeys) {
+    const monday = new Date(wk + 'T00:00');
+    const sunday = new Date(monday); sunday.setDate(monday.getDate() + 7);
+    const inWeek = (iso: string) => { const t = new Date(iso); return t >= monday && t < sunday; };
+    const wdays = days.filter((d) => d.weekKey === wk);
+    let points = 0;
+    for (const e of active) {
+      if (!inWeek(e.start)) continue;
+      const ty = typeOf(e);
+      if (ty === 'match') points += cap.match;
+      else if (ty === 'club_training') { const x = clubIntensity(e, teamLoads, opts.expected) ?? 'normal'; points += cap[x]; }
+    }
+    const full = points >= cap.limit;
+    const target = opts.prefs.budget;
+    const done = zero();
+    for (const w of finished) if (inWeek(w.finishedAt!)) { const k = workoutKind(w, opts.workoutKinds); if (k) done[k]++; }
+    for (const k of pinnedKeys) if (wdays.some((d) => d.key === k)) for (const s of st.sessions.get(k) ?? []) if (s.pinned) done[s.kind]++;
+    const budget: Budget & { mobility: number } = full
+      ? { speed: 0, legs: 0, zone2: 0, core: 0, upper: Math.min(2, Math.max(1, target.upper)), mobility: 1 }
+      : { ...target, mobility: 0 };
+    const remaining = zero();
+    for (const k of ALL_KINDS) remaining[k] = Math.max(0, budget[k] - done[k]);
+    // Angeschnittene Folgewoche: nur anteilig vorplanen
+    const partial = wdays.length < 7 && wk !== weekKeys[0];
+    if (partial) {
+      let allowed = Math.round(BUDGET_KINDS.reduce((n, k) => n + remaining[k.id], 0) * wdays.length / 7);
+      for (const k of ALL_KINDS) { const take = Math.min(remaining[k], allowed); allowed -= take; remaining[k] = take; }
+    }
+    const order: Kind[] = [];
+    for (const k of ALL_KINDS) for (let n = 0; n < remaining[k]; n++) order.push(k);
+    const short = full;
+    const runGreedy = (s: State, list: Kind[]) => { let v = 0; const miss: Kind[] = []; for (const k of list) { if (placeOne(s, k, wdays, short)) v += WEIGHT[k]; else miss.push(k); } return { v, miss }; };
+    let chosen: { s: State; miss: Kind[] } | undefined;
+    if (order[0] === 'speed') {
+      // Speed-Tag gemeinsam mit den Beinen wählen: bester Puffer, aber so, dass die Beine noch Platz haben.
+      const cands = wdays.map((d) => ({ d, sc: scoreFor('speed', d, st, short) })).filter((x) => x.sc).sort((a, b) => a.sc!.score - b.sc!.score);
+      let bestV = -1;
+      for (const { d, sc } of cands) {
+        const s = clone(st);
+        commit(s, d, sc!.c, sc!.v, sc!.reasons);
+        const r = runGreedy(s, order.slice(1));
+        if (r.v + WEIGHT.speed > bestV) { bestV = r.v + WEIGHT.speed; chosen = { s, miss: r.miss }; }
+      }
+      if (!chosen) { const s = clone(st); const r = runGreedy(s, order); chosen = { s, miss: r.miss }; }
+    } else {
+      const s = clone(st); const r = runGreedy(s, order); chosen = { s, miss: r.miss };
+    }
+    st = chosen.s;
+    const planned = zero();
+    for (const d of wdays) for (const s of st.sessions.get(d.key) ?? []) if (!s.done && !s.pinned) planned[s.kind]++;
+    weeks.push({ key: wk, monday, points, limit: cap.limit, full, budget, target, done, planned, partial, missing: chosen.miss });
+  }
+
+  // Festgelegte Einheiten live prüfen (Ampel mit allen geplanten Einheiten, 48 h zwischen Beinen und Speed)
+  for (const d of days) {
+    const list = st.sessions.get(d.key) ?? [];
+    d.sessions = list.map((s) => {
+      if (!s.pinned) return s;
+      const plan = plans.get(s.planId)!;
+      const others = st.simulated.filter((w) => !(w.planId === s.planId && dayKey(new Date(w.startedAt)) === d.key));
+      const ev = evaluate(plan, plan.sessions.find((x) => x.key === s.sessionKey), ctxFor(d, others));
+      const reasons = ev.reasons.map((r) => r.text);
+      let v = ev.verdict;
+      const tmp: State = { ...st, sessions: new Map([...st.sessions].map(([k, val]) => [k, k === d.key ? val.filter((x) => x !== s) : val])) };
+      if ((s.kind === 'legs' || s.kind === 'speed') && near(tmp, d, s.kind === 'legs' ? ['speed', 'legs'] : ['legs'])) {
+        reasons.unshift('Weniger als 48 h Abstand zwischen Beinen und Schnelligkeit (Planungsregel der App).');
+        if (v === 'ok') v = 'caution';
+      }
+      if (s.kind === 'speed' && hoursToMatch(slotTime(d, 'speed')) < 48) { reasons.unshift('Weniger als 48 h bis zum Spiel: Schnelligkeit lieber früher in der Woche (Planungsregel der App).'); if (v === 'ok') v = 'caution'; }
+      return { ...s, verdict: v, reasons };
+    });
+  }
+
+  // Hinweis zur Neuplanung
+  let replanNote: string | undefined;
+  const rd = opts.readinessToday;
+  const yKey = dayKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1));
+  const yClub = clubs.find((e) => dayKey(new Date(e.start)) === yKey);
+  const yRpe = yClub?.id != null ? teamLoads.find((t) => t.eventId === yClub.id)?.rpe : undefined;
+  if (rd?.noTraining) replanNote = 'Laut Check-in krank: heute kein Training. Die offenen Einheiten sind auf später verteilt.';
+  else if (rd && (rd.level === 'red' || rd.level === 'yellow')) replanNote = 'Neu geplant nach deinem Check-in: Beine und Sprünge rutschen nach hinten, Oberkörper oder Core rückt vor.';
+  else if (yRpe !== undefined && yRpe >= 8) replanNote = `Gestern sehr anstrengendes Training (Anstrengung ${yRpe}): Beine und Schnelligkeit frühestens nach 48 h.`;
+  return { days, weeks, replanNote };
+}
+
+/** Kompatibilität: nur die Tage der nächsten 7 Tage. */
+export function planWeek(opts: Parameters<typeof planDays>[0]): PlanDay[] {
+  return planDays({ ...opts, horizon: opts.horizon ?? 7 }).days;
 }

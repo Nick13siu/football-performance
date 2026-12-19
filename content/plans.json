@@ -368,6 +368,47 @@
     ]
   },
   {
+    "id": "upper_emom",
+    "name": "Oberkörper-EMOM (kurz)",
+    "method": "hypertrophy",
+    "goal": "Kurze Oberkörpereinheit für volle Wochen: 15 Minuten, jede Minute eine Übung, Rest der Minute Pause. Beinneutral.",
+    "durationMin": 15,
+    "intensity": "mittel",
+    "legLoad": "none",
+    "impact": "none",
+    "recovery": "Beinneutral. Nicht bis zur Ausbelastung, 2–3 Wiederholungen in Reserve lassen. Am Tag vor dem Spiel weglassen.",
+    "sources": [
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "EMOM 15 Min (5 Runden à 3 Min)",
+        "items": [
+          {
+            "exerciseId": "pushup",
+            "sets": 5,
+            "reps": "8–12 (Minute 1)",
+            "rest": "Rest der Minute"
+          },
+          {
+            "exerciseId": "pullup",
+            "sets": 5,
+            "reps": "3–6 (Minute 2)",
+            "rest": "Rest der Minute"
+          },
+          {
+            "exerciseId": "db_row",
+            "sets": 5,
+            "reps": "8 je Arm (Minute 3)",
+            "rest": "Rest der Minute"
+          }
+        ]
+      }
+    ],
+    "videos": []
+  },
+  {
     "id": "lower_explosive",
     "name": "Unterkörper Explosivkraft",
     "method": "explosive",

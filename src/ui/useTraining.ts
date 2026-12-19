@@ -1,7 +1,7 @@
 import { loadEvents } from './loadEvents';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
-import type { EventType } from '../db/types';
+import type { EventType, Expected } from '../db/types';
 import { buildLoadContext } from '../engine/rules';
 import { loadReadiness } from './readinessData';
 import { isVacationActive, loadVacation, skiWorkouts, vacationPlanOk } from './useVacation';
@@ -15,9 +15,10 @@ export function useLoadContext() {
     const lsi = hop && now.getTime() - new Date(hop.date).getTime() < 56 * 864e5 ? hop.value : undefined;
     const readiness = rd.readiness;
     const ov = new Map<number, EventType>();
-    overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));
+    const expected = new Map<number, Expected>();
+    overrides.forEach((o) => { if (o.typeOverride) ov.set(o.eventId, o.typeOverride); if (o.expected) expected.set(o.eventId, o.expected); });
     const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
-    return { sitting: !!rd.today?.sitting, ctx: { ...buildLoadContext(events, [...workouts, ...skiWorkouts(vac, now)], now, ov, readiness, teamLoads), lsi }, weekWorkouts: workouts.filter((w) => new Date(w.startedAt) >= monday), readiness, vacationOk };
+    return { sitting: !!rd.today?.sitting, ctx: { ...buildLoadContext(events, [...workouts, ...skiWorkouts(vac, now)], now, ov, readiness, teamLoads, expected), lsi }, weekWorkouts: workouts.filter((w) => new Date(w.startedAt) >= monday), readiness, vacationOk };
   }, []);
 }
 

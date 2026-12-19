@@ -117,3 +117,10 @@ ol.steps { padding-left: 20px; margin: 0; } ol.steps li { margin-bottom: 6px; fo
 .update-banner { position: sticky; top: calc(env(safe-area-inset-top) + 4px); z-index: 30; display: block; width: 100%; margin: 0 0 10px; padding: 12px 14px; border-radius: 12px; border: 0; background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 14px; text-align: center; cursor: pointer; }
 .bell { position: relative; }
 .bell .badge { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--danger); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+/* Wochenplaner: geplant gestrichelt, erledigt durchgezogen */
+.plan-session { margin-top: 10px; padding: 10px 12px; border-radius: 12px; }
+.plan-session.planned { border: 1.5px dashed color-mix(in srgb, var(--text) 30%, var(--border)); background: color-mix(in srgb, var(--surface-2) 50%, transparent); }
+.plan-session.done { border: 1.5px solid var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--surface)); }
+details.card > summary { list-style: none; }
+details.card > summary::after { content: ' ▾'; color: var(--muted); }
+details.card[open] > summary::after { content: ' ▴'; }

@@ -5,7 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import type { EventType } from '../db/types';
 import testsContent from '../../content/tests.json';
-import { PHASES, SEASON_RHYTHM, resolvePhase, type PhaseSetting } from '../engine/phase';
+import { BUDGET_KINDS, PHASES, SEASON_RHYTHM, resolvePhase, type PhaseSetting } from '../engine/phase';
 import { equivalentTime, fmtPace, fmtTime, parseTime, vdot } from '../engine/pace';
 import { dateKey } from '../engine/readiness';
 import { setPrefs, useTrainingPrefs } from '../ui/useTrainingPrefs';
@@ -40,7 +40,7 @@ function PhaseCard() {
   if (!prefs || !data) return null;
   const r = resolvePhase(prefs.phase, data.events, new Date(), data.ov, data.vacOn);
   const ph = PHASES[r.phase];
-  const applied = prefs.extraPerWeek === ph.extraPerWeek && prefs.runsPerWeek === ph.runsPerWeek;
+  const budgetText = BUDGET_KINDS.filter((k) => ph.budget[k.id] > 0).map((k) => `${ph.budget[k.id]}× ${k.short}`).join(', ');
   return (
     <div className="card">
       <h2>Trainingsphase</h2>
@@ -54,9 +54,9 @@ function PhaseCard() {
       <p className="small muted" style={{ margin: '0 0 8px' }}>{r.auto ? `Automatisch: ${r.reason}` : r.reason} Fokus: {ph.focus}.</p>
       <ul style={{ margin: '0 0 8px', paddingLeft: 18 }}>{ph.points.map((p) => <li key={p} className="small" style={{ marginBottom: 4 }}>{p}</li>)}</ul>
       <div className="small" style={{ marginBottom: 8 }}>Kraft: <b>{ph.strength}</b> · Laufen: <b>{ph.running}</b></div>
-      {applied
-        ? <p className="small muted" style={{ margin: 0 }}>Deine Wochenplanung nutzt diese Werte ({ph.extraPerWeek} Einheiten + {ph.runsPerWeek} {ph.runsPerWeek === 1 ? 'Lauf' : 'Läufe'}).</p>
-        : <button className="btn primary block" onClick={() => setPrefs({ extraPerWeek: ph.extraPerWeek, runsPerWeek: ph.runsPerWeek })}>Für die Wochenplanung übernehmen ({ph.extraPerWeek} Einheiten + {ph.runsPerWeek} {ph.runsPerWeek === 1 ? 'Lauf' : 'Läufe'})</button>}
+      {!prefs.budget
+        ? <p className="small muted" style={{ margin: 0 }}>Dein Wochenplaner nutzt automatisch das Budget dieser Phase: {budgetText} pro Woche. <Link to="/training/week" style={{ textDecoration: 'underline' }}>Zum Wochenplaner</Link></p>
+        : <button className="btn primary block" onClick={() => setPrefs({ budget: undefined })}>Wochenbudget der Phase übernehmen ({budgetText})</button>}
       <details style={{ marginTop: 10 }}>
         <summary className="small" style={{ cursor: 'pointer' }}>Dein Saisonrhythmus</summary>
         <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>{SEASON_RHYTHM.map((t) => <li key={t} className="small">{t}</li>)}</ul>

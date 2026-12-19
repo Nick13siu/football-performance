@@ -1,18 +1,27 @@
-import type { PhaseSetting } from '../engine/phase';
+import { PHASES, budgetTotal, type Budget, type Phase, type PhaseSetting } from '../engine/phase';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
+
+/** Kapazitätsgrenze der Teamwoche: Punkte je Termin und Grenze. Planungsregel der App, nicht wissenschaftlich belegt. */
+export interface Capacity { limit: number; light: number; normal: number; hard: number; match: number }
+export const DEFAULT_CAPACITY: Capacity = { limit: 12, light: 1, normal: 2, hard: 3, match: 4 };
 
 export interface TrainingPrefs {
   /** Kleinster Gewichtssprung je Kurzhantel in kg. */
   stepKg: number;
   /** Schwerste Kurzhantel, die vorhanden ist (kg je Hantel). */
   maxKg: number;
-  /** Zusatzeinheiten pro Woche neben Vereinstraining und Spiel (Kraft, Schnelligkeit, Core). */
+  /** Alt (bis 19.12.2026): Zusatzeinheiten pro Woche. Ersetzt durch budget. */
   extraPerWeek: number;
-  /** Läufe pro Woche (z. B. Halbmarathon-Vorbereitung). */
+  /** Alt (bis 19.12.2026): Läufe pro Woche. Ersetzt durch budget. */
   runsPerWeek: number;
   /** Trainingsphase: automatisch aus dem Kalender oder von Hand. */
   phase: PhaseSetting;
+  /** Eigenes Wochenbudget; fehlt es, gilt die Voreinstellung der Phase. */
+  budget?: Budget;
+  /** Zeit pro Wochentag in Minuten, Index wie Date.getDay() (0 = Sonntag). null = keine Grenze. */
+  dayMinutes?: (number | null)[];
+  capacity?: Capacity;
 }
 export const DEFAULT_PREFS: TrainingPrefs = { stepKg: 2, maxKg: 13, extraPerWeek: 2, runsPerWeek: 1, phase: 'auto' };
 
@@ -23,5 +32,15 @@ export function useTrainingPrefs(): TrainingPrefs | undefined {
   return useLiveQuery(loadPrefs);
 }
 export async function setPrefs(p: Partial<TrainingPrefs>) {
-  await db.settings.put({ key: 'trainingPrefs', value: { ...(await loadPrefs()), ...p } });
+  const next: Record<string, unknown> = { ...(await loadPrefs()), ...p };
+  for (const k of Object.keys(p)) if ((p as Record<string, unknown>)[k] === undefined) delete next[k];
+  await db.settings.put({ key: 'trainingPrefs', value: next });
+}
+/** Wochenbudget, das gerade gilt: eigenes oder Voreinstellung der Phase. */
+export function effectiveBudget(prefs: TrainingPrefs, phase: Phase): Budget {
+  return { ...PHASES[phase].budget, ...(prefs.budget ?? {}) };
+}
+/** Wochenziel für Motivation und Glocke: Summe des Budgets. */
+export function weeklyTarget(prefs: TrainingPrefs, phase: Phase): number {
+  return budgetTotal(effectiveBudget(prefs, phase));
 }

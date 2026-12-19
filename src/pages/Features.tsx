@@ -35,7 +35,7 @@ export default function Features() {
       `${c.ex} Übungen, jede mit Animation, Ausführungshinweisen, Fehlern, Dosierung und Quellen.`,
       `${c.plans} Pläne, z. B. Kraft, Core-Zirkel, Klimmzüge, Lauf-ABC, Laufkraft, Schnelligkeit S1–S3, Agility, Sprunggelenk, Blackroll.`,
       `${runPlans.length} Laufpläne (Halbmarathon 12 Wochen, Marathon 16 Wochen) plus Fußball-Laufplan, Pace-Zonen aus deiner Bestzeit.`,
-      'Wochenplanung: verteilt deine Zusatzeinheiten auf die nächsten 7 Tage um Spiel und Vereinstraining, mit Ampel je Tag.',
+      'Wochenplaner: Wochen-Briefing (Intensität je Vereinstraining), Wochenbudget nach Art mit Voreinstellung je Phase, Verteilung nach Priorität (Speed → Beine → Oberkörper → Zone 2), Kapazitätsgrenze der Teamwoche, Zeit pro Wochentag, 10 Tage Vorschau, Tausch heute/morgen mit Ampel, geplant gegen erledigt.',
       'Belastungsgefüge je Übung (Umfang, Pause, Intensität, Gewicht, Tempo, Häufigkeit) und Gewichtsvorschlag aus deinem letzten Training (Steigerungsregel nach ACSM 2009).',
       `${videos.length} Videos (offline mit Hinweis statt leerem Fenster), Trainingsprotokoll mit Verlauf und Bestwerten, Nachtragen von Läufen, FPRO, Peloton und sonstigem Sport.`,
       'Im Training: Pausentimer mit Ton und Vibration, Intervall-Timer (z. B. EMOM), Bildschirm bleibt an. Übung tauschen, wenn Knie/Sprunggelenk zwicken oder keine Geräte da sind.',

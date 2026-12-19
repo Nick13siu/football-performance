@@ -5,13 +5,13 @@ import type { EventType } from '../db/types';
 import news from '../../content/news.json';
 import pushPlan from '../../content/pushPlan.json';
 import { loadEvents } from './loadEvents';
-import { loadPrefs } from './useTrainingPrefs';
+import { loadPrefs, weeklyTarget } from './useTrainingPrefs';
 import { isVacationActive, loadVacation } from './useVacation';
 import { daysSinceBackup } from '../db/backup';
 import { unratedTeamEvents } from '../engine/load';
 import { openEntries, type OpenEntry } from '../engine/openEntries';
 import { weekProgress, weekStart } from '../engine/motivation';
-import { detectPhase } from '../engine/phase';
+import { detectPhase, resolvePhase } from '../engine/phase';
 import { dateKey } from '../engine/readiness';
 import { loadInbox, type InboxMessage } from './inbox';
 import { loadGarmin, loadImported, openActivities } from '../garmin/sync';
@@ -43,8 +43,16 @@ export async function loadTasks(now = new Date()): Promise<FeedTask[]> {
     const mon = weekStart(now);
     const fifa = workouts.filter((w) => w.planId === 'fifa11_part2' && w.finishedAt && new Date(w.finishedAt) >= mon).length;
     if (fifa < 2 && now.getDay() !== 0) tasks.push({ id: 'fifa', text: `FIFA 11+ Teil 2 diese Woche ${fifa}/2 (12 Min)`, to: '/training/plan/fifa11_part2', label: 'Block', prio: 7 });
-    const p = weekProgress(workouts, prefs.extraPerWeek, now);
+    const p = weekProgress(workouts, weeklyTarget(prefs, resolvePhase(prefs.phase, events, now, ov, vacation).phase), now);
     if (p.done < p.target) tasks.push({ id: 'goal', text: `Wochenziel ${p.done}/${p.target} Zusatzeinheiten`, to: '/?focus=goal', label: 'Ziel', prio: 8 });
+  }
+  // Wochen-Briefing: So ab 16 Uhr und Mo, wenn Vereinstrainings der nächsten 7 Tage noch ohne erwartete Intensität sind.
+  if (!vacation && ((now.getDay() === 0 && now.getHours() >= 16) || now.getDay() === 1)) {
+    const until = now.getTime() + 7 * 864e5;
+    const exp = new Set(overrides.filter((o) => o.expected).map((o) => o.eventId));
+    const rated = new Set(loads.map((l) => l.eventId));
+    const open = events.filter((e) => !e.cancelled && e.id != null && (ov.get(e.id) ?? e.type) === 'club_training' && new Date(e.start).getTime() > now.getTime() && new Date(e.start).getTime() <= until && !exp.has(e.id) && !rated.has(e.id)).length;
+    if (open) tasks.push({ id: 'briefing', text: `Wochen-Briefing: wie hart werden ${open === 1 ? 'das Vereinstraining' : `die ${open} Vereinstrainings`}? (20 Sek.)`, to: '/training/week?focus=briefing', label: 'Briefing', prio: 3 });
   }
   const garminOpen = openActivities(await loadGarmin(), await loadImported(), now).length;
   if (garminOpen) tasks.push({ id: 'garmin', text: `${garminOpen} neue Garmin-Aktivität${garminOpen === 1 ? '' : 'en'} übernehmen oder ignorieren`, to: '/training/log?focus=garmin', label: 'Garmin', prio: 4 });

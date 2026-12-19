@@ -67,6 +67,7 @@ function ScrollTop() {
       const el = document.getElementById(focus);
       if (el || ++tries > 30) {
         window.clearInterval(t);
+        if (el instanceof HTMLDetailsElement) el.open = true;
         if (el) { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -12); el.classList.add('flash'); window.setTimeout(() => el.classList.remove('flash'), 1600); }
         else window.scrollTo(0, 0);
       }

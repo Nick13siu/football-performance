@@ -2,8 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
-import { loadPrefs } from './useTrainingPrefs';
-import { loadVacation } from './useVacation';
+import { loadPrefs, weeklyTarget } from './useTrainingPrefs';
+import { isVacationActive, loadVacation } from './useVacation';
+import { loadEvents } from './loadEvents';
+import type { EventType } from '../db/types';
+import { resolvePhase } from '../engine/phase';
 import { loadTasks } from './useFeed';
 import { NUDGES, quickOptions, weekProgress } from '../engine/motivation';
 import { pickTitle, quickVideos } from './PlaylistPicks';
@@ -30,9 +33,12 @@ export function OpenEntriesCard() {
 export function MotivationCard({ ctx, planOk }: { ctx: LoadContext; planOk?: (id: string) => boolean }) {
   const [budget, setBudget] = useState<number | null>(null);
   const d = useLiveQuery(async () => {
-    const [workouts, prefs, vac, plans] = await Promise.all([db.workouts.toArray(), loadPrefs(), loadVacation(), db.plans.toArray()]);
+    const [workouts, prefs, vac, plans, events, overrides] = await Promise.all([db.workouts.toArray(), loadPrefs(), loadVacation(), db.plans.toArray(), loadEvents(), db.eventOverrides.toArray()]);
+    const ov = new Map<number, EventType>();
+    overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));
+    const target = weeklyTarget(prefs, resolvePhase(prefs.phase, events, new Date(), ov, isVacationActive(vac)).phase);
     const vacWeek = (m: Date) => { if (!vac) return false; const e = new Date(m); e.setDate(m.getDate() + 6); return vac.from <= dateKey(e) && dateKey(m) <= vac.to; };
-    return { p: weekProgress(workouts, prefs.extraPerWeek, new Date(), vacWeek), plans };
+    return { p: weekProgress(workouts, target, new Date(), vacWeek), plans };
   }, []);
   if (!d) return null;
   const { p } = d;
@@ -68,7 +74,7 @@ export function MotivationCard({ ctx, planOk }: { ctx: LoadContext; planOk?: (id
         </>;
       })()}
       {p.done < p.target && <p className="small" style={{ marginBottom: 0 }}>Keine Lust? <Link to="/training/videos?focus=pick-7" style={{ textDecoration: 'underline' }}>„Niemand rettet dich“ ansehen</Link> oder mit <Link to="/training/videos?focus=pick-24" style={{ textDecoration: 'underline' }}>3 Min Tanz-Warm-up</Link> anfangen.</p>}
-      <p className="small muted" style={{ marginBottom: 0 }}>Ziel pro Woche unter Einstellungen → Training. Wochenziel und Serie sind Planungsregeln der App.</p>
+      <p className="small muted" style={{ marginBottom: 0 }}>Ziel = dein Wochenbudget im Wochenplaner (Training → Woche → Planung einstellen). Wochenziel und Serie sind Planungsregeln der App.</p>
     </div>
   );
 }

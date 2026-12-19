@@ -36,7 +36,7 @@ const SECTIONS: Sec[] = [
   ] },
   { title: 'Training', to: '/training', items: [
     'Übungen: Körperregion → Muskel → Übung mit Animation (antippen zum Pausieren), Ausführungshinweise, häufige Fehler, Dosierung, Quellen.',
-    'Woche: Vorschlag für die nächsten 7 Tage. Spieltag, Tag danach (Regeneration) und Tag davor (Aktivierung) sind fest, die Zusatzeinheiten werden mit Ampel verteilt. Anzahl pro Woche unter Einstellungen → Training.',
+    'Woche: Plan für die nächsten 10 Tage. Spieltag, Tag danach (Regeneration) und Tag davor (Aktivierung) sind fest. Sonntagabend oder Montag im Wochen-Briefing je Vereinstraining Leicht, Normal oder Hart wählen (20 Sekunden). Dann verteilt die App dein Wochenbudget: Speed vor dem Training mit dem besten Abstand, Beine im größten freien Fenster, Oberkörper an Tagen, an denen die Beine Pause brauchen, Zone 2 an lockeren Tagen. Budget, Zeit pro Wochentag und Kapazitätsgrenze unter „Planung einstellen“. Gestrichelt = geplant, durchgezogen = erledigt. „Heute mit morgen tauschen“ prüft sofort die Ampel für beide Tage.',
     'Gewicht: Bei Kurzhantel-Übungen schlägt die App das Gewicht aus deinem letzten Training vor. Schaffst du in allen Sätzen 1–2 Wiederholungen mehr als das Ziel, geht es um einen Schritt hoch (Standard 2 kg, unter Einstellungen → Training änderbar). Über deiner schwersten Hantel (Standard 13 kg) schlägt sie mehr Wiederholungen, einen Satz mehr oder langsameres Absenken vor.',
     'Pläne: alle Programme, z. B. Unterkörper explosiv, Oberkörper, Core-Zirkel, Lauf-ABC, Laufkraft, Schnelligkeit S1–S3, Agility, Sprunggelenk 8 Wochen, Klimmzüge.',
     'Laufen: Fußball-Laufplan, Halbmarathon (12 Wochen) und Marathon (16 Wochen) mit deinen Pace-Zonen.',

@@ -1,4 +1,4 @@
-import type { TeamLoad, CalendarEvent, EventType, Load, Plan, PlanSession, Workout } from '../db/types';
+import type { TeamLoad, CalendarEvent, EventType, Expected, Load, Plan, PlanSession, Workout } from '../db/types';
 import { buildDayContext, effectiveType, type DayContext } from './dayContext';
 import type { Readiness } from './readiness';
 
@@ -34,7 +34,7 @@ const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
 const rank: Record<Verdict, number> = { ok: 0, caution: 1, avoid: 2 };
 const isHeavyLegs = (l: Load) => l === 'high';
 
-export function buildLoadContext(events: CalendarEvent[], workouts: Workout[], now = new Date(), overrides?: Map<number, EventType>, readiness?: Readiness, teamLoads: TeamLoad[] = []): LoadContext {
+export function buildLoadContext(events: CalendarEvent[], workouts: Workout[], now = new Date(), overrides?: Map<number, EventType>, readiness?: Readiness, teamLoads: TeamLoad[] = [], expected?: Map<number, Expected>): LoadContext {
   const tomorrow = new Date(now); tomorrow.setDate(now.getDate() + 1);
   const active = events.filter((e) => !e.cancelled);
   const typeOf = (e: CalendarEvent) => effectiveType(e, overrides);
@@ -44,11 +44,14 @@ export function buildLoadContext(events: CalendarEvent[], workouts: Workout[], n
     .filter((e) => e.legLoad && e.legLoad !== 'none' && new Date(e.end) <= now && now.getTime() - new Date(e.end).getTime() < 72 * 3600000)
     .map((e) => ({ title: e.title, startedAt: e.start, finishedAt: e.end, legLoad: e.legLoad!, impact: e.legLoad === 'high' ? 'high' : 'low' }));
   // Vereinstrainings zählen ab ihrem Ende (Uhrzeit, nicht Datum): hart bewertet (Anstrengung ≥ 7) wie eine schwere Beineinheit.
+  // Ohne eingetragene Anstrengung gilt die Erwartung aus dem Wochen-Briefing (Hart = schwer, Leicht = gering).
   const fromTeam: Workout[] = active
     .filter((e) => isTraining(e) && new Date(e.end) <= now && now.getTime() - new Date(e.end).getTime() < 72 * 3600000)
     .map((e) => {
       const rpe = e.id != null ? teamLoads.find((t) => t.eventId === e.id)?.rpe : undefined;
-      return { title: e.title, startedAt: e.start, finishedAt: e.end, legLoad: rpe !== undefined && rpe >= 7 ? 'high' : 'medium', impact: 'low' } as Workout;
+      const exp = e.id != null ? expected?.get(e.id) : undefined;
+      const legLoad = rpe !== undefined ? (rpe >= 7 ? 'high' : 'medium') : exp === 'hard' ? 'high' : exp === 'light' ? 'low' : 'medium';
+      return { title: e.title, startedAt: e.start, finishedAt: e.end, legLoad, impact: 'low' } as Workout;
     });
   // Rückkehr nach Pause: Lücke von mindestens 14 Tagen zwischen Teamterminen, erster Termin danach höchstens 7 Tage her.
   const team = active.filter((e) => ['club_training', 'match'].includes(typeOf(e)) && new Date(e.start) <= now).sort((a, b) => a.start.localeCompare(b.start));
@@ -113,9 +116,11 @@ export function evaluate(plan: Plan, session: PlanSession | undefined, ctx: Load
     if (legLoad !== 'none' || intensity === 'hoch') add('avoid', 'Gestern war Spiel: Heute steht Regeneration im Vordergrund.');
     else add('caution', 'Gestern war Spiel: Oberkörper nur, wenn du dich frisch fühlst, sonst Regeneration.');
   }
-  if (ctx.clubTrainingToday && (isHeavyLegs(legLoad) || impact === 'high')) add('caution', 'Heute ist Vereinstraining: Zusätzliche Bein- oder Sprungbelastung erhöht die Tagesbelastung deutlich. Besser auf einen freien Tag legen.');
+  const preTraining = plan.id === 'speed_pre_training' && ctx.clubTrainingToday;
+  if (preTraining) add('ok', 'Kurz vor dem Vereinstraining, solange die Beine frisch sind. Danach direkt ins Training (Planungsregel der App).');
+  if (ctx.clubTrainingToday && !preTraining && (isHeavyLegs(legLoad) || impact === 'high')) add('caution', 'Heute ist Vereinstraining: Zusätzliche Bein- oder Sprungbelastung erhöht die Tagesbelastung deutlich. Besser auf einen freien Tag legen.');
   // Reihenfolge am selben Tag (Planungsregel der App): Schnelligkeit und Sprünge mit frischen Beinen, also vor Ausdauer und Teamtraining.
-  if (plan.method === 'explosive' && ctx.clubTrainingToday && !isHeavyLegs(legLoad) && impact !== 'high') add('caution', 'Heute ist Vereinstraining: Schnelligkeit nur vorher und kurz, nicht danach. Schnell geht nur mit frischen Beinen.');
+  if (plan.method === 'explosive' && ctx.clubTrainingToday && !preTraining && !isHeavyLegs(legLoad) && impact !== 'high') add('caution', 'Heute ist Vereinstraining: Schnelligkeit nur vorher und kurz, nicht danach. Schnell geht nur mit frischen Beinen.');
   const doneToday = ctx.recentWorkouts.find((w) => w.legLoad !== 'none' && sameDay(new Date(w.finishedAt!), ctx.now) && new Date(w.finishedAt!) <= ctx.now);
   if (plan.method === 'explosive' && doneToday) add('caution', `Heute schon „${doneToday.title}“: Schnelligkeit und Sprünge gehören an den Anfang des Tages. Besser morgen oder vor der nächsten Einheit.`);
   if (ctx.clubTrainingTomorrow && isHeavyLegs(legLoad)) add('caution', 'Morgen ist Vereinstraining: Schweres Beintraining heute kann die Trainingsqualität morgen senken.');

@@ -1,5 +1,12 @@
 [
   {
+    "id": "n-2026-12-19-week",
+    "date": "2026-12-19",
+    "title": "Wochenplaner 2.0",
+    "text": "Wochen-Briefing (Leicht/Normal/Hart je Training), Wochenbudget je Phase, 10 Tage Vorschau, Zeit pro Wochentag und „Heute mit morgen tauschen“.",
+    "to": "/training/week?focus=briefing"
+  },
+  {
     "id": "n-2026-12-18-sync",
     "date": "2026-12-18",
     "title": "Laptop und iPhone abgleichen",

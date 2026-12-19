@@ -11,8 +11,8 @@ export function EvidenceBadge({ e }: { e: Evidence }) {
 }
 
 const V_TEXT: Record<Verdict, string> = { ok: 'Passt heute', caution: 'Mit Vorsicht', avoid: 'Heute ungünstig' };
-export function VerdictPill({ v }: { v: Verdict }) {
-  return <span className={`pill ${v === 'ok' ? 'ok' : v === 'caution' ? 'warn' : 'danger'}`}>{V_TEXT[v]}</span>;
+export function VerdictPill({ v, text }: { v: Verdict; text?: string }) {
+  return <span className={`pill ${v === 'ok' ? 'ok' : v === 'caution' ? 'warn' : 'danger'}`}>{text ?? V_TEXT[v]}</span>;
 }
 
 export function VerdictBox({ ev }: { ev: Evaluation }) {
