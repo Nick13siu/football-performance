@@ -28,7 +28,7 @@ export function useLoadContext() {
     const expected = new Map<number, Expected>();
     overrides.forEach((o) => { if (o.typeOverride) ov.set(o.eventId, o.typeOverride); if (o.expected) expected.set(o.eventId, o.expected); });
     const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
-    return { sitting: !!rd.today?.sitting, ctx: { ...buildLoadContext(events, [...workouts, ...skiWorkouts(vac, now)], now, ov, readiness, teamLoads, expected), lsi }, weekWorkouts: workouts.filter((w) => new Date(w.startedAt) >= monday), readiness, vacationOk, home, homeOk };
+    return { sitting: !!rd.today?.sitting, checkin: rd.today, ctx: { ...buildLoadContext(events, [...workouts, ...skiWorkouts(vac, now)], now, ov, readiness, teamLoads, expected), lsi }, weekWorkouts: workouts.filter((w) => new Date(w.startedAt) >= monday), readiness, vacationOk, home, homeOk };
   }, []);
 }
 

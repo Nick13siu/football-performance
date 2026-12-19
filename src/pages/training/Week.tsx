@@ -1,30 +1,23 @@
-import { loadEvents } from '../../ui/loadEvents';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
-import type { EventType, Expected } from '../../db/types';
-import { DEFAULT_CAPACITY, planDays, type Kind, type Pin, type Pins, type PlanDay, type PlannedSession, type WeekInfo } from '../../engine/weekPlan';
+import type { Expected } from '../../db/types';
+import { DEFAULT_CAPACITY, type Kind, type Pin, type Pins, type PlanDay, type PlannedSession, type WeekInfo } from '../../engine/weekPlan';
 import { BUDGET_KINDS, PHASES, resolvePhase, type Budget } from '../../engine/phase';
-import PlaylistPicks, { PICKS, pickTitle, gearText, pickMinutes } from '../../ui/PlaylistPicks';
-import { loadHomes } from '../../ui/useHomes';
-import { planGear } from '../../engine/homes';
-import type { VideoPick } from '../../engine/weekPlan';
-import { loadReadiness } from '../../ui/readinessData';
-import { isVacationActive, loadVacation, skiWorkouts, vacationPlanOk } from '../../ui/useVacation';
+import PlaylistPicks, { PICKS, gearText } from '../../ui/PlaylistPicks';
+import { isVacationActive, vacationPlanOk } from '../../ui/useVacation';
 import { startWorkout } from '../../db/workouts';
 import { VerdictPill } from '../../ui/bits';
 import { effectiveBudget, setPrefs, useTrainingPrefs, type TrainingPrefs } from '../../ui/useTrainingPrefs';
 import TrainingTabs from './TrainingTabs';
-import { loadPins, savePins, setExpected } from '../../ui/weekPins';
+import { savePins, setExpected } from '../../ui/weekPins';
+import { computeWeekPlan, useWeekPlanData, VIDEOS } from '../../ui/useWeekPlan';
 
 const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 const WD_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const time = (iso: string) => new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 const dm = (d: Date) => d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
 const EXPECTED: { id: Expected; label: string }[] = [{ id: 'light', label: 'Leicht' }, { id: 'normal', label: 'Normal' }, { id: 'hard', label: 'Hart' }];
-const VIDEOS: VideoPick[] = PICKS.map((p) => ({ n: p.n, title: pickTitle(p), kind: p.kind, min: pickMinutes(p), hard: p.hard, phases: p.phases, gear: p.gear }));
-const ZONE2_EX = new Set(['easy_run', 'long_run', 'peloton_recovery', 'tempo_run', 'int_4x4', 'int_15_15', 'rsa_sprints', 'fartlek']);
 
 export default function Week() {
   const nav = useNavigate();
@@ -32,33 +25,14 @@ export default function Week() {
   const [open, setOpen] = useState<string | null>(null);
   const [briefOpen, setBriefOpen] = useState(false);
   const [swapMsg, setSwapMsg] = useState<{ bad: boolean; text: string[] } | null>(null);
-  const data = useLiveQuery(async () => {
-    const now = new Date();
-    const [events, overrides, workouts, plans, rd, teamLoads, vacation, exercises, pins, homes] = await Promise.all([loadEvents(), db.eventOverrides.toArray(), db.workouts.toArray(), db.plans.toArray(), loadReadiness(now), db.teamLoads.toArray(), loadVacation(), db.exercises.toArray(), loadPins(), loadHomes()]);
-    const ov = new Map<number, EventType>();
-    const expected = new Map<number, Expected>();
-    overrides.forEach((o) => { if (o.typeOverride) ov.set(o.eventId, o.typeOverride); if (o.expected) expected.set(o.eventId, o.expected); });
-    // Frei eingetragene Läufe/Peloton (ohne Plan) als Zone 2 zählen
-    const since = new Date(now.getTime() - 14 * 864e5).toISOString();
-    const free = workouts.filter((w) => !w.planId && w.id != null && w.startedAt >= since);
-    const logs = free.length ? await db.setLogs.where('workoutId').anyOf(free.map((w) => w.id!)).toArray() : [];
-    const workoutKinds = new Map<number, Kind>();
-    logs.forEach((l) => { if (ZONE2_EX.has(l.exerciseId)) workoutKinds.set(l.workoutId, 'zone2'); else if (l.exerciseId === 'strides') workoutKinds.set(l.workoutId, 'speed'); });
-    workouts.forEach((w) => { const v = w.planId?.startsWith('video:') ? VIDEOS.find((x) => `video:${x.n}` === w.planId) : undefined; if (v?.kind && w.id != null) workoutKinds.set(w.id, v.kind); });
-    return { events, ov, expected, workouts, plans, readiness: rd.readiness, teamLoads, vacation, exercises, pins, workoutKinds, homes, gear: planGear(plans, exercises) };
-  }, []);
+  const data = useWeekPlanData();
   if (!data || !prefs) return null;
   const now = new Date();
   const vacOn = isVacationActive(data.vacation);
   const ph = resolvePhase(prefs.phase, data.events, now, data.ov, vacOn);
   const budget = effectiveBudget(prefs, ph.phase);
   const planOk = vacOn ? vacationPlanOk(data.vacation!, data.plans, data.exercises) : undefined;
-  const run = (pins: Pins) => planDays({
-    events: data.events, overrides: data.ov, expected: data.expected, workouts: [...data.workouts, ...skiWorkouts(data.vacation)], plans: data.plans,
-    prefs: { budget, dayMinutes: prefs.dayMinutes, capacity: prefs.capacity }, readinessToday: data.readiness, teamLoads: data.teamLoads,
-    pins, workoutKinds: data.workoutKinds, planOk, horizon: 10,
-    homes: vacOn ? null : data.homes, planGear: data.gear, videos: VIDEOS, phase: ph.phase,
-  });
+  const run = (pins: Pins) => computeWeekPlan(data, prefs, ph.phase, budget, planOk, pins);
   const { days, weeks, replanNote } = run(data.pins);
   const planOf = (id?: string) => data.plans.find((p) => p.id === id);
   const start = async (planId?: string, sessionKey?: string) => {

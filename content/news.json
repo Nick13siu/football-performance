@@ -1,5 +1,12 @@
 [
   {
+    "id": "n-2026-12-19-coach",
+    "date": "2026-12-19",
+    "title": "Dein Coach im Cockpit",
+    "text": "Oben im Cockpit sagt dir die App in drei Sätzen: was heute dran ist, warum es dich weiterbringt und worauf du beim Essen achtest. Auch der Gewichtsvorschlag sagt jetzt kurz, warum.",
+    "to": "/"
+  },
+  {
     "id": "n-2026-12-19-band",
     "date": "2026-12-19",
     "title": "34 neue Übungen mit Terra-Band",

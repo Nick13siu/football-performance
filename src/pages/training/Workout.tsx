@@ -108,7 +108,7 @@ export default function Workout() {
             })()}
             {ex.zone && paceText(ex.zone, pace?.zones ?? null) && <div className="small" style={{ color: 'var(--accent)', marginTop: 4 }}>Pace {paceText(ex.zone, pace?.zones ?? null)}</div>}
             <div className="small muted" style={{ margin: '4px 0 10px' }}>Ziel: {target}{item?.note ? ` · ${item.note}` : ''}{prev ? ` · Letztes Mal: ${prev.map((l) => `${toInput(l[primaryField] as number | undefined) || '–'}${l.weightKg ? `×${l.weightKg}kg` : ''}${l.meters && isRun ? ` (${l.meters / 1000} km)` : ''}`).join(', ')}` : ''}</div>
-            {sug && <div className="notice small" style={{ marginBottom: 10 }}><b>Heute: {sugKg != null ? `${String(sugKg).replace('.', ',')} kg × ` : ''}{sug.target}</b><br /><span className="muted">{sug.text}</span></div>}
+            {sug && <div className="notice small" style={{ marginBottom: 10 }}><b>Heute: {sugKg != null ? `${String(sugKg).replace('.', ',')} kg × ` : ''}{sug.target}</b><br />{sug.short ? <><span>{sug.short}</span><details className="muted"><summary>Warum genau?</summary>{sug.text}</details></> : <span className="muted">{sug.text}</span>}</div>}
             <div className={`setrow small muted ${isRun ? '' : 'rir'}`}><span>#</span><span>{primaryLabel}</span><span>{isRun ? 'km (opt.)' : 'kg (opt.)'}</span>{!isRun && <span title="Wiederholungen in Reserve">RIR</span>}<span /></div>
             {logs.filter((l) => l.exerciseId === eid).sort((a, b) => a.setIndex - b.setIndex).map((l) => (
               <div className={`setrow ${isRun ? '' : 'rir'}`} key={l.id}>

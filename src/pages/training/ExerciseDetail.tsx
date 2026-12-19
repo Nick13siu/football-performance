@@ -95,7 +95,7 @@ export default function ExerciseDetail() {
             <div><span className="muted">Tempo</span><br /><b>{tempo(ex, k)}</b></div>
             <div><span className="muted">Häufigkeit</span><br /><b>{f.text}</b>{f.source && <span className="muted"> ({f.source})</span>}</div>
           </div>
-          {sg && <p className="small muted" style={{ margin: '8px 0 0' }}>{sg.text}</p>}
+          {sg && (sg.short ? <div className="small" style={{ margin: '8px 0 0' }}><b>{sg.short}</b><details className="muted"><summary>Warum genau?</summary>{sg.text}</details></div> : <p className="small muted" style={{ margin: '8px 0 0' }}>{sg.text}</p>)}
           </>); })()}
         </div>
       ))}
