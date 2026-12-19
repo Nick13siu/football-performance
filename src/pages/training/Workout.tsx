@@ -1,3 +1,5 @@
+import { useHomes } from '../../ui/useHomes';
+import { maxKgToday } from '../../engine/homes';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -37,6 +39,7 @@ export default function Workout() {
   const previous = history && new Map([...history].map(([k, h]) => [k, h.last]));
   const pace = usePace();
   const prefs = useTrainingPrefs();
+  const homes = useHomes();
   const [timerEnd, setTimerEnd] = useState<number | null>(null);
   const [tick, setTick] = useState(Date.now());
   const [swap, setSwap] = useState<{ eid: string; mode: SwapMode } | null>(null);
@@ -75,7 +78,7 @@ export default function Workout() {
         const rest = item?.rest ?? Object.values(ex.methods)[0]?.rest;
         const prev = previous?.get(eid);
         const h = history?.get(ex.id);
-        const sug = suggest(ex, item?.reps ?? Object.values(ex.methods)[0]?.reps ?? '', prev ?? [], prefs?.stepKg ?? 2, Object.keys(ex.methods)[0], prefs?.maxKg, { daysSince: h?.daysSince, earlier: h?.earlier });
+        const sug = suggest(ex, item?.reps ?? Object.values(ex.methods)[0]?.reps ?? '', prev ?? [], prefs?.stepKg ?? 2, Object.keys(ex.methods)[0], maxKgToday(homes, prefs?.maxKg ?? 13), { daysSince: h?.daysSince, earlier: h?.earlier });
         const sugKg = sug?.weightKg;
         const isRun = ex.unit === 'run';
         const primaryField = ex.unit === 'time' || isRun ? 'seconds' : ex.unit === 'distance' ? 'meters' : 'reps';

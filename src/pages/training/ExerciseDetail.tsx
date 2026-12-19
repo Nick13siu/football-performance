@@ -1,3 +1,5 @@
+import { useHomes } from '../../ui/useHomes';
+import { maxKgToday } from '../../engine/homes';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
@@ -47,6 +49,7 @@ export default function ExerciseDetail() {
   const pace = usePace();
   const history = useActiveHistory();
   const prefs = useTrainingPrefs();
+  const homes = useHomes();
   const hist = useLiveQuery(async () => exerciseHistory(await db.setLogs.where('exerciseId').equals(id).toArray(), new Map((await db.workouts.toArray()).map((w) => [w.id!, w.startedAt]))), [id]);
   const last = hist?.last;
   if (!ex || !groups || !equipment) return null;
@@ -83,7 +86,7 @@ export default function ExerciseDetail() {
       {Object.entries(ex.methods).map(([k, d]) => (
         <div className="card" key={k}>
           <h2>{METHOD_LABEL[k]}</h2>
-          {(() => { const sg = suggest(ex, d!.reps, last ?? [], prefs?.stepKg ?? 2, k, prefs?.maxKg, { daysSince: hist?.daysSince, earlier: hist?.earlier }); const f = frequency(ex, k); return (<>
+          {(() => { const sg = suggest(ex, d!.reps, last ?? [], prefs?.stepKg ?? 2, k, maxKgToday(homes, prefs?.maxKg ?? 13), { daysSince: hist?.daysSince, earlier: hist?.earlier }); const f = frequency(ex, k); return (<>
           <div className="grid2 small">
             <div><span className="muted">Umfang</span><br /><b>{d!.sets} Sätze × {d!.reps}</b></div>
             <div><span className="muted">Pause (Dichte)</span><br /><b>{d!.rest}</b></div>

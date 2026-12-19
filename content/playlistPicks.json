@@ -23,7 +23,8 @@
         "core_stability",
         "phase:break"
       ],
-      "min": 20
+      "min": 20,
+      "kind": "core"
     },
     {
       "n": 2,
@@ -35,7 +36,12 @@
         "phase:prep",
         "phase:break"
       ],
-      "min": 20
+      "min": 20,
+      "kind": "legs",
+      "phases": [
+        "prep",
+        "break"
+      ]
     },
     {
       "n": 3,
@@ -47,7 +53,8 @@
         "mobility_flow"
       ],
       "min": 10,
-      "id": "wTwn24Hm_d0"
+      "id": "wTwn24Hm_d0",
+      "kind": "mobility"
     },
     {
       "n": 4,
@@ -58,7 +65,8 @@
         "running",
         "phase:break"
       ],
-      "min": 30
+      "min": 30,
+      "kind": "zone2"
     },
     {
       "n": 5,
@@ -69,7 +77,9 @@
         "vacation",
         "upper_physis"
       ],
-      "min": 10
+      "min": 10,
+      "kind": "upper",
+      "gear": []
     },
     {
       "n": 6,
@@ -80,7 +90,8 @@
         "symptom:knee",
         "running_strength"
       ],
-      "min": 10
+      "min": 10,
+      "kind": "legs"
     },
     {
       "n": 7,
@@ -101,7 +112,8 @@
         "vacation",
         "upper_physis"
       ],
-      "min": 10
+      "min": 10,
+      "kind": "upper"
     },
     {
       "n": 9,
@@ -112,7 +124,8 @@
         "core_stability",
         "core_huber"
       ],
-      "min": 6
+      "min": 6,
+      "kind": "core"
     },
     {
       "n": 10,
@@ -124,7 +137,12 @@
         "phase:prep"
       ],
       "min": 10,
-      "hard": true
+      "hard": true,
+      "kind": "legs",
+      "phases": [
+        "prep",
+        "break"
+      ]
     },
     {
       "n": 11,
@@ -136,7 +154,8 @@
         "mobility_flow",
         "sitting"
       ],
-      "min": 5
+      "min": 5,
+      "kind": "mobility"
     },
     {
       "n": 12,
@@ -147,7 +166,12 @@
         "phase:break"
       ],
       "min": 30,
-      "hard": true
+      "hard": true,
+      "kind": "legs",
+      "phases": [
+        "prep",
+        "break"
+      ]
     },
     {
       "n": 13,
@@ -158,7 +182,8 @@
         "running",
         "phase:break"
       ],
-      "min": 45
+      "min": 45,
+      "kind": "zone2"
     },
     {
       "n": 14,
@@ -169,7 +194,8 @@
         "mobility_flow",
         "mobility"
       ],
-      "min": 5
+      "min": 5,
+      "kind": "mobility"
     },
     {
       "n": 15,
@@ -180,7 +206,9 @@
         "vacation",
         "upper_physis"
       ],
-      "min": 30
+      "min": 30,
+      "kind": "upper",
+      "gear": []
     },
     {
       "n": 16,
@@ -206,7 +234,8 @@
         "running"
       ],
       "min": 5,
-      "id": "LLG6D0Rtyoo"
+      "id": "LLG6D0Rtyoo",
+      "kind": "core"
     },
     {
       "n": 18,
@@ -218,7 +247,12 @@
         "phase:prep"
       ],
       "min": 15,
-      "hard": true
+      "hard": true,
+      "kind": "legs",
+      "phases": [
+        "prep",
+        "break"
+      ]
     },
     {
       "n": 19,
@@ -229,7 +263,9 @@
         "vacation",
         "upper_physis"
       ],
-      "min": 30
+      "min": 30,
+      "kind": "upper",
+      "gear": []
     },
     {
       "n": 20,
@@ -240,7 +276,9 @@
         "vacation",
         "upper_physis"
       ],
-      "min": 30
+      "min": 30,
+      "kind": "upper",
+      "gear": []
     },
     {
       "n": 21,
@@ -253,7 +291,8 @@
       ],
       "min": 5,
       "id": "hhn5BQ_Qfic",
-      "hard": true
+      "hard": true,
+      "kind": "speed"
     },
     {
       "n": 22,
@@ -264,7 +303,9 @@
         "phase:break"
       ],
       "min": 30,
-      "hard": true
+      "hard": true,
+      "kind": "legs",
+      "gear": []
     },
     {
       "n": 23,
@@ -275,17 +316,8 @@
         "running",
         "phase:break"
       ],
-      "min": 60
-    },
-    {
-      "n": 24,
-      "title": "3 Min Tanz Workout – perfektes Warm up!",
-      "category": "Ausgleichssport",
-      "why": "3 Minuten zum Warmwerden vor einer Heimeinheit, wenn die Lust fehlt.",
-      "use": [
-        "motivation"
-      ],
-      "min": 3
+      "min": 60,
+      "kind": "zone2"
     },
     {
       "n": 25,
@@ -297,7 +329,8 @@
         "core_stability"
       ],
       "min": 4,
-      "id": "4P51PxhiQTw"
+      "id": "4P51PxhiQTw",
+      "kind": "core"
     },
     {
       "n": 26,
@@ -307,7 +340,8 @@
       "use": [
         "vacation"
       ],
-      "min": 14
+      "min": 14,
+      "kind": "upper"
     },
     {
       "n": 27,
@@ -328,7 +362,8 @@
       "use": [
         "phase:break"
       ],
-      "min": 30
+      "min": 30,
+      "gear": []
     },
     {
       "n": 29,
@@ -340,7 +375,8 @@
         "regen_roll"
       ],
       "min": 25,
-      "id": "dASt0QILjaQ"
+      "id": "dASt0QILjaQ",
+      "kind": "mobility"
     },
     {
       "n": 30,
@@ -370,7 +406,8 @@
         "regen_roll",
         "sitting"
       ],
-      "min": 20
+      "min": 20,
+      "kind": "mobility"
     },
     {
       "n": 33,
@@ -401,7 +438,11 @@
       ],
       "min": 4,
       "titleDe": "Bizeps mit Kurzhanteln in 4 Minuten",
-      "lang": "ru"
+      "lang": "ru",
+      "kind": "upper",
+      "gear": [
+        "dumbbells"
+      ]
     },
     {
       "n": 36,
@@ -413,7 +454,8 @@
       ],
       "min": 6,
       "titleDe": "Bauch in 6 Minuten",
-      "lang": "ru"
+      "lang": "ru",
+      "kind": "core"
     },
     {
       "n": 37,
@@ -426,7 +468,12 @@
       "min": 20,
       "titleDe": "20 Minuten hochintensives Training zur Fettverbrennung",
       "lang": "ru",
-      "hard": true
+      "hard": true,
+      "kind": "legs",
+      "phases": [
+        "prep",
+        "break"
+      ]
     },
     {
       "n": 38,
@@ -450,7 +497,9 @@
       ],
       "min": 4,
       "titleDe": "Brust und Trizeps in 4 Minuten ohne Geräte",
-      "lang": "ru"
+      "lang": "ru",
+      "kind": "upper",
+      "gear": []
     },
     {
       "n": 40,
@@ -499,7 +548,8 @@
       "min": 5,
       "titleDe": "Beine in 5 Minuten zu Hause bis zum Brennen",
       "lang": "ru",
-      "hard": true
+      "hard": true,
+      "kind": "legs"
     },
     {
       "n": 44,
@@ -526,7 +576,8 @@
         "phase:prep"
       ],
       "min": 10,
-      "hard": true
+      "hard": true,
+      "kind": "speed"
     },
     {
       "n": 46,
@@ -536,18 +587,6 @@
       "use": [
         "pullup_program"
       ]
-    },
-    {
-      "n": 47,
-      "title": "10 Min. HIIT Workout für Zuhause | Alleine oder mit Partner | Sascha Huber + Paulina Wallner",
-      "category": "Pause und Vorbereitung (lang und hart)",
-      "why": "Intervalle, allein oder zu zweit: in der Pause oder Vorbereitung.",
-      "use": [
-        "phase:break",
-        "phase:prep"
-      ],
-      "min": 10,
-      "hard": true
     },
     {
       "n": 48,
@@ -560,7 +599,9 @@
         "symptom:knee",
         "symptom:back"
       ],
-      "min": 10
+      "min": 10,
+      "kind": "core"
     }
-  ]
+  ],
+  "gearNote": "Material nur aus dem Titel abgeleitet (gear), Videos nicht angesehen. Ohne gear: Material unbekannt."
 }

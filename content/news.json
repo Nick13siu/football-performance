@@ -1,5 +1,12 @@
 [
   {
+    "id": "n-2026-12-19-homes",
+    "date": "2026-12-19",
+    "title": "Zwei Wohnorte und Videos im Plan",
+    "text": "Wochentage und Material je Ort eintragen; der Wochenplaner nimmt dann nur, was dort geht, sonst ein Video aus deiner Playlist.",
+    "to": "/settings?focus=homes"
+  },
+  {
     "id": "n-2026-12-19-week",
     "date": "2026-12-19",
     "title": "Wochenplaner 2.0",

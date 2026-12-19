@@ -2,7 +2,8 @@ import type { CalendarEvent, EventType, Expected, Plan, TeamLoad, Workout } from
 import { effectiveType } from './dayContext';
 import { buildLoadContext, evaluate, type LoadContext, type Verdict } from './rules';
 import type { Readiness } from './readiness';
-import { BUDGET_KINDS, type Budget, type BudgetKind } from './phase';
+import { BUDGET_KINDS, type Budget, type BudgetKind, type Phase } from './phase';
+import { gearOk, homeFor, type Homes } from './homes';
 
 /**
  * Wochenplaner V2: verteilt das Wochenbudget (Speed, Beine, Oberkörper, Zone 2, Core) rückwärts um Spiele und Vereinstraining.
@@ -17,6 +18,26 @@ export interface PlannedSession {
   pinned?: boolean;
   /** Schon erledigt (heute). */
   done?: boolean;
+  /** Passende Videos aus der Playlist als Alternative (gleiche Art, Material, Zeit, Spielabstand). */
+  videos?: VideoRef[];
+  /** Material laut Titel unbekannt (nur bei Video-Einheiten). */
+  gearUnknown?: boolean;
+}
+export interface VideoRef { n: number; title: string; min: number; hard?: boolean; gearUnknown?: boolean }
+/** Video aus der Playlist mit Einordnung (content/playlistPicks.json). gear = Material laut Titel; fehlt es, ist es unbekannt. */
+export interface VideoPick { n: number; title: string; kind?: Kind; min?: number; hard?: boolean; phases?: Phase[]; gear?: string[] }
+const videoId = (n: number) => `video:${n}`;
+/** Ersatzplan für die Ampel: Belastung eines Videos nach Art (Planungsregel der App). */
+export function videoPlan(v: VideoPick): Plan {
+  const k = v.kind ?? 'core';
+  return {
+    id: videoId(v.n), name: v.title, goal: '', recovery: '', sources: [], videos: [], durationMin: v.min ?? 10,
+    method: k === 'speed' ? 'explosive' : k === 'legs' ? (v.hard ? 'explosive' : 'hypertrophy') : k === 'core' ? 'core' : k === 'zone2' ? 'endurance' : k === 'mobility' ? 'recovery' : 'hypertrophy',
+    intensity: v.hard ? 'hoch' : k === 'core' || k === 'mobility' ? 'niedrig' : 'mittel',
+    legLoad: k === 'legs' ? (v.hard ? 'high' : 'medium') : k === 'speed' || k === 'zone2' ? 'medium' : k === 'core' ? 'low' : 'none',
+    impact: k === 'speed' || (k === 'legs' && v.hard) ? 'high' : k === 'zone2' || k === 'legs' ? 'low' : 'none',
+    sessions: [{ key: '', name: v.title, items: [] }],
+  } as Plan;
 }
 export interface Pin { planId: string; sessionKey: string; kind: Kind; title: string; minutes: number }
 /** Festgelegte Tage: Einheit oder 'none' (bewusst frei). Schlüssel = Datum JJJJ-MM-TT. */
@@ -36,6 +57,8 @@ export interface PlanDay {
   pinned?: boolean;
   /** Zeitbudget des Wochentags in Minuten (undefined = keine Grenze). */
   minutes?: number;
+  /** Wohnort an diesem Tag (wenn eingerichtet). */
+  place?: string;
 }
 export interface WeekInfo {
   key: string; monday: Date;
@@ -79,7 +102,7 @@ const KIND_OF_PLAN: Record<string, Kind> = {
 export function workoutKind(w: Workout, extra?: Map<number, Kind>): Kind | undefined {
   if (w.planId === 'upper_lower') return w.sessionKey === 'L' ? 'legs' : 'upper';
   if (w.planId === 'ppl') return w.sessionKey === 'LEGS' ? 'legs' : 'upper';
-  if (w.planId) return KIND_OF_PLAN[w.planId];
+  if (w.planId && !w.planId.startsWith('video:')) return KIND_OF_PLAN[w.planId];
   return w.id != null ? extra?.get(w.id) : undefined;
 }
 
@@ -108,12 +131,18 @@ export function planDays(opts: {
   workoutKinds?: Map<number, Kind>;
   /** Darf der Plan genutzt werden (z. B. Equipment im Urlaub)? */
   planOk?: (planId: string) => boolean;
+  /** Zwei Wohnorte mit eigenem Material; planGear = Material je Plan. */
+  homes?: Homes | null; planGear?: Map<string, Set<string>>;
+  /** Videos aus der Playlist (als Alternative oder wenn kein Plan zum Material passt). */
+  videos?: VideoPick[]; phase?: Phase;
 }): WeekPlanResult {
   const today = opts.today ?? new Date();
   const todayKey = dayKey(today);
   const horizon = opts.horizon ?? 10;
   const cap = opts.prefs.capacity ?? DEFAULT_CAPACITY;
   const plans = new Map(opts.plans.map((p) => [p.id, p]));
+  const videos = (opts.videos ?? []).filter((v) => v.kind && v.min);
+  for (const v of videos) plans.set(videoId(v.n), videoPlan(v));
   const teamLoads = opts.teamLoads ?? [];
   const active = opts.events.filter((e) => !e.cancelled);
   const typeOf = (e: CalendarEvent) => effectiveType(e, opts.overrides);
@@ -132,7 +161,7 @@ export function planDays(opts: {
     return {
       date, key, weekKey: dayKey(mondayOf(date)), match: onDay.find((e) => typeOf(e) === 'match'), club,
       clubExpected: club ? clubIntensity(club, teamLoads, opts.expected) : undefined,
-      sessions: [], doneTitles: done, minutes: m == null ? undefined : m,
+      sessions: [], doneTitles: done, minutes: m == null ? undefined : m, place: homeFor(opts.homes, date)?.name,
     };
   });
   const idx = new Map(days.map((d, i) => [d.key, i]));
@@ -147,7 +176,7 @@ export function planDays(opts: {
     d.tag = ctx.day.matchdayTag;
     if (ctx.day.daysToMatch === 0) d.fixed = { title: 'Spiel', text: 'Spieltagsroutine statt Zusatzeinheit.' };
     else if (ctx.day.daysSinceMatch === 1 && ctx.lastMatchMinutes != null && ctx.lastMatchMinutes < 30) d.fixed = { title: 'Ausgleichstraining', planId: 'run_football', sessionKey: '4X4', text: `Gestern ${ctx.lastMatchMinutes === 0 ? 'nicht eingesetzt' : 'weniger als 30 Min gespielt'}: Ausgleichsreiz statt Regeneration.` };
-    else if (ctx.day.daysSinceMatch === 1) { d.fixed = { title: 'Regeneration', planId: 'recovery', sessionKey: 'A', text: 'Tag nach dem Spiel: lockere Bewegung, z. B. 20–30 Min Peloton locker und Mobility. Oberkörper nur, wenn du dich frisch fühlst.' }; mdPlus1.add(d.key); }
+    else if (ctx.day.daysSinceMatch === 1) { d.fixed = { title: 'Regeneration', planId: 'recovery', sessionKey: 'A', text: `Tag nach dem Spiel: lockere Bewegung, z. B. ${(() => { const h = homeFor(opts.homes, d.date); return !h || h.equipment.includes('peloton') ? '20–30 Min Peloton locker' : '20–30 Min locker gehen'; })()} und Mobility. Oberkörper nur, wenn du dich frisch fühlst.` }; mdPlus1.add(d.key); }
     else if (ctx.day.daysToMatch === 1) d.fixed = { title: 'Aktivierung / Mobility', planId: 'mobility_flow', sessionKey: 'A', text: 'Tag vor dem Spiel: keine Zusatzbelastung.' };
   }
 
@@ -175,8 +204,20 @@ export function planDays(opts: {
     return finished.some((w) => { const k = workoutKind(w, opts.workoutKinds); return k && kinds.includes(k) && dayKey(new Date(w.finishedAt!)) === y; });
   };
 
+  const haveOf = (d: PlanDay) => { const h = homeFor(opts.homes, d.date); return h ? new Set(h.equipment) : undefined; };
+  /** Videos, die an diesem Tag passen: Art, Material, Zeit, Phase, harte Videos nicht 48 h vor dem Spiel und nicht am Tag nach dem Spiel. */
+  const videosFor = (kind: Kind, d: PlanDay, minMin = 0): VideoPick[] => {
+    const have = haveOf(d);
+    const avail = d.minutes ?? Infinity;
+    const t = slotTime(d, kind);
+    return videos.filter((v) => v.kind === kind && v.min! <= avail && v.min! >= minMin
+      && (!v.phases || !opts.phase || v.phases.includes(opts.phase))
+      && (!v.gear || !have || v.gear.every((q) => have.has(q)))
+      && (!v.hard || (hoursToMatch(t) >= 48 && !mdPlus1.has(d.key))));
+  };
   const candidateFor = (kind: Kind, d: PlanDay, st: State, short: boolean): Candidate | undefined => {
     const avail = d.minutes ?? Infinity;
+    const have = haveOf(d);
     const list: Candidate[] = [];
     if (kind === 'speed') {
       list.push(d.club ? { kind, planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 } : { kind, planId: 'speed_stages', sessionKey: 'S1', title: 'Schnelligkeit S1', minutes: 35 });
@@ -190,7 +231,8 @@ export function planDays(opts: {
       list.push({ kind, planId: 'upper_emom', sessionKey: 'A', title: 'Oberkörper-EMOM (kurz)', minutes: 15 });
     } else if (kind === 'zone2') {
       const m = Math.min(45, avail);
-      if (m >= 20) list.push({ kind, planId: 'run_football', sessionKey: 'EASY', title: `Zone 2: lockerer Lauf oder Peloton (${m} Min)`, minutes: m });
+      const bike = !have || have.has('peloton');
+      if (m >= 20) list.push({ kind, planId: 'run_football', sessionKey: 'EASY', title: `Zone 2: lockerer Lauf${bike ? ' oder Peloton' : ''} (${m} Min)`, minutes: m });
     } else if (kind === 'core') {
       list.push({ kind, planId: 'core_stability', sessionKey: 'A', title: 'Core & Stabilität', minutes: 25 }, { kind, planId: 'core_huber', sessionKey: 'A', title: 'Core-Zirkel', minutes: 15 });
     } else {
@@ -200,7 +242,17 @@ export function planDays(opts: {
       if (c.minutes > avail) continue;
       if (opts.planOk && !opts.planOk(c.planId)) continue;
       if (!plans.has(c.planId)) continue;
+      if (have && kind !== 'zone2' && !gearOk(opts.planGear?.get(c.planId), have, { club: !!d.club })) continue;
       return c;
+    }
+    // Kein Plan passt zum Material oder zur Zeit: Video aus der Playlist (Ski-/Urlaubsregel über planOk bleibt)
+    if (!opts.planOk || kind === 'upper' || kind === 'core' || kind === 'mobility') {
+      const vids = videosFor(kind, d, kind === 'core' || kind === 'mobility' || kind === 'speed' ? 4 : 10).filter((v) => !st.used.has(videoId(v.n)));
+      if (vids.length) {
+        const i = idx.get(d.key)!;
+        const v = vids[i % vids.length];
+        return { kind, planId: videoId(v.n), sessionKey: '', title: v.title, minutes: v.min! };
+      }
     }
     if (opts.planOk && kind !== 'zone2' && kind !== 'mobility') {
       const alt = FALLBACK.find((f) => !st.used.has(f.planId) && f.minutes <= avail && opts.planOk!(f.planId) && plans.has(f.planId));
@@ -247,7 +299,7 @@ export function planDays(opts: {
 
   const commit = (st: State, d: PlanDay, c: Candidate, v: Verdict, reasons: string[], pinned = false) => {
     st.sessions.set(d.key, [...(st.sessions.get(d.key) ?? []), { ...c, verdict: v, reasons, pinned }]);
-    if (c.kind !== 'zone2' && c.kind !== 'mobility') st.used.add(c.planId);
+    if ((c.kind !== 'zone2' && c.kind !== 'mobility') || c.planId.startsWith('video:')) st.used.add(c.planId);
     if (c.kind === 'legs') st.legsExplosiveNext = c.planId !== 'lower_explosive';
     const plan = plans.get(c.planId);
     const session = plan?.sessions.find((s) => s.key === c.sessionKey);
@@ -337,9 +389,19 @@ export function planDays(opts: {
   }
 
   // Festgelegte Einheiten live prüfen (Ampel mit allen geplanten Einheiten, 48 h zwischen Beinen und Speed)
+  const withVideos = (s: PlannedSession, d: PlanDay): PlannedSession => {
+    if (s.done) return s;
+    const isVideo = s.planId.startsWith('video:');
+    const own = isVideo ? videos.find((v) => videoId(v.n) === s.planId) : undefined;
+    const alts = videosFor(s.kind, d, 4).filter((v) => videoId(v.n) !== s.planId)
+      .sort((a, b) => Math.abs(a.min! - s.minutes) - Math.abs(b.min! - s.minutes)).slice(0, 2)
+      .map((v) => ({ n: v.n, title: v.title, min: v.min!, hard: v.hard, gearUnknown: !v.gear }));
+    return { ...s, videos: alts, gearUnknown: own ? !own.gear : undefined };
+  };
   for (const d of days) {
     const list = st.sessions.get(d.key) ?? [];
-    d.sessions = list.map((s) => {
+    d.sessions = list.map((s0) => {
+      const s = withVideos(s0, d);
       if (!s.pinned) return s;
       const plan = plans.get(s.planId)!;
       const others = st.simulated.filter((w) => !(w.planId === s.planId && dayKey(new Date(w.startedAt)) === d.key));

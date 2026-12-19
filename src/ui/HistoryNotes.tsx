@@ -9,7 +9,7 @@ export default function HistoryNotes({ notes }: { notes: HistoryNote[] }) {
       {notes.map((n) => (
         <p key={n.flag} style={{ margin: '6px 0 0' }}>
           {n.text}
-          {n.planId && <> <Link to={`/training/plan/${n.planId}`} style={{ textDecoration: 'underline' }}>Zum Programm</Link></>}
+          {n.planId && !n.planId.startsWith('video:') && <> <Link to={`/training/plan/${n.planId}`} style={{ textDecoration: 'underline' }}>Zum Programm</Link></>}
         </p>
       ))}
       <p className="muted" style={{ margin: '6px 0 0' }}>Keine Diagnose. Bei Schmerzen abbrechen und abklären lassen.</p>

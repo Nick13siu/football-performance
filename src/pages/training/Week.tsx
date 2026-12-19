@@ -6,7 +6,10 @@ import { db } from '../../db/db';
 import type { EventType, Expected } from '../../db/types';
 import { DEFAULT_CAPACITY, planDays, type Kind, type Pin, type Pins, type PlanDay, type PlannedSession, type WeekInfo } from '../../engine/weekPlan';
 import { BUDGET_KINDS, PHASES, resolvePhase, type Budget } from '../../engine/phase';
-import PlaylistPicks from '../../ui/PlaylistPicks';
+import PlaylistPicks, { PICKS, pickTitle } from '../../ui/PlaylistPicks';
+import { loadHomes } from '../../ui/useHomes';
+import { planGear } from '../../engine/homes';
+import type { VideoPick } from '../../engine/weekPlan';
 import { loadReadiness } from '../../ui/readinessData';
 import { isVacationActive, loadVacation, skiWorkouts, vacationPlanOk } from '../../ui/useVacation';
 import { startWorkout } from '../../db/workouts';
@@ -20,6 +23,7 @@ const WD_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const time = (iso: string) => new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 const dm = (d: Date) => d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
 const EXPECTED: { id: Expected; label: string }[] = [{ id: 'light', label: 'Leicht' }, { id: 'normal', label: 'Normal' }, { id: 'hard', label: 'Hart' }];
+const VIDEOS: VideoPick[] = PICKS.map((p) => ({ n: p.n, title: pickTitle(p), kind: p.kind, min: p.min, hard: p.hard, phases: p.phases, gear: p.gear }));
 const ZONE2_EX = new Set(['easy_run', 'long_run', 'peloton_recovery', 'tempo_run', 'int_4x4', 'int_15_15', 'rsa_sprints', 'fartlek']);
 
 export default function Week() {
@@ -30,7 +34,7 @@ export default function Week() {
   const [swapMsg, setSwapMsg] = useState<{ bad: boolean; text: string[] } | null>(null);
   const data = useLiveQuery(async () => {
     const now = new Date();
-    const [events, overrides, workouts, plans, rd, teamLoads, vacation, exercises, pins] = await Promise.all([loadEvents(), db.eventOverrides.toArray(), db.workouts.toArray(), db.plans.toArray(), loadReadiness(now), db.teamLoads.toArray(), loadVacation(), db.exercises.toArray(), loadPins()]);
+    const [events, overrides, workouts, plans, rd, teamLoads, vacation, exercises, pins, homes] = await Promise.all([loadEvents(), db.eventOverrides.toArray(), db.workouts.toArray(), db.plans.toArray(), loadReadiness(now), db.teamLoads.toArray(), loadVacation(), db.exercises.toArray(), loadPins(), loadHomes()]);
     const ov = new Map<number, EventType>();
     const expected = new Map<number, Expected>();
     overrides.forEach((o) => { if (o.typeOverride) ov.set(o.eventId, o.typeOverride); if (o.expected) expected.set(o.eventId, o.expected); });
@@ -40,7 +44,8 @@ export default function Week() {
     const logs = free.length ? await db.setLogs.where('workoutId').anyOf(free.map((w) => w.id!)).toArray() : [];
     const workoutKinds = new Map<number, Kind>();
     logs.forEach((l) => { if (ZONE2_EX.has(l.exerciseId)) workoutKinds.set(l.workoutId, 'zone2'); else if (l.exerciseId === 'strides') workoutKinds.set(l.workoutId, 'speed'); });
-    return { events, ov, expected, workouts, plans, readiness: rd.readiness, teamLoads, vacation, exercises, pins, workoutKinds };
+    workouts.forEach((w) => { const v = w.planId?.startsWith('video:') ? VIDEOS.find((x) => `video:${x.n}` === w.planId) : undefined; if (v?.kind && w.id != null) workoutKinds.set(w.id, v.kind); });
+    return { events, ov, expected, workouts, plans, readiness: rd.readiness, teamLoads, vacation, exercises, pins, workoutKinds, homes, gear: planGear(plans, exercises) };
   }, []);
   if (!data || !prefs) return null;
   const now = new Date();
@@ -52,12 +57,18 @@ export default function Week() {
     events: data.events, overrides: data.ov, expected: data.expected, workouts: [...data.workouts, ...skiWorkouts(data.vacation)], plans: data.plans,
     prefs: { budget, dayMinutes: prefs.dayMinutes, capacity: prefs.capacity }, readinessToday: data.readiness, teamLoads: data.teamLoads,
     pins, workoutKinds: data.workoutKinds, planOk, horizon: 10,
+    homes: vacOn ? null : data.homes, planGear: data.gear, videos: VIDEOS, phase: ph.phase,
   });
   const { days, weeks, replanNote } = run(data.pins);
   const planOf = (id?: string) => data.plans.find((p) => p.id === id);
   const start = async (planId?: string, sessionKey?: string) => {
     const plan = planOf(planId);
     if (plan) nav(`/training/workout/${await startWorkout({ plan, sessionKey })}`);
+  };
+  const logVideo = async (planId: string, title: string, minutes: number, kind: Kind) => {
+    const end = new Date(); const begin = new Date(end.getTime() - minutes * 60000);
+    const v = VIDEOS.find((x) => `video:${x.n}` === planId);
+    await db.workouts.add({ title, planId, startedAt: begin.toISOString(), finishedAt: end.toISOString(), durationMin: minutes, legLoad: kind === 'legs' ? (v?.hard ? 'high' : 'medium') : kind === 'speed' || kind === 'zone2' ? 'medium' : kind === 'core' ? 'low' : 'none', impact: kind === 'speed' || (kind === 'legs' && v?.hard) ? 'high' : 'none' });
   };
   const week0 = weeks[0];
   const todayKey = days[0].key;
@@ -154,7 +165,7 @@ export default function Week() {
             <div className="card week-day" style={isToday ? { borderColor: 'var(--accent)' } : undefined}>
               <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
                 <b>{isToday ? 'Heute' : i === 1 ? 'Morgen' : WD[d.date.getDay()]} {dm(d.date)}{d.minutes != null && <span className="small muted" style={{ fontWeight: 400 }}> · {d.minutes} Min Zeit</span>}</b>
-                <span className="row" style={{ gap: 6 }}>{d.pinned && <span className="pill" title="Von dir festgelegt">📌</span>}{d.tag && <span className="pill">{d.tag}</span>}</span>
+                <span className="row" style={{ gap: 6 }}>{d.place && <span className="pill">📍 {d.place}</span>}{d.pinned && <span className="pill" title="Von dir festgelegt">📌</span>}{d.tag && <span className="pill">{d.tag}</span>}</span>
               </div>
               {d.match && <div className="small" style={{ marginTop: 6 }}>⚽ Spiel {time(d.match.start)}{d.match.title ? ` · ${d.match.title}` : ''}</div>}
               {d.club && <div className="small" style={{ marginTop: 6 }}>👥 Vereinstraining {time(d.club.start)}{d.clubExpected ? ` · ${EXPECTED.find((x) => x.id === d.clubExpected)?.label}` : ''}</div>}
@@ -177,11 +188,23 @@ export default function Week() {
                     </div>
                     {!s.done && <div className="small muted">{s.minutes} Min{s.kind === 'speed' && d.club && s.planId === 'speed_pre_training' ? ' · direkt vor dem Training' : ''}{s.pinned ? ' · von dir festgelegt' : ''}</div>}
                     {open === k && <ul style={{ margin: '6px 0', paddingLeft: 18 }}>{s.reasons.map((r, j) => <li key={j} className="small muted">{r}</li>)}</ul>}
-                    {!s.done && s.planId && (
+                    {!s.done && s.planId.startsWith('video:') && (
+                      <>
+                        <div className="small muted">Video aus deiner Playlist{s.gearUnknown ? ' · Material laut Titel unbekannt, kurz prüfen' : ' · laut Titel ohne weiteres Material'}</div>
+                        <div className="row" style={{ marginTop: 6 }}>
+                          <Link className="btn primary" to={`/training/videos?focus=pick-${s.planId.slice(6)}`}>▶ Video</Link>
+                          {isToday && <button className="btn" onClick={() => logVideo(s.planId, s.title, s.minutes, s.kind)}>✓ Gemacht</button>}
+                        </div>
+                      </>
+                    )}
+                    {!s.done && s.planId && !s.planId.startsWith('video:') && (
                       <div className="row" style={{ marginTop: 6 }}>
                         {isToday && <button className="btn primary" onClick={() => start(s.planId, s.sessionKey)}>Starten</button>}
                         <Link className="btn" to={`/training/plan/${s.planId}`}>Plan ansehen</Link>
                       </div>
+                    )}
+                    {!s.done && s.videos && s.videos.length > 0 && (
+                      <div className="small" style={{ marginTop: 6 }}>{s.planId.startsWith('video:') ? 'Andere Videos' : 'Oder als Video'}: {s.videos.map((v, j) => <span key={v.n}>{j > 0 && ' · '}<Link to={`/training/videos?focus=pick-${v.n}`} style={{ textDecoration: 'underline' }}>{v.title}</Link> ({v.min} Min{v.hard ? ', hart' : ''})</span>)}</div>
                     )}
                   </div>
                 );

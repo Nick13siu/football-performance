@@ -100,3 +100,61 @@ describe('Wochenplaner V2', () => {
     expect(workoutKind(w(undefined, undefined, 8))).toBeUndefined();
   });
 });
+
+import exercises from '../content/exercises.json';
+import picks from '../content/playlistPicks.json';
+import { gearOk, homeFor, maxKgToday, planGear, type Homes } from '../src/engine/homes';
+import type { Exercise } from '../src/db/types';
+import type { VideoPick } from '../src/engine/weekPlan';
+
+describe('Zwei Wohnorte und Videos', () => {
+  const gear = planGear(plans as Plan[], exercises as Exercise[]);
+  // Ort A (So–Di): wenig Material; Ort B (Mi–Sa): alles
+  const homes: Homes = { enabled: true, list: [
+    { id: 'a', name: 'Ort A', days: [0, 1, 2], equipment: ['pullup_bar', 'band', 'pushup_handles', 'ab_roller', 'blackroll_ball', 'dumbbells'], maxKg: 11 },
+    { id: 'b', name: 'Ort B', days: [3, 4, 5, 6], equipment: ['pullup_bar', 'balance_board', 'peloton', 'plyobox', 'pitch', 'band', 'dumbbells', 'rebounder', 'blackroll', 'mat'], maxKg: 13 },
+  ] };
+  const videos: VideoPick[] = (picks.picks as VideoPick[]).map((p) => ({ ...p }));
+  it('Ort nach Wochentag, Hantelgewicht je Ort', () => {
+    expect(homeFor(homes, new Date(2027, 0, 4))?.id).toBe('a'); // Mo
+    expect(homeFor(homes, new Date(2027, 0, 6))?.id).toBe('b'); // Mi
+    expect(maxKgToday(homes, 13, new Date(2027, 0, 5))).toBe(11);
+    expect(homeFor({ ...homes, enabled: false }, new Date(2027, 0, 4))).toBeUndefined();
+  });
+  it('Materialprüfung: Matte keine Pflicht, Platz am Vereinstrainingstag vorhanden', () => {
+    expect(gear.get('mobility_flow')?.has('mat')).toBe(false);
+    expect(gearOk(gear.get('speed_pre_training'), new Set(), { club: true })).toBe(true);
+    expect(gearOk(gear.get('lower_explosive'), new Set(homes.list[0].equipment))).toBe(false);
+  });
+  it('Planer nimmt nur Pläne, die am Ort gehen, sonst ein Video gleicher Art', () => {
+    const r = planDays({ ...base, homes, planGear: gear, videos, phase: 'season' });
+    for (const d of r.days) {
+      const h = homeFor(homes, d.date)!;
+      expect(d.place).toBe(h.name);
+      for (const s of d.sessions) {
+        if (s.planId.startsWith('video:')) {
+          const v = videos.find((x) => `video:${x.n}` === s.planId)!;
+          expect(v.kind).toBe(s.kind);
+          if (v.gear) expect(v.gear.every((q) => h.equipment.includes(q))).toBe(true);
+        } else if (s.kind !== 'zone2') expect(gearOk(gear.get(s.planId), new Set(h.equipment), { club: !!d.club })).toBe(true);
+      }
+    }
+    // Beine kommen an Ort B (Do), Speed am Vereinstag Di trotz Ort A
+    expect(r.days[3].sessions[0]?.kind).toBe('legs');
+    expect(r.days[1].sessions[0]?.planId).toBe('speed_pre_training');
+  });
+  it('Videos als Alternative: gleiche Art, harte Videos nicht 48 h vor dem Spiel', () => {
+    const r = planDays({ ...base, videos, phase: 'season' });
+    for (const d of r.days) for (const s of d.sessions) for (const v of s.videos ?? []) {
+      const p = videos.find((x) => x.n === v.n)!;
+      expect(p.kind).toBe(s.kind);
+      if (p.hard) expect(d.key < '2027-01-08').toBe(true); // Fr 8.1. liegt < 48 h vor dem Spiel
+    }
+    expect(r.days.some((d) => d.sessions.some((s) => (s.videos ?? []).length > 0))).toBe(true);
+  });
+  it('Video-Einheit zählt fürs Budget', () => {
+    const w: Workout = { id: 9, planId: 'video:5', title: 'Brust', startedAt: new Date(2027, 0, 4, 7).toISOString(), finishedAt: new Date(2027, 0, 4, 7, 10).toISOString(), legLoad: 'none', impact: 'none' };
+    const r = planDays({ ...base, workouts: [w], videos, workoutKinds: new Map([[9, 'upper']]) });
+    expect(r.weeks[0].done.upper).toBe(1);
+  });
+});

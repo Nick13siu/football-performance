@@ -16,9 +16,9 @@ describe('YouTube-Links', () => {
   it('Playlist-Auswahl hat Titel, Kategorie und Begründung', () => {
     for (const p of picks.picks) { expect(p.title.length).toBeGreaterThan(5); expect(p.category).toBeTruthy(); expect(p.why).toBeTruthy(); }
   });
-  it('alle 48 Playlist-Videos sind eingeordnet, Plan-Bezüge existieren', () => {
-    expect(picks.picks.length).toBe(48);
-    expect(new Set(picks.picks.map((p) => p.n)).size).toBe(48);
+  it('alle 46 Playlist-Videos sind eingeordnet, Plan-Bezüge existieren', () => {
+    expect(picks.picks.length).toBe(46);
+    expect(new Set(picks.picks.map((p) => p.n)).size).toBe(46);
     const ids = new Set((plans as { id: string }[]).map((p) => p.id));
     const contexts = /^(phase:(break|prep)|symptom:\w+|mobility|motivation|nutrition|running|sitting|vacation)$/;
     for (const p of picks.picks) {

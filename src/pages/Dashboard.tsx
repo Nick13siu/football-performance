@@ -4,7 +4,10 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import { countdown, fmtDateTime, fmtTime, TYPE_LABEL } from '../ui/format';
 import { effectiveType } from '../engine/dayContext';
-import { recommendToday } from '../engine/rules';
+import { recommendToday, type LoadContext, type Recommendation } from '../engine/rules';
+import { workoutKind } from '../engine/weekPlan';
+import type { Home } from '../engine/homes';
+import { PICKS, pickTitle } from '../ui/PlaylistPicks';
 import { useLoadContext } from '../ui/useTraining';
 import snacks from '../../content/snacks.json';
 import { snackSituation } from '../engine/snack';
@@ -29,7 +32,9 @@ export default function Dashboard() {
   const vacOk = lc.vacationOk;
   const rec = vacOk && rec0.planId && !vacOk(rec0.planId)
     ? { title: 'Core-Zirkel (Urlaub)', planId: 'core_huber', sessionKey: 'A', reasons: [`Eigentlich wäre „${rec0.title}“ dran, das geht mit deinem Urlaubs-Equipment nicht.`], sources: ['heuristic'] }
-    : rec0;
+    : lc.homeOk && lc.home && rec0.planId && !lc.homeOk(rec0.planId)
+      ? homeRec(rec0, lc.home, lc.ctx)
+      : rec0;
   const { ctx, overrides, events } = data;
   const snack = snacks.situations.find((x) => x.id === snackSituation(ctx, overrides));
   const today = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -79,6 +84,7 @@ export default function Dashboard() {
         <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 6 }}>{rec.title}</div>
         <ul style={{ margin: '0 0 10px', paddingLeft: 18 }}>{rec.reasons.map((r, i) => <li key={i} className="small muted">{r}</li>)}</ul>
         {rec.planId && <Link className="btn primary" to={`/training/plan/${rec.planId}`}>Plan ansehen</Link>}
+        {'videoN' in rec && rec.videoN != null && <Link className="btn primary" to={`/training/videos?focus=pick-${rec.videoN}`}>▶ Video</Link>}
         {ctx.matchdayTag === 'MD' && <Link className="btn primary" to="/matchday">Spieltag-Ablauf</Link>}
         <p className="small muted" style={{ marginBottom: 0 }}>Regelbasiert aus Kalender, deinen letzten Einheiten{lc.readiness ? ' und deinem Check-in' : '. Mit Check-in fließen auch Schlaf, Muskelkater und Beschwerden ein'}.</p>
       </div>
@@ -112,4 +118,15 @@ export default function Dashboard() {
       <Link to="/guide" className="small muted" style={{ display: 'block', textAlign: 'center', textDecoration: 'underline', margin: '4px 0 12px' }}>So nutzt du ELEVENX</Link>
     </>
   );
+}
+
+/** Plan geht am heutigen Ort nicht (Material): Video aus der Playlist gleicher Art, Material laut Titel passend oder unbekannt. */
+function homeRec(rec: Recommendation, home: Home, ctx: LoadContext): Recommendation & { videoN?: number } {
+  const kind = workoutKind({ planId: rec.planId, sessionKey: rec.sessionKey, title: '', startedAt: '', legLoad: 'none', impact: 'none' });
+  const have = new Set(home.equipment);
+  const near = (ctx.day.daysToMatch ?? 9) <= 2 || ctx.day.daysSinceMatch === 1;
+  const v = PICKS.find((p) => p.kind === kind && p.min && p.min >= (kind === 'core' || kind === 'mobility' ? 4 : 10) && (!p.hard || !near) && (!p.gear || p.gear.every((q) => have.has(q))));
+  const why = `Eigentlich wäre „${rec.title}“ dran, dafür fehlt bei „${home.name}“ Material.`;
+  if (!v) return { ...rec, planId: undefined, reasons: [why, 'Kein passendes Video gefunden. Im Wochenplaner siehst du, was hier geht.'] };
+  return { title: `${pickTitle(v)} (Video)`, reasons: [why, `Video aus deiner Playlist, ${v.min} Min${v.gear ? ', laut Titel ohne weiteres Material' : ', Material laut Titel unbekannt'}.`, ...rec.reasons], sources: rec.sources, videoN: v.n };
 }

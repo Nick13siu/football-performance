@@ -10,9 +10,10 @@ export const MY_VIDEOS = 'myVideos';
 export const loadMyVideos = async () => ((await db.settings.get(MY_VIDEOS))?.value as MyVideo[] | undefined) ?? [];
 export const saveMyVideos = (list: MyVideo[]) => db.settings.put({ key: MY_VIDEOS, value: list });
 export const useMyVideos = () => useLiveQuery(loadMyVideos, []);
+const GEAR_LABEL: Record<string, string> = { dumbbells: 'Kurzhanteln', pullup_bar: 'Klimmzugstange', band: 'Bänder', plyobox: 'Plyobox' };
 const search = (t: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(t)}`;
 
-export interface Pick { n: number; title: string; titleDe?: string; lang?: string; category: string; why: string; use: string[]; min?: number; id?: string; hard?: boolean }
+export interface Pick { n: number; title: string; titleDe?: string; lang?: string; category: string; why: string; use: string[]; min?: number; id?: string; hard?: boolean; kind?: 'speed' | 'legs' | 'upper' | 'zone2' | 'core' | 'mobility'; phases?: ('prep' | 'season' | 'break')[]; gear?: string[] }
 export const PICKS = picks.picks as Pick[];
 export const PICK_ORDER = picks.order as string[];
 export const picksFor = (use: string | string[]) => { const u = Array.isArray(use) ? use : [use]; return PICKS.filter((p) => p.use.some((x) => u.includes(x))); };
@@ -34,6 +35,7 @@ export function PickRow({ pick, mine }: { pick: Pick; mine: MyVideo[] }) {
       <div className="row small" style={{ gap: 6, flexWrap: 'wrap', marginTop: 2 }}>
         {pick.min && <span className="pill">{pick.min} Min</span>}
         {pick.hard && <span className="pill warn">hart: 48 h vor dem Spiel nicht</span>}
+        {pick.kind && <span className="pill">{pick.gear ? (pick.gear.length ? `Material laut Titel: ${pick.gear.map((g) => GEAR_LABEL[g] ?? g).join(', ')}` : 'laut Titel ohne Geräte') : 'Material: im Titel nicht genannt'}</span>}
       </div>
       {why && <div className="small muted">{why}</div>}
       {saved ? <div style={{ marginTop: 8 }}><VideoEmbed id={saved.id} start={saved.start} title={pickTitle(pick)} /></div> : (

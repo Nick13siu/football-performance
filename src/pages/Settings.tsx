@@ -12,6 +12,7 @@ import { setHistory, setHistoryAlways, useHistory, useHistoryAlways } from '../u
 import { APP_VERSION, BUILT_AT, hardReload } from '../ui/UpdateBanner';
 import GarminCard from '../ui/GarminCard';
 import SyncCard from '../ui/SyncCard';
+import HomesCard from '../ui/HomesCard';
 
 export default function Settings() {
   const equipment = useLiveQuery(() => db.equipment.toArray());
@@ -54,6 +55,7 @@ export default function Settings() {
           <p className="small muted" style={{ marginBottom: 0 }}>Der Gewichtssprung bestimmt, um wie viel die App das Hantelgewicht erhöht. Über der schwersten Hantel schlägt sie mehr Wiederholungen, einen Satz mehr oder langsameres Tempo vor.</p>
         </div>
       )}
+      <HomesCard />
       <VacationCard />
       <PushCard />
       {history && (
