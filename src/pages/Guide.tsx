@@ -45,6 +45,7 @@ const SECTIONS: Sec[] = [
     'Beim Krafttraining kannst du pro Satz RIR eintragen (Wiederholungen in Reserve, 0 = am Limit). Bei RIR 0 steigert die App das Gewicht nicht.',
     'Tests & Ziele (im Verlauf oder auf dem Cockpit): alle 4–6 Wochen testen, Ergebnisse eintragen, Ziele setzen und den Verlauf als Diagramm sehen. Dort stellst du auch die Trainingsphase und dein Laufziel ein.',
     'Videos: Sascha-Huber- und andere Videos, laden erst beim Antippen. „Deine Playlist“ zeigt alle 46 Videos aus deiner YouTube-Playlist mit Einordnung, Inhalt und Material (aus Transkript und Beschreibung geprüft). Mit „Link einfügen“ (in YouTube: Teilen → Link kopieren) spielst du sie direkt in der App ab. Unter „Meine Videos“ kannst du jedes YouTube-Video hinzufügen.',
+    'Terra-Band: Unter Training → Nach Material → „Mit Terra-Band“ stehen alle Band-Übungen (auch die vom Fokky-Poster). Auf jeder Muskelseite filtert „Nur Band“. Viele Übungen brauchen einen Befestigungspunkt: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen) oder um einen Pfosten legen.',
     'Verlauf: alle Einheiten und Bestwerte.',
     'Während der Einheit: Pausentimer piept und vibriert, darunter ein Intervall-Timer (z. B. EMOM). Der Bildschirm bleibt an. Zwickt Knie oder Sprunggelenk oder fehlt ein Gerät, tippst du bei der Übung auf den Tausch-Knopf und wählst eine schonendere Alternative.',
   ] },

@@ -5891,5 +5891,1714 @@
     "sources": [],
     "evidence": "begrenzt",
     "unit": "reps"
+  },
+  {
+    "secondary": [
+      "triceps",
+      "core"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_thruster",
+    "name": "Thruster mit Band (Triebwerk)",
+    "primary": [
+      "quads",
+      "glutes",
+      "shoulders"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "10–15",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Ganzkörper-Übung: Kniebeuge und Drücken über Kopf in einer Bewegung.",
+    "steps": [
+      "Mit beiden Füßen hüftbreit auf das Band stellen, Enden auf Schulterhöhe halten.",
+      "In die tiefe Hocke gehen, Brust bleibt aufrecht.",
+      "Aus den Beinen hochdrücken und die Hände in einem Zug über den Kopf strecken.",
+      "Hände zurück zu den Schultern und wieder in die Hocke."
+    ],
+    "mistakes": [
+      "Knie fallen nach innen.",
+      "Hohlkreuz beim Drücken über Kopf.",
+      "Arme drücken, bevor die Beine gestreckt sind."
+    ],
+    "cues": [
+      "Fersen bleiben am Boden.",
+      "Rippen unten, Bauch fest.",
+      "Ausatmen beim Hochdrücken."
+    ],
+    "progression": [
+      "tiefere Hocke",
+      "stärkeres Band",
+      "Band doppelt nehmen"
+    ]
+  },
+  {
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_curl",
+    "name": "Bizepscurl mit Band",
+    "primary": [
+      "biceps"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Bizeps ohne Hanteln, z. B. am Ort ohne schwere Gewichte.",
+    "steps": [
+      "Auf die Mitte des Bandes stellen, Enden mit Untergriff halten.",
+      "Ellbogen seitlich am Körper.",
+      "Hände zu den Schultern beugen, oben kurz halten.",
+      "Langsam ablassen."
+    ],
+    "mistakes": [
+      "Ellbogen wandern nach vorne.",
+      "Schwung aus dem Oberkörper.",
+      "Unten nicht ganz strecken."
+    ],
+    "cues": [
+      "Ellbogen bleiben stehen.",
+      "2 s ablassen.",
+      "Handgelenke gerade."
+    ],
+    "progression": [
+      "breiterer Stand (mehr Spannung)",
+      "stärkeres Band",
+      "2 s Halten oben"
+    ]
+  },
+  {
+    "secondary": [
+      "triceps",
+      "shoulders"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_chest_press",
+    "name": "Brustpresse stehend mit Band",
+    "primary": [
+      "chest"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Brust und Trizeps im Stehen, als Ergänzung zu Liegestützen.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band hinter dir auf Brusthöhe.",
+      "Schrittstellung, mit dem Rücken zum Band, Hände neben der Brust.",
+      "Hände nach vorne drücken, bis die Arme fast gestreckt sind.",
+      "Langsam zurück."
+    ],
+    "mistakes": [
+      "Schultern ziehen nach vorne-oben.",
+      "Hohlkreuz.",
+      "Zu nah am Befestigungspunkt (kaum Spannung)."
+    ],
+    "cues": [
+      "Schulterblätter leicht zurück und unten.",
+      "Bauch fest.",
+      "Ausatmen beim Drücken."
+    ],
+    "progression": [
+      "einen Schritt weiter weg",
+      "einarmig",
+      "stärkeres Band"
+    ]
+  },
+  {
+    "secondary": [
+      "shoulders"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_chest_fly",
+    "name": "Brustfliege mit Band",
+    "primary": [
+      "chest"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Brust in der Bewegung „Arme zusammenführen“.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band hinter dir auf Brusthöhe, ein Ende in jeder Hand.",
+      "Arme seitlich offen, Ellbogen leicht gebeugt.",
+      "Hände in einem Bogen vor der Brust zusammenführen.",
+      "Langsam zurück, bis die Brust leicht gedehnt ist."
+    ],
+    "mistakes": [
+      "Arme beugen und drücken statt Bogen.",
+      "Schultern ziehen nach oben.",
+      "Zu weit nach hinten öffnen."
+    ],
+    "cues": [
+      "Ellbogenwinkel bleibt gleich.",
+      "Brust aufrecht.",
+      "Kontrolliert zurück."
+    ],
+    "progression": [
+      "weiter weg stehen",
+      "stärkeres Band",
+      "2 s Halten vorne"
+    ]
+  },
+  {
+    "secondary": [
+      "shoulders",
+      "core"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_pushup",
+    "name": "Liegestütz mit Band",
+    "primary": [
+      "chest",
+      "triceps"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "6–15",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Liegestütz mit mehr Widerstand, wenn normale Liegestütze zu leicht sind.",
+    "steps": [
+      "Band über den oberen Rücken legen, Enden unter den Händen festhalten.",
+      "Liegestützposition, Körper in einer Linie.",
+      "Brust knapp über den Boden senken.",
+      "Gegen das Band hochdrücken."
+    ],
+    "mistakes": [
+      "Hüfte hängt durch.",
+      "Ellbogen weit nach außen.",
+      "Band rutscht in den Nacken."
+    ],
+    "cues": [
+      "Körper wie ein Brett.",
+      "Ellbogen etwa 45° zum Körper.",
+      "Band auf Höhe der Schulterblätter."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "langsamer ablassen",
+      "Füße erhöht"
+    ]
+  },
+  {
+    "secondary": [
+      "biceps"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_single_arm_pulldown",
+    "name": "Einarmiger Latzug mit Band",
+    "primary": [
+      "back"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Breiter Rücken (Latissimus), ohne Klimmzugstange.",
+    "steps": [
+      "Band mit beiden Händen gespannt über dem Kopf halten.",
+      "Eine Hand bleibt oben, den anderen Ellbogen seitlich nach unten zur Rippe ziehen.",
+      "Langsam zurück, dann Seite wechseln."
+    ],
+    "mistakes": [
+      "Oberkörper kippt zur Seite.",
+      "Schulter zieht zum Ohr.",
+      "Zu kurzer Weg."
+    ],
+    "cues": [
+      "Ellbogen zur Hosentasche.",
+      "Brust aufrecht.",
+      "Schulterblatt nach unten."
+    ],
+    "progression": [
+      "Band kürzer fassen",
+      "stärkeres Band",
+      "2 s Halten unten"
+    ]
+  },
+  {
+    "secondary": [
+      "biceps"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_lat_pull_hinged",
+    "name": "Latzug vorgebeugt mit Band",
+    "primary": [
+      "back"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Rücken und Latissimus aus der vorgebeugten Position.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band vor dir tief befestigt.",
+      "Hüfte nach hinten, Oberkörper nach vorne, Rücken gerade, Arme lang zum Band.",
+      "Ellbogen zu den Hüften ziehen.",
+      "Langsam zurück."
+    ],
+    "mistakes": [
+      "Runder Rücken.",
+      "Ziehen nur aus den Armen.",
+      "Knie durchgestreckt."
+    ],
+    "cues": [
+      "Knie locker.",
+      "Schulterblätter zuerst nach unten.",
+      "Ellbogen eng."
+    ],
+    "progression": [
+      "weiter weg",
+      "stärkeres Band",
+      "einarmig"
+    ]
+  },
+  {
+    "secondary": [],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_triceps_pushdown",
+    "name": "Trizepsdrücken nach unten mit Band",
+    "primary": [
+      "triceps"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Trizeps mit Band, das oben befestigt ist.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band oben (Türrahmen oben oder Klimmzugstange).",
+      "Ellbogen seitlich am Körper, Unterarme zeigen nach oben.",
+      "Unterarme nach unten strecken, bis die Arme gestreckt sind.",
+      "Langsam zurück."
+    ],
+    "mistakes": [
+      "Ellbogen bewegen sich nach vorne.",
+      "Oberkörper drückt mit.",
+      "Schultern hoch."
+    ],
+    "cues": [
+      "Oberarme bleiben ruhig.",
+      "Unten kurz halten.",
+      "Handgelenke gerade."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "einarmig",
+      "2 s Halten unten"
+    ]
+  },
+  {
+    "secondary": [],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_triceps_kickback",
+    "name": "Trizeps-Kickback mit Band",
+    "primary": [
+      "triceps"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Trizeps in Vorbeuge.",
+    "steps": [
+      "Schrittstellung, Band unter den vorderen Fuß.",
+      "Oberkörper nach vorne, Rücken gerade, Oberarm am Körper.",
+      "Unterarm nach hinten strecken.",
+      "Langsam zurück, dann Seite wechseln."
+    ],
+    "mistakes": [
+      "Oberarm schwingt mit.",
+      "Runder Rücken.",
+      "Schwung."
+    ],
+    "cues": [
+      "Ellbogen hoch und ruhig.",
+      "Oben 1 s halten.",
+      "Bauch fest."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "langsamer",
+      "2 s Halten"
+    ]
+  },
+  {
+    "secondary": [
+      "core"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_overhead_ext",
+    "name": "Trizepsdrücken über Kopf mit Band",
+    "primary": [
+      "triceps"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Trizeps in gedehnter Position über dem Kopf.",
+    "steps": [
+      "Band unter den hinteren Fuß, Ende mit beiden Händen hinter dem Kopf.",
+      "Ellbogen zeigen nach vorne-oben.",
+      "Arme nach oben strecken.",
+      "Langsam zurück hinter den Kopf."
+    ],
+    "mistakes": [
+      "Ellbogen gehen weit auseinander.",
+      "Hohlkreuz.",
+      "Kopf schiebt nach vorne."
+    ],
+    "cues": [
+      "Ellbogen eng.",
+      "Rippen unten.",
+      "Nur die Unterarme bewegen sich."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "Band kürzer fassen",
+      "einarmig"
+    ]
+  },
+  {
+    "secondary": [
+      "triceps",
+      "core"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_straight_arm_pulldown",
+    "name": "Pulldown mit gestreckten Armen (Band)",
+    "primary": [
+      "back"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Latissimus ohne Bizeps-Beteiligung, gut als Ergänzung zum Klimmzug.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band oben vor dir.",
+      "Leicht nach vorne geneigt, Arme gestreckt nach vorne-oben.",
+      "Gestreckte Arme bis zu den Oberschenkeln ziehen.",
+      "Langsam zurück."
+    ],
+    "mistakes": [
+      "Ellbogen beugen sich.",
+      "Oberkörper wippt.",
+      "Schultern hoch."
+    ],
+    "cues": [
+      "Arme fast gestreckt.",
+      "Schulterblätter nach unten.",
+      "Bauch fest."
+    ],
+    "progression": [
+      "weiter weg",
+      "stärkeres Band",
+      "2 s Halten unten"
+    ]
+  },
+  {
+    "secondary": [
+      "triceps",
+      "core"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_shoulder_press",
+    "name": "Schulterdrücken mit Band",
+    "primary": [
+      "shoulders"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Schultern ohne Hanteln.",
+    "steps": [
+      "Auf das Band stellen, Enden auf Schulterhöhe.",
+      "Nach oben drücken, bis die Arme gestreckt sind.",
+      "Langsam zurück zu den Schultern."
+    ],
+    "mistakes": [
+      "Hohlkreuz.",
+      "Ellbogen weit nach außen.",
+      "Kopf schiebt nach vorne."
+    ],
+    "cues": [
+      "Rippen unten, Gesäß fest.",
+      "Unterarme senkrecht.",
+      "Ausatmen beim Drücken."
+    ],
+    "progression": [
+      "breiterer Stand",
+      "stärkeres Band",
+      "einarmig"
+    ]
+  },
+  {
+    "secondary": [
+      "back"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_upright_row",
+    "name": "Aufrechtes Rudern mit Band",
+    "primary": [
+      "shoulders"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Seitliche Schulter und oberer Rücken.",
+    "steps": [
+      "Auf das Band stellen, Hände eng vor dem Körper.",
+      "Ellbogen seitlich nach oben ziehen, bis etwa Brusthöhe.",
+      "Langsam ablassen."
+    ],
+    "mistakes": [
+      "Zu hoch ziehen (Schulter klemmt).",
+      "Schwung aus dem Rücken.",
+      "Schultern zum Ohr."
+    ],
+    "cues": [
+      "Ellbogen führen.",
+      "Nur bis Brusthöhe.",
+      "Bei Schulterschmerz weglassen."
+    ],
+    "progression": [
+      "etwas breiter greifen",
+      "stärkeres Band",
+      "2 s Halten oben"
+    ]
+  },
+  {
+    "secondary": [
+      "back"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_external_rotation",
+    "name": "Außenrotation mit Band (Schulterrotation)",
+    "primary": [
+      "shoulders"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      },
+      "p": {
+        "sets": "2",
+        "reps": "12–15",
+        "rest": "45–60 s",
+        "intensity": "leicht bis mittel, saubere Technik"
+      }
+    },
+    "goal": "Kleine Muskeln der Schulter (Rotatorenmanschette) für stabile Schultern.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band seitlich auf Bauchhöhe.",
+      "Ellbogen 90° gebeugt am Körper, Unterarm vor dem Bauch.",
+      "Unterarm nach außen drehen, Ellbogen bleibt am Körper.",
+      "Langsam zurück, dann Seite wechseln."
+    ],
+    "mistakes": [
+      "Ellbogen löst sich vom Körper.",
+      "Oberkörper dreht mit.",
+      "Zu starkes Band."
+    ],
+    "cues": [
+      "Handtuch zwischen Ellbogen und Körper klemmen.",
+      "Langsam und ruhig.",
+      "Leichtes Band."
+    ],
+    "progression": [
+      "etwas stärkeres Band",
+      "2 s Halten außen",
+      "mehr Wiederholungen"
+    ]
+  },
+  {
+    "secondary": [],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_front_lateral_raise",
+    "name": "Front- und Seitheben mit Band",
+    "primary": [
+      "shoulders"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Vordere und seitliche Schulter.",
+    "steps": [
+      "Auf das Band stellen, Enden neben dem Körper.",
+      "Arme leicht gebeugt seitlich (oder nach vorne) bis Schulterhöhe heben.",
+      "Langsam ablassen. Seitlich und vorne abwechseln."
+    ],
+    "mistakes": [
+      "Höher als Schulterhöhe.",
+      "Schwung aus dem Rücken.",
+      "Schultern ziehen hoch."
+    ],
+    "cues": [
+      "Ellbogen leicht gebeugt.",
+      "Daumen leicht nach oben.",
+      "Kontrolliert ablassen."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "2 s Halten oben",
+      "breiterer Stand"
+    ]
+  },
+  {
+    "secondary": [
+      "core"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_kneeling_crunch",
+    "name": "Kniender Crunch mit Band",
+    "primary": [
+      "abs"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "10–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Gerade Bauchmuskeln mit Widerstand.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band oben.",
+      "Vor dem Band knien, Enden neben dem Kopf halten.",
+      "Rumpf einrollen, Ellbogen Richtung Knie.",
+      "Langsam aufrichten."
+    ],
+    "mistakes": [
+      "Nur aus der Hüfte beugen.",
+      "Mit den Armen ziehen.",
+      "Gesäß sinkt zu den Fersen."
+    ],
+    "cues": [
+      "Rippen zum Becken.",
+      "Hüfte bleibt ruhig.",
+      "Ausatmen beim Einrollen."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "2 s Halten unten",
+      "langsamer"
+    ]
+  },
+  {
+    "secondary": [],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_crunch",
+    "name": "Crunch mit Band",
+    "primary": [
+      "abs"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Crunch mit zusätzlichem Widerstand.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band tief hinter dem Kopf.",
+      "Rückenlage, Knie gebeugt, Band in den Händen am Kopf.",
+      "Schulterblätter abheben, Rippen zum Becken.",
+      "Langsam zurück."
+    ],
+    "mistakes": [
+      "Am Kopf ziehen.",
+      "Hohlkreuz.",
+      "Schwung."
+    ],
+    "cues": [
+      "Kinn leicht zur Brust.",
+      "Unterer Rücken am Boden.",
+      "Ausatmen beim Hochkommen."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "2 s Halten oben",
+      "langsamer"
+    ]
+  },
+  {
+    "secondary": [
+      "shoulders",
+      "glutes"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_reverse_woodchop",
+    "name": "Umgekehrtes Holzhacken mit Band",
+    "primary": [
+      "core",
+      "abs"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "10–15",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      },
+      "p": {
+        "sets": "2",
+        "reps": "10–12",
+        "rest": "45–60 s",
+        "intensity": "leicht bis mittel, saubere Technik"
+      }
+    },
+    "goal": "Drehkraft des Rumpfs, ähnlich wie beim Schuss oder Zweikampf.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band seitlich unten.",
+      "Leicht in die Knie, Hände mit dem Band neben der Hüfte.",
+      "Band diagonal nach oben über die andere Schulter ziehen, Rumpf und Hüfte drehen mit.",
+      "Langsam zurück, dann Seite wechseln."
+    ],
+    "mistakes": [
+      "Nur mit den Armen ziehen.",
+      "Runder Rücken unten.",
+      "Knie fallen nach innen."
+    ],
+    "cues": [
+      "Aus Beinen und Hüfte starten.",
+      "Arme fast gestreckt.",
+      "Kontrolliert zurück."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "schneller (explosiv) hoch",
+      "einbeinig"
+    ]
+  },
+  {
+    "secondary": [
+      "abs"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_twist",
+    "name": "Rumpfdrehung stehend mit Band (Twist)",
+    "primary": [
+      "core"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "10–15",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      },
+      "p": {
+        "sets": "2",
+        "reps": "10–12",
+        "rest": "45–60 s",
+        "intensity": "leicht bis mittel, saubere Technik"
+      }
+    },
+    "goal": "Rumpf gegen Drehung stabil halten und drehen.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band seitlich auf Brusthöhe.",
+      "Seitlich zum Band stehen, Arme gestreckt vor der Brust.",
+      "Oberkörper vom Band wegdrehen, Hüfte bleibt ruhig.",
+      "Langsam zurück, dann Seite wechseln."
+    ],
+    "mistakes": [
+      "Hüfte dreht mit.",
+      "Arme beugen sich.",
+      "Zu schnell."
+    ],
+    "cues": [
+      "Bauch fest.",
+      "Blick folgt den Händen.",
+      "Ruhig atmen."
+    ],
+    "progression": [
+      "weiter weg",
+      "stärkeres Band",
+      "2 s Halten"
+    ]
+  },
+  {
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_russian_twist",
+    "name": "Russian Twist mit Band",
+    "primary": [
+      "abs",
+      "core"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "10–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Seitliche Bauchmuskeln.",
+    "steps": [
+      "Sitzen, Knie gebeugt, Band um die Füße, Enden in den Händen.",
+      "Oberkörper leicht zurücklehnen, Rücken gerade.",
+      "Rumpf zur Seite drehen, dann zur anderen Seite."
+    ],
+    "mistakes": [
+      "Runder Rücken.",
+      "Nur die Arme bewegen.",
+      "Zu schnell."
+    ],
+    "cues": [
+      "Brust offen.",
+      "Drehung aus dem Rumpf.",
+      "Ruhig atmen."
+    ],
+    "progression": [
+      "Füße abheben",
+      "stärkeres Band",
+      "langsamer"
+    ]
+  },
+  {
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_bicycle",
+    "name": "Fahrrad-Crunch mit Band",
+    "primary": [
+      "abs"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "10–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Gerade und seitliche Bauchmuskeln.",
+    "steps": [
+      "Rückenlage, Band um beide Füße.",
+      "Schulterblätter abheben, Hände am Kopf.",
+      "Ein Knie zur Brust, das andere Bein streckt gegen das Band, Gegenellbogen zum Knie.",
+      "Seiten wechseln."
+    ],
+    "mistakes": [
+      "Am Kopf ziehen.",
+      "Hohlkreuz.",
+      "Zu schnell."
+    ],
+    "cues": [
+      "Unterer Rücken am Boden.",
+      "Bein lang strecken.",
+      "Ausatmen beim Drehen."
+    ],
+    "progression": [
+      "langsamer",
+      "stärkeres Band",
+      "Beine tiefer"
+    ]
+  },
+  {
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_reverse_crunch",
+    "name": "Reverse Crunch mit Band",
+    "primary": [
+      "abs"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "10–15",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Unterer Bauch.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band tief vor den Füßen.",
+      "Rückenlage, Band um die Füße, Beine schräg nach oben.",
+      "Knie zur Brust ziehen, Becken leicht abheben.",
+      "Langsam zurück."
+    ],
+    "mistakes": [
+      "Schwung aus den Beinen.",
+      "Hohlkreuz beim Zurückgehen.",
+      "Arme drücken stark mit."
+    ],
+    "cues": [
+      "Becken einrollen.",
+      "Kontrolliert ablassen.",
+      "Ausatmen beim Einrollen."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "langsamer",
+      "Beine länger"
+    ]
+  },
+  {
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_situp",
+    "name": "Sit-up mit Band",
+    "primary": [
+      "abs"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "8–15",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Bauch über die volle Bewegung.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band tief hinter dir.",
+      "Rückenlage, Knie gebeugt, Band in den Händen.",
+      "Kontrolliert aufrichten.",
+      "Langsam zurück."
+    ],
+    "mistakes": [
+      "Schwung.",
+      "Füße heben ab.",
+      "Nacken zieht."
+    ],
+    "cues": [
+      "Wirbel für Wirbel.",
+      "Füße unter etwas einhaken, wenn nötig.",
+      "Ausatmen beim Hochkommen."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "langsamer zurück",
+      "Pause oben"
+    ]
+  },
+  {
+    "secondary": [
+      "abs"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_side_bend",
+    "name": "Seitbeuge mit Band",
+    "primary": [
+      "core"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Seitliche Rumpfmuskeln.",
+    "steps": [
+      "Mit einem Fuß auf ein Ende des Bandes stellen, das andere Ende in der Hand auf der gleichen Seite.",
+      "Zur anderen Seite neigen.",
+      "Langsam zurück, dann Seite wechseln."
+    ],
+    "mistakes": [
+      "Nach vorne kippen.",
+      "Hüfte schiebt zur Seite.",
+      "Schwung."
+    ],
+    "cues": [
+      "Wie zwischen zwei Glasscheiben.",
+      "Langsam.",
+      "Bauch fest."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "2 s Halten",
+      "langsamer"
+    ]
+  },
+  {
+    "secondary": [
+      "biceps"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_seated_row",
+    "name": "Rudern sitzend mit Band",
+    "primary": [
+      "back"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Rudern ohne Befestigung: Band um die Füße.",
+    "steps": [
+      "Aufrecht sitzen, Beine fast gestreckt, Band um die Füße.",
+      "Arme lang, Band gespannt.",
+      "Ellbogen nach hinten ziehen, Schulterblätter zusammen.",
+      "Langsam zurück."
+    ],
+    "mistakes": [
+      "Runder Rücken.",
+      "Zurücklehnen statt ziehen.",
+      "Schultern hoch."
+    ],
+    "cues": [
+      "Brust raus.",
+      "Ellbogen eng.",
+      "Oben 1 s halten."
+    ],
+    "progression": [
+      "Band kürzer fassen",
+      "stärkeres Band",
+      "einarmig"
+    ]
+  },
+  {
+    "secondary": [],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_bent_over_raise",
+    "name": "Seitheben vorgebeugt mit Band",
+    "primary": [
+      "shoulders",
+      "back"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      },
+      "p": {
+        "sets": "2",
+        "reps": "12–15",
+        "rest": "45–60 s",
+        "intensity": "leicht bis mittel, saubere Technik"
+      }
+    },
+    "goal": "Hintere Schulter und oberer Rücken für eine gute Haltung.",
+    "steps": [
+      "Auf das Band stellen, Hüfte nach hinten, Oberkörper nach vorne, Rücken gerade.",
+      "Arme hängen, Ellbogen leicht gebeugt.",
+      "Arme seitlich bis Schulterhöhe heben.",
+      "Langsam ablassen."
+    ],
+    "mistakes": [
+      "Runder Rücken.",
+      "Schwung.",
+      "Schultern zum Ohr."
+    ],
+    "cues": [
+      "Schulterblätter zusammen.",
+      "Daumen leicht nach außen.",
+      "Knie locker."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "2 s Halten oben",
+      "langsamer"
+    ]
+  },
+  {
+    "secondary": [
+      "hamstrings",
+      "core"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_donkey_kick",
+    "name": "Beinheben im Vierfüßler mit Band",
+    "primary": [
+      "glutes"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Gesäßmuskel ohne Gewicht.",
+    "steps": [
+      "Vierfüßlerstand, Band um einen Fuß und unter beiden Händen.",
+      "Bein nach hinten-oben strecken.",
+      "Langsam zurück, dann Seite wechseln."
+    ],
+    "mistakes": [
+      "Hohlkreuz.",
+      "Hüfte dreht auf.",
+      "Schwung."
+    ],
+    "cues": [
+      "Bauch fest.",
+      "Gesäß anspannen.",
+      "Becken bleibt gerade."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "2 s Halten oben",
+      "langsamer"
+    ]
+  },
+  {
+    "secondary": [
+      "calves"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_hamstring_curl",
+    "name": "Beinbeuger liegend mit Band",
+    "primary": [
+      "hamstrings"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "10–15",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      },
+      "p": {
+        "sets": "2",
+        "reps": "12–15",
+        "rest": "45–60 s",
+        "intensity": "leicht bis mittel, saubere Technik"
+      }
+    },
+    "goal": "Hintere Oberschenkel, ergänzend zum Nordic Curl.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band tief hinter dir.",
+      "Bauchlage, Band um eine Ferse (oder beide).",
+      "Ferse Richtung Gesäß ziehen, Hüfte bleibt am Boden.",
+      "Langsam zurück."
+    ],
+    "mistakes": [
+      "Hüfte hebt ab.",
+      "Schwung.",
+      "Zu schnell zurück."
+    ],
+    "cues": [
+      "Becken in den Boden.",
+      "2 s zurück.",
+      "Fußspitze anziehen."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "einbeinig",
+      "2 s Halten"
+    ]
+  },
+  {
+    "secondary": [
+      "core"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_hip_abduction",
+    "name": "Hüftabduktion stehend mit Band",
+    "primary": [
+      "glutes"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      },
+      "p": {
+        "sets": "2",
+        "reps": "12–15",
+        "rest": "45–60 s",
+        "intensity": "leicht bis mittel, saubere Technik"
+      }
+    },
+    "goal": "Seitlicher Gesäßmuskel für stabile Knie und Hüfte.",
+    "steps": [
+      "Band um die Knöchel, aufrecht stehen, eventuell an der Wand festhalten.",
+      "Ein Bein gestreckt zur Seite abspreizen.",
+      "Langsam zurück, dann Seite wechseln."
+    ],
+    "mistakes": [
+      "Oberkörper kippt zur Seite.",
+      "Fußspitze dreht nach außen.",
+      "Schwung."
+    ],
+    "cues": [
+      "Fußspitze nach vorne.",
+      "Becken gerade.",
+      "Langsam."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "Band höher (Knie)",
+      "2 s Halten"
+    ]
+  },
+  {
+    "secondary": [
+      "core"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_hip_adduction",
+    "name": "Hüftadduktion stehend mit Band",
+    "primary": [
+      "adductors"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      },
+      "p": {
+        "sets": "2",
+        "reps": "12–15",
+        "rest": "45–60 s",
+        "intensity": "leicht bis mittel, saubere Technik"
+      }
+    },
+    "goal": "Innere Oberschenkel (Adduktoren), wichtig beim Fußball.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band seitlich tief.",
+      "Seitlich zum Band stehen, Band am inneren Knöchel.",
+      "Bein zur Mitte vor das Standbein ziehen.",
+      "Langsam zurück, dann Seite wechseln."
+    ],
+    "mistakes": [
+      "Oberkörper kippt.",
+      "Schwung.",
+      "Zu starkes Band am Anfang."
+    ],
+    "cues": [
+      "Aufrecht.",
+      "Langsam zurück.",
+      "An der Wand festhalten."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "2 s Halten innen",
+      "weiter weg"
+    ]
+  },
+  {
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_standing_kickback",
+    "name": "Rückschlag stehend mit Band",
+    "primary": [
+      "glutes"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–20",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Großer Gesäßmuskel im Stehen.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band vorne tief, am Knöchel.",
+      "Aufrecht stehen, eventuell festhalten.",
+      "Bein gestreckt nach hinten führen.",
+      "Langsam zurück, dann Seite wechseln."
+    ],
+    "mistakes": [
+      "Hohlkreuz.",
+      "Oberkörper kippt nach vorne.",
+      "Schwung."
+    ],
+    "cues": [
+      "Bauch fest.",
+      "Gesäß anspannen.",
+      "Kleine Bewegung reicht."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "2 s Halten",
+      "langsamer"
+    ]
+  },
+  {
+    "secondary": [],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_calf_press",
+    "name": "Wadendrücken sitzend mit Band",
+    "primary": [
+      "calves"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "15–25",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      },
+      "p": {
+        "sets": "2",
+        "reps": "15–20",
+        "rest": "45–60 s",
+        "intensity": "leicht bis mittel, saubere Technik"
+      }
+    },
+    "goal": "Waden ohne Stufe, z. B. am Ort ohne Box.",
+    "steps": [
+      "Sitzen, Beine gestreckt, Band um den Vorfuß, Enden in den Händen.",
+      "Fußspitze gegen das Band nach vorne strecken.",
+      "Langsam zurück."
+    ],
+    "mistakes": [
+      "Knie beugen.",
+      "Zu schnell.",
+      "Nur halbe Bewegung."
+    ],
+    "cues": [
+      "Ganz strecken, ganz zurück.",
+      "Oben 1 s halten.",
+      "Langsam zurück."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "einbeinig im Wechsel",
+      "mehr Wiederholungen"
+    ]
+  },
+  {
+    "secondary": [
+      "core"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_pull_through",
+    "name": "Pull-Through mit Band",
+    "primary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "12–15",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Hüftstreckung (Gesäß, hintere Oberschenkel), wie beim Kreuzheben.",
+    "steps": [
+      "Befestigen: Band mit Knoten in der Tür einklemmen (Tür zu dir hin schließen, abschließen) oder um einen festen Pfosten legen. Band tief hinter dir.",
+      "Mit dem Rücken zum Band stehen, Band zwischen den Beinen nach vorne.",
+      "Hüfte nach hinten schieben, Rücken gerade.",
+      "Hüfte nach vorne strecken, oben Gesäß anspannen."
+    ],
+    "mistakes": [
+      "Runder Rücken.",
+      "Aus den Armen ziehen.",
+      "Oben ins Hohlkreuz."
+    ],
+    "cues": [
+      "Hüfte führt.",
+      "Arme bleiben lang.",
+      "Oben aufrecht, nicht nach hinten lehnen."
+    ],
+    "progression": [
+      "weiter weg",
+      "stärkeres Band",
+      "2 s Halten oben"
+    ]
+  },
+  {
+    "secondary": [
+      "hamstrings",
+      "core"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "none",
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "id": "band_lunge",
+    "name": "Ausfallschritt mit Band",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "methods": {
+      "h": {
+        "sets": "2–3",
+        "reps": "8–15",
+        "rest": "60–90 s",
+        "intensity": "1–3 Wdh. vor dem Versagen"
+      }
+    },
+    "goal": "Beine einseitig, mit Widerstand vom Band.",
+    "steps": [
+      "Schrittstellung, Band unter den vorderen Fuß, Enden auf Schulterhöhe.",
+      "Gerade nach unten, hinteres Knie Richtung Boden.",
+      "Über das vordere Bein hochdrücken.",
+      "Seite wechseln."
+    ],
+    "mistakes": [
+      "Vorderes Knie fällt nach innen.",
+      "Oberkörper kippt nach vorne.",
+      "Zu kurzer Schritt."
+    ],
+    "cues": [
+      "Knie über dem Fuß.",
+      "Aufrecht.",
+      "Langsam runter."
+    ],
+    "progression": [
+      "stärkeres Band",
+      "Pause unten",
+      "hinterer Fuß erhöht"
+    ]
   }
 ]

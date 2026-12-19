@@ -91,7 +91,7 @@ export default function ExerciseDetail() {
             <div><span className="muted">Umfang</span><br /><b>{d!.sets} Sätze × {d!.reps}</b></div>
             <div><span className="muted">Pause (Dichte)</span><br /><b>{d!.rest}</b></div>
             <div><span className="muted">Intensität</span><br /><b>{d!.intensity}</b></div>
-            <div><span className="muted">Gewicht</span><br /><b>{sg?.weightKg != null ? `${String(sg.weightKg).replace('.', ',')} kg` : ex.equipment.includes('dumbbells') ? (sg?.kind === 'start' ? 'Startgewicht finden' : 'laut Verlauf') : 'Körpergewicht'}</b></div>
+            <div><span className="muted">Gewicht</span><br /><b>{sg?.weightKg != null ? `${String(sg.weightKg).replace('.', ',')} kg` : ex.equipment.includes('dumbbells') ? (sg?.kind === 'start' ? 'Startgewicht finden' : 'laut Verlauf') : ex.equipment.includes('band') ? 'Band (so stark, dass die letzten Wdh. schwer sind)' : 'Körpergewicht'}</b></div>
             <div><span className="muted">Tempo</span><br /><b>{tempo(ex, k)}</b></div>
             <div><span className="muted">Häufigkeit</span><br /><b>{f.text}</b>{f.source && <span className="muted"> ({f.source})</span>}</div>
           </div>

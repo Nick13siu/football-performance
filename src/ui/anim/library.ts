@@ -1,4 +1,5 @@
 import type { Anim, Bend, Guide, Pose, V } from './engine';
+import { BAND_ANIMS } from './band';
 
 // Hilfen --------------------------------------------------------------------------------------
 const stand = (o: Partial<Pose> = {}): Pose => ({ hip: [0, 92], torso: 0, hands: [[3, 88], [-3, 88]], feet: [[3, 5], [-3, 5]], ...o });
@@ -790,11 +791,13 @@ export const ANIMS: Record<string, Anim> = {
   },
 };
 
+Object.assign(ANIMS, BAND_ANIMS);
+
 // Technik-Hilfen: Pfeil auf den Punkt, um den es geht, und gestrichelte Linien für die Körperhaltung.
 const BODY_LINE: Guide = { a: 'ankle0', b: 'shoulder' };
 const HIP_LINE: Guide = { a: 'knee0', b: 'shoulder' };
 const patch = (ids: string[], add: Partial<Anim>) => ids.forEach((id) => { if (ANIMS[id]) ANIMS[id] = { ...ANIMS[id], ...add }; });
-patch(['plank', 'long_lever_plank', 'pushup', 'close_pushup', 'deficit_pushup', 'feet_elevated_pushup', 'plyo_pushup', 'side_plank', 'inverted_row'], { guides: [BODY_LINE] });
+patch(['plank', 'long_lever_plank', 'pushup', 'band_pushup', 'close_pushup', 'deficit_pushup', 'feet_elevated_pushup', 'plyo_pushup', 'side_plank', 'inverted_row'], { guides: [BODY_LINE] });
 patch(['sl_hip_thrust'], { guides: [HIP_LINE] });
 patch(['goblet_squat', 'bss', 'step_down', 'childs_pose', 'soleus_raise'], { arrow: 'hip' });
 
