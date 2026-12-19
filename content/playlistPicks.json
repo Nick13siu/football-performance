@@ -26,7 +26,8 @@
         "muscle:core"
       ],
       "min": 20,
-      "kind": "core"
+      "kind": "core",
+      "id": "DJJ2Zac_kI0"
     },
     {
       "n": 2,
@@ -44,7 +45,8 @@
       "phases": [
         "prep",
         "break"
-      ]
+      ],
+      "id": "IIty7Uf9XZY"
     },
     {
       "n": 3,
@@ -69,7 +71,8 @@
         "phase:break"
       ],
       "min": 30,
-      "kind": "zone2"
+      "kind": "zone2",
+      "id": "tol8in1XU0o"
     },
     {
       "n": 5,
@@ -84,7 +87,8 @@
       ],
       "min": 10,
       "kind": "upper",
-      "gear": []
+      "gear": [],
+      "id": "V9X7W0wMukI"
     },
     {
       "n": 6,
@@ -99,7 +103,8 @@
         "muscle:glutes"
       ],
       "min": 10,
-      "kind": "legs"
+      "kind": "legs",
+      "id": "V99QEnUihIQ"
     },
     {
       "n": 7,
@@ -123,7 +128,8 @@
         "muscle:back"
       ],
       "min": 10,
-      "kind": "upper"
+      "kind": "upper",
+      "id": "uONJvmXbfpc"
     },
     {
       "n": 9,
@@ -137,7 +143,8 @@
         "muscle:abs"
       ],
       "min": 6,
-      "kind": "core"
+      "kind": "core",
+      "id": "On4u7tvofTw"
     },
     {
       "n": 10,
@@ -158,7 +165,8 @@
       "phases": [
         "prep",
         "break"
-      ]
+      ],
+      "id": "oHzjAgnj6V0"
     },
     {
       "n": 11,
@@ -171,7 +179,8 @@
         "sitting"
       ],
       "min": 5,
-      "kind": "mobility"
+      "kind": "mobility",
+      "id": "m3GiIJQFb8o"
     },
     {
       "n": 12,
@@ -191,7 +200,8 @@
       "phases": [
         "prep",
         "break"
-      ]
+      ],
+      "id": "h3LMWfQyvso"
     },
     {
       "n": 13,
@@ -203,7 +213,8 @@
         "phase:break"
       ],
       "min": 45,
-      "kind": "zone2"
+      "kind": "zone2",
+      "id": "hIJXHRFvIdo"
     },
     {
       "n": 14,
@@ -217,7 +228,8 @@
         "muscle:shoulders"
       ],
       "min": 5,
-      "kind": "mobility"
+      "kind": "mobility",
+      "id": "hM_pQDhq9QY"
     },
     {
       "n": 15,
@@ -235,7 +247,8 @@
       ],
       "min": 30,
       "kind": "upper",
-      "gear": []
+      "gear": [],
+      "id": "wPAASkvSxlk"
     },
     {
       "n": 16,
@@ -248,7 +261,8 @@
         "phase:prep"
       ],
       "min": 30,
-      "hard": true
+      "hard": true,
+      "id": "3XSQ3dYvvgw"
     },
     {
       "n": 17,
@@ -285,7 +299,8 @@
       "phases": [
         "prep",
         "break"
-      ]
+      ],
+      "id": "CAtOV5mNcsA"
     },
     {
       "n": 19,
@@ -301,7 +316,8 @@
       ],
       "min": 30,
       "kind": "upper",
-      "gear": []
+      "gear": [],
+      "id": "0QDqwTPIdUc"
     },
     {
       "n": 20,
@@ -317,7 +333,8 @@
       ],
       "min": 30,
       "kind": "upper",
-      "gear": []
+      "gear": [],
+      "id": "CkHauw6lRkY"
     },
     {
       "n": 21,
@@ -350,7 +367,8 @@
       "min": 30,
       "hard": true,
       "kind": "legs",
-      "gear": []
+      "gear": [],
+      "id": "p9tAsb2jRPY"
     },
     {
       "n": 23,
@@ -362,7 +380,8 @@
         "phase:break"
       ],
       "min": 60,
-      "kind": "zone2"
+      "kind": "zone2",
+      "id": "nRa6AtmSoGQ"
     },
     {
       "n": 25,
@@ -391,7 +410,8 @@
         "muscle:core"
       ],
       "min": 14,
-      "kind": "upper"
+      "kind": "upper",
+      "id": "itnFtdDfZVw"
     },
     {
       "n": 27,
@@ -406,7 +426,8 @@
         "muscle:core"
       ],
       "min": 60,
-      "hard": true
+      "hard": true,
+      "id": "DmBRigBg9Y4"
     },
     {
       "n": 28,
@@ -417,7 +438,8 @@
         "phase:break"
       ],
       "min": 30,
-      "gear": []
+      "gear": [],
+      "id": "z37V3X6tPG4"
     },
     {
       "n": 29,
@@ -439,7 +461,8 @@
       "why": "Einkaufsideen. Aussagen und Mengen habe ich nicht geprüft, die App-Empfehlungen gehen vor.",
       "use": [
         "nutrition"
-      ]
+      ],
+      "id": "YAEVnzbyq40"
     },
     {
       "n": 31,
@@ -448,7 +471,8 @@
       "why": "Ideen für Lebensmittel. Die Wirkversprechen habe ich nicht geprüft.",
       "use": [
         "nutrition"
-      ]
+      ],
+      "id": "Zxolzm5Gr7I"
     },
     {
       "n": 32,
@@ -463,7 +487,8 @@
         "muscle:back"
       ],
       "min": 20,
-      "kind": "mobility"
+      "kind": "mobility",
+      "id": "okUPOsb2YvI"
     },
     {
       "n": 33,
@@ -476,7 +501,8 @@
         "muscle:back",
         "muscle:biceps",
         "muscle:abs"
-      ]
+      ],
+      "id": "ACYSKuwRBys"
     },
     {
       "n": 34,
@@ -485,7 +511,8 @@
       "why": "Schwimmen als gelenkschonender Ausgleich in der Sommerpause.",
       "use": [
         "phase:break"
-      ]
+      ],
+      "id": "rLwfIIS44jo"
     },
     {
       "n": 35,
@@ -502,7 +529,8 @@
       "kind": "upper",
       "gear": [
         "dumbbells"
-      ]
+      ],
+      "id": "07MVrxqsiIY"
     },
     {
       "n": 36,
@@ -516,7 +544,8 @@
       "min": 6,
       "titleDe": "Bauch in 6 Minuten",
       "lang": "ru",
-      "kind": "core"
+      "kind": "core",
+      "id": "x6HJTcuzl5I"
     },
     {
       "n": 37,
@@ -536,7 +565,8 @@
       "phases": [
         "prep",
         "break"
-      ]
+      ],
+      "id": "TiOO7kB5D8E"
     },
     {
       "n": 38,
@@ -548,7 +578,8 @@
         "muscle:abs"
       ],
       "titleDe": "Bauchtraining ohne Pause",
-      "lang": "ru"
+      "lang": "ru",
+      "id": "e6s2b91-oEg"
     },
     {
       "n": 39,
@@ -565,7 +596,8 @@
       "titleDe": "Brust und Trizeps in 4 Minuten ohne Geräte",
       "lang": "ru",
       "kind": "upper",
-      "gear": []
+      "gear": [],
+      "id": "9xM4v7XNTII"
     },
     {
       "n": 40,
@@ -580,7 +612,8 @@
         "muscle:shoulders"
       ],
       "titleDe": "Liegestütze für den ganzen Oberkörper",
-      "lang": "ru"
+      "lang": "ru",
+      "id": "fI8wo6S_LzI"
     },
     {
       "n": 41,
@@ -596,7 +629,8 @@
       ],
       "titleDe": "Bestes Körpergewichts-Training: Cindy-Komplex",
       "lang": "ru",
-      "hard": true
+      "hard": true,
+      "id": "LHb7AGqyK1A"
     },
     {
       "n": 42,
@@ -607,7 +641,8 @@
         "phase:break"
       ],
       "titleDe": "Der effektivste Weg zu einem definierten Körper",
-      "lang": "ru"
+      "lang": "ru",
+      "id": "n6LgD_U5KOg"
     },
     {
       "n": 43,
@@ -624,7 +659,8 @@
       "titleDe": "Beine in 5 Minuten zu Hause bis zum Brennen",
       "lang": "ru",
       "hard": true,
-      "kind": "legs"
+      "kind": "legs",
+      "id": "7peyzNmIulY"
     },
     {
       "n": 44,
@@ -638,7 +674,8 @@
         "muscle:back"
       ],
       "titleDe": "Haltung verbessern und Rückenschmerzen loswerden",
-      "lang": "ru"
+      "lang": "ru",
+      "id": "R9Z8y-kdpPo"
     },
     {
       "n": 45,
@@ -655,7 +692,8 @@
       ],
       "min": 10,
       "hard": true,
-      "kind": "speed"
+      "kind": "speed",
+      "id": "Jmm3Smbp9KM"
     },
     {
       "n": 46,
@@ -666,7 +704,8 @@
         "pullup_program",
         "muscle:back",
         "muscle:biceps"
-      ]
+      ],
+      "id": "dFEYmRVhlQQ"
     },
     {
       "n": 48,
@@ -682,7 +721,8 @@
         "muscle:glutes"
       ],
       "min": 10,
-      "kind": "core"
+      "kind": "core",
+      "id": "VUF4Jezu54Y"
     }
   ],
   "gearNote": "Material nur aus dem Titel abgeleitet (gear), Videos nicht angesehen. Ohne gear: Material unbekannt."
