@@ -20,11 +20,11 @@ export interface PlannedSession {
   done?: boolean;
   /** Passende Videos aus der Playlist als Alternative (gleiche Art, Material, Zeit, Spielabstand). */
   videos?: VideoRef[];
-  /** Material laut Titel unbekannt (nur bei Video-Einheiten). */
+  /** Material unbekannt (nur bei Video-Einheiten). */
   gearUnknown?: boolean;
 }
 export interface VideoRef { n: number; title: string; min: number; hard?: boolean; gearUnknown?: boolean }
-/** Video aus der Playlist mit Einordnung (content/playlistPicks.json). gear = Material laut Titel; fehlt es, ist es unbekannt. */
+/** Video aus der Playlist mit Einordnung (content/playlistPicks.json). gear = Geräte laut Transkript; fehlt es, ist es unbekannt. min = Videolänge. */
 export interface VideoPick { n: number; title: string; kind?: Kind; min?: number; hard?: boolean; phases?: Phase[]; gear?: string[] }
 const videoId = (n: number) => `video:${n}`;
 /** Ersatzplan für die Ampel: Belastung eines Videos nach Art (Planungsregel der App). */
@@ -213,7 +213,8 @@ export function planDays(opts: {
     return videos.filter((v) => v.kind === kind && v.min! <= avail && v.min! >= minMin
       && (!v.phases || !opts.phase || v.phases.includes(opts.phase))
       && (!v.gear || !have || v.gear.every((q) => have.has(q)))
-      && (!v.hard || (hoursToMatch(t) >= 48 && !mdPlus1.has(d.key))));
+      && (!v.hard || (hoursToMatch(t) >= 48 && !mdPlus1.has(d.key))))
+      .sort((a, b) => Number(!a.gear) - Number(!b.gear));
   };
   const candidateFor = (kind: Kind, d: PlanDay, st: State, short: boolean): Candidate | undefined => {
     const avail = d.minutes ?? Infinity;

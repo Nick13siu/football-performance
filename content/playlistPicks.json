@@ -1,5 +1,5 @@
 {
-  "note": "Alle 48 Videos aus deiner YouTube-Playlist „Sport“, nach Titel eingeordnet. Ich konnte die Videos nicht ansehen (YouTube ist in meiner Umgebung gesperrt), Minuten stammen aus dem Titel. Die 10 russischen Titel habe ich übersetzt. Prüf beim ersten Anschauen, ob der Inhalt zum Titel passt.",
+  "note": "Alle 46 Videos aus deiner YouTube-Playlist „Sport“. Material und Inhalt habe ich aus Transkript und Beschreibung gelesen, die Bilder nicht angesehen. Bei 4 Videos gibt es nur Musik oder ein Intro, dort ist das Material unbekannt.",
   "order": [
     "Athletik und Schnelligkeit",
     "Laufen",
@@ -27,7 +27,12 @@
       ],
       "min": 20,
       "kind": "core",
-      "id": "DJJ2Zac_kI0"
+      "id": "DJJ2Zac_kI0",
+      "videoMin": 25,
+      "gear": [],
+      "needs": "Matte sinnvoll",
+      "checked": "transcript",
+      "content": "20 Level je 1 Min in Rückenlage: Reverse Crunch, Beine oben, Ellbogen zum Knie, T-Crunches"
     },
     {
       "n": 2,
@@ -46,7 +51,12 @@
         "prep",
         "break"
       ],
-      "id": "IIty7Uf9XZY"
+      "id": "IIty7Uf9XZY",
+      "videoMin": 23,
+      "gear": [],
+      "needs": "Matte erwähnt",
+      "checked": "transcript",
+      "content": "„kein Gym, keine Geräte“: explosive und Hindu-Liegestütze, Kopenhagen-Plank, Sprünge"
     },
     {
       "n": 3,
@@ -59,7 +69,12 @@
       ],
       "min": 10,
       "id": "wTwn24Hm_d0",
-      "kind": "mobility"
+      "kind": "mobility",
+      "videoMin": 13,
+      "gear": [],
+      "needs": "Wand, Tür oder Couch",
+      "checked": "transcript",
+      "content": "Couch-Stretch an Wand/Tür/Couch, Ausfallschritt, Kniebeuge"
     },
     {
       "n": 4,
@@ -72,7 +87,12 @@
       ],
       "min": 30,
       "kind": "zone2",
-      "id": "tol8in1XU0o"
+      "id": "tol8in1XU0o",
+      "videoMin": 36,
+      "gear": [],
+      "needs": "Laufschuhe, Pulsuhr optional",
+      "checked": "transcript",
+      "content": "30 Min locker laufen; im Video Zone 2 mit „ca. 130 Puls“ (allgemeine Angabe, nicht deine Zone)"
     },
     {
       "n": 5,
@@ -88,7 +108,11 @@
       "min": 10,
       "kind": "upper",
       "gear": [],
-      "id": "V9X7W0wMukI"
+      "id": "V9X7W0wMukI",
+      "videoMin": 15,
+      "needs": "Erhöhung (Bank, Sofa oder Bett)",
+      "checked": "transcript",
+      "content": "Liegestütz-Varianten und Dips an einer Erhöhung"
     },
     {
       "n": 6,
@@ -104,7 +128,12 @@
       ],
       "min": 10,
       "kind": "legs",
-      "id": "V99QEnUihIQ"
+      "id": "V99QEnUihIQ",
+      "videoMin": 14,
+      "gear": [],
+      "needs": "Wand",
+      "checked": "transcript",
+      "content": "Kniebeugen, große Ausfallschritte, Übungen an der Wand; Gewicht optional"
     },
     {
       "n": 7,
@@ -129,7 +158,12 @@
       ],
       "min": 10,
       "kind": "upper",
-      "id": "uONJvmXbfpc"
+      "id": "uONJvmXbfpc",
+      "videoMin": 15,
+      "gear": [],
+      "needs": "Handtuch, Stuhl/Sitz; Klimmzugstange optional",
+      "checked": "transcript",
+      "content": "Rücken- und Bizepsübungen mit Handtuch"
     },
     {
       "n": 9,
@@ -144,7 +178,11 @@
       ],
       "min": 6,
       "kind": "core",
-      "id": "On4u7tvofTw"
+      "id": "On4u7tvofTw",
+      "videoMin": 10,
+      "gear": [],
+      "checked": "transcript",
+      "content": "Bicycle Crunch, kleine Crunches, Plank, Reverse Plank"
     },
     {
       "n": 10,
@@ -166,7 +204,11 @@
         "prep",
         "break"
       ],
-      "id": "oHzjAgnj6V0"
+      "id": "oHzjAgnj6V0",
+      "videoMin": 12,
+      "gear": [],
+      "checked": "transcript",
+      "content": "Kniebeugen, Sprünge, Skater, Boxen"
     },
     {
       "n": 11,
@@ -180,7 +222,11 @@
       ],
       "min": 5,
       "kind": "mobility",
-      "id": "m3GiIJQFb8o"
+      "id": "m3GiIJQFb8o",
+      "videoMin": 7,
+      "gear": [],
+      "checked": "transcript",
+      "content": "Morgen-Mobility, im Transkript kein Material erwähnt"
     },
     {
       "n": 12,
@@ -201,7 +247,12 @@
         "prep",
         "break"
       ],
-      "id": "h3LMWfQyvso"
+      "id": "h3LMWfQyvso",
+      "videoMin": 34,
+      "gear": [],
+      "needs": "Erhöhung, langes Handtuch (in der Tür)",
+      "checked": "transcript",
+      "content": "Ganzkörper mit Rudern am Handtuch in der Tür"
     },
     {
       "n": 13,
@@ -214,7 +265,12 @@
       ],
       "min": 45,
       "kind": "zone2",
-      "id": "hIJXHRFvIdo"
+      "id": "hIJXHRFvIdo",
+      "videoMin": 52,
+      "gear": [],
+      "needs": "Laufschuhe, Uhr",
+      "checked": "transcript",
+      "content": "45 Min locker laufen; im Video „ca. 130 Puls“ (allgemeine Angabe)"
     },
     {
       "n": 14,
@@ -229,7 +285,11 @@
       ],
       "min": 5,
       "kind": "mobility",
-      "id": "hM_pQDhq9QY"
+      "id": "hM_pQDhq9QY",
+      "videoMin": 8,
+      "gear": [],
+      "checked": "transcript",
+      "content": "Animal Flow, im Transkript kein Material erwähnt"
     },
     {
       "n": 15,
@@ -248,7 +308,11 @@
       "min": 30,
       "kind": "upper",
       "gear": [],
-      "id": "wPAASkvSxlk"
+      "id": "wPAASkvSxlk",
+      "videoMin": 34,
+      "needs": "Erhöhung, langes Handtuch; Klimmzugstange empfohlen",
+      "checked": "transcript",
+      "content": "Oberkörper mit Handtuch-Rudern und Erhöhung"
     },
     {
       "n": 16,
@@ -262,7 +326,12 @@
       ],
       "min": 30,
       "hard": true,
-      "id": "3XSQ3dYvvgw"
+      "id": "3XSQ3dYvvgw",
+      "videoMin": 35,
+      "gear": [],
+      "needs": "Laufschuhe",
+      "checked": "transcript",
+      "content": "Einlaufen, dann 4-Minuten-Intervalle zügig (kein Vollsprint)"
     },
     {
       "n": 17,
@@ -278,7 +347,12 @@
       ],
       "min": 5,
       "id": "LLG6D0Rtyoo",
-      "kind": "core"
+      "kind": "core",
+      "videoMin": 10,
+      "gear": [],
+      "needs": "Wand, Stufe optional",
+      "checked": "transcript",
+      "content": "Ausfallschritte, Wandsitz, Wadenheben (auf Stufe)"
     },
     {
       "n": 18,
@@ -300,7 +374,12 @@
         "prep",
         "break"
       ],
-      "id": "CAtOV5mNcsA"
+      "id": "CAtOV5mNcsA",
+      "videoMin": 25,
+      "gear": [],
+      "needs": "Erhöhung oder Tisch (Rudern darunter)",
+      "checked": "transcript",
+      "content": "Ganzkörper inkl. Rudern unter dem Tisch"
     },
     {
       "n": 19,
@@ -317,7 +396,11 @@
       "min": 30,
       "kind": "upper",
       "gear": [],
-      "id": "0QDqwTPIdUc"
+      "id": "0QDqwTPIdUc",
+      "videoMin": 34,
+      "needs": "Erhöhung; Rucksack als Gewicht optional",
+      "checked": "transcript",
+      "content": "Push Day: Liegestütz-Varianten, Dips, Pike"
     },
     {
       "n": 20,
@@ -334,7 +417,11 @@
       "min": 30,
       "kind": "upper",
       "gear": [],
-      "id": "CkHauw6lRkY"
+      "id": "CkHauw6lRkY",
+      "videoMin": 34,
+      "needs": "langes Handtuch, Sofa",
+      "checked": "transcript",
+      "content": "Pull Day: Rudern und Curls mit Handtuch"
     },
     {
       "n": 21,
@@ -350,7 +437,12 @@
       "min": 5,
       "id": "hhn5BQ_Qfic",
       "hard": true,
-      "kind": "speed"
+      "kind": "speed",
+      "videoMin": 10,
+      "gear": [],
+      "needs": "Erhöhung (Tisch, Sessel, Bett, Sofa – oder Plyobox)",
+      "checked": "transcript",
+      "content": "„brauchen nichts außer einer Erhöhung“: Sprünge mit Bein auf Erhöhung, Skater, Broad Jump, Pogo Jumps"
     },
     {
       "n": 22,
@@ -368,7 +460,11 @@
       "hard": true,
       "kind": "legs",
       "gear": [],
-      "id": "p9tAsb2jRPY"
+      "id": "p9tAsb2jRPY",
+      "videoMin": 34,
+      "needs": "Sofa oder Bett, Wand; Handtuch optional",
+      "checked": "transcript",
+      "content": "Kniebeuge, Ausfallschritt, Bulgarian Split Squat, Hip Thrust, Waden, Good Mornings"
     },
     {
       "n": 23,
@@ -381,7 +477,12 @@
       ],
       "min": 60,
       "kind": "zone2",
-      "id": "nRa6AtmSoGQ"
+      "id": "nRa6AtmSoGQ",
+      "videoMin": 65,
+      "gear": [],
+      "needs": "Laufschuhe, Pulsuhr optional",
+      "checked": "transcript",
+      "content": "60 Min locker; im Video „130er, 140er Puls“ (allgemeine Angabe)"
     },
     {
       "n": 25,
@@ -396,7 +497,11 @@
       ],
       "min": 4,
       "id": "4P51PxhiQTw",
-      "kind": "core"
+      "kind": "core",
+      "videoMin": 9,
+      "gear": [],
+      "checked": "transcript",
+      "content": "„ohne Equipment“: Plank, Reverse Plank, Bauchübungen"
     },
     {
       "n": 26,
@@ -411,7 +516,12 @@
       ],
       "min": 14,
       "kind": "upper",
-      "id": "itnFtdDfZVw"
+      "id": "itnFtdDfZVw",
+      "videoMin": 18,
+      "gear": [],
+      "needs": "Handtuch in der Tür; Klimmzugstange optional",
+      "checked": "transcript",
+      "content": "Calisthenics Ganzkörper"
     },
     {
       "n": 27,
@@ -427,7 +537,12 @@
       ],
       "min": 60,
       "hard": true,
-      "id": "DmBRigBg9Y4"
+      "id": "DmBRigBg9Y4",
+      "videoMin": 64,
+      "gear": [],
+      "needs": "Handtuch empfohlen, Erhöhung (Sessel/Couch)",
+      "checked": "transcript",
+      "content": "Ganzkörper 60 Min: Liegestütz, Kniebeuge, Ausfallschritt, Sprünge, Plank, Rudern, Dips"
     },
     {
       "n": 28,
@@ -439,7 +554,10 @@
       ],
       "min": 30,
       "gear": [],
-      "id": "z37V3X6tPG4"
+      "id": "z37V3X6tPG4",
+      "videoMin": 35,
+      "checked": "chapters",
+      "content": "Schattenboxen in 5 Runden, laut Kapiteln ohne Equipment"
     },
     {
       "n": 29,
@@ -452,7 +570,12 @@
       ],
       "min": 25,
       "id": "dASt0QILjaQ",
-      "kind": "mobility"
+      "kind": "mobility",
+      "videoMin": 28,
+      "gear": [],
+      "needs": "Wand optional",
+      "checked": "transcript",
+      "content": "„braucht nichts außer sich selbst“"
     },
     {
       "n": 30,
@@ -488,7 +611,12 @@
       ],
       "min": 20,
       "kind": "mobility",
-      "id": "okUPOsb2YvI"
+      "id": "okUPOsb2YvI",
+      "videoMin": 22,
+      "gear": [],
+      "needs": "Matte; Stock, Handtuch oder T-Shirt; Wand",
+      "checked": "transcript",
+      "content": "Oberkörper-Mobility und Dehnen"
     },
     {
       "n": 33,
@@ -502,7 +630,13 @@
         "muscle:biceps",
         "muscle:abs"
       ],
-      "id": "ACYSKuwRBys"
+      "id": "ACYSKuwRBys",
+      "videoMin": 3,
+      "gear": [
+        "pullup_bar"
+      ],
+      "checked": "transcript",
+      "content": "Übersicht über 22 Übungen an der Stange (hoch, mittel, tief), keine Mitmach-Einheit"
     },
     {
       "n": 34,
@@ -530,7 +664,11 @@
       "gear": [
         "dumbbells"
       ],
-      "id": "07MVrxqsiIY"
+      "id": "07MVrxqsiIY",
+      "videoMin": 6,
+      "needs": "oder Wasserflaschen",
+      "checked": "transcript",
+      "content": "7 Curl-Varianten"
     },
     {
       "n": 36,
@@ -545,7 +683,10 @@
       "titleDe": "Bauch in 6 Minuten",
       "lang": "ru",
       "kind": "core",
-      "id": "x6HJTcuzl5I"
+      "id": "x6HJTcuzl5I",
+      "videoMin": 7,
+      "checked": "intro",
+      "content": "10 Bauchübungen je 30 s, 10 s Pause (Beschreibung); Transkript nur Intro"
     },
     {
       "n": 37,
@@ -566,7 +707,10 @@
         "prep",
         "break"
       ],
-      "id": "TiOO7kB5D8E"
+      "id": "TiOO7kB5D8E",
+      "videoMin": 21,
+      "checked": "intro",
+      "content": "laut Titel hochintensive Intervalle; Transkript nur Musik, Beschreibung ohne Material"
     },
     {
       "n": 38,
@@ -579,7 +723,12 @@
       ],
       "titleDe": "Bauchtraining ohne Pause",
       "lang": "ru",
-      "id": "e6s2b91-oEg"
+      "id": "e6s2b91-oEg",
+      "videoMin": 9,
+      "checked": "intro",
+      "content": "Bauch ohne Pause (Beschreibung); Transkript nur Intro",
+      "kind": "core",
+      "min": 9
     },
     {
       "n": 39,
@@ -597,7 +746,10 @@
       "lang": "ru",
       "kind": "upper",
       "gear": [],
-      "id": "9xM4v7XNTII"
+      "id": "9xM4v7XNTII",
+      "videoMin": 5,
+      "checked": "transcript",
+      "content": "Liegestütz-Varianten ohne Gewichte"
     },
     {
       "n": 40,
@@ -613,7 +765,13 @@
       ],
       "titleDe": "Liegestütze für den ganzen Oberkörper",
       "lang": "ru",
-      "id": "fI8wo6S_LzI"
+      "id": "fI8wo6S_LzI",
+      "videoMin": 5,
+      "gear": [],
+      "checked": "transcript",
+      "content": "Liegestütz-Varianten inkl. Plyo- und Archer-Liegestütz",
+      "kind": "upper",
+      "min": 5
     },
     {
       "n": 41,
@@ -630,7 +788,15 @@
       "titleDe": "Bestes Körpergewichts-Training: Cindy-Komplex",
       "lang": "ru",
       "hard": true,
-      "id": "LHb7AGqyK1A"
+      "id": "LHb7AGqyK1A",
+      "videoMin": 14,
+      "gear": [
+        "pullup_bar"
+      ],
+      "checked": "transcript",
+      "content": "Cindy: je Runde 5 Klimmzüge, 10 Liegestütze, 15 Kniebeugen",
+      "kind": "legs",
+      "min": 14
     },
     {
       "n": 42,
@@ -642,7 +808,14 @@
       ],
       "titleDe": "Der effektivste Weg zu einem definierten Körper",
       "lang": "ru",
-      "id": "n6LgD_U5KOg"
+      "id": "n6LgD_U5KOg",
+      "videoMin": 15,
+      "gear": [],
+      "checked": "transcript",
+      "content": "„braucht kein Equipment“: 18 Übungen je 30 s/10 s Pause in 3 Blöcken (Beine, Liegestütze, Bauch/Rücken)",
+      "kind": "legs",
+      "min": 15,
+      "hard": true
     },
     {
       "n": 43,
@@ -660,7 +833,10 @@
       "lang": "ru",
       "hard": true,
       "kind": "legs",
-      "id": "7peyzNmIulY"
+      "id": "7peyzNmIulY",
+      "videoMin": 7,
+      "checked": "intro",
+      "content": "Beine zu Hause (Beschreibung); Transkript nur Intro"
     },
     {
       "n": 44,
@@ -675,7 +851,14 @@
       ],
       "titleDe": "Haltung verbessern und Rückenschmerzen loswerden",
       "lang": "ru",
-      "id": "R9Z8y-kdpPo"
+      "id": "R9Z8y-kdpPo",
+      "videoMin": 12,
+      "gear": [],
+      "needs": "Handtuch",
+      "checked": "transcript",
+      "content": "5 Übungen für Haltung und Rücken, Handtuch unter der Brust",
+      "kind": "mobility",
+      "min": 12
     },
     {
       "n": 45,
@@ -693,7 +876,11 @@
       "min": 10,
       "hard": true,
       "kind": "speed",
-      "id": "Jmm3Smbp9KM"
+      "id": "Jmm3Smbp9KM",
+      "videoMin": 15,
+      "gear": [],
+      "checked": "transcript",
+      "content": "Skater Jumps, Split-Lunge-Sprünge, Pogo Jumps, hohe Sprünge"
     },
     {
       "n": 46,
@@ -705,7 +892,14 @@
         "muscle:back",
         "muscle:biceps"
       ],
-      "id": "dFEYmRVhlQQ"
+      "id": "dFEYmRVhlQQ",
+      "videoMin": 13,
+      "gear": [
+        "pullup_bar"
+      ],
+      "needs": "Widerstandsband optional",
+      "checked": "transcript",
+      "content": "Anleitung für hohe Klimmzüge, keine Mitmach-Einheit"
     },
     {
       "n": 48,
@@ -722,8 +916,13 @@
       ],
       "min": 10,
       "kind": "core",
-      "id": "VUF4Jezu54Y"
+      "id": "VUF4Jezu54Y",
+      "videoMin": 14,
+      "gear": [],
+      "needs": "Stufe/Erhöhung",
+      "checked": "transcript",
+      "content": "Einbeinige Übungen, Single Leg Glute Bridge, Gleichgewicht"
     }
   ],
-  "gearNote": "Material nur aus dem Titel abgeleitet (gear), Videos nicht angesehen. Ohne gear: Material unbekannt."
+  "gearNote": "Material aus Transkript und Beschreibung der Videos geprüft (19.12.), Bild nicht angesehen. gear = nötige Geräte aus deiner Liste; needs = Haushaltsdinge (Sofa, Handtuch, Wand). checked: transcript, chapters oder intro (nur Intro/Musik, Material unbekannt)."
 }

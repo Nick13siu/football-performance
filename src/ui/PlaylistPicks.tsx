@@ -10,10 +10,19 @@ export const MY_VIDEOS = 'myVideos';
 export const loadMyVideos = async () => ((await db.settings.get(MY_VIDEOS))?.value as MyVideo[] | undefined) ?? [];
 export const saveMyVideos = (list: MyVideo[]) => db.settings.put({ key: MY_VIDEOS, value: list });
 export const useMyVideos = () => useLiveQuery(loadMyVideos, []);
-const GEAR_LABEL: Record<string, string> = { dumbbells: 'Kurzhanteln', pullup_bar: 'Klimmzugstange', band: 'Bänder', plyobox: 'Plyobox' };
+const GEAR_LABEL: Record<string, string> = { dumbbells: 'Kurzhanteln', pullup_bar: 'Klimmzugstange', band: 'Bänder', plyobox: 'Plyobox', mat: 'Matte', table: 'Tisch' };
+/** Material eines Videos in einem Satz (geprüft aus Transkript/Beschreibung, siehe checked). */
+export function gearText(p: Pick): string {
+  const src = p.checked === 'chapters' ? 'laut Kapiteln' : 'laut Transkript';
+  if (!p.gear) return p.checked === 'intro' ? 'Material unbekannt (im Video nur Musik oder Intro)' : 'Material nicht geprüft';
+  const dev = p.gear.length ? `Gerät: ${p.gear.map((g) => GEAR_LABEL[g] ?? g).join(', ')}` : 'kein Gerät nötig';
+  return `${dev}${p.needs ? `, dazu ${p.needs}` : ''} (${src})`;
+}
+/** Zeitbedarf: echte Videolänge, sonst Minuten aus dem Titel. */
+export const pickMinutes = (p: Pick) => p.videoMin ?? p.min;
 const search = (t: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(t)}`;
 
-export interface Pick { n: number; title: string; titleDe?: string; lang?: string; category: string; why: string; use: string[]; min?: number; id?: string; hard?: boolean; kind?: 'speed' | 'legs' | 'upper' | 'zone2' | 'core' | 'mobility'; phases?: ('prep' | 'season' | 'break')[]; gear?: string[] }
+export interface Pick { n: number; title: string; titleDe?: string; lang?: string; category: string; why: string; use: string[]; min?: number; id?: string; hard?: boolean; kind?: 'speed' | 'legs' | 'upper' | 'zone2' | 'core' | 'mobility'; phases?: ('prep' | 'season' | 'break')[]; gear?: string[]; videoMin?: number; needs?: string; checked?: 'transcript' | 'chapters' | 'intro'; content?: string }
 export const PICKS = picks.picks as Pick[];
 export const PICK_ORDER = picks.order as string[];
 export const picksFor = (use: string | string[]) => { const u = Array.isArray(use) ? use : [use]; return PICKS.filter((p) => p.use.some((x) => u.includes(x))); };
@@ -33,10 +42,11 @@ export function PickRow({ pick, mine }: { pick: Pick; mine: MyVideo[] }) {
       <b className="small">{pickTitle(pick)}</b>
       {pick.titleDe && <div className="small muted">Original (russisch): {title}</div>}
       <div className="row small" style={{ gap: 6, flexWrap: 'wrap', marginTop: 2 }}>
-        {pick.min && <span className="pill">{pick.min} Min</span>}
+        {(pick.min || pick.videoMin) && <span className="pill">{pick.min && pick.videoMin && pick.videoMin !== pick.min ? `${pick.min} Min Training · Video ${pick.videoMin} Min` : `${pickMinutes(pick)} Min`}</span>}
         {pick.hard && <span className="pill warn">hart: 48 h vor dem Spiel nicht</span>}
-        {pick.kind && <span className="pill">{pick.gear ? (pick.gear.length ? `Material laut Titel: ${pick.gear.map((g) => GEAR_LABEL[g] ?? g).join(', ')}` : 'laut Titel ohne Geräte') : 'Material: im Titel nicht genannt'}</span>}
+        {(pick.kind || pick.checked) && <span className={`pill${pick.gear ? '' : ' warn'}`}>{gearText(pick)}</span>}
       </div>
+      {pick.content && <div className="small muted">Inhalt: {pick.content}</div>}
       {why && <div className="small muted">{why}</div>}
       {saved ? <div style={{ marginTop: 8 }}><VideoEmbed id={saved.id} start={saved.start} title={pickTitle(pick)} /></div> : (
         <>

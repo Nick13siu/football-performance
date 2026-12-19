@@ -7,7 +7,7 @@ import { effectiveType } from '../engine/dayContext';
 import { recommendToday, type LoadContext, type Recommendation } from '../engine/rules';
 import { workoutKind } from '../engine/weekPlan';
 import type { Home } from '../engine/homes';
-import { PICKS, pickTitle } from '../ui/PlaylistPicks';
+import { PICKS, pickTitle, gearText, pickMinutes } from '../ui/PlaylistPicks';
 import { useLoadContext } from '../ui/useTraining';
 import snacks from '../../content/snacks.json';
 import { snackSituation } from '../engine/snack';
@@ -120,7 +120,7 @@ export default function Dashboard() {
   );
 }
 
-/** Plan geht am heutigen Ort nicht (Material): Video aus der Playlist gleicher Art, Material laut Titel passend oder unbekannt. */
+/** Plan geht am heutigen Ort nicht (Material): Video aus der Playlist gleicher Art, Material laut Transkript passend oder unbekannt. */
 function homeRec(rec: Recommendation, home: Home, ctx: LoadContext): Recommendation & { videoN?: number } {
   const kind = workoutKind({ planId: rec.planId, sessionKey: rec.sessionKey, title: '', startedAt: '', legLoad: 'none', impact: 'none' });
   const have = new Set(home.equipment);
@@ -128,5 +128,5 @@ function homeRec(rec: Recommendation, home: Home, ctx: LoadContext): Recommendat
   const v = PICKS.find((p) => p.kind === kind && p.min && p.min >= (kind === 'core' || kind === 'mobility' ? 4 : 10) && (!p.hard || !near) && (!p.gear || p.gear.every((q) => have.has(q))));
   const why = `Eigentlich wäre „${rec.title}“ dran, dafür fehlt bei „${home.name}“ Material.`;
   if (!v) return { ...rec, planId: undefined, reasons: [why, 'Kein passendes Video gefunden. Im Wochenplaner siehst du, was hier geht.'] };
-  return { title: `${pickTitle(v)} (Video)`, reasons: [why, `Video aus deiner Playlist, ${v.min} Min${v.gear ? ', laut Titel ohne weiteres Material' : ', Material laut Titel unbekannt'}.`, ...rec.reasons], sources: rec.sources, videoN: v.n };
+  return { title: `${pickTitle(v)} (Video)`, reasons: [why, `Video aus deiner Playlist, ${pickMinutes(v)} Min, ${gearText(v)}.`, ...rec.reasons], sources: rec.sources, videoN: v.n };
 }

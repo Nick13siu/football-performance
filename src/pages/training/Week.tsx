@@ -6,7 +6,7 @@ import { db } from '../../db/db';
 import type { EventType, Expected } from '../../db/types';
 import { DEFAULT_CAPACITY, planDays, type Kind, type Pin, type Pins, type PlanDay, type PlannedSession, type WeekInfo } from '../../engine/weekPlan';
 import { BUDGET_KINDS, PHASES, resolvePhase, type Budget } from '../../engine/phase';
-import PlaylistPicks, { PICKS, pickTitle } from '../../ui/PlaylistPicks';
+import PlaylistPicks, { PICKS, pickTitle, gearText, pickMinutes } from '../../ui/PlaylistPicks';
 import { loadHomes } from '../../ui/useHomes';
 import { planGear } from '../../engine/homes';
 import type { VideoPick } from '../../engine/weekPlan';
@@ -23,7 +23,7 @@ const WD_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const time = (iso: string) => new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 const dm = (d: Date) => d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
 const EXPECTED: { id: Expected; label: string }[] = [{ id: 'light', label: 'Leicht' }, { id: 'normal', label: 'Normal' }, { id: 'hard', label: 'Hart' }];
-const VIDEOS: VideoPick[] = PICKS.map((p) => ({ n: p.n, title: pickTitle(p), kind: p.kind, min: p.min, hard: p.hard, phases: p.phases, gear: p.gear }));
+const VIDEOS: VideoPick[] = PICKS.map((p) => ({ n: p.n, title: pickTitle(p), kind: p.kind, min: pickMinutes(p), hard: p.hard, phases: p.phases, gear: p.gear }));
 const ZONE2_EX = new Set(['easy_run', 'long_run', 'peloton_recovery', 'tempo_run', 'int_4x4', 'int_15_15', 'rsa_sprints', 'fartlek']);
 
 export default function Week() {
@@ -190,7 +190,7 @@ export default function Week() {
                     {open === k && <ul style={{ margin: '6px 0', paddingLeft: 18 }}>{s.reasons.map((r, j) => <li key={j} className="small muted">{r}</li>)}</ul>}
                     {!s.done && s.planId.startsWith('video:') && (
                       <>
-                        <div className="small muted">Video aus deiner Playlist{s.gearUnknown ? ' · Material laut Titel unbekannt, kurz prüfen' : ' · laut Titel ohne weiteres Material'}</div>
+                        <div className="small muted">Video aus deiner Playlist · {(() => { const pk = PICKS.find((p) => `video:${p.n}` === s.planId); return pk ? gearText(pk) : 'Material nicht geprüft'; })()}</div>
                         <div className="row" style={{ marginTop: 6 }}>
                           <Link className="btn primary" to={`/training/videos?focus=pick-${s.planId.slice(6)}`}>▶ Video</Link>
                           {isToday && <button className="btn" onClick={() => logVideo(s.planId, s.title, s.minutes, s.kind)}>✓ Gemacht</button>}
