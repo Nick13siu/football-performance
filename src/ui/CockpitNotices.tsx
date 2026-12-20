@@ -19,11 +19,11 @@ export default function CockpitNotices() {
   const pct = d.trend.change != null ? Math.round(d.trend.change * 100) : 0;
   return (
     <>
-      {isVacationActive(d.vac) && <div className="notice small" style={{ marginBottom: 12 }}><b>Urlaubsmodus bis {new Date(d.vac!.to + 'T12:00').toLocaleDateString('de-DE')}</b>: Vorschläge nur mit deinem Urlaubs-Equipment, keine Abfrage nach Vereinsterminen. <Link to="/settings" style={{ textDecoration: 'underline' }}>Ändern</Link></div>}
+      {isVacationActive(d.vac) && <div className="notice small" style={{ marginBottom: 12 }}><b>Urlaubsmodus bis {new Date(d.vac!.to + 'T12:00').toLocaleDateString('de-DE')}</b> · nur Urlaubs-Equipment. <Link to="/settings" style={{ textDecoration: 'underline' }}>Ändern</Link></div>}
       {isVacationActive(d.vac) && <PlaylistPicks use="vacation" title="Ohne Geräte im Urlaub (aus deiner Playlist)" />}
-      {d.trend.spike && <div className="notice small" style={{ marginBottom: 12 }}><b>Belastung deutlich höher als zuletzt</b> (+{pct} % gegenüber dem Schnitt der Vorwochen). Zusatzeinheiten diese Woche eher locker halten. Ein festes Verhältnis als Verletzungsampel ist wissenschaftlich umstritten, deshalb nur ein Hinweis. <Link to="/training/history" style={{ textDecoration: 'underline' }}>Verlauf</Link></div>}
-      {d.deload.needed && <div className="notice small" style={{ marginBottom: 12 }}><b>Entlastungswoche?</b> {d.deload.reasons.join(' ')} {DELOAD_TEXT}</div>}
-      {d.hasData && (d.backup == null || d.backup >= 30) && <div className="notice small" style={{ marginBottom: 12 }}><b>Backup</b>: {d.backup == null ? 'noch keins gespeichert' : `letztes vor ${d.backup} Tagen`}. Einmal im Monat sichern, z. B. in „Dateien“ (iCloud). <Link to="/settings" style={{ textDecoration: 'underline' }}>Jetzt sichern</Link></div>}
+      {d.trend.spike && <div className="notice small" style={{ marginBottom: 12 }}><b>Belastung +{pct} % ➔ Extras diese Woche locker.</b> <details><summary>Warum?</summary>Gegenüber dem Schnitt der Vorwochen. Ein festes Verhältnis als Verletzungsampel ist wissenschaftlich umstritten, deshalb nur ein Hinweis. <Link to="/training/history" style={{ textDecoration: 'underline' }}>Verlauf</Link></details></div>}
+      {d.deload.needed && <div className="notice small" style={{ marginBottom: 12 }}><b>Entlastungswoche empfohlen.</b> <details><summary>Warum?</summary>{d.deload.reasons.join(' ')} {DELOAD_TEXT}</details></div>}
+      {d.hasData && (d.backup == null || d.backup >= 30) && <div className="notice small" style={{ marginBottom: 12 }}><b>Backup</b>: {d.backup == null ? 'noch keins' : `vor ${d.backup} Tagen`}. <Link to="/settings" style={{ textDecoration: 'underline' }}>Jetzt sichern</Link></div>}
     </>
   );
 }

@@ -12,6 +12,8 @@ import { exerciseHistory, suggest } from '../../engine/progression';
 import { useTrainingPrefs } from '../../ui/useTrainingPrefs';
 import { beep, unlockAudio, useWakeLock } from '../../ui/workoutTools';
 import IntervalTimer from '../../ui/IntervalTimer';
+import ExerciseAnim from '../../ui/anim/ExerciseAnim';
+import { animFor } from '../../ui/anim/library';
 import { alternatives, type SwapMode } from '../../engine/swap';
 
 const parseRest = (rest?: string) => { const m = rest?.match(/(\d+(?:,\d+)?)/); if (!m) return 90; const n = Number(m[1].replace(',', '.')); return /min/i.test(rest!) ? Math.round(n * 60) : n; };
@@ -88,6 +90,11 @@ export default function Workout() {
         return (
           <div className="card" key={eid}>
             <div className="row" style={{ justifyContent: 'space-between' }}><Link to={`/training/exercise/${eid}`}><b>{ex.name}</b></Link><span className="small muted">Pause {rest}</span></div>
+            {!finished && <details className="small" style={{ margin: '4px 0' }}><summary className="muted" style={{ cursor: 'pointer' }}>ⓘ So geht’s</summary>
+              {animFor(ex.id) && <ExerciseAnim anim={animFor(ex.id)!} height={150} caption={`Bewegungsablauf: ${ex.name}`} />}
+              <ol className="steps">{ex.steps.slice(0, 3).map((st, i) => <li key={i}>{st}</li>)}</ol>
+              <Link to={`/training/exercise/${eid}`} style={{ textDecoration: 'underline' }}>Alles zur Übung</Link>
+            </details>}
             {!finished && <div className="row small" style={{ gap: 12, margin: '4px 0 2px' }}>
               {(ex.legLoad === 'medium' || ex.legLoad === 'high' || ex.impact !== 'none') && <button className="linkbtn" onClick={() => setSwap(swap?.eid === eid && swap.mode === 'joint' ? null : { eid, mode: 'joint' })}>Knie/Sprunggelenk zwickt</button>}
               <button className="linkbtn" onClick={() => setSwap(swap?.eid === eid && swap.mode === 'equipment' ? null : { eid, mode: 'equipment' })}>Ohne Geräte</button>
@@ -108,7 +115,7 @@ export default function Workout() {
             })()}
             {ex.zone && paceText(ex.zone, pace?.zones ?? null) && <div className="small" style={{ color: 'var(--accent)', marginTop: 4 }}>Pace {paceText(ex.zone, pace?.zones ?? null)}</div>}
             <div className="small muted" style={{ margin: '4px 0 10px' }}>Ziel: {target}{item?.note ? ` · ${item.note}` : ''}{prev ? ` · Letztes Mal: ${prev.map((l) => `${toInput(l[primaryField] as number | undefined) || '–'}${l.weightKg ? `×${l.weightKg}kg` : ''}${l.meters && isRun ? ` (${l.meters / 1000} km)` : ''}`).join(', ')}` : ''}</div>
-            {sug && <div className="notice small" style={{ marginBottom: 10 }}><b>Heute: {sugKg != null ? `${String(sugKg).replace('.', ',')} kg × ` : ''}{sug.target}</b><br />{sug.short ? <><span>{sug.short}</span><details className="muted"><summary>Warum genau?</summary>{sug.text}</details></> : <span className="muted">{sug.text}</span>}</div>}
+            {sug && <details className="sugchip small"><summary><b>{sug.short ?? `${sugKg != null ? `${String(sugKg).replace('.', ',')} kg × ` : ''}${sug.target}`}</b> <span className="muted">ⓘ</span></summary>{sug.text}</details>}
             <div className={`setrow small muted ${isRun ? '' : 'rir'}`}><span>#</span><span>{primaryLabel}</span><span>{isRun ? 'km (opt.)' : 'kg (opt.)'}</span>{!isRun && <span title="Wiederholungen in Reserve">RIR</span>}<span /></div>
             {logs.filter((l) => l.exerciseId === eid).sort((a, b) => a.setIndex - b.setIndex).map((l) => (
               <div className={`setrow ${isRun ? '' : 'rir'}`} key={l.id}>

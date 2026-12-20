@@ -1,5 +1,12 @@
 [
   {
+    "id": "n-2026-12-20-compact",
+    "date": "2026-12-20",
+    "title": "Weniger Text, gleicher Nutzen",
+    "text": "Cockpit mit einer Tageskarte: Einheit, ein Satz, Starten. Gründe, Essen und Quellen unter „Warum? ▾“. Gewichtsvorschlag als Chip (↑ 14 kg). Teller-Regel entfernt. Wochenziel jetzt unter Training → Woche.",
+    "to": "/"
+  },
+  {
     "id": "n-2026-12-19-coach",
     "date": "2026-12-19",
     "title": "Dein Coach im Cockpit",
@@ -81,7 +88,7 @@
     "date": "2026-12-18",
     "title": "Wochenziel und Zeitbudget",
     "text": "Im Cockpit: Ring mit Serie und kurze Einheiten für 10 bis 45 Minuten.",
-    "to": "/?focus=goal"
+    "to": "/training/week?focus=goal"
   },
   {
     "id": "n-2026-12-18-tournament",

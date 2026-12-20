@@ -12,6 +12,13 @@ import { effectiveBudget, setPrefs, useTrainingPrefs, type TrainingPrefs } from 
 import TrainingTabs from './TrainingTabs';
 import { savePins, setExpected } from '../../ui/weekPins';
 import { computeWeekPlan, useWeekPlanData, VIDEOS } from '../../ui/useWeekPlan';
+import { MotivationCard } from '../../ui/MotivationCards';
+import { useLoadContext } from '../../ui/useTraining';
+
+function WeekGoal({ planOk }: { planOk?: (id: string) => boolean }) {
+  const lc = useLoadContext();
+  return lc ? <MotivationCard ctx={lc.ctx} planOk={planOk ?? lc.vacationOk} /> : null;
+}
 
 const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 const WD_ORDER = [1, 2, 3, 4, 5, 6, 0];
@@ -193,6 +200,7 @@ export default function Week() {
         );
       })}
 
+      <WeekGoal planOk={planOk} />
       <PlannerSettings prefs={prefs} budget={budget} phaseName={PHASES[ph.phase].name} />
       <p className="small muted" style={{ padding: '0 4px' }}>Die Ampel ist dieselbe wie bei der Tagesempfehlung. Reihenfolge, 48-h-Abstände, Kapazitätspunkte und Zeitgrenzen sind Planungsregeln der App, nicht wissenschaftlich belegt. 1–2 Kraft-Einheiten pro Woche in der Saison stützen sich auf Silva 2015 (<Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link>). Gestrichelt = geplant, durchgezogen = erledigt. Der Plan rechnet sich bei jedem Öffnen neu (Check-in, Anstrengung nach dem Training, neue Termine); von dir festgelegte Tage bleiben stehen.</p>
     </>

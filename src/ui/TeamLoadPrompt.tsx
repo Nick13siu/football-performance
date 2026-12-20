@@ -40,9 +40,9 @@ export default function TeamLoadPrompt() {
   return (
     <div className="card" id="team" style={{ borderColor: 'var(--accent)' }}>
       <h2>Wie hart war es?</h2>
-      <p className="small" style={{ margin: 0 }}>10 Sekunden je Termin. Daraus rechnet die App deine echte Belastung (Minuten × Anstrengung).</p>
+
       {data.open.map((e) => <Rate key={e.id} e={e} type={effectiveType(e, data.ov)} />)}
-      <p className="small muted" style={{ marginBottom: 0 }}>Methode: Session-RPE nach Foster 2001. Verlauf unter <Link to="/training/history" style={{ textDecoration: 'underline' }}>Training → Verlauf</Link>.</p>
+      <details className="small muted" style={{ marginTop: 8 }}><summary>Warum?</summary>Minuten × Anstrengung ergibt deine echte Belastung (Session-RPE, Foster 2001). Verlauf unter <Link to="/training/history" style={{ textDecoration: 'underline' }}>Training → Verlauf</Link>.</details>
     </div>
   );
 }

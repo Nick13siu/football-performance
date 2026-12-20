@@ -7,7 +7,12 @@ import type { PlanDay, PlannedSession } from './weekPlan';
  * Formulierungen sind Planungsregeln der App; Ernährung nach Abreu 2021 (Spieltag, auf Trainingstage übertragen),
  * ohne Grammangaben (Nicks Wunsch vom 18.12.).
  */
-export interface Briefing { what: string; why: string; food: string; sources: string[]; session?: PlannedSession; fixedPlan?: { planId?: string; sessionKey?: string } }
+export interface Briefing {
+  /** Kopfzeile der Karte: was heute dran ist, ganz knapp. */
+  head: string;
+  /** Ein Satz, höchstens 10 Wörter: warum (Nicks Regel vom 20.12.). */
+  reason: string;
+  what: string; why: string; food: string; sources: string[]; session?: PlannedSession; fixedPlan?: { planId?: string; sessionKey?: string } }
 
 export interface BriefingInput {
   now: Date;
@@ -37,6 +42,15 @@ export function hoursSinceHardLegs(now: Date, events: CalendarEvent[], workouts:
   if (!times.length) return undefined;
   return Math.floor((t - Math.max(...times)) / 3600e3);
 }
+
+const REASON: Record<PlannedSession['kind'], string> = {
+  speed: 'Beine frisch ➔ heute Antritt trainieren.',
+  legs: 'Genug Abstand zum Spiel ➔ Kraft für die Beine.',
+  upper: 'Beine erholen sich ➔ heute Oberkörper.',
+  zone2: 'Lockere Grundlage, schont die Beine.',
+  core: 'Stabiler Rumpf für Zweikampf, kostet kaum Erholung.',
+  mobility: 'Locker bleiben ohne neue Ermüdung.',
+} as Record<PlannedSession['kind'], string>;
 
 const sleptWell = (c?: CheckIn) => !!c && ((c.sleepHours ?? 0) >= 8 || (c.sleepQuality ?? 0) >= 4);
 
@@ -76,8 +90,8 @@ function foodFor(inp: BriefingInput): { text: string; sources: string[] } {
     const mealText = meal.getHours() >= 10 ? `Gegen ${hm(meal)} Uhr eine Mahlzeit mit Beilage (Reis, Nudeln), ` : '';
     return { text: `${mealText}1–2 h vor dem Training höchstens noch eine Banane – und ${shake}.`, sources: ['abreu2021nutrition', 'heuristic'] };
   }
-  if (day.sessions.some((s) => !s.done && s.kind !== 'mobility')) return { text: `Normal essen nach Teller-Regel (je ein Drittel Beilage, Gemüse, Eiweiß) und ${shake}.`, sources: ['heuristic'] };
-  return { text: 'Ruhetag-Teller: halber Teller Gemüse und Obst, Eiweiß zu jeder Mahlzeit.', sources: ['abreu2021nutrition'] };
+  if (day.sessions.some((s) => !s.done && s.kind !== 'mobility')) return { text: `Normal essen mit Beilage, Gemüse und Eiweiß – und ${shake}.`, sources: ['heuristic'] };
+  return { text: 'Ruhetag: viel Gemüse und Obst, Eiweiß zu jeder Mahlzeit.', sources: ['abreu2021nutrition'] };
 }
 
 export function coachBriefing(inp: BriefingInput): Briefing {
@@ -86,14 +100,15 @@ export function coachBriefing(inp: BriefingInput): Briefing {
   const food = foodFor(inp);
   const club = day.club ? `${hm(new Date(day.club.start))} Uhr` : undefined;
   const sources = new Set<string>(['heuristic', ...food.sources]);
-  const done = (w: string, why: string, extra: Partial<Briefing> = {}): Briefing => ({ what: w, why, food: food.text, sources: [...sources], ...extra });
+  const cautionShort = rd?.level === 'yellow' ? 'Check-in gelb ➔ Umfang etwas runter.' : rd?.level === 'red' ? 'Check-in rot ➔ heute nur locker.' : '';
+  const done = (head: string, reason: string, w: string, why: string, extra: Partial<Briefing> = {}): Briefing => ({ head, reason, what: w, why, food: food.text, sources: [...sources], ...extra });
 
   if (rd?.noTraining) {
-    return done(ctx.day.daysToMatch === 0 ? 'Nicht spielen und dem Trainer früh Bescheid geben.' : 'Kein Training, auskurieren.',
+    return done(ctx.day.daysToMatch === 0 ? 'Nicht spielen' : 'Kein Training', 'Krank laut Check-in ➔ erst auskurieren.', ctx.day.daysToMatch === 0 ? 'Nicht spielen und dem Trainer früh Bescheid geben.' : 'Kein Training, auskurieren.',
       'Laut Check-in bist du krank. Ausruhen geht vor, danach steigst du schrittweise wieder ein.');
   }
   if (ctx.day.daysToMatch === 0 && day.match) {
-    return done(`Spiel, Anstoß ${hm(new Date(day.match.start))} Uhr. Aufwärmen nach deinem Spieltag-Ablauf, keine Zusatzeinheit.`,
+    return done(`Spiel · Anstoß ${hm(new Date(day.match.start))}`, 'Heute zählt nur das Spiel.', `Spiel, Anstoß ${hm(new Date(day.match.start))} Uhr. Aufwärmen nach deinem Spieltag-Ablauf, keine Zusatzeinheit.`,
       'Alles, was du heute machst, soll dich frisch und voller Energie an den Anstoß bringen.');
   }
   const caution = rd?.level === 'yellow' ? ' Dein Check-in zeigt Einschränkungen: Umfang etwas runter, nicht bis zur Ausbelastung.' : rd?.level === 'red' ? ' Dein Check-in zeigt deutliche Warnsignale: heute nur locker.' : '';
@@ -104,15 +119,15 @@ export function coachBriefing(inp: BriefingInput): Briefing {
     if (ctx.day.daysSinceMatch === 1 && f.planId === 'recovery') {
       const min = ctx.lastMatchMinutes;
       const what = f.text.match(/z\. B\. ([^.]+?)\./)?.[1];
-      return done(`Regeneration${what ? ` mit ${what}` : ''}. Oberkörper nur, wenn du dich frisch fühlst.`,
+      return done(`Regeneration${what ? ` · ${what}` : ''}`, cautionShort || (min != null ? `${min} Spielminuten gestern ➔ heute erholen.` : 'Nach dem Spiel ➔ heute erholen.'), `Regeneration${what ? ` mit ${what}` : ''}. Oberkörper nur, wenn du dich frisch fühlst.`,
         `Nach ${min != null ? `deinen ${min} Spielminuten` : 'dem Spiel'} gestern braucht dein Körper Erholung: Durchblutung statt neuer Reiz, damit du zum nächsten Training wieder spritzig bist.${caution}`,
         { fixedPlan: { planId: f.planId, sessionKey: f.sessionKey } });
     }
     if (ctx.day.daysToMatch === 1) {
-      return done(`Höchstens ${f.title}${club ? `, dazu Abschlusstraining um ${club}` : ''}.`,
+      return done(`${f.title}${club ? ` · Abschluss ${club}` : ''}`, 'Morgen Spiel ➔ heute Energie sparen.', `Höchstens ${f.title}${club ? `, dazu Abschlusstraining um ${club}` : ''}.`,
         'Morgen ist Spiel: Heute sparst du Energie, leichte Aktivierung hält dich beweglich.', { fixedPlan: { planId: f.planId, sessionKey: f.sessionKey } });
     }
-    return done(`${f.title}. ${f.text}`, `Gestern wenig Einsatzzeit: Der Ausgleichsreiz sorgt dafür, dass deine Fitness nicht leidet.${caution}`, { fixedPlan: { planId: f.planId, sessionKey: f.sessionKey } });
+    return done(f.title, cautionShort || 'Wenig Einsatzzeit ➔ Ausgleich für deine Fitness.', `${f.title}. ${f.text}`, `Gestern wenig Einsatzzeit: Der Ausgleichsreiz sorgt dafür, dass deine Fitness nicht leidet.${caution}`, { fixedPlan: { planId: f.planId, sessionKey: f.sessionKey } });
   }
 
   const open = day.sessions.filter((s) => !s.done);
@@ -120,12 +135,12 @@ export function coachBriefing(inp: BriefingInput): Briefing {
     const s = open[0];
     const when = day.club ? (s.planId === 'speed_pre_training' ? ` (direkt vor deinem Teamtraining um ${club})` : `, dazu Teamtraining um ${club}`) : '';
     const more = open[1] ? ` Danach noch: ${open[1].title}.` : '';
-    return done(`${s.title}, ${s.minutes} Min${when}.${more}`, `${whyFor(s, inp)}${caution}${comeback}`, { session: s });
+    return done(`${s.title} · ${s.minutes} Min${day.club && s.planId === 'speed_pre_training' ? ` · vor ${hm(new Date(day.club.start))}` : ''}`, cautionShort || (ctx.returnAfterBreakDays ? 'Nach der Pause ➔ dosiert einsteigen.' : REASON[s.kind] ?? REASON.mobility), `${s.title}, ${s.minutes} Min${when}.${more}`, `${whyFor(s, inp)}${caution}${comeback}`, { session: s });
   }
-  if (day.sessions.length) return done(`Erledigt: ${day.sessions.map((s) => s.title).join(', ')}. Gut gemacht.`, 'Jetzt zählt die Erholung, damit du für die nächste Einheit wieder frisch bist.');
+  if (day.sessions.length) return done('Alles erledigt ✓', 'Gut gemacht ➔ jetzt erholen.', `Erledigt: ${day.sessions.map((s) => s.title).join(', ')}. Gut gemacht.`, 'Jetzt zählt die Erholung, damit du für die nächste Einheit wieder frisch bist.');
   if (day.club) {
     const near = ctx.day.daysToMatch !== undefined && ctx.day.daysToMatch <= 2;
-    return done(`Nur Teamtraining um ${club}, keine Zusatzeinheit.`, `Das Teamtraining ist heute deine Belastung${near ? ', so kurz vor dem Spiel braucht es nicht mehr' : ''}.${caution}${comeback}`);
+    return done(`Teamtraining · ${club}`, cautionShort || 'Teamtraining reicht heute als Belastung.', `Nur Teamtraining um ${club}, keine Zusatzeinheit.`, `Das Teamtraining ist heute deine Belastung${near ? ', so kurz vor dem Spiel braucht es nicht mehr' : ''}.${caution}${comeback}`);
   }
-  return done('Ruhetag, keine Einheit geplant.', 'Erholung gehört zum Training: Heute holst du dir die Frische für die nächsten Einheiten.');
+  return done('Ruhetag', 'Erholung holt dir die Frische zurück.', 'Ruhetag, keine Einheit geplant.', 'Erholung gehört zum Training: Heute holst du dir die Frische für die nächsten Einheiten.');
 }

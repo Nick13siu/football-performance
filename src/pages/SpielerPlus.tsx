@@ -1,3 +1,4 @@
+import { calendarAgeHours, STALE_HOURS } from '../ui/useFeed';
 import ClubBreakCard from '../ui/ClubBreakCard';
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -28,6 +29,7 @@ export default function SpielerPlus() {
           <span>{configured ? (connected ? 'Verbunden' : status.lastError ? 'Fehler' : 'Noch nicht abgerufen') : 'Nicht eingerichtet'}</span>
           <span className={`pill ${connected ? 'ok' : status.lastError ? 'danger' : ''}`}>{connected ? 'OK' : status.lastError ? 'Fehler' : '–'}</span>
         </div>
+        {(calendarAgeHours(status.dataTime) ?? 0) >= STALE_HOURS && <div className="notice small" style={{ margin: '8px 0' }}><b>Daten sind älter als {STALE_HOURS} Stunden.</b> Der Abruf bei GitHub läuft alle 2 Stunden. <details><summary>Was tun?</summary>GitHub schaltet zeitgesteuerte Abläufe in öffentlichen Repos nach 60 Tagen ohne Aktivität ab. Dann im Repo unter Actions → „Deploy to GitHub Pages“ auf „Enable workflow“ tippen oder einmal etwas ändern.</details></div>}
         <ul className="list small">
           <li><span className="muted">Letzte Aktualisierung</span><span>{status.lastSuccess ? fmtDateTime(status.lastSuccess) : '–'}</span></li>
           {status.dataTime && <li><span className="muted">Daten von SpielerPlus geholt</span><span>{fmtDateTime(status.dataTime)}</span></li>}

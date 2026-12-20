@@ -19,6 +19,10 @@ import { loadGarmin, loadImported, openActivities } from '../garmin/sync';
 export interface FeedTask extends OpenEntry { prio: number }
 export interface NewsItem { id: string; date: string; title: string; text: string; to: string }
 
+/** Ab so vielen Stunden gilt der Kalender als veraltet (Workflow läuft alle 2 h; GitHub stoppt Zeitpläne nach 60 Tagen ohne Repo-Aktivität). */
+export const STALE_HOURS = 12;
+export const calendarAgeHours = (dataTime: string | undefined, now = new Date()) => (dataTime ? Math.floor((now.getTime() - Date.parse(dataTime)) / 3600e3) : undefined);
+
 /** Alle Aufgaben für Glocke und Cockpit. */
 export async function loadTasks(now = new Date()): Promise<FeedTask[]> {
   const [events, loads, overrides, vac, profile, pace, lastTest, checkin, workouts, prefs, backup, nData] = await Promise.all([
@@ -44,7 +48,7 @@ export async function loadTasks(now = new Date()): Promise<FeedTask[]> {
     const fifa = workouts.filter((w) => w.planId === 'fifa11_part2' && w.finishedAt && new Date(w.finishedAt) >= mon).length;
     if (fifa < 2 && now.getDay() !== 0) tasks.push({ id: 'fifa', text: `FIFA 11+ Teil 2 diese Woche ${fifa}/2 (12 Min)`, to: '/training/plan/fifa11_part2', label: 'Block', prio: 7 });
     const p = weekProgress(workouts, weeklyTarget(prefs, resolvePhase(prefs.phase, events, now, ov, vacation).phase), now);
-    if (p.done < p.target) tasks.push({ id: 'goal', text: `Wochenziel ${p.done}/${p.target} Zusatzeinheiten`, to: '/?focus=goal', label: 'Ziel', prio: 8 });
+    if (p.done < p.target) tasks.push({ id: 'goal', text: `Wochenziel ${p.done}/${p.target} Zusatzeinheiten`, to: '/training/week?focus=goal', label: 'Ziel', prio: 8 });
   }
   // Wochen-Briefing: So ab 16 Uhr und Mo, wenn Vereinstrainings der nächsten 7 Tage noch ohne erwartete Intensität sind.
   if (!vacation && ((now.getDay() === 0 && now.getHours() >= 16) || now.getDay() === 1)) {
@@ -56,6 +60,9 @@ export async function loadTasks(now = new Date()): Promise<FeedTask[]> {
   }
   const garminOpen = openActivities(await loadGarmin(), await loadImported(), now).length;
   if (garminOpen) tasks.push({ id: 'garmin', text: `${garminOpen} neue Garmin-Aktivität${garminOpen === 1 ? '' : 'en'} übernehmen oder ignorieren`, to: '/training/log?focus=garmin', label: 'Garmin', prio: 4 });
+  const sync = await db.syncStatus.get('spielerplus');
+  const age = calendarAgeHours(sync?.dataTime, now);
+  if (age != null && age >= STALE_HOURS) tasks.push({ id: 'stale', text: `Kalender-Daten sind ${age >= 48 ? `${Math.floor(age / 24)} Tage` : `${age} h`} alt: automatischer Abruf prüfen`, to: '/settings/spielerplus', label: 'Prüfen', prio: 2 });
   if ((nData > 0 || workouts.length > 0) && (backup == null || backup >= 30)) tasks.push({ id: 'backup', text: backup == null ? 'Noch kein Backup gespeichert' : `Letztes Backup vor ${backup} Tagen`, to: '/settings?focus=data', label: 'Sichern', prio: 9 });
   return tasks.sort((a, b) => a.prio - b.prio);
 }

@@ -126,5 +126,22 @@ details.card > summary::after { content: ' ▾'; color: var(--muted); }
 details.card[open] > summary::after { content: ' ▴'; }
 
 .coach { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
-.coach .coach-line { margin: 6px 0; font-size: 15px; line-height: 1.45; }
-.coach .coach-line b { color: var(--accent); }
+.hero-top { display: flex; align-items: center; gap: 8px; }
+.hero-status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text); text-decoration: none; }
+.hero-status .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.hero-head { font-size: 20px; font-weight: 700; line-height: 1.25; margin-top: 12px; }
+.hero-reason { font-size: 15px; color: var(--muted); margin-top: 4px; }
+.hero-more { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.hero-more p { margin: 6px 0; font-size: 14px; line-height: 1.45; }
+.hero-more b { color: var(--accent); }
+.hero-more a, .linkbtn { text-decoration: underline; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--warn); cursor: pointer; }
+.minitile { display: flex; align-items: center; gap: 10px; padding: 12px 14px; text-decoration: none; color: var(--text); }
+.minitile .ico { font-size: 22px; }
+.minitile b { font-size: 14px; display: block; color: var(--text); } .minitile span { font-size: 12px; color: var(--muted); }
+.weekline { display: block; text-align: center; font-size: 13px; color: var(--muted); padding: 4px 0 12px; text-decoration: none; }
+.weekline b { color: var(--text); }
+
+.sugchip { display: block; margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border)); }
+.sugchip > summary { list-style: none; cursor: pointer; } .sugchip > summary::-webkit-details-marker { display: none; }
+.sugchip[open] { color: var(--text); } .sugchip[open] > summary { margin-bottom: 6px; }

@@ -2,103 +2,44 @@ import { Link } from 'react-router-dom';
 import { useCalendar } from '../ui/useCalendar';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
-import { countdown, fmtDateTime, fmtTime, TYPE_LABEL } from '../ui/format';
-import { effectiveType } from '../engine/dayContext';
 import { useLoadContext } from '../ui/useTraining';
 import snacks from '../../content/snacks.json';
 import { snackSituation } from '../engine/snack';
-import { ReadinessCard } from './Health';
-import { dailyTip } from '../engine/tips';
 import TeamLoadPrompt from '../ui/TeamLoadPrompt';
-import { MotivationCard, OpenEntriesCard } from '../ui/MotivationCards';
+import { WeekLine } from '../ui/MotivationCards';
 import CockpitNotices from '../ui/CockpitNotices';
-import { setEventSkipped } from '../ui/loadEvents';
 import CoachCard from '../ui/CoachCard';
 
-const TAG_TEXT: Record<string, string> = {
-  MD: 'Spieltag', 'MD-1': 'Tag vor dem Spiel', 'MD-2': '2 Tage vor dem Spiel', 'MD-3': '3 Tage vor dem Spiel',
-  'MD-4': '4 Tage vor dem Spiel', 'MD+1': 'Tag nach dem Spiel', 'MD+2': '2 Tage nach dem Spiel',
-};
-
+/** Cockpit (20.12.): eine Tageskarte, offene Abfragen nur bei Bedarf, zwei Kacheln, eine Wochenzeile. */
 export default function Dashboard() {
   const data = useCalendar();
   const sync = useLiveQuery(() => db.syncStatus.get('spielerplus'));
   const lc = useLoadContext();
   if (!data || !lc) return null;
-  const vacOk = lc.vacationOk;
   const { ctx, overrides, events } = data;
   const snack = snacks.situations.find((x) => x.id === snackSituation(ctx, overrides));
-  const today = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
-  const tip = dailyTip();
+  const tag = ctx.matchdayTag;
+  const mobility = lc.sitting && tag !== 'MD' ? 'Hüfte & Rücken · 5 Min' : tag === 'MD+1' ? 'Blackroll · 15 Min' : tag === 'MD' ? 'Im Aufwärmen' : 'Nach dem Training rollen';
   return (
     <>
-      <CoachCard />
-      <div className="card">
-        <h2>Heute</h2>
-        <div className="big" style={{ textTransform: 'capitalize' }}>{today}</div>
-        {ctx.matchdayTag && <div style={{ marginTop: 8 }}><span className="pill accent">{ctx.matchdayTag}</span> <span className="muted small">{TAG_TEXT[ctx.matchdayTag]}</span></div>}
-        {ctx.eventsToday.length === 0
-          ? <p className="muted small">Keine Termine heute.</p>
-          : <ul className="list">{ctx.eventsToday.map((e) => <li key={e.id}><span>{e.title}</span><span className="muted small">{fmtTime(e.start)} · {TYPE_LABEL[effectiveType(e, overrides)]}</span></li>)}</ul>}
-      </div>
-      <CockpitNotices />
-      <TeamLoadPrompt />
-      <OpenEntriesCard />
-      <div className="grid2">
-        <div className="card">
-          <h2>Nächstes Spiel</h2>
-          {ctx.nextMatch ? <><div className="big">{countdown(ctx.nextMatch.start)}</div><div className="muted small">{ctx.nextMatch.title}<br />{fmtDateTime(ctx.nextMatch.start)}</div>
-            {new Date(ctx.nextMatch.start).getTime() - Date.now() < 3 * 864e5 && <button className="small" style={{ background: 'none', border: 0, padding: '6px 0 0', color: 'var(--warn)', textAlign: 'left' }} onClick={() => { if (window.confirm('Spiel entfällt (z. B. Platzsperre)? Die App plant dann ohne dieses Spiel. In SpielerPlus ändert sich nichts; im Kalender kannst du es wieder zulassen.')) setEventSkipped(ctx.nextMatch!.id!, true); }}>Spiel entfällt?</button>}
-          </> : <div className="muted small">Kein Spiel eingetragen</div>}
-        </div>
-        <div className="card">
-          <h2>Nächstes Training</h2>
-          {ctx.nextTraining ? <><div className="big">{fmtTime(ctx.nextTraining.start)}</div><div className="muted small">{fmtDateTime(ctx.nextTraining.start)}</div></> : <div className="muted small">Kein Training eingetragen</div>}
-        </div>
-      </div>
       {events.length === 0 && (
         <div className="card">
           <h2>Kein Kalender auf diesem Gerät</h2>
-          <p className="small">Verbinde deinen SpielerPlus-Kalender (Kalender-Passwort eingeben) oder trage Termine manuell ein. Die Trainingssteuerung braucht deine Woche.</p>
-          <p className="small muted">Die App speichert alles nur in diesem Browser. Ein anderes Gerät oder ein anderer Browser startet leer. Auf dem iPhone haben Safari und die App auf dem Home-Bildschirm getrennte Speicher.</p>
-          <div className="row"><Link className="btn primary" to="/settings/spielerplus">SpielerPlus verbinden</Link><Link className="btn" to="/calendar">Kalender</Link></div>
+          <p className="small" style={{ marginTop: 0 }}>Ohne deine Termine kann die App nicht planen.</p>
+          <details className="small muted"><summary>Warum leer?</summary>Die App speichert alles nur in diesem Browser. Auf dem iPhone haben Safari und die App auf dem Home-Bildschirm getrennte Speicher.</details>
+          <div className="row" style={{ marginTop: 10 }}><Link className="btn primary" to="/settings/spielerplus">SpielerPlus verbinden</Link><Link className="btn" to="/calendar">Kalender</Link></div>
         </div>
       )}
+      <CoachCard />
+      {!lc.checkin && <Link to="/health" className="card minitile" style={{ borderColor: 'var(--accent)' }}><span className="ico">☀️</span><span style={{ flex: 1 }}><b>Check-in</b><span>30 Sekunden</span></span><span className="muted">›</span></Link>}
+      <TeamLoadPrompt />
+      <CockpitNotices />
       {sync?.lastError && <div className="notice error small">SpielerPlus-Sync fehlgeschlagen: {sync.lastError}</div>}
-      <div className="card">
-        <h2>Regenerationsstatus</h2>
-        {lc.readiness
-          ? <><ReadinessCard r={lc.readiness} compact /><Link className="small" style={{ textDecoration: 'underline', display: 'inline-block', marginTop: 6 }} to="/health">Details und Quellen</Link></>
-          : <><p className="small" style={{ marginTop: 0 }}>Noch kein Check-in heute. 30 Sekunden: Schlaf, Müdigkeit, Muskelkater, Beschwerden.</p><Link className="btn primary" to="/health">Check-in machen</Link></>}
-      </div>
-      {ctx.matchdayTag !== 'MD' && !lc.readiness?.noTraining && <MotivationCard ctx={lc.ctx} planOk={vacOk} />}
       <div className="grid2">
-        <Link to="/nutrition" className="card" style={{ display: 'block' }}>
-          <h2>Snack heute</h2>
-          <div className="small"><b>{snack?.title}</b></div>
-          <div className="small muted">{snack?.options.slice(0, 2).join(', ')}</div>
-        </Link>
-        <Link to="/mobility" className="card" style={{ display: 'block' }}>
-          <h2>Mobility heute</h2>
-          <div className="small">{lc.sitting && ctx.matchdayTag !== 'MD' ? '3–5 Min Hüftbeuger und Brustwirbelsäule (viel Sitzen)' : ctx.matchdayTag === 'MD+1' ? 'Blackroll + Mobility (Regeneration)' : ctx.matchdayTag === 'MD' ? 'Kurz im Aufwärmen' : 'Nach dem Training 10–15 Min rollen'}</div>
-        </Link>
+        <Link to="/nutrition" className="card minitile"><span className="ico">🍽</span><span><b>{snack?.options[0] ?? snack?.title}</b><span>Snack heute</span></span></Link>
+        <Link to="/mobility" className="card minitile"><span className="ico">🧘</span><span><b>{mobility}</b><span>Mobility</span></span></Link>
       </div>
-      <div className="grid2">
-        <Link to="/training/week" className="card" style={{ display: 'block' }}>
-          <h2>Woche</h2>
-          <div className="small">Deine nächsten 7 Tage mit Ampel</div>
-        </Link>
-        <Link to="/progress" className="card" style={{ display: 'block' }}>
-          <h2>Tests &amp; Ziele</h2>
-          <div className="small">Phase, Laufziel, Tests mit Diagrammen</div>
-        </Link>
-      </div>
-      <Link to="/health" className="card" style={{ display: 'block' }}>
-        <h2>Gesundheitstipp</h2>
-        <div className="small"><b>{tip.title}</b></div>
-        <div className="small muted">{tip.text}</div>
-      </Link>
-      <Link to="/guide" className="small muted" style={{ display: 'block', textAlign: 'center', textDecoration: 'underline', margin: '4px 0 12px' }}>So nutzt du ELEVENX</Link>
+      <WeekLine ctx={ctx} />
     </>
   );
 }

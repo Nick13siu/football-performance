@@ -13,7 +13,7 @@ const ctx = (o: Partial<LoadContext['day']> = {}, x: Partial<LoadContext> = {}):
 const day = (o: Partial<PlanDay> = {}): PlanDay => ({ date: now, key: '2027-01-07', weekKey: 'w', sessions: [], doneTitles: [], ...o });
 const sess = (o: Partial<PlannedSession>): PlannedSession => ({ title: 'x', planId: 'p', sessionKey: 'A', kind: 'upper', minutes: 30, verdict: 'ok', reasons: [], ...o });
 const sentences = (t: string) => t.replace(/z\. B\./g, 'zB').split(/(?<=[.!?])\s+/).filter(Boolean).length;
-const check = (b: ReturnType<typeof coachBriefing>) => { for (const t of [b.what, b.why, b.food]) expect(sentences(t), t).toBeLessThanOrEqual(3); };
+const check = (b: ReturnType<typeof coachBriefing>) => { for (const t of [b.what, b.why, b.food]) expect(sentences(t), t).toBeLessThanOrEqual(3); expect(b.reason.split(/\s+/).filter((w) => w !== '➔').length, b.reason).toBeLessThanOrEqual(10); expect(b.head.length, b.head).toBeLessThanOrEqual(60); };
 
 describe('Coach-Karte', () => {
   it('MD-3: Speed vor dem Teamtraining, Beine frisch, Schlaf gut', () => {
@@ -69,12 +69,12 @@ describe('Steigerung mit Kurzsatz', () => {
   it('alle Sätze über der Spanne ➔ mehr Gewicht mit Nutzen', () => {
     const s = suggest(ex, '8–12', [set(12, 13), set(12, 13), set(12, 13)], 2, 'h', 20)!;
     expect(s.kind).toBe('increase');
-    expect(s.short).toContain('➔ heute 14 kg');
-    expect(s.short).toContain('Antritt');
+    expect(s.short).toBe('↑ 14 kg · zuletzt 3×13');
+    expect(s.text).toContain('Antritt');
   });
   it('Wiedereinstieg nach 16 Tagen ➔ −20 %', () => {
     const s = suggest(ex, '8–12', [set(12, 13)], 2, 'h', 20, { daysSince: 16 })!;
-    expect(s.short).toContain('16 Tage raus');
+    expect(s.short).toContain('16 Tage Pause');
     expect(s.short).toContain('−20 %');
   });
 });

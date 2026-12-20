@@ -12,6 +12,8 @@ import { NUDGES, quickOptions, weekProgress } from '../engine/motivation';
 import { pickTitle, quickVideos } from './PlaylistPicks';
 import { dateKey } from '../engine/readiness';
 import type { LoadContext } from '../engine/rules';
+import type { DayContext } from '../engine/dayContext';
+import { fmtTime } from './format';
 import { VerdictPill } from './bits';
 
 /** Was noch zu tun ist (dieselbe Liste wie in der Glocke). */
@@ -26,6 +28,30 @@ export function OpenEntriesCard() {
       ))}</ul>
       {list.length > 4 && <Link to="/inbox" className="small" style={{ textDecoration: 'underline' }}>Alle {list.length} in der Glocke</Link>}
     </div>
+  );
+}
+
+async function goalProgress() {
+  const [workouts, prefs, vac, events, overrides] = await Promise.all([db.workouts.toArray(), loadPrefs(), loadVacation(), loadEvents(), db.eventOverrides.toArray()]);
+  const ov = new Map<number, EventType>();
+  overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));
+  const target = weeklyTarget(prefs, resolvePhase(prefs.phase, events, new Date(), ov, isVacationActive(vac)).phase);
+  const vacWeek = (m: Date) => { if (!vac) return false; const e = new Date(m); e.setDate(m.getDate() + 6); return vac.from <= dateKey(e) && dateKey(m) <= vac.to; };
+  return weekProgress(workouts, target, new Date(), vacWeek);
+}
+
+const shortDay = (iso: string) => `${new Date(iso).toLocaleDateString('de-DE', { weekday: 'short' })} ${fmtTime(iso)}`;
+
+/** Eine Zeile im Cockpit: Wochenziel und nächster Termin. Tippen führt zur Woche. */
+export function WeekLine({ ctx }: { ctx: DayContext }) {
+  const p = useLiveQuery(goalProgress, []);
+  if (!p) return null;
+  const next = [ctx.nextTraining, ctx.nextMatch].filter(Boolean).sort((a, b) => a!.start.localeCompare(b!.start))[0];
+  return (
+    <Link to="/training/week?focus=goal" className="weekline">
+      Woche <b>{p.done}/{p.target}{p.done >= p.target ? ' ✓' : ''}</b>{p.streak > 0 ? ` · Serie ${p.streak}` : ''}
+      {next && <> · {next === ctx.nextMatch ? 'Spiel' : 'Training'} <b>{shortDay(next.start)}</b></>} ›
+    </Link>
   );
 }
 

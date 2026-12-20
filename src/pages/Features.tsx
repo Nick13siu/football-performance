@@ -54,7 +54,7 @@ export default function Features() {
     { title: 'Ernährung', to: '/nutrition', items: [
       `Ein Snack pro Tag passend zum Tag, ${recipes.length} Rezepte mit Lebensmittel-Mengen (Nährwerte eingeklappt).`,
       `Während Spiel und Lauf: ${fuel.match.items.length} Optionen für die Halbzeit, ${fuel.match.popular.items.length} verbreitete, nicht eigens geprüfte Snacks, Rote-Bete-Saft vor dem Spiel, Gels beim Laufen.`,
-      'Teller-Regel je Tag (Athlete\'s Plate): Spiel rund ums Wochenende halber Teller Beilage, Trainingstag je ein Drittel, Ruhetag halber Teller Gemüse/Obst, mit Beispiel-Tag; Schweißverlust-Check am Spieltag.',
+      'Schweißverlust-Check am Spieltag.',
       'Meine Rezepte: eigene Rezepte mit Mengen, Schritten, Quelle und Foto anlegen, nach Anlass markieren, Favoriten, Import/Export als Datei; bleiben auf dem Gerät und im Backup.',
       'Rezept aus Foto: Texterkennung auf dem Gerät füllt Titel, Zutaten und Schritte vor (beim ersten Mal etwa 15 MB Download). Alternativ Text mit Live Text kopieren und einfügen.',
       `Routinen (Shake, isotonisches Getränk) und ${supplements.items.length} Einordnungen zur Nahrungsergänzung.`,
