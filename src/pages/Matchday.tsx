@@ -82,7 +82,7 @@ export default function Matchday() {
         {isToday && !rd && <p className="small" style={{ marginTop: 0 }}><Link to="/health" style={{ textDecoration: 'underline' }}>Check-in für heute machen</Link>, dann berücksichtigt die App Schlaf, Krankheitszeichen und Beschwerden.</p>}
         <p className="small" style={{ margin: '0 0 6px' }}>Nur wenn du alles mit Ja beantworten kannst, spielen:</p>
         <ol className="steps">{md.readyCheck.map((q, i) => <li key={i}>{q}</li>)}</ol>
-        <p className="small muted" style={{ marginBottom: 0 }}>Bei einem Nein: dem Trainer sagen, nicht spielen und die Beschwerde im Gesundheitsbereich nachlesen. Diese Prüffragen sind eine Regel der App, keine Untersuchung.</p>
+        <p className="small muted" style={{ marginBottom: 0 }}>Bei einem Nein: dem Trainer sagen, nicht spielen und die Beschwerde im Gesundheitsbereich nachlesen.</p>
         <Link className="btn" style={{ marginTop: 10 }} to="/health">Beschwerden und Warnzeichen</Link>
       </div>
 

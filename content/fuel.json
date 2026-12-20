@@ -1,10 +1,10 @@
 {
-  "intro": "Das hier sind Routinen für Spiel und Lauf. Sie zählen nicht als dein Snack des Tages.",
+  "intro": "",
   "match": {
     "title": "Während des Spiels",
-    "rule": "Im Spiel helfen schnelle Kohlenhydrate, z. B. dein Iso-Getränk oder ein kleiner Halbzeit-Snack. Gilt laut Konsens für erwachsene Elite-Spieler. Getränke mit mehr als 8 % Zucker können den Magen langsamer leeren.",
+    "rule": "Im Spiel helfen schnelle Kohlenhydrate, z. B. dein Iso-Getränk oder ein kleiner Halbzeit-Snack. Getränke mit mehr als 8 % Zucker können den Magen langsamer leeren.",
     "target": 30,
-    "targetNote": "Jede Menge unten ist eine Halbzeit-Portion (30 g Kohlenhydrate, unteres Ende der Konsens-Spanne von 30–60 g; Planungsregel der App).",
+    "targetNote": "Jede Menge = eine Halbzeit-Portion.",
     "sources": [
       "abreu2021nutrition",
       "matvaretabellen"
@@ -41,7 +41,7 @@
     ],
     "before": {
       "name": "Rote-Bete-Saft (Nitrat), optional vor dem Spiel",
-      "text": "Laut Konsens sind Shots mit etwa 400 mg Nitrat (6–8 mmol) im Fußball verbreitet, eingenommen 2–3 Stunden vor dem Anstoß. Ob das bei Trainierten etwas bringt, ist unsicher. Nebenwirkungen sind nicht bekannt, manche bekommen Magen-Darm-Probleme. Der Urin kann sich rot färben, dann taugt die Urinfarbe nicht als Trinkkontrolle. Nur nach Test im Training einsetzen. Am Spieltag keine antiseptische Mundspülung: Erst Bakterien im Mund machen aus dem Nitrat Nitrit, Mundspülung senkt das deutlich. Zähneputzen ist davon nicht betroffen.",
+      "text": "Shot mit etwa 400 mg Nitrat (6–8 mmol) 2–3 Stunden vor dem Anstoß. Nutzen bei Trainierten unsicher. Manche bekommen Magen-Darm-Probleme. Roter Urin möglich, dann taugt die Urinfarbe nicht als Trinkkontrolle. Nur nach Test im Training. Am Spieltag keine antiseptische Mundspülung (senkt die Wirkung); Zähneputzen ist okay.",
       "sources": [
         "abreu2021nutrition",
         "kapil2013mouthwash"
@@ -49,7 +49,7 @@
     },
     "popular": {
       "title": "Verbreitet im Fußball, nicht eigens geprüft",
-      "note": "Diese Snacks sind in Kabinen üblich. Für sie gibt es keine eigene Studie in der App; die Mengen rechnet die App nur aus den Nährwerten (Matvaretabellen). Erst im Training ausprobieren.",
+      "note": "Erst im Training ausprobieren.",
       "items": [
         {
           "id": "orange",
@@ -116,7 +116,7 @@
         "text": "Mehr Gels pro Stunde, dann mit Gels aus mehreren Zuckerarten (Glukose und Fruktose); Obergrenze laut Quelle etwa 90 g pro Stunde."
       }
     ],
-    "halfMarathon": "Halbmarathon: Mit deiner Pace-Basis liegst du zwischen 1 und 2 Stunden, also zwischen den ersten beiden Bereichen. Planungsregel der App: ein Gel um Kilometer 10–12, mit Wasser. Vorher in 2–3 langen Trainingsläufen testen, wie dein Magen es verträgt.",
+    "halfMarathon": "Halbmarathon: ein Gel um Kilometer 10–12, mit Wasser. Vorher in 2–3 langen Trainingsläufen testen, wie dein Magen es verträgt.",
     "sources": [
       "jeukendrup2014carb"
     ]

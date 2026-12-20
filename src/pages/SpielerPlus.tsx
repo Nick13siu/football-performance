@@ -43,7 +43,6 @@ export default function SpielerPlus() {
       </div>
       <div className="card">
         <h2>Weg über GitHub (empfohlen)</h2>
-        <p className="small muted">SpielerPlus blockiert den direkten Abruf im Browser. GitHub holt den Kalender deshalb regelmäßig ab und legt ihn verschlüsselt neben die App. Nur mit deinem Passwort lässt er sich lesen.</p>
         {pass ? (
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <span className="pill ok">Passwort gespeichert</span>
@@ -62,7 +61,6 @@ export default function SpielerPlus() {
       </div>
       <div className="card">
         <h2>Direkter Abruf (nur mit Proxy)</h2>
-        <p className="small muted">Wird nur genutzt, wenn kein GitHub-Passwort gespeichert ist. Ohne eigenen Proxy blockiert der Browser diesen Abruf.</p>
         <input type="url" placeholder="webcal://…" value={status.url ?? ''} onChange={(e) => db.syncStatus.update('spielerplus', { url: e.target.value })} />
       </div>
       <div className="card">

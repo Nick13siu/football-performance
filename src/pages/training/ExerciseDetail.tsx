@@ -124,8 +124,8 @@ export default function ExerciseDetail() {
         </div>
       )}
       {sources && sources.length > 0 && (
-        <div className="card"><h2>Quellen</h2>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}>{s!.authors} ({s!.year || 'o. J.'}): {s!.title}. <span className="muted">{s!.supports}</span></p>)}
-          <Link to="/sources" className="small" style={{ textDecoration: 'underline' }}>Alle Quellen</Link></div>
+        <details className="card"><summary style={{ fontWeight: 700, cursor: 'pointer' }}>Quellen</summary>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}>{s!.authors} ({s!.year || 'o. J.'}): {s!.title}. <span className="muted">{s!.supports}</span></p>)}
+          <Link to="/sources" className="small" style={{ textDecoration: 'underline' }}>Alle Quellen</Link></details>
       )}
       <button className="btn primary block" disabled={missing.length > 0} onClick={async () => nav(`/training/workout/${await startWorkout({ exercise: ex })}`)}>Diese Übung trainieren</button>
     </>

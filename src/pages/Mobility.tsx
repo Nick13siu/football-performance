@@ -77,12 +77,6 @@ export default function Mobility() {
           ))}</ul>
         </div>
       ))}
-      <div className="card small">
-        <h2>Was die Forschung sagt</h2>
-        <p style={{ marginTop: 0 }}><b>Blackroll:</b> Eine Meta-Analyse (Wiewelhove 2019) fand nach dem Rollen etwas weniger Muskelschmerz-Empfinden (ca. 6 %) und vor der Belastung etwas mehr Beweglichkeit (ca. 4 %). Die Autoren bewerten die Effekte als eher klein.</p>
-        <p><b>Massagepistole:</b> Konnte ich nicht prüfen. Für die App wurde keine Studie dazu ausgewertet, deshalb gibt es nur Sicherheitsregeln, keine Wirkversprechen.</p>
-        <p style={{ marginBottom: 0 }}><Link to="/sources" style={{ textDecoration: 'underline' }}>Alle Quellen</Link></p>
-      </div>
       <PlaylistPicks use="mobility" />
     </>
   );

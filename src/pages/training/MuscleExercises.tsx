@@ -45,7 +45,7 @@ export default function MuscleExercises() {
           </Link><span className="muted">›</span></li>
         ))}</ul>
       </div>
-      {!bandPage && <PlaylistPicks use={(id === 'legs' ? LEGS : [id]).map((m) => `muscle:${m}`)} title={`Videos aus deiner Playlist: ${group?.name ?? ''}`} note="Nach Titel zugeordnet (z. B. „Push Day“ → Brust, Schultern, Trizeps; „Ganzkörper“ → Beine, Brust, Rücken, Core)." />}
+      {!bandPage && <PlaylistPicks use={(id === 'legs' ? LEGS : [id]).map((m) => `muscle:${m}`)} title={`Videos aus deiner Playlist: ${group?.name ?? ''}`} />}
     </>
   );
 }

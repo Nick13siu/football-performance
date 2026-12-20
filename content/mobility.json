@@ -321,7 +321,7 @@
         "m",
         "s"
       ],
-      "rule": "Kurze Pause zwischendurch: Nacken, Brustwirbelsäule und Hüftbeuger. Das ist eine Planungsregel der App.",
+      "rule": "Kurze Pause zwischendurch: Nacken, Brustwirbelsäule und Hüftbeuger.",
       "routine": [
         "neck_mobility",
         "thoracic_rotation",

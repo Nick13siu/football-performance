@@ -87,7 +87,6 @@ export default function Settings() {
       <GarminCard />
       <div className="card" id="data">
         <h2>Daten & Datenschutz</h2>
-        <p className="small muted">Alle Daten liegen nur lokal auf diesem Gerät. Es gibt keinen Server und kein Konto. Gesundheitsangaben (Check-ins, Vorbelastungen) verlassen das Gerät nur, wenn du selbst ein Backup exportierst.</p>
         <p className="small">Dauerhafter Speicher: {persisted === null ? 'unbekannt' : persisted ? <span className="pill ok">aktiv</span> : <span className="pill warn">nicht garantiert</span>}</p>
         {!persisted && <button className="btn block" onClick={async () => setPersisted(await navigator.storage?.persist?.())}>Dauerhaften Speicher anfordern</button>}
         <div className="grid2" style={{ marginTop: 12 }}>

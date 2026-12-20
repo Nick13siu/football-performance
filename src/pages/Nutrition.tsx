@@ -66,8 +66,8 @@ export default function Nutrition() {
         <summary><b>Bewusst nicht als Snack</b></summary>
         <ul className="list small">{snacks.notUsed.map((n) => <li key={n.item}><span><b>{n.item}</b><br /><span className="muted">{n.reason}</span></span></li>)}</ul>
       </details>
-      <PlaylistPicks use="nutrition" title="Ideen aus deiner Playlist" note="Zum Einkaufen und Ausprobieren. Die Aussagen in den Videos habe ich nicht geprüft. Bei Widerspruch gilt die Snack-Vorgabe der App." />
-      <p className="small muted">{snacks.note} Keine medizinische Beratung. <Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link></p>
+      <PlaylistPicks use="nutrition" title="Ideen aus deiner Playlist" />
+      <p className="small muted"><Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link></p>
     </>
   );
 }

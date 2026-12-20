@@ -1,10 +1,48 @@
 {
-  "note": "Einordnung zu Mitteln, die du selbst nimmst. Die App empfiehlt keine Nahrungsergänzung von sich aus. Höchstmengen gelten für Nahrung und Ergänzung zusammen.",
+  "note": "Höchstmengen gelten für Nahrung und Ergänzung zusammen.",
   "items": [
-    { "id": "vitc", "title": "Vitamin C", "text": "Laut Cochrane-Review senkt regelmäßiges Vitamin C das Erkältungsrisiko in der Allgemeinbevölkerung nicht, bei Menschen unter starker körperlicher Belastung (Marathon, Skilanglauf, Soldaten) etwa um die Hälfte. Erkältungen dauern bei Erwachsenen im Schnitt 8 % kürzer. Erst bei Symptombeginn eingenommen: kein einheitlicher Effekt. Eine EU-Höchstmenge gibt es nicht. Für schnellere Heilung nach Verletzungen gibt es laut Fußball-Konsens keinen Beleg für Mengen über dem Bedarf.", "sources": ["hemila2013vitc", "efsa_ul", "abreu2021nutrition"] },
-    { "id": "zinc", "title": "Zink", "text": "Höchstmenge für Erwachsene laut EFSA: 25 mg pro Tag, aus Nahrung und Ergänzung zusammen. Prüf auf dem Etikett, wie viel Zink deine Tablette enthält. Zur Wirkung von Zink bei Erkältungen habe ich keine Quelle geprüft.", "sources": ["efsa_ul"] },
-    { "id": "vitd", "title": "Vitamin D3", "text": "Der Fußball-Konsens nennt 2000–4000 IE pro Tag, die nach einer Blutuntersuchung erwogen werden können, und warnt vor Überdosierung. EFSA-Höchstmenge für Erwachsene: 100 µg pro Tag. Umrechnung: 1 µg = 40 IE, also 100 µg = 4000 IE.", "sources": ["abreu2021nutrition", "efsa_ul"] },
-    { "id": "creatine", "title": "Kreatin", "text": "Der Fußball-Konsens nennt 3–5 g pro Tag, optional vorher 5 Tage lang 20 g pro Tag (Ladephase, oft weggelassen), und 3–5 g in der Mahlzeit nach dem Spiel. Mögliche Nebenwirkung: Wassereinlagerung (etwas mehr Gewicht). Manche Spieler sprechen nicht darauf an.", "sources": ["abreu2021nutrition"] },
-    { "id": "doping", "title": "Doping-Kontrollen", "text": "Laut Konsens enthalten je nach Untersuchung 12–58 % der Nahrungsergänzungen Stoffe, die bei einer Dopingkontrolle auffallen können. Sicherer sind Produkte, deren Charge von unabhängigen Laboren geprüft wurde.", "sources": ["abreu2021nutrition"] }
+    {
+      "id": "vitc",
+      "title": "Vitamin C",
+      "text": "Laut Cochrane-Review senkt regelmäßiges Vitamin C das Erkältungsrisiko in der Allgemeinbevölkerung nicht, bei Menschen unter starker körperlicher Belastung (Marathon, Skilanglauf, Soldaten) etwa um die Hälfte. Erkältungen dauern bei Erwachsenen im Schnitt 8 % kürzer. Erst bei Symptombeginn eingenommen: kein einheitlicher Effekt. Eine EU-Höchstmenge gibt es nicht. Für schnellere Heilung nach Verletzungen gibt es laut Fußball-Konsens keinen Beleg für Mengen über dem Bedarf.",
+      "sources": [
+        "hemila2013vitc",
+        "efsa_ul",
+        "abreu2021nutrition"
+      ]
+    },
+    {
+      "id": "zinc",
+      "title": "Zink",
+      "text": "Höchstmenge für Erwachsene laut EFSA: 25 mg pro Tag, aus Nahrung und Ergänzung zusammen. Prüf auf dem Etikett, wie viel Zink deine Tablette enthält. Zur Wirkung von Zink bei Erkältungen habe ich keine Quelle geprüft.",
+      "sources": [
+        "efsa_ul"
+      ]
+    },
+    {
+      "id": "vitd",
+      "title": "Vitamin D3",
+      "text": "Der Fußball-Konsens nennt 2000–4000 IE pro Tag, die nach einer Blutuntersuchung erwogen werden können, und warnt vor Überdosierung. EFSA-Höchstmenge für Erwachsene: 100 µg pro Tag. Umrechnung: 1 µg = 40 IE, also 100 µg = 4000 IE.",
+      "sources": [
+        "abreu2021nutrition",
+        "efsa_ul"
+      ]
+    },
+    {
+      "id": "creatine",
+      "title": "Kreatin",
+      "text": "Der Fußball-Konsens nennt 3–5 g pro Tag, optional vorher 5 Tage lang 20 g pro Tag (Ladephase, oft weggelassen), und 3–5 g in der Mahlzeit nach dem Spiel. Mögliche Nebenwirkung: Wassereinlagerung (etwas mehr Gewicht). Manche Spieler sprechen nicht darauf an.",
+      "sources": [
+        "abreu2021nutrition"
+      ]
+    },
+    {
+      "id": "doping",
+      "title": "Doping-Kontrollen",
+      "text": "Laut Konsens enthalten je nach Untersuchung 12–58 % der Nahrungsergänzungen Stoffe, die bei einer Dopingkontrolle auffallen können. Sicherer sind Produkte, deren Charge von unabhängigen Laboren geprüft wurde.",
+      "sources": [
+        "abreu2021nutrition"
+      ]
+    }
   ]
 }

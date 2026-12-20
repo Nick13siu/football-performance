@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+
 import type { Evidence } from '../db/types';
 import type { Evaluation, Verdict } from '../engine/rules';
 
@@ -20,7 +20,6 @@ export function VerdictBox({ ev }: { ev: Evaluation }) {
     <div className={`notice ${ev.verdict === 'avoid' ? 'error' : ''}`} style={{ marginBottom: 12 }}>
       <div className="row" style={{ justifyContent: 'space-between', marginBottom: 6 }}><strong className="small">Warum?</strong><VerdictPill v={ev.verdict} /></div>
       <ul style={{ margin: 0, paddingLeft: 18 }}>{ev.reasons.map((r, i) => <li key={i} className="small">{r.text}</li>)}</ul>
-      {ev.reasons.some((r) => r.sources.includes('heuristic')) && <p className="small muted" style={{ marginBottom: 0 }}>Zeitfenster sind Planungsregeln mit begrenzter Evidenz. <Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link></p>}
     </div>
   );
 }

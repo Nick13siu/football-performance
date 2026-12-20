@@ -1,5 +1,5 @@
 {
-  "note": "Ideen aus der Liste „Food Essentials“ (Arda Saatci & Urs Kalecinski). Die Liste selbst sagt, dass sie keine ernährungswissenschaftliche Empfehlung ist; die Auswahl hier richtet sich nach dem Konsens von Abreu et al. 2021. Gramm-Angaben sind Zielwerte aus dem Konsens, nicht Nährwerte der Lebensmittel.",
+  "note": "",
   "situations": [
     {
       "id": "pre_match",
@@ -86,7 +86,7 @@
         "rest"
       ],
       "target": "Protein, Obst oder Gemüse",
-      "why": "Laut Konsens Eiweiß über den Tag auf mehrere Mahlzeiten verteilen. An freien Tagen spielt die Verdaulichkeit vor Belastung keine Rolle.",
+      "why": "Eiweiß über den Tag auf mehrere Mahlzeiten verteilen.",
       "options": [
         "Skyr mit Himbeeren",
         "Rote Paprika mit Skyr-Dip",

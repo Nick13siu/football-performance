@@ -54,7 +54,7 @@ export default function History() {
       {(() => {
         const entries = loadEntries(data.teamLoads, data.workouts);
         if (entries.length === 0) return (
-          <div className="card"><h2>Belastung (Session-RPE)</h2><p className="small muted" style={{ margin: 0 }}>Noch keine Werte. Nach jedem Vereinstraining oder Spiel fragt das Cockpit Minuten und Anstrengung ab, eigene Einheiten zählen mit Dauer × RPE.</p></div>);
+          <div className="card"><h2>Belastung (Session-RPE)</h2><p className="small muted" style={{ margin: 0 }}>Noch keine Werte.</p></div>);
         const t = loadTrend(entries);
         return (
           <div className="card">

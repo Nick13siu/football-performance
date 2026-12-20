@@ -31,7 +31,7 @@ export default function Inbox() {
       <div className="card">
         <h2>Mitteilungen</h2>
         {f.inbox.length ? <ul className="list">{f.inbox.slice(0, 30).map((m) => <Row key={m.id} title={m.title} text={m.body} to={routeOf(m.url)} isNew={!m.read} meta={when(m.at)} />)}</ul>
-          : <p className="small muted" style={{ margin: 0 }}>Noch keine. Push-Mitteilungen erscheinen hier, sobald sie auf diesem Gerät angekommen sind.</p>}
+          : <p className="small muted" style={{ margin: 0 }}>Noch keine.</p>}
       </div>
       <div className="card">
         <h2>Neu in ELEVENX</h2>

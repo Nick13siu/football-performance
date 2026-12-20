@@ -68,7 +68,7 @@ export default function PlanDetail() {
         </div>
       )}
       <PlaylistPicks use={plan.id} />
-      {sources && <div className="card"><h2>Grundlage</h2>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}><b>{s!.authors} ({s!.year || 'o. J.'})</b>: {s!.supports}</p>)}</div>}
+      {sources && <details className="card"><summary style={{ fontWeight: 700, cursor: 'pointer' }}>Quellen</summary>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}><b>{s!.authors} ({s!.year || 'o. J.'})</b>: {s!.supports}</p>)}</details>}
     </>
   );
 }

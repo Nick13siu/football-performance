@@ -7,7 +7,7 @@ export default function FuelCard({ srcName }: { srcName: (id: string) => string 
   return (
     <div className="card">
       <h2>Während Spiel und Lauf</h2>
-      <p className="small muted" style={{ marginTop: 0 }}>{fuel.intro}</p>
+      {fuel.intro && <p className="small muted" style={{ marginTop: 0 }}>{fuel.intro}</p>}
       <h3 style={{ fontSize: 16, margin: '8px 0 4px' }}>{m.title}</h3>
       <p className="small" style={{ margin: '0 0 6px' }}>{m.rule}</p>
       <p className="small muted" style={{ margin: '0 0 6px' }}>{m.targetNote}</p>
