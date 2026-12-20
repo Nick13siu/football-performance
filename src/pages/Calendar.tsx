@@ -94,7 +94,6 @@ function AddEvent({ onDone }: { onDone: () => void }) {
         <label>Beinbelastung (z. B. Schulsport, Volkslauf, Kicken)</label>
         <div className="chips">{([['none', 'keine'], ['low', 'leicht'], ['medium', 'mittel'], ['high', 'stark']] as const).map(([v, l]) => <button key={v} className={`chip ${f.legLoad === v ? 'on' : ''}`} onClick={() => setF({ ...f, legLoad: v })}>{l}</button>)}</div>
       </>}
-      {f.type === 'exam' && <p className="small muted">Am Vorabend empfiehlt die App dann keine harte Einheit, nur kurze Mobility.</p>}
       <div className="row" style={{ marginTop: 12 }}><button className="btn primary" onClick={save}>Speichern</button><button className="btn" onClick={onDone}>Abbrechen</button></div>
     </div>
   );

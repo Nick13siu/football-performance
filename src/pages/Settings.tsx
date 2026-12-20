@@ -39,7 +39,7 @@ export default function Settings() {
             <div><label>Körpergewicht (kg)</label><input type="number" inputMode="decimal" value={profile.bodyWeightKg ?? ''} onChange={(e) => db.profile.update('me', { bodyWeightKg: e.target.value ? Number(e.target.value) : undefined })} /></div>
             <div><label>Größe (cm)</label><input type="number" inputMode="numeric" value={profile.heightCm ?? ''} onChange={(e) => db.profile.update('me', { heightCm: e.target.value ? Number(e.target.value) : undefined })} /></div>
           </div>
-          <p className="small muted" style={{ marginBottom: 0 }}>Gewicht nutzt die App für Gramm- und Milliliter-Angaben (Spieltag). Bleibt auf dem Gerät.</p>
+          
         </div>
       )}
       {prefs && (
@@ -52,7 +52,7 @@ export default function Settings() {
             <div><label>Schwerste Hantel (kg)</label>
               <input type="number" inputMode="decimal" step="0.5" min={1} value={prefs.maxKg} onChange={(e) => setPrefs({ maxKg: Number(e.target.value) > 0 ? Number(e.target.value) : 13 })} /></div>
           </div>
-          <p className="small muted" style={{ marginBottom: 0 }}>Der Gewichtssprung bestimmt, um wie viel die App das Hantelgewicht erhöht. Über der schwersten Hantel schlägt sie mehr Wiederholungen, einen Satz mehr oder langsameres Tempo vor.</p>
+          
         </div>
       )}
       <HomesCard />
@@ -61,7 +61,7 @@ export default function Settings() {
       {history && (
         <div className="card">
           <h2>Vorbelastungen</h2>
-          <p className="small muted" style={{ marginTop: 0 }}>Frühere Beschwerden oder Verletzungen, im Hintergrund gemerkt. Hinweise bei Übungen und Plänen erscheinen nur, wenn du im Check-in der letzten 7 Tage wieder Beschwerden im selben Bereich meldest. Bleibt nur auf diesem Gerät. Keine Diagnose.</p>
+          
           <ul className="list">{HISTORY_OPTIONS.map((o) => {
             const on = history.includes(o.id);
             return <li key={o.id}><span>{o.label}</span>
@@ -135,7 +135,7 @@ function VacationCard() {
           <button className="btn primary block" style={{ marginTop: 10 }} disabled={!from || !to || to < from} onClick={() => saveVacation({ from, to, equipment: eq, ski })}>Urlaubsmodus speichern</button>
         </>
       )}
-      <p className="small muted" style={{ marginBottom: 0 }}>Im Urlaub schlägt die App nur Pläne vor, die mit diesem Equipment gehen, stellt die Phase auf Pause (wenn sie automatisch ist) und fragt nicht nach Vereinsterminen. Push-Erinnerungen kommen weiter; die kannst du in den iPhone-Einstellungen kurz ausschalten.</p>
+      
     </div>
   );
 }

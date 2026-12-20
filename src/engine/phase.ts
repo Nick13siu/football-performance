@@ -16,7 +16,7 @@ export const BUDGET_KINDS: { id: BudgetKind; name: string; short: string }[] = [
   { id: 'legs', name: 'Beine / Explosivkraft', short: 'Beine' },
   { id: 'upper', name: 'Oberkörper', short: 'Oberkörper' },
   { id: 'zone2', name: 'Zone 2 (Lauf oder Peloton)', short: 'Zone 2' },
-  { id: 'core', name: 'Core', short: 'Core' },
+  { id: 'core', name: 'Rumpf (Core)', short: 'Rumpf' },
 ];
 export const budgetTotal = (b: Budget) => BUDGET_KINDS.reduce((n, k) => n + (b[k.id] ?? 0), 0);
 
@@ -33,7 +33,7 @@ export const PHASES: Record<Phase, PhaseInfo> = {
     id: 'prep', name: 'Vorbereitung', focus: 'Grundlagen und Kraft aufbauen, Schnelligkeit vorbereiten',
     strength: '2 Krafteinheiten pro Woche', running: '1 Lauf pro Woche zusätzlich zum Vereinstraining',
     extraPerWeek: 3, runsPerWeek: 1,
-    budget: { speed: 1, legs: 2, upper: 1, zone2: 1, core: 0 },
+    budget: { speed: 1, legs: 2, upper: 1, zone2: 1, core: 1 },
     points: [
       '2 Krafteinheiten pro Woche für Zuwächse (Silva 2015).',
       'Schnelligkeit S1 → S2 → S3 der Reihe nach, nicht am Tag vor einem Testspiel.',
@@ -45,7 +45,7 @@ export const PHASES: Record<Phase, PhaseInfo> = {
     id: 'season', name: 'Saison', focus: 'Kraft und Schnelligkeit halten, frisch ins Spiel',
     strength: '1–2 Krafteinheiten pro Woche', running: 'höchstens 1 lockerer Zusatzlauf',
     extraPerWeek: 2, runsPerWeek: 1,
-    budget: { speed: 1, legs: 1, upper: 1, zone2: 1, core: 0 },
+    budget: { speed: 1, legs: 1, upper: 1, zone2: 1, core: 1 },
     points: [
       '1 Krafteinheit pro Woche reicht, um die Kraft zu halten (Silva 2015). Eine zweite ist möglich, wenn die Ampel passt.',
       'Beine und Sprints mindestens 48 Stunden vor dem Spiel (Planungsregel der App).',

@@ -114,7 +114,7 @@ export default function Week() {
           {openBrief === 0 && !briefOpen
             ? <p className="small muted" style={{ marginBottom: 0 }}>{briefing.map((d) => `${WD[d.date.getDay()]} ${EXPECTED.find((x) => x.id === d.clubExpected)?.label}`).join(' · ')} · <button className="linklike" style={{ textDecoration: 'underline' }} onClick={() => setBriefOpen(true)}>ändern</button></p>
             : <>
-              <p className="small muted" style={{ marginTop: 6 }}>Wie hart wird das Vereinstraining voraussichtlich? Dauert 20 Sekunden. Hart zählt wie eine schwere Beineinheit (48 h Abstand für Beine und Speed), bis du nach dem Training die echte Anstrengung einträgst.</p>
+              
               <ul className="list">{briefing.map((d) => {
                 const rated = d.club!.id != null && data.teamLoads.some((t) => t.eventId === d.club!.id);
                 return (
@@ -205,8 +205,8 @@ export default function Week() {
       })}
 
       <WeekGoal planOk={planOk} />
-      <PlannerSettings prefs={prefs} budget={baseBudget} phaseName={PHASES[ph.phase].name} />
-      <p className="small muted" style={{ padding: '0 4px' }}>Die Ampel ist dieselbe wie bei der Tagesempfehlung. Reihenfolge, 48-h-Abstände, Kapazitätspunkte und Zeitgrenzen sind Planungsregeln der App, nicht wissenschaftlich belegt. 1–2 Kraft-Einheiten pro Woche in der Saison stützen sich auf Silva 2015 (<Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link>). Gestrichelt = geplant, durchgezogen = erledigt. Der Plan rechnet sich bei jedem Öffnen neu (Check-in, Anstrengung nach dem Training, neue Termine); von dir festgelegte Tage bleiben stehen.</p>
+      <PlannerSettings prefs={prefs} budget={baseBudget} />
+      
     </>
   );
 }
@@ -227,7 +227,7 @@ function WeekSummary({ w, compact }: { w: WeekInfo; compact?: boolean }) {
   );
 }
 
-function PlannerSettings({ prefs, budget, phaseName }: { prefs: TrainingPrefs; budget: Budget; phaseName: string }) {
+function PlannerSettings({ prefs, budget }: { prefs: TrainingPrefs; budget: Budget }) {
   const cap = prefs.capacity ?? DEFAULT_CAPACITY;
   const setBudget = (k: keyof Budget, v: number) => setPrefs({ budget: { ...budget, [k]: Math.max(0, Math.min(4, v)) } });
   const setMin = (wd: number, v: string) => {
@@ -241,9 +241,8 @@ function PlannerSettings({ prefs, budget, phaseName }: { prefs: TrainingPrefs; b
       <summary style={{ fontWeight: 700, cursor: 'pointer' }}>Planung einstellen</summary>
       <h3 style={{ marginBottom: 4 }}>Speed vor dem Vereinstraining</h3>
       <label className="row" style={{ gap: 8, color: 'var(--text)' }}><input type="checkbox" style={{ width: 20, minHeight: 20 }} checked={!!prefs.speedBeforeClub} onChange={(e) => setPrefs({ speedBeforeClub: e.target.checked || undefined })} />Speed darf direkt vor dem Vereinstraining liegen</label>
-      <p className="small muted" style={{ marginTop: 4 }}>Aus: Speed nur an freien Tagen mit 48 h Abstand zu Spiel und harter Beinlast.</p>
+      
       <h3 style={{ marginBottom: 4 }}>Wochenbudget</h3>
-      <p className="small muted" style={{ marginTop: 0 }}>{prefs.budget ? 'Eigene Werte.' : `Voreinstellung der Phase ${phaseName}.`} Einheiten pro Woche (Mo–So), zusätzlich zu Vereinstraining und Spiel.</p>
       <ul className="list">{BUDGET_KINDS.map((k) => (
         <li key={k.id}><span className="small">{k.name}</span>
           <span className="row" style={{ gap: 6 }}>
@@ -255,14 +254,14 @@ function PlannerSettings({ prefs, budget, phaseName }: { prefs: TrainingPrefs; b
       {prefs.budget && <button className="btn block" style={{ marginTop: 8 }} onClick={() => setPrefs({ budget: undefined })}>Zurück zur Voreinstellung der Phase</button>}
 
       <h3 style={{ marginBottom: 4 }}>Zeit pro Wochentag</h3>
-      <p className="small muted" style={{ marginTop: 0 }}>Minuten für Zusatztraining. Leer = egal, 0 = keine Zeit. Lange Einheiten landen nur an Tagen mit genug Zeit.</p>
+      
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4 }}>{WD_ORDER.map((wd) => (
         <div key={wd}><label className="small" style={{ textAlign: 'center', display: 'block' }}>{WD[wd]}</label>
           <input aria-label={`Minuten ${WD[wd]}`} type="number" inputMode="numeric" min={0} max={240} placeholder="–" style={{ padding: '10px 4px', textAlign: 'center' }} value={prefs.dayMinutes?.[wd] ?? ''} onChange={(e) => setMin(wd, e.target.value)} /></div>
       ))}</div>
 
       <h3 style={{ marginBottom: 4 }}>Kapazitätsgrenze</h3>
-      <p className="small muted" style={{ marginTop: 0 }}>Punkte je Termin der Teamwoche. Ab der Grenze plant die App nur noch kurzes Oberkörpertraining und Mobility. Planungsregel der App, nicht wissenschaftlich belegt.</p>
+      
       <div className="grid2">
         <div><label>Grenze</label><input type="number" inputMode="numeric" value={cap.limit} onChange={(e) => setCap('limit', e.target.value)} /></div>
         <div><label>Spiel</label><input type="number" inputMode="numeric" value={cap.match} onChange={(e) => setCap('match', e.target.value)} /></div>

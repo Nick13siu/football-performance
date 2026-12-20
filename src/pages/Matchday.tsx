@@ -101,7 +101,7 @@ export default function Matchday() {
         ))}</ul>
         <SourceLine ids={[...new Set(steps.flatMap((s) => s.sources))]} />
         <button className="btn" style={{ marginTop: 10 }} onClick={() => shareIcs(steps, input.date)}>Ablauf in den Kalender (mit Erinnerungen)</button>
-        <p className="small muted" style={{ margin: '6px 0 0' }}>Erstellt eine Kalenderdatei: jeder Schritt als kurzer Termin mit Erinnerung zur Uhrzeit. Ändert sich der Anstoß, die Datei neu erstellen und die alten Termine löschen.</p>
+        
       </div>
 
       <PackingCard ctx={{ surface: input.surface, weather: input.weather ?? 'normal', home: input.home }} date={input.date ?? dateKey()} bootLabel={(() => { const b = (surface as { prefer?: string[] } | undefined)?.prefer?.find((x) => owned.has(x)); return b ? BOOT_LABEL[b] : undefined; })()} />
@@ -110,7 +110,7 @@ export default function Matchday() {
         <h2>Platz und Schuhe</h2>
         {surface
           ? <>{(() => { const mine = (surface as { prefer?: string[] }).prefer?.find((b) => owned.has(b)); return mine ? <div className="notice" style={{ marginBottom: 8 }}>Von deinen Schuhen: <b>{BOOT_LABEL[mine]}</b></div> : null; })()}<b>Allgemein: {surface.boot}</b><p className="small" style={{ margin: '4px 0 0' }}>{surface.text}</p><SourceLine ids={surface.sources} /></>
-          : <p className="small muted" style={{ margin: 0 }}>Wähle oben den Platz, dann zeigt die App die passende Sohle laut Herstellerangaben.</p>}
+          : null}
       </div>
 
       <SweatCheck />
@@ -132,7 +132,7 @@ export default function Matchday() {
             <ol className="steps" style={{ marginTop: 4 }}>{p.items.map((x) => <li key={x}>{x}</li>)}</ol>
           </div>
         ))}
-        <p className="small muted" style={{ margin: 0 }}>Der Effekt ist für das ganze Programm mit Teil 2 an Trainingstagen belegt (Verletzungen etwa −30 bis −39 %). Für die verkürzte Spieltagsversion allein gibt es diesen Nachweis nicht.</p>
+        
         <SourceLine ids={md.fifa.sources.concat(['sadigursky2017fifa'])} />
       </div>
     </>

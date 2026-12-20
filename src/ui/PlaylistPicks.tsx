@@ -75,7 +75,7 @@ export default function PlaylistPicks({ use, title = 'Passend aus deiner Playlis
       <h2>{title}</h2>
       {note && <p className="small" style={{ marginTop: 0 }}>{note}</p>}
       <ul className="list">{list.map((p) => <PickRow key={p.n} pick={p} mine={mine} />)}</ul>
-      <p className="small muted" style={{ marginBottom: 0 }}>Nach Titel eingeordnet, Inhalt nicht von mir angesehen. Ohne gespeicherten Link: einmal Link einfügen, dann läuft das Video direkt hier.</p>
+      
     </div>
   );
 }

@@ -103,7 +103,7 @@ export function MotivationCard({ ctx, planOk }: { ctx: LoadContext; planOk?: (id
         </>;
       })()}
       {p.done < p.target && <p className="small" style={{ marginBottom: 0 }}>Keine Lust? <Link to="/training/videos?focus=pick-7" style={{ textDecoration: 'underline' }}>„Niemand rettet dich“ ansehen</Link> oder mit <Link to="/training/videos?focus=pick-11" style={{ textDecoration: 'underline' }}>5 Min Mobility</Link> anfangen.</p>}
-      <p className="small muted" style={{ marginBottom: 0 }}>Ziel = dein Wochenbudget im Wochenplaner (Training → Woche → Planung einstellen). Wochenziel und Serie sind Planungsregeln der App.</p>
+      
     </div>
   );
 }

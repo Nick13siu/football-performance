@@ -31,7 +31,7 @@ export default function HealthReport() {
       <div className="card">
         <h2>Trainingsumfang pro Woche</h2>
         <ul className="list small">{r.byWeek.map((w) => <li key={w.start.toISOString()}><span>ab {de(w.start)}</span><span className="muted">Verein {w.team}× ({w.teamMin} Min) · zusätzlich {w.extra}× ({w.extraMin} Min)</span></li>)}</ul>
-        <p className="small muted" style={{ marginBottom: 0 }}>Vereinstermine nur, wenn du sie nach dem Training bewertet hast.</p>
+        
       </div>
     </>
   );

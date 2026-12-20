@@ -33,7 +33,7 @@ export default function Regions() {
       <div className="grid2">
         <Link to="/training/muscle/band" className="tile"><b>Mit Terra-Band</b><span>{exercises.filter((e) => e.equipment.includes('band')).length} Übungen</span></Link>
       </div>
-      <p className="small muted" style={{ marginTop: 16 }}>Es werden nur Übungen gezeigt, für die dein Equipment reicht (Einstellungen → Equipment). <Link to="/sources" style={{ textDecoration: 'underline' }}>Quellenverzeichnis</Link></p>
+      
     </>
   );
 }

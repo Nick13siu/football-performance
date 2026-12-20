@@ -49,7 +49,7 @@ export default function Videos() {
   return (
     <>
       <TrainingTabs />
-      <p className="small muted">Videos werden erst beim Antippen geladen und brauchen Internet.</p>
+      
       <div className="row" style={{ flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
         <button className={`chip ${cat === PLAYLIST ? 'on' : ''}`} onClick={() => setCat(PLAYLIST)}>Deine Playlist ({PICKS.length})</button>
         <button className={`chip ${cat === MINE ? 'on' : ''}`} onClick={() => setCat(MINE)}>Meine Videos ({mine.length})</button>
@@ -84,14 +84,13 @@ export default function Videos() {
               <ul className="list">{PICKS.filter((p) => p.category === g).map((p) => <PickRow key={p.n} pick={p} mine={mine} />)}</ul>
             </div>
           ))}
-          <p className="small muted">„Hart“ heißt: Sprünge, Intervalle oder Beine bis zur Erschöpfung. Das zählt wie eine harte Einheit, deshalb nicht in den 48 Stunden vor dem Spiel (Planungsregel der App). In der Pause und in der Vorbereitung zeigt die Wochenplanung die passenden Videos automatisch.</p>
+          
         </>
       )}
 
       {current && (
         <>
           {current.videos.map((v, i) => <VideoEmbed key={v.id} id={v.id} title={v.title ?? `${current.category} – Video ${i + 1}`} />)}
-          {cat === 'Core' && <p className="small muted">Fünf Übungen aus dem ersten Video (Kapitelmarken) stecken als eigene Übungen mit Animation im Plan „Core-Zirkel (aus Sascha-Huber-Video)“. Die anderen Core-Videos haben keine Kapitelmarken, deshalb habe ich ihre Übungen nicht einzeln übernommen.</p>}
         </>
       )}
     </>

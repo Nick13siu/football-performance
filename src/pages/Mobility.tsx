@@ -61,7 +61,7 @@ export default function Mobility() {
         <ul className="list">{mob.regions.find((r) => r.id === region)!.items.map((it) => { const e = exercises.find((x) => x.id === it.exerciseId); return e && (
           <li key={it.exerciseId}><Link to={`/training/exercise/${e.id}`} style={{ flex: 1 }}><b className="small">{e.name}</b><div className="small muted">{dose(e)}</div></Link><span className="pill">{TYPES[it.type]}</span></li>
         ); })}</ul>
-        <p className="small muted" style={{ marginBottom: 0 }}>Dynamisch und Aktivierung vor der Belastung, statisch und Rollen eher danach oder am Ruhetag.</p>
+        
       </div>
       {plans.filter(Boolean).map((p) => (
         <Link key={p!.id} to={`/training/plan/${p!.id}`} className="card" style={{ display: 'block' }}>

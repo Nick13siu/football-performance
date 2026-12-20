@@ -56,7 +56,7 @@ export default function Plans() {
         {rest.map(card)}
         <details className="card" style={{ padding: '12px 16px' }}>
           <summary><b>Ohne Verein (Pause, Sommer)</b> <span className="small muted">{off.length}</span></summary>
-          <p className="small muted">Klassische Gym-Pläne. Neben 3× Vereinstraining und Spiel meist zu viel.</p>
+          
           {off.map(card)}
         </details>
       </>) : plans.filter(filter.test).sort(byName).map(card)}

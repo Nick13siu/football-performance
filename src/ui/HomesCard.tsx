@@ -31,7 +31,7 @@ export default function HomesCard() {
         <h2 style={{ margin: 0 }}>Zwei Wohnorte</h2>
         <button aria-label="Zwei Wohnorte" className={`switch ${cur.enabled ? 'on' : ''}`} onClick={() => (cur.enabled ? saveHomes({ ...cur, enabled: false }) : enable())} />
       </div>
-      <p className="small muted">Wenn du an manchen Tagen woanders wohnst und dort anderes Material hast: Wochentage und Material je Ort eintragen. Wochenplaner und Tagesempfehlung nehmen dann nur Pläne, die dort gehen, sonst ein passendes Video aus deiner Playlist. Bleibt auf dem Gerät.</p>
+      
       {cur.enabled && cur.list.map((h, i) => (
         <div key={h.id} className="notice" style={{ marginTop: 10 }}>
           <label>Name</label>
@@ -47,7 +47,6 @@ export default function HomesCard() {
             <input type="number" inputMode="decimal" step="0.5" min={1} value={h.maxKg ?? ''} onChange={(e) => upd(i, { maxKg: Number(e.target.value) > 0 ? Number(e.target.value) : undefined })} /></>}
         </div>
       ))}
-      {cur.enabled && <p className="small muted" style={{ marginBottom: 0 }}>Matte zählt nicht als Pflicht (Teppich oder Handtuch geht auch). Am Tag mit Vereinstraining gilt der Platz für Speed vor dem Training als vorhanden. Im Urlaubsmodus gilt das Urlaubs-Material.</p>}
     </div>
   );
 }

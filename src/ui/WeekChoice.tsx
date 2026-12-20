@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { db } from '../db/db';
 import { BUDGET_KINDS, type Phase, type Budget } from '../engine/phase';
 import { dayKey, workoutKind, type Pin, type Pins } from '../engine/weekPlan';
-import { bumpOrder, choiceScope, LUST, neglected, NEGLECT_DAYS, longTermGoals, summarize, variantSetup, VARIANT, type Lust, type VariantId, type VariantSetup } from '../engine/weekOptions';
+import { bumpOrder, choiceScope, LUST, neglected, longTermGoals, summarize, variantSetup, VARIANT, type Lust, type VariantId, type VariantSetup } from '../engine/weekOptions';
 import { activeChoice, computeWeekPlan, type WeekChoice as Choice, type WeekPlanData } from './useWeekPlan';
 import { setPrefs, type TrainingPrefs } from './useTrainingPrefs';
 import { savePins } from './weekPins';
@@ -57,7 +57,7 @@ export default function WeekChoice({ data, prefs, phase, base, planOk }: { data:
         const alt = build(id, { ...o.setup, budget: b });
         if (!options.some((x) => sig(x) === sig(alt))) {
           const g = goals[0]?.kind;
-          o = { ...alt, note: g && k !== g ? `Mehr ${kindName(g)} passt diese Woche nicht in den Kalender, stattdessen +1 ${kindName(k)}.` : '' };
+          o = { ...alt, note: g && k !== g ? `Statt mehr ${kindName(g)}: +1 ${kindName(k)}` : '' };
           break;
         }
       }
@@ -92,11 +92,10 @@ export default function WeekChoice({ data, prefs, phase, base, planOk }: { data:
     <div className="card" id="choice">
       <h2>Deine Woche bis {dm(to)}: wähl einen Vorschlag</h2>
       <div className="small muted" style={{ marginBottom: 6 }}>Ziel: {goals.map((g) => g.label).join(' · ')}</div>
-      {open14.length > 0 && <div className="chips" style={{ marginBottom: 6 }}>{open14.map((n) => <span key={n.kind} className="chip on" title="Taucht in jedem Vorschlag auf">{kindName(n.kind)} · {n.never ? 'noch nie geloggt' : `${n.days} Tage offen`}</span>)}</div>}
+      {open14.length > 0 && <div className="chips" style={{ marginBottom: 6 }}>{open14.map((n) => <span key={n.kind} className="chip on" >{kindName(n.kind)} · {n.never ? 'noch nie geloggt' : `${n.days} Tage offen`}</span>)}</div>}
       <details style={{ marginBottom: 10 }} open={lust.length > 0}>
-        <summary className="small" style={{ cursor: 'pointer' }}>Anpassen ▾ <span className="muted">(optionaler Schwerpunkt{lust.length ? `: ${lust.map((l) => LUST.find((x) => x.id === l)?.label).join(', ')}` : ''})</span></summary>
-        <div className="small muted" style={{ margin: '6px 0 4px' }}>Setzt einen Akzent, lässt aber nichts Wichtiges weg.</div>
-        <div className="chips">{LUST.map((l) => <button key={l.id} className={`chip ${lust.includes(l.id) ? 'on' : ''}`} onClick={() => toggle(l.id)}>{l.label}</button>)}</div>
+        <summary className="small" style={{ cursor: 'pointer' }}>Anpassen ▾{lust.length ? <span className="muted"> · {lust.map((l) => LUST.find((x) => x.id === l)?.label).join(', ')}</span> : null}</summary>
+        <div className="chips" style={{ marginTop: 6 }}>{LUST.map((l) => <button key={l.id} className={`chip ${lust.includes(l.id) ? 'on' : ''}`} onClick={() => toggle(l.id)}>{l.label}</button>)}</div>
       </details>
       {shown.map((o) => (
         <div key={o.id} className="choice-opt">
@@ -113,10 +112,7 @@ export default function WeekChoice({ data, prefs, phase, base, planOk }: { data:
         </div>
       ))}
       {msg && <div className="notice small" style={{ marginTop: 8 }}>{msg}</div>}
-      <details className="small muted" style={{ marginTop: 8 }}><summary>Wie entstehen die Vorschläge?</summary>
-        Kompakt: 2 Einheiten bis 25 Min (3, wenn ein Bereich offen ist), zuerst dein Ziel, dann offene Bereiche, dann dein Schwerpunkt; Oberkörper und Rumpf bevorzugt als Video. Ausgewogen: dein Wochenbudget der Phase. Ziel-Fokus: eine Einheit mehr für dein Ziel (und für deinen Schwerpunkt). Offen = ein Bereich aus deinem Phasenbudget oder Ziel wurde seit {NEGLECT_DAYS} Tagen nicht geloggt; er steht dann in jedem Vorschlag. Der Schwerpunkt verdrängt nie Ziel oder offene Bereiche. Verteilt werden alle nach denselben Regeln: Abstände zu Spiel und Beinen, Ampel, Ort und Material, Zeit pro Wochentag. Die Anzahl der Einheiten ist eine Planungsregel der App.
-        {chosen && <><br /><button className="linkbtn" style={{ color: 'var(--accent)', marginTop: 6 }} onClick={reset}>Wahl aufheben (zurück zur Automatik)</button></>}
-      </details>
+      {chosen && <button className="linkbtn" style={{ color: 'var(--accent)', marginTop: 8 }} onClick={reset}>Wahl aufheben</button>}
     </div>
   );
 }

@@ -54,15 +54,13 @@ function PhaseCard() {
       <p className="small muted" style={{ margin: '0 0 8px' }}>{r.auto ? `Automatisch: ${r.reason}` : r.reason} Fokus: {ph.focus}.</p>
       <ul style={{ margin: '0 0 8px', paddingLeft: 18 }}>{ph.points.map((p) => <li key={p} className="small" style={{ marginBottom: 4 }}>{p}</li>)}</ul>
       <div className="small" style={{ marginBottom: 8 }}>Kraft: <b>{ph.strength}</b> · Laufen: <b>{ph.running}</b></div>
-      {!prefs.budget
-        ? <p className="small muted" style={{ margin: 0 }}>Dein Wochenplaner nutzt automatisch das Budget dieser Phase: {budgetText} pro Woche. <Link to="/training/week" style={{ textDecoration: 'underline' }}>Zum Wochenplaner</Link></p>
-        : <button className="btn primary block" onClick={() => setPrefs({ budget: undefined })}>Wochenbudget der Phase übernehmen ({budgetText})</button>}
+      {prefs.budget && <button className="btn primary block" onClick={() => setPrefs({ budget: undefined })}>Wochenbudget der Phase übernehmen ({budgetText})</button>}
       <details style={{ marginTop: 10 }}>
         <summary className="small" style={{ cursor: 'pointer' }}>Dein Saisonrhythmus</summary>
         <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>{SEASON_RHYTHM.map((t) => <li key={t} className="small">{t}</li>)}</ul>
-        <p className="small muted" style={{ margin: '6px 0 0' }}>Die App erkennt Pause und Vorbereitung aus SpielerPlus: Stehen 10 Tage keine Vereinstermine an, gilt Pause. Nach mindestens 14 Tagen Pause gelten die ersten 5 Wochen als Vorbereitung. Zu Beginn der Vorbereitung erinnert die Glocke an die Tests.</p>
+        
       </details>
-      <p className="small muted" style={{ marginBottom: 0 }}>Erkennung und Wochenwerte sind Planungsregeln der App, die Krafthäufigkeit stützt sich auf Silva 2015 (<Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link>). Eine Vorbereitung ohne vorherige Pause im Kalender bitte von Hand wählen.</p>
+      
     </div>
   );
 }
@@ -137,7 +135,7 @@ function TestCard({ t, goal: goalIn }: { t: TestDef; goal?: number }) {
         <h2 style={{ margin: 0 }}>{t.name}</h2><span className="pill">{t.area}</span>
       </div>
       {last && sides && <p className="small" style={{ margin: '8px 0 0' }}>Links <b>{unitOf(last.left ?? 0)}</b> · Rechts <b>{unitOf(last.right ?? 0)}</b></p>}
-      {last && sides && last.value < 90 && <div className="notice small" style={{ margin: '6px 0' }}>Seitenverhältnis unter 90 %: Sprung- und Sprintpläne zeigt die App mit Vorsicht an. Die 90-%-Marke kommt aus der Kreuzband-Reha; auch Unverletzte erreichen sie oft nicht (Markström 2022). Bei Schmerzen oder nach Verletzungen mit Physio besprechen.</div>}
+      {last && sides && last.value < 90 && <div className="notice small" style={{ margin: '6px 0' }}>Seitenverhältnis unter 90 %: Sprung- und Sprintpläne mit Vorsicht.</div>}
       {last
         ? <p className="small" style={{ margin: '8px 0' }}>{sides ? 'Seitenverhältnis' : 'Zuletzt'} <b>{fmtTest(t, last.value)}</b>{best != null && results.length > 1 ? ` · Bestwert ${fmtTest(t, best)}` : ''}{goal != null ? ` · Ziel ${fmtTest(t, goal)}${reached ? ' ✓ erreicht' : ''}` : ''}</p>
         : <p className="small muted" style={{ margin: '8px 0' }}>Noch kein Ergebnis. Ablauf unten antippen.</p>}
@@ -149,7 +147,7 @@ function TestCard({ t, goal: goalIn }: { t: TestDef; goal?: number }) {
       </div>
       {sides && <div className="grid2"><div><label>Links ({t.unit})</label><input inputMode="decimal" value={valL} onChange={(e) => setValL(e.target.value)} /></div><div><label>Rechts ({t.unit})</label><input inputMode="decimal" value={valR} onChange={(e) => setValR(e.target.value)} /></div></div>}
       {t.unit === 'Zeit' && <><label>Ergebnis</label><TimeInput key={`r${results.length}`} value={val} onChange={setVal} hours={false} label="Ergebnis" /></>}
-      {t.id === 'cmj' && <><label>Flugzeit aus der Zeitlupe (ms)</label><input inputMode="numeric" placeholder="z. B. 520" onChange={(e) => { const ms = Number(e.target.value); if (ms > 100 && ms < 1500) setVal(String(Math.round(flightHeightCm(ms) * 10) / 10).replace('.', ',')); }} /><p className="small muted" style={{ margin: '4px 0 0' }}>Höhe = 9,81 × Flugzeit² / 8 (freier Fall). Füllt das Ergebnis oben aus.</p></>}
+      {t.id === 'cmj' && <><label>Flugzeit aus der Zeitlupe (ms)</label><input inputMode="numeric" placeholder="z. B. 520" onChange={(e) => { const ms = Number(e.target.value); if (ms > 100 && ms < 1500) setVal(String(Math.round(flightHeightCm(ms) * 10) / 10).replace('.', ',')); }} /></>}
       <button className="btn primary block" style={{ marginTop: 8 }} disabled={v == null || !Number.isFinite(v) || v <= 0} onClick={add}>Eintragen</button>
       {t.better !== 'none' && !sides && (
         <><label>Ziel ({t.unit === 'Zeit' ? 'Zeit' : t.unit}, optional)</label>
@@ -163,7 +161,6 @@ function TestCard({ t, goal: goalIn }: { t: TestDef; goal?: number }) {
         <>
           <p className="small muted" style={{ margin: '8px 0 4px' }}>Material: {t.equipment}</p>
           <ol style={{ margin: 0, paddingLeft: 18 }}>{t.protocol.map((p) => <li key={p} className="small" style={{ marginBottom: 4 }}>{p}</li>)}</ol>
-          {t.sources.includes('mann2015timing') && <p className="small muted">Kleinste sinnvolle Veränderung bei Handstoppung: etwa 0,14 s (Mann 2015). Kleinere Unterschiede sind eher Messrauschen.</p>}
           {results.length > 0 && <ul className="list small" style={{ marginTop: 8 }}>{[...results].reverse().map((r) => (
             <li key={r.id}><span>{new Date(r.date).toLocaleDateString('de-DE')}</span><span>{sides ? `L ${unitOf(r.left ?? 0)} · R ${unitOf(r.right ?? 0)} · ` : ''}{fmtTest(t, r.value)} <button className="linklike" aria-label="Eintrag löschen" style={{ marginLeft: 10, color: 'var(--danger)' }} onClick={() => db.testResults.delete(r.id!)}>✕</button></span></li>
           ))}</ul>}
@@ -178,7 +175,7 @@ export default function Progress() {
   if (!goals) return null;
   return (
     <>
-      <Link to="/progress/year" className="card" style={{ display: 'block' }}><h2>Jahresbilanz</h2><div className="small muted">Einheiten, Kilometer, bewegte kg, Spielminuten und Check-in-Serie.</div></Link>
+      <Link to="/progress/year" className="card" style={{ display: 'block' }}><h2>Jahresbilanz</h2></Link>
       <PhaseCard />
       <RunGoalCard />
       <div className="card" id="tests">
@@ -186,7 +183,7 @@ export default function Progress() {
         <ul style={{ margin: 0, paddingLeft: 18 }}>{testsContent.general.map((g) => <li key={g} className="small" style={{ marginBottom: 4 }}>{g}</li>)}</ul>
       </div>
       {testsContent.items.map((t) => <TestCard key={t.id} t={t} goal={goals[t.id]} />)}
-      <p className="small muted" style={{ textAlign: 'center' }}>Alle Ergebnisse bleiben auf dem Gerät und sind im Backup enthalten.</p>
+      
     </>
   );
 }

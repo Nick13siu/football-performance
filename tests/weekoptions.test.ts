@@ -91,3 +91,11 @@ describe('Vernachlässigungs-Bremse (14 Tage)', () => {
     expect(b.budget.legs).toBe(1);
   });
 });
+
+describe('Rumpf immer dabei (Nicks Wunsch)', () => {
+  it('Kompakt enthält Rumpf, wenn er im Budget ist', () => {
+    const v = variantSetup('compact', { ...SEASON, core: 1 }, ['upper'], longTermGoals(undefined, undefined, 'season'));
+    expect(v.budget.core).toBe(1);
+    expect(v.budget.speed).toBe(1);
+  });
+});

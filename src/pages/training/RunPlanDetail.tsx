@@ -38,7 +38,7 @@ export default function RunPlanDetail() {
         <p className="small muted" style={{ marginBottom: 0 }}>{done.size} von {total} Läufen erledigt{current && current >= 1 && current <= plan.weeks.length ? ` · weiter mit Woche ${current}` : ''}</p>
         {pos.repeat && <div className="notice small" style={{ marginTop: 8 }}>{pos.pauseDays} Tage ohne Lauf aus diesem Plan: Wiederhole zuerst Woche {pos.week}, dann geht es normal weiter.</div>}
         {!pos.repeat && pos.behind >= 1 && <div className="notice small" style={{ marginTop: 8 }}>Nach Kalender wärst du in Woche {pos.calendarWeek}. Der Plan springt nach einer Pause nicht weiter, sondern macht bei Woche {pos.week} weiter. Ein Zieltermin verschiebt sich dann entsprechend.</div>}
-        <p className="small muted" style={{ marginBottom: 0 }}>Spiele und Vereinstrainings haben Vorrang: Die Ampel an jedem Lauf rechnet sie ein. Planungsregel der App.</p>
+        
       </div>
       {plan.weeks.map((w) => (
         <div key={w.n} className="card" style={current === w.n ? { borderColor: 'var(--accent)' } : undefined}>
@@ -68,7 +68,7 @@ export default function RunPlanDetail() {
         </div>
       ))}
       {sources && <div className="card"><h2>Grundlage</h2>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}><b>{s!.authors} ({s!.year || 'o. J.'})</b>: {s!.supports}</p>)}
-        <p className="small muted">Der Wochenaufbau selbst ist ein praxisüblicher Plan, keine in Studien geprüfte Vorlage.</p></div>}
+        </div>}
     </>
   );
 }

@@ -22,7 +22,6 @@ export default function MyRecipes() {
       <Link to="/nutrition" className="small muted">← Ernährung</Link>
       <div className="card" style={{ marginTop: 8 }}>
         <h2>Meine Rezepte</h2>
-        <p className="small" style={{ marginTop: 0 }}>Deine Rezepte bleiben auf diesem Gerät gespeichert und sind in jedem Backup enthalten. Tipp: Seite im Kochbuch fotografieren und als Foto anhängen.</p>
         <Link className="btn primary block" to="/nutrition/recipes/new">+ Neues Rezept</Link>
         {all.length > 0 && <input style={{ marginTop: 10 }} placeholder="Suchen: Titel oder Zutat" value={q} onChange={(e) => setQ(e.target.value)} />}
       </div>
@@ -45,7 +44,6 @@ export default function MyRecipes() {
       </div>}
       <div className="card">
         <h2>Importieren und sichern</h2>
-        <p className="small" style={{ marginTop: 0 }}>Eine Rezept-Datei (.json) kannst du hier einlesen, z. B. wenn ich dir Rezepte aus deinen Büchern als Datei vorbereite. Gleiche Rezepte werden nicht doppelt angelegt.</p>
         <input ref={file} type="file" accept="application/json,.json" style={{ display: 'none' }} onChange={async (e) => {
           const f = e.target.files?.[0]; e.target.value = '';
           if (!f) return;

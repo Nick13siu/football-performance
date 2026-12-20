@@ -118,7 +118,6 @@ function CheckInForm({ initial, onDone, garmin }: { initial?: CheckIn; onDone: (
         </div>
       </>}
       <button className="btn primary block" style={{ marginTop: 14 }} onClick={save}>{missing ? `Speichern (${missing} Regler offen)` : 'Speichern'}</button>
-      <p className="small muted" style={{ marginBottom: 0 }}>Bleibt nur auf diesem Gerät. Keine Diagnose: Die App zeigt nur, wie sie deine Angaben in der Trainingssteuerung berücksichtigt.</p>
     </div>
   );
 }
@@ -159,13 +158,13 @@ export default function Health() {
               <button className="btn" onClick={() => setEditing(true)}>Ändern</button>
               <Link className="btn" to="/">Zur Empfehlung</Link>
             </div>
-            <p className="small muted" style={{ marginBottom: 0 }}>Wie die Stufen entstehen: Jede Angabe außerhalb des Normalbereichs ist ein Warnsignal (z. B. unter 7 h Schlaf, Müdigkeit ab 4/5). Ab 3 Signalen, bei Schmerz ab 6/10 oder Erkältung: nur leicht. Bei Fieber oder Beschwerden unterhalb des Halses: Pause. Ruhepuls mindestens 7 Schläge über deinem 14-Tage-Schnitt (ab 5 Messungen): Warnsignal, ab +10 nur leicht. Die Schwellen sind eigene Festlegungen der App.</p>
+            
           </div>}
       {garmin.data && garmin.data.days.length > 0 && (
         <div className="card">
           <h2>Von Garmin</h2>
           <GarminDays days={garmin.data.days} />
-          <p className="small muted" style={{ marginBottom: 0 }}>Der Ruhepuls fließt über den Check-in in deinen Regenerationsstatus ein. <Link to="/settings?focus=garmin" style={{ textDecoration: 'underline' }}>Garmin-Einstellungen</Link></p>
+          
         </div>
       )}
       <div className="card">
@@ -178,7 +177,7 @@ export default function Health() {
         <div className="seg">{[3, 4, 5].map((n) => <button key={n} className={ab.restDays === n ? 'active' : ''} onClick={() => saveAntibiotics({ restDays: n })}>{n}</button>)}</div>
         {block && <div className={`notice small ${block.blocked ? 'error' : ''}`}>{block.text}</div>}
         {!ab.active && ab.endedOn && <button className="linklike small" style={{ textDecoration: 'underline' }} onClick={() => saveAntibiotics({ endedOn: undefined })}>Pause zurücksetzen</button>}
-        <p className="small muted" style={{ marginBottom: 0 }}>Solange der Schalter an ist, sperrt die App jedes Training. Beim Ausschalten startet der Countdown. Das ist deine eigene Regel, keine geprüfte Studie: Ob und wie du während oder nach einer Antibiotika-Einnahme trainieren kannst, klärst du am besten mit deiner Ärztin oder deinem Arzt.</p>
+        
       </div>
       {data.list.length > 0 && (
         <div className="card">
@@ -197,7 +196,6 @@ export default function Health() {
       </div>
       <Link to="/health/report" className="card" style={{ display: 'block' }}>
         <h2>Kurzbericht für Arzt oder Physio</h2>
-        <div className="small muted">Krankheitstage, Beschwerden und Trainingsumfang der letzten Wochen auf einen Blick.</div>
       </Link>
     </>
   );

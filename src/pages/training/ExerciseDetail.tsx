@@ -127,7 +127,6 @@ export default function ExerciseDetail() {
         <div className="card"><h2>Quellen</h2>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}>{s!.authors} ({s!.year || 'o. J.'}): {s!.title}. <span className="muted">{s!.supports}</span></p>)}
           <Link to="/sources" className="small" style={{ textDecoration: 'underline' }}>Alle Quellen</Link></div>
       )}
-      {ex.sources.length === 0 && <p className="small muted">Für diese Übung ist keine eigene Studie hinterlegt. Dosierung folgt den allgemeinen Prinzipien der jeweiligen Methode (Evidenz: {ex.evidence}).</p>}
       <button className="btn primary block" disabled={missing.length > 0} onClick={async () => nav(`/training/workout/${await startWorkout({ exercise: ex })}`)}>Diese Übung trainieren</button>
     </>
   );

@@ -19,7 +19,7 @@ export default function Summary() {
       <div className="card">
         <h2>Bilanz {year}</h2>
         <div className="seg">{[year - 1, year, year + 1].filter((y) => y <= new Date().getFullYear() + 1).map((y) => <button key={y} className={y === year ? 'active' : ''} onClick={() => setYear(y)}>{y}</button>)}</div>
-        <p className="small muted" style={{ marginBottom: 0 }}>Aus deinen Einträgen auf diesem Gerät. Was nicht eingetragen ist, fehlt hier.</p>
+        
       </div>
       <div className="grid2">{tiles.map(([k, v]) => <div key={k} className="card"><div className="big">{v}</div><div className="small muted">{k}</div></div>)}</div>
     </>

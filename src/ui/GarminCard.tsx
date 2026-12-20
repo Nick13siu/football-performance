@@ -44,7 +44,7 @@ export default function GarminCard() {
           <div className="small" style={{ fontWeight: 600, margin: '10px 0 4px' }}>Letzte Aktivitäten</div>
           <ul className="list">{g.data!.activities.slice(0, 5).map((a) => <li key={a.id} className="small"><span style={{ flex: 1 }}>{a.name}<br /><span className="muted">{new Date(a.start).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' })} · {a.minutes} Min{a.km ? ` · ${String(a.km).replace('.', ',')} km` : ''}</span></span>{imported.has(a.id) && <span className="pill">erledigt</span>}</li>)}</ul>
         </>}
-        <p className="small muted">Wo die Werte in der App stehen: Ruhepuls und Schlaf im Check-in (vorbelegt) und unter Gesundheit, Aktivitäten unter Training → Nachtragen („Neu von Garmin“) und in der Glocke. Schlaf und HRV liefert Garmin nur, wenn du die Uhr nachts trägst.</p>
+        
         {g.data!.notes.length > 0 && <p className="small muted">{g.data!.notes.join(' ')}</p>}
       </> : (
         <>
@@ -59,7 +59,7 @@ export default function GarminCard() {
       <button className="btn block" disabled={busy} onClick={async () => { setBusy(true); try { await syncGarmin(); } finally { setBusy(false); } }}>{busy ? 'Lädt …' : 'Jetzt abrufen'}</button>
       {g.error && <div className="notice small error" style={{ marginTop: 8 }}>{g.error}</div>}
       {g.notSetUp && !g.error && <p className="small muted">Noch keine Garmin-Daten auf GitHub (zuletzt geprüft {fmt(g.lastAttempt)}).</p>}
-      <p className="small muted" style={{ marginBottom: 0 }}>Abruf alle 2 Stunden über GitHub, verschlüsselt mit deinem Kalender-Passwort. Die App übernimmt Schlaf und Ruhepuls in den Check-in (du kannst sie ändern) und zeigt neue Aktivitäten zum Übernehmen. Der Schlüssel läuft nach höchstens 1 Jahr ab, Garmin schickt vorher eine E-Mail.</p>
+      
     </div>
   );
 }

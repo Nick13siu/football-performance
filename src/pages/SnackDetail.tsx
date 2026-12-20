@@ -44,14 +44,13 @@ export default function SnackDetail() {
         <h2>Wann und warum</h2>
         <p className="small" style={{ marginTop: 0 }}><b>Ziel:</b> {sit.target}</p>
         <p className="small">{sit.why}</p>
-        {sit.id === 'md_minus_1' && <p className="small">Der Snack ist nur ein Teil davon: Für den ganzen Tag gilt die Teller-Regel (halber Teller Beilage) auf der Ernährungsseite.</p>}
         {sit.id === 'post' && <p className="small muted">Dein Proteinshake nach dem Training zählt in der App nicht als Snack. Wenn du ihn schon getrunken hast, reicht hier eine kleinere Portion.</p>}
         <SourceLine ids={sit.sources} />
       </div>
       <div className="card">
         <h2>Alternativen</h2>
         <ul style={{ margin: 0, paddingLeft: 18 }}>{r.alternatives.map((a, i) => <li key={i} className="small">{a}</li>)}</ul>
-        <p className="small muted" style={{ marginBottom: 0 }}>Mit Alternativen ändert sich das Rezept etwas; die Menge bleibt ungefähr gleich.</p>
+        
       </div>
     </>
   );

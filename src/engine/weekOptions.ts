@@ -71,12 +71,15 @@ export function neglected(finishedAt: { at: string; kind?: Kind }[], base: Budge
   return out.sort((a, b) => b.days - a.days);
 }
 
+/** Nick (20.12.): Rumpf ist ihm mit das Wichtigste → steht in jedem Vorschlag, auch in Kompakt. */
+export const CORE_ALWAYS: BudgetKind[] = ['core'];
+
 export function variantSetup(id: VariantId, base: Budget, lust: Lust[], goals: Goal[], neglect: BudgetKind[] = []): VariantSetup {
   const lk = lust.filter((l): l is BudgetKind => l !== 'video');
   const video = lust.includes('video');
   if (id === 'compact') {
     // Ziel und offene Bereiche zuerst; die Lust bekommt nur einen freien Platz.
-    const prio = [...goals.slice(0, 1).map((g) => g.kind), ...neglect, ...lk, ...goals.map((g) => g.kind), ...ORDER.filter((k) => base[k] > 0)];
+    const prio = [...goals.slice(0, 1).map((g) => g.kind), ...CORE_ALWAYS.filter((k) => base[k] > 0), ...neglect, ...lk, ...goals.map((g) => g.kind), ...ORDER.filter((k) => base[k] > 0)];
     const pick = [...new Set(prio)].slice(0, neglect.length ? 3 : 2);
     const budget = Object.fromEntries(ORDER.map((k) => [k, pick.includes(k) ? 1 : 0])) as Budget;
     return { budget, maxSessionMin: 25, videoFirst: video ? ['legs', 'upper', 'core', 'mobility'] : ['upper', 'core', 'mobility'] };

@@ -36,7 +36,6 @@ export default function SyncCard() {
         <button className="btn primary block" style={{ marginTop: 8 }} disabled={busy || token.length < 20} onClick={async () => { await db.settings.put({ key: 'syncToken', value: token }); setToken(''); await run(); }}>Speichern und abgleichen</button>
       </>}
       {s.lastError && d.token && <div className="notice small error" style={{ marginTop: 8 }}>{s.lastError}</div>}
-      <p className="small muted" style={{ marginBottom: 0 }}>So funktioniert es: Die App legt in deinem GitHub-Konto einen geheimen Gist an. Darin liegt nur ein verschlüsselter Stand (AES mit deinem Kalender-Passwort), GitHub kann ihn nicht lesen. Abgleich beim Öffnen, beim Nach-unten-Ziehen und kurz nach jeder Änderung. Bei gleichzeitigen Änderungen gewinnt die neuere. Der Token bleibt nur auf dem Gerät und darf nur Gists ändern. Nicht abgeglichen: Kalender-Passwort, Push-Einstellungen und Garmin-Abruf (holt jedes Gerät selbst).</p>
     </div>
   );
 }

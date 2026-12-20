@@ -63,7 +63,7 @@ export default function PlanDetail() {
       {plan.videos && plan.videos.length > 0 && (
         <div className="card">
           <h2>Zum Mitmachen (optional)</h2>
-          <p className="small muted" style={{ marginTop: 0 }}>Videos als Alternative oder Ergänzung. Sie sind keine Studie; die Hinweise zu Spieltag und Belastung oben gelten trotzdem.</p>
+          
           {plan.videos.map((v) => <VideoEmbed key={v} id={v} title={VIDEO_TITLES.get(v)} />)}
         </div>
       )}

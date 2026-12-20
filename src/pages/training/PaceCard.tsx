@@ -35,7 +35,7 @@ export default function PaceCard() {
             const r = pace.zones!.zones[z]!;
             return <li key={z}><span><b>{ZONE_LABEL[z]}</b><br /><span className="muted">{use}</span></span><b style={{ whiteSpace: 'nowrap' }}>{fmtPace(r[0])}–{fmtPace(r[1])} /km</b></li>;
           })}</ul>
-          <p className="small muted">Modellwerte nach den Daniels-Gilbert-Gleichungen. Auf Strecken mit Höhenmetern ist dein Flachtempo eher etwas schneller. Wenn sich ein Tempo deutlich zu leicht oder zu schwer anfühlt, gilt das Gefühl. Wiederhole die Basis nach jedem neuen Wettkampf.</p>
+          
           <button className="btn" onClick={() => { setKm(String(pace.base!.meters / 1000).replace('.', ',')); setTime(fmtTime(pace.base!.seconds)); setLabel(pace.base!.label); setEdit(true); }}>Basis ändern</button>
         </>
       ) : (

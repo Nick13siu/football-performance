@@ -54,7 +54,7 @@ export default function LogActivity() {
     )}
     <div className="card">
       <h2>Einheit nachtragen</h2>
-      <p className="small muted" style={{ marginTop: 0 }}>Alles, was deine Beine belastet, zählt für die 48-Stunden-Regel: auch Kicken mit Freunden, Schulsport oder ein Volkslauf. FPRO hat keine nachweisbare Schnittstelle, deshalb hier eintragen.</p>
+      
       <label className="btn block" style={{ margin: '0 0 6px', color: 'var(--text)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         Lauf aus Datei (TCX/GPX)
         <input type="file" accept=".tcx,.gpx,application/gpx+xml,application/xml,text/xml" style={{ display: 'none' }} onChange={async (e) => {

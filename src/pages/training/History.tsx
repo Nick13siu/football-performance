@@ -38,7 +38,6 @@ export default function History() {
       <TrainingTabs />
       <Link to="/progress" className="card" style={{ display: 'block' }}>
         <div className="row" style={{ justifyContent: 'space-between' }}><b>Tests &amp; Ziele</b><span className="small" style={{ textDecoration: 'underline' }}>öffnen</span></div>
-        <div className="small muted">Sprint, Sprung, Klimmzüge, 5 km und mehr mit Diagrammen, dazu Phase und Laufziel.</div>
       </Link>
       <div className="card">
         <h2>Trainingshäufigkeit (Zusatzeinheiten pro Woche)</h2>
@@ -62,7 +61,7 @@ export default function History() {
             <h2>Belastung pro Woche (Session-RPE)</h2>
             <LineChart points={weeklyLoads(entries)} format={(v) => `${Math.round(v)} AU`} label="Wochenbelastung" height={140} />
             <p className="small" style={{ margin: '6px 0' }}>Letzte 7 Tage: <b>{Math.round(t.week)} AU</b>{t.avg != null ? ` · Schnitt der 3 Wochen davor: ${Math.round(t.avg)} AU (${t.change! >= 0 ? '+' : ''}${Math.round(t.change! * 100)} %)` : ''}</p>
-            <p className="small muted" style={{ margin: 0 }}>Belastung = Minuten × Anstrengung 1–10 (Session-RPE, Foster 2001). Mehr als +50 % markiert die App als Hinweis (Planungsregel). Als feste Verletzungsampel ist so ein Verhältnis umstritten (Impellizzeri 2020).</p>
+            
           </div>);
       })()}
       {data.prs.length > 0 && (

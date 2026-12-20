@@ -24,7 +24,7 @@ export default function PackingCard({ ctx, date, bootLabel }: { ctx: PackContext
   return (
     <div className="card">
       <h2>Packliste <span className="small muted">{done}/{items.length}</span></h2>
-      <p className="small muted" style={{ marginTop: 0 }}>Passt sich an Platz, Wetter und Heim/Auswärts oben an. Abhaken gilt nur für dieses Spiel.</p>
+      
       <ul className="list">{items.map((i) => (
         <li key={i.id} onClick={() => toggle(i.id)} style={{ cursor: 'pointer' }}>
           <input type="checkbox" readOnly checked={checked.includes(i.id)} style={{ width: 20, height: 20, marginRight: 10 }} />
