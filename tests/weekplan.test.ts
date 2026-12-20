@@ -158,3 +158,12 @@ describe('Zwei Wohnorte und Videos', () => {
     expect(r.weeks[0].done.upper).toBe(1);
   });
 });
+
+describe('Verteilung über die Woche', () => {
+  it('zwei Einheiten ohne Termine liegen nicht direkt nebeneinander', () => {
+    const r = planDays({ events: [], workouts: [] as Workout[], plans: plans as Plan[], prefs: { budget: { speed: 0, legs: 0, upper: 1, zone2: 0, core: 1 } }, today: new Date(2027, 0, 4, 8) });
+    const idx = r.days.slice(0, 7).map((d, i) => (d.sessions.length ? i : -1)).filter((i) => i >= 0);
+    expect(idx.length).toBe(2);
+    expect(idx[1] - idx[0]).toBeGreaterThan(1);
+  });
+});

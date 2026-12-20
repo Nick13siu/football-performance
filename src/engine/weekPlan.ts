@@ -313,6 +313,11 @@ export function planDays(opts: {
     } else {
       score += rank[ev.verdict] * 30 + (d.club ? 5 : 0);
     }
+    // Über die Woche verteilen statt alles an den Anfang (Nick, 20.12.): Nachbartage mit Zusatzeinheit kosten Punkte.
+    for (const dist of [1, 2]) for (const j of [i - dist, i + dist]) {
+      const o = days[j];
+      if (o && (st.sessions.get(o.key) ?? []).some((x) => x.kind !== 'mobility')) score += dist === 1 ? 8 : 3;
+    }
     return { c, v: ev.verdict, reasons: ev.reasons.map((r) => r.text), score };
   };
 
