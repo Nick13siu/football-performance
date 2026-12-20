@@ -36,6 +36,16 @@ export const BAND_ANIMS: Record<string, Anim> = {
       lab(stand({ hands: [[12, 136], [8, 136]], elbow: ['d', 'd'] }), 'Hochziehen, Ellbogen bleiben am Körper', 300, 1400),
     ],
   },
+  band_pallof_press: {
+    // Anker seitlich (in der Tiefe, daher in Körpermitte gezeichnet)
+    props: [{ t: 'anchor', x: -2, y: 132 }],
+    band: both([-2, 132]),
+    arrow: 'hand',
+    frames: [
+      lab(stand({ hands: [[16, 132], [14, 132]], elbow: ['b', 'b'], feet: [[10, 5], [-10, 5]] }), 'Band seitlich auf Brusthöhe, Hände an der Brust', 300, 1000),
+      lab(stand({ hands: [[52, 134], [50, 134]], feet: [[10, 5], [-10, 5]] }), 'Gerade nach vorne drücken, 2 s halten, nicht mitdrehen', 700, 1200),
+    ],
+  },
   band_chest_press: {
     props: [{ t: 'anchor', x: -70, y: 136 }],
     band: both([-70, 136]),

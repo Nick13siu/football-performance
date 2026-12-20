@@ -7600,5 +7600,242 @@
       "Pause unten",
       "hinterer Fuß erhöht"
     ]
+  },
+  {
+    "id": "band_pallof_press",
+    "name": "Pallof Press (Band)",
+    "primary": [
+      "core",
+      "abs"
+    ],
+    "secondary": [
+      "shoulders"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "methods": {
+      "c": {
+        "sets": "3",
+        "reps": "8–10 je Seite",
+        "rest": "45 s",
+        "intensity": "vorne 2 s halten, nicht mitdrehen"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Der Rumpf hält gegen Verdrehung, wie beim Abschirmen des Balls mit dem Körper.",
+    "steps": [
+      "Band seitlich auf Brusthöhe befestigen (Knoten in die Tür, Tür zu dir hin schließen und abschließen, oder um einen Pfosten).",
+      "Seitlich zum Anker stellen, Band mit beiden Händen an der Brust, Füße hüftbreit, Knie leicht gebeugt.",
+      "Arme gerade nach vorne drücken, 2 s halten, zurück zur Brust.",
+      "Nach allen Wiederholungen Seite wechseln."
+    ],
+    "mistakes": [
+      "Oberkörper dreht zum Anker.",
+      "Hohlkreuz oder Becken kippt."
+    ],
+    "cues": [
+      "Bauch fest, Becken gerade.",
+      "Ausatmen beim Drücken.",
+      "Hände bleiben in der Körpermitte."
+    ],
+    "progression": [
+      "Halbkniestand",
+      "weiter weg vom Anker (mehr Spannung)",
+      "vorne kleine Kreise mit den Händen"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "decel_stick",
+    "name": "Abbremsen mit Stopp",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "adductors"
+    ],
+    "equipment": [
+      "pitch"
+    ],
+    "methods": {
+      "e": {
+        "sets": "4–6",
+        "reps": "1 Lauf",
+        "rest": "1,5 Min",
+        "intensity": "zügig antreten, kontrolliert stoppen"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "low",
+    "goal": "Aus dem Antritt in wenigen Schritten stoppen, wie vor einem Gegenspieler.",
+    "steps": [
+      "5–10 m zügig antreten.",
+      "In 2–3 kurzen Schritten abbremsen: Schwerpunkt tief, Füße etwa schulterbreit.",
+      "Im Stopp 2 s still halten, dann locker zurückgehen.",
+      "Erst kurze Strecke und halbes Tempo, dann steigern."
+    ],
+    "mistakes": [
+      "Aufrecht abbremsen, dadurch langer Bremsweg.",
+      "Knie kippt nach innen.",
+      "Auf den Fersen rutschen."
+    ],
+    "cues": [
+      "Tief und breit.",
+      "Brust über den Knien.",
+      "Ausatmen im Stopp."
+    ],
+    "progression": [
+      "längere Anlaufstrecke",
+      "stoppen auf Zuruf",
+      "stoppen und sofort seitlich antreten"
+    ],
+    "sources": [
+      "mcburnie2021decel"
+    ],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "peloton_zone2",
+    "name": "Peloton: Zone-2-Fahrt",
+    "primary": [
+      "legs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "peloton"
+    ],
+    "methods": {
+      "r": {
+        "sets": "1",
+        "reps": "30–45 Min",
+        "rest": "–",
+        "intensity": "Zone 2: ruhig, ganze Sätze sprechen möglich (RPE 3–4)"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "low",
+    "impact": "none",
+    "goal": "Grundlagenausdauer ohne Stoßbelastung.",
+    "steps": [
+      "5 Min locker einfahren.",
+      "Gleichmäßig in Zone 2 fahren: Du kannst ganze Sätze sprechen.",
+      "5 Min ausfahren."
+    ],
+    "mistakes": [
+      "Zu hart fahren, weil es sich leicht anfühlt.",
+      "Widerstand hoch, Trittfrequenz niedrig."
+    ],
+    "cues": [
+      "Ruhig atmen.",
+      "Trittfrequenz gleichmäßig.",
+      "Lieber etwas zu locker als zu hart."
+    ],
+    "progression": [
+      "länger fahren (bis 60 Min)"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "peloton_4x4",
+    "name": "Peloton: 4 × 4 Min Intervalle",
+    "primary": [
+      "legs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "peloton"
+    ],
+    "methods": {
+      "r": {
+        "sets": "4",
+        "reps": "4 Min hart",
+        "rest": "3 Min locker treten",
+        "intensity": "hart: nur noch kurze Wörter möglich (RPE 8–9)"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "none",
+    "goal": "Fußballausdauer wie bei 4 × 4 Min Laufintervallen, ohne Stoßbelastung.",
+    "steps": [
+      "10 Min einfahren.",
+      "4 Min hart fahren, so dass nur noch kurze Wörter gehen.",
+      "3 Min locker weitertreten.",
+      "4 Durchgänge, dann 5–10 Min ausfahren."
+    ],
+    "mistakes": [
+      "Erstes Intervall zu schnell, letztes bricht ein.",
+      "Pause im Stehen statt locker treten."
+    ],
+    "cues": [
+      "Gleichmäßig hart, nicht maximal.",
+      "Letztes Intervall soll genauso gut gehen wie das erste.",
+      "In den lockeren 3 Min weiter treten."
+    ],
+    "progression": [
+      "Widerstand leicht erhöhen",
+      "nach 4 Wochen 5 Intervalle"
+    ],
+    "sources": [
+      "helgerud2001"
+    ],
+    "evidence": "begrenzt",
+    "unit": "time"
+  },
+  {
+    "id": "peloton_15_15",
+    "name": "Peloton: 15/15-Sprints",
+    "primary": [
+      "legs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "peloton"
+    ],
+    "methods": {
+      "r": {
+        "sets": "2",
+        "reps": "8 × 15 s schnell / 15 s locker",
+        "rest": "4 Min locker",
+        "intensity": "schnell, aber sauber treten (RPE 8)"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "medium",
+    "impact": "none",
+    "goal": "Wiederholte kurze Antritte wie im Spiel, ohne Stoßbelastung.",
+    "steps": [
+      "10 Min einfahren.",
+      "15 s schnell treten, 15 s locker, 8-mal.",
+      "4 Min locker treten, dann zweiter Block.",
+      "5–10 Min ausfahren."
+    ],
+    "mistakes": [
+      "Widerstand so hoch, dass die Trittfrequenz einbricht.",
+      "Die lockeren 15 s zu hart."
+    ],
+    "cues": [
+      "Schnell, nicht verkrampft.",
+      "Oberkörper ruhig.",
+      "In den lockeren 15 s bewusst ausatmen."
+    ],
+    "progression": [
+      "3 Blöcke",
+      "10 Wiederholungen pro Block"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "time"
   }
 ]

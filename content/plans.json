@@ -1967,5 +1967,414 @@
         ]
       }
     ]
+  },
+  {
+    "id": "core_rotation",
+    "name": "Zweikampf-Rumpf (Anti-Rotation)",
+    "method": "core",
+    "goal": "15 Minuten für einen Rumpf, der sich bei Kontakt von der Seite nicht verdrehen lässt. Band, Körpergewicht und eine Kurzhantel, beinneutral.",
+    "durationMin": 15,
+    "intensity": "mittel",
+    "legLoad": "none",
+    "impact": "none",
+    "recovery": "Beinneutral, fast jeden Tag möglich. Am Tag vor dem Spiel nur 2 Sätze.",
+    "sources": [
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Anti-Rotation",
+        "legLoad": "none",
+        "items": [
+          {
+            "exerciseId": "band_pallof_press",
+            "sets": 3,
+            "reps": "8–10 je Seite",
+            "rest": "45 s"
+          },
+          {
+            "exerciseId": "side_plank",
+            "sets": 3,
+            "reps": "20–30 s je Seite",
+            "rest": "30 s"
+          },
+          {
+            "exerciseId": "band_row",
+            "sets": 3,
+            "reps": "10 je Arm",
+            "rest": "45 s",
+            "note": "einarmig im Halbkniestand, Oberkörper bleibt gerade"
+          },
+          {
+            "exerciseId": "farmer_carry",
+            "sets": 3,
+            "reps": "20 m je Seite",
+            "rest": "45 s",
+            "note": "nur eine Hantel (Koffer-Tragen), nicht zur Seite kippen"
+          },
+          {
+            "exerciseId": "dead_bug",
+            "sets": 2,
+            "reps": "8 je Seite",
+            "rest": "30 s"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "decel_accel",
+    "name": "Abbremsen & Antritt",
+    "method": "explosive",
+    "goal": "Stoppen, Wenden und die ersten Meter weg vom Gegenspieler. Die Übungen sind praxisüblich; dass gezieltes Abbremstraining Verletzungen senkt, ist noch nicht belegt (McBurnie 2021).",
+    "durationMin": 20,
+    "intensity": "hoch",
+    "legLoad": "medium",
+    "impact": "low",
+    "recovery": "Nur ausgeruht: nicht an MD-1 und MD+1, nicht innerhalb von 48 h nach harter Beinbelastung. Vorher 10 Min aufwärmen (Lauf-ABC).",
+    "sources": [
+      "mcburnie2021decel",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Abbremsen & Antritt",
+        "legLoad": "medium",
+        "items": [
+          {
+            "exerciseId": "a_skip",
+            "sets": 2,
+            "reps": "20 m",
+            "rest": "Gehpause",
+            "note": "Aufwärmen"
+          },
+          {
+            "exerciseId": "decel_stick",
+            "sets": 4,
+            "reps": "1 Lauf",
+            "rest": "1,5 Min",
+            "note": "erst halbes Tempo, dann zügig"
+          },
+          {
+            "exerciseId": "skater_hop",
+            "sets": 3,
+            "reps": "4 je Seite",
+            "rest": "1 Min",
+            "note": "Landung 2 s halten"
+          },
+          {
+            "exerciseId": "cod_505",
+            "sets": 4,
+            "reps": "je Seite 1",
+            "rest": "2 Min"
+          },
+          {
+            "exerciseId": "cone_sprint_backpedal",
+            "sets": 3,
+            "reps": "1 Lauf",
+            "rest": "2 Min"
+          },
+          {
+            "exerciseId": "lunge_start",
+            "sets": 3,
+            "reps": "10 m",
+            "rest": "2 Min"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "peloton_football",
+    "name": "Peloton für Fußballer",
+    "method": "endurance",
+    "goal": "Vier Radeinheiten ohne Stoßbelastung: Erholung nach dem Spiel, lockere Grundlage, 4 × 4 Min und kurze Sprints. Gut bei Kälte, Glätte oder wenn Knie und Sprunggelenk Ruhe brauchen.",
+    "durationMin": 40,
+    "intensity": "mittel",
+    "legLoad": "low",
+    "impact": "none",
+    "recovery": "Erholung an MD+1. Grundlage an lockeren Tagen. Intervalle und Sprints wie harte Laufintervalle: nicht an MD-1 und MD+1. Die 4 × 4 Min stammen aus einer Laufstudie (Helgerud 2001) und sind aufs Rad übertragen.",
+    "sources": [
+      "helgerud2001",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "REC",
+        "name": "Erholung (MD+1)",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "peloton_recovery",
+            "sets": 1,
+            "reps": "20 Min",
+            "rest": "–",
+            "note": "hohe Trittfrequenz, niedriger Widerstand"
+          }
+        ]
+      },
+      {
+        "key": "Z2",
+        "name": "Grundlage Zone 2",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "peloton_zone2",
+            "sets": 1,
+            "reps": "30–45 Min",
+            "rest": "–"
+          }
+        ]
+      },
+      {
+        "key": "4X4",
+        "name": "Intervalle 4 × 4 Min",
+        "legLoad": "medium",
+        "items": [
+          {
+            "exerciseId": "peloton_recovery",
+            "sets": 1,
+            "reps": "10 Min",
+            "rest": "–",
+            "note": "Einfahren"
+          },
+          {
+            "exerciseId": "peloton_4x4",
+            "sets": 4,
+            "reps": "4 Min hart",
+            "rest": "3 Min locker treten"
+          },
+          {
+            "exerciseId": "peloton_recovery",
+            "sets": 1,
+            "reps": "5–10 Min",
+            "rest": "–",
+            "note": "Ausfahren"
+          }
+        ]
+      },
+      {
+        "key": "1515",
+        "name": "Sprints 15/15",
+        "legLoad": "medium",
+        "items": [
+          {
+            "exerciseId": "peloton_recovery",
+            "sets": 1,
+            "reps": "10 Min",
+            "rest": "–",
+            "note": "Einfahren"
+          },
+          {
+            "exerciseId": "peloton_15_15",
+            "sets": 2,
+            "reps": "8 × 15/15",
+            "rest": "4 Min locker"
+          },
+          {
+            "exerciseId": "peloton_recovery",
+            "sets": 1,
+            "reps": "5–10 Min",
+            "rest": "–",
+            "note": "Ausfahren"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "minimum10",
+    "name": "10-Minuten-Minimum",
+    "method": "hypertrophy",
+    "goal": "Wenn kaum Zeit ist, z. B. in einer Klausurwoche: ein Zirkel mit Band und Körpergewicht, der die Serie am Leben hält.",
+    "durationMin": 10,
+    "intensity": "mittel",
+    "legLoad": "low",
+    "impact": "none",
+    "recovery": "Fast immer möglich, nicht am Tag vor dem Spiel.",
+    "sources": [
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Zirkel (3 Runden)",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "pushup",
+            "sets": 3,
+            "reps": "8–12",
+            "rest": "direkt weiter"
+          },
+          {
+            "exerciseId": "band_row",
+            "sets": 3,
+            "reps": "12",
+            "rest": "direkt weiter"
+          },
+          {
+            "exerciseId": "reverse_lunge",
+            "sets": 3,
+            "reps": "8 je Bein",
+            "rest": "direkt weiter",
+            "note": "ohne Hantel"
+          },
+          {
+            "exerciseId": "plank",
+            "sets": 3,
+            "reps": "30 s",
+            "rest": "1 Min nach der Runde"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comeback_week",
+    "name": "Comeback-Woche nach Pause",
+    "method": "prevention",
+    "goal": "Sanfter Einstieg nach mindestens 2 Wochen Pause, z. B. vor dem Start der Vorbereitung: halber Umfang, nichts bis zur Ausbelastung. Nach einer Krankheit erst starten, wenn der Check-in nicht mehr „krank“ zeigt.",
+    "durationMin": 30,
+    "intensity": "niedrig",
+    "legLoad": "low",
+    "impact": "low",
+    "recovery": "Tag 1, 3 und 5 der Woche, dazwischen ein Tag Pause. Danach plant die App wieder normal.",
+    "sources": [
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "T1",
+        "name": "Tag 1",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "easy_run",
+            "sets": 1,
+            "reps": "20 Min",
+            "rest": "–",
+            "note": "sehr locker, oder Peloton locker"
+          },
+          {
+            "exerciseId": "worlds_greatest_stretch",
+            "sets": 2,
+            "reps": "4 je Seite",
+            "rest": "–"
+          },
+          {
+            "exerciseId": "pushup",
+            "sets": 2,
+            "reps": "8",
+            "rest": "1 Min"
+          },
+          {
+            "exerciseId": "reverse_lunge",
+            "sets": 2,
+            "reps": "6 je Bein",
+            "rest": "1 Min",
+            "note": "ohne Hantel"
+          },
+          {
+            "exerciseId": "plank",
+            "sets": 2,
+            "reps": "20 s",
+            "rest": "45 s"
+          }
+        ]
+      },
+      {
+        "key": "T3",
+        "name": "Tag 3",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "easy_run",
+            "sets": 1,
+            "reps": "25 Min",
+            "rest": "–",
+            "note": "locker"
+          },
+          {
+            "exerciseId": "strides",
+            "sets": 1,
+            "reps": "4 × 60 m",
+            "rest": "Gehpause"
+          },
+          {
+            "exerciseId": "pushup",
+            "sets": 2,
+            "reps": "10",
+            "rest": "1 Min"
+          },
+          {
+            "exerciseId": "band_row",
+            "sets": 2,
+            "reps": "12",
+            "rest": "1 Min"
+          },
+          {
+            "exerciseId": "reverse_lunge",
+            "sets": 2,
+            "reps": "8 je Bein",
+            "rest": "1 Min",
+            "note": "ohne Hantel"
+          },
+          {
+            "exerciseId": "side_plank",
+            "sets": 2,
+            "reps": "20 s je Seite",
+            "rest": "30 s"
+          }
+        ]
+      },
+      {
+        "key": "T5",
+        "name": "Tag 5",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "easy_run",
+            "sets": 1,
+            "reps": "30 Min",
+            "rest": "–",
+            "note": "locker"
+          },
+          {
+            "exerciseId": "strides",
+            "sets": 1,
+            "reps": "6 × 60 m",
+            "rest": "Gehpause"
+          },
+          {
+            "exerciseId": "pushup",
+            "sets": 3,
+            "reps": "10",
+            "rest": "1 Min"
+          },
+          {
+            "exerciseId": "band_row",
+            "sets": 3,
+            "reps": "12",
+            "rest": "1 Min"
+          },
+          {
+            "exerciseId": "goblet_squat",
+            "sets": 3,
+            "reps": "8",
+            "rest": "1,5 Min",
+            "note": "leichte Hantel, 3 Wdh. Reserve"
+          },
+          {
+            "exerciseId": "plank",
+            "sets": 3,
+            "reps": "30 s",
+            "rest": "45 s"
+          }
+        ]
+      }
+    ]
   }
 ]

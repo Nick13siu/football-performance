@@ -223,6 +223,7 @@ export function planDays(opts: {
     if (kind === 'speed') {
       list.push(d.club ? { kind, planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 } : { kind, planId: 'speed_stages', sessionKey: 'S1', title: 'Schnelligkeit S1', minutes: 35 });
       list.push({ kind, planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC (kurz)', minutes: 15 });
+      if (!d.club) list.push({ kind, planId: 'decel_accel', sessionKey: 'A', title: 'Abbremsen & Antritt', minutes: 20 });
     } else if (kind === 'legs') {
       const ex: Candidate = { kind, planId: 'lower_explosive', sessionKey: 'A', title: 'Unterkörper Explosivkraft', minutes: 40 };
       const kr: Candidate = { kind, planId: 'upper_lower', sessionKey: 'L', title: 'Unterkörper Kraft', minutes: 45 };
@@ -230,12 +231,13 @@ export function planDays(opts: {
     } else if (kind === 'upper') {
       if (!short) list.push({ kind, planId: 'upper_physis', sessionKey: 'A', title: 'Oberkörper Physis', minutes: 45 });
       list.push({ kind, planId: 'upper_emom', sessionKey: 'A', title: 'Oberkörper-EMOM (kurz)', minutes: 15 });
+      list.push({ kind, planId: 'minimum10', sessionKey: 'A', title: '10-Minuten-Minimum', minutes: 10 });
     } else if (kind === 'zone2') {
       const m = Math.min(45, avail);
       const bike = !have || have.has('peloton');
       if (m >= 20) list.push({ kind, planId: 'run_football', sessionKey: 'EASY', title: `Zone 2: lockerer Lauf${bike ? ' oder Peloton' : ''} (${m} Min)`, minutes: m });
     } else if (kind === 'core') {
-      list.push({ kind, planId: 'core_stability', sessionKey: 'A', title: 'Core & Stabilität', minutes: 25 }, { kind, planId: 'core_huber', sessionKey: 'A', title: 'Core-Zirkel', minutes: 15 });
+      list.push({ kind, planId: 'core_stability', sessionKey: 'A', title: 'Core & Stabilität', minutes: 25 }, { kind, planId: 'core_huber', sessionKey: 'A', title: 'Core-Zirkel', minutes: 15 }, { kind, planId: 'core_rotation', sessionKey: 'A', title: 'Zweikampf-Rumpf', minutes: 15 });
     } else {
       list.push({ kind, planId: 'mobility_flow', sessionKey: 'A', title: 'Mobility', minutes: 10 });
     }

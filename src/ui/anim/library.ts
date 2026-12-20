@@ -792,6 +792,20 @@ export const ANIMS: Record<string, Anim> = {
 };
 
 Object.assign(ANIMS, BAND_ANIMS);
+// 20.12.: neue Pläne (Peloton, Abbremsen)
+const relabel = (a: Anim, label: string, ms?: number): Anim => ({ ...a, frames: a.frames.map((f) => ({ ...f, label, ms: ms ?? f.ms })) });
+ANIMS.peloton_zone2 = relabel(ANIMS.peloton_recovery, 'Zone 2: gleichmäßig, Sätze sprechen möglich');
+ANIMS.peloton_4x4 = relabel(ANIMS.peloton_recovery, '4 Min hart, 3 Min locker', 120);
+ANIMS.peloton_15_15 = relabel(ANIMS.peloton_recovery, '15 s schnell, 15 s locker', 100);
+ANIMS.decel_stick = {
+  props: [{ t: 'cone', x: 64 }],
+  frames: [
+    { ...ANIMS.cod_505.frames[0], label: 'Zügig antreten', hold: 0, ms: 500 },
+    { ...ANIMS.cod_505.frames[1], label: 'In 2–3 Schritten tief abbremsen', hold: 0, ms: 260 },
+    { ...ANIMS.cod_505.frames[1], label: 'Stopp: 2 s still halten', hold: 900, ms: 200 },
+  ],
+  cycle: true,
+};
 
 // Technik-Hilfen: Pfeil auf den Punkt, um den es geht, und gestrichelte Linien für die Körperhaltung.
 const BODY_LINE: Guide = { a: 'ankle0', b: 'shoulder' };

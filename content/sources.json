@@ -735,5 +735,17 @@
     "type": "Erkennungshilfe für Laien",
     "supports": "Warnzeichen für sofortige Notfallhilfe: Nackenschmerz oder Druckschmerz, Doppelbilder, Schwäche oder Kribbeln/Brennen in Armen oder Beinen, starke oder zunehmende Kopfschmerzen, Krampfanfall, Bewusstlosigkeit, zunehmende Bewusstseinstrübung, Erbrechen, zunehmende Unruhe oder Aggressivität. Sichtbare Zeichen: regungslos liegen, langsam aufstehen, Verwirrtheit, leerer Blick, Gleichgewichtsstörungen, Gesichtsverletzung.",
     "evidence": "hoch"
+  },
+  {
+    "id": "mcburnie2021decel",
+    "authors": "McBurnie AJ, Harper DJ, Jones PA, Dos'Santos T",
+    "title": "Deceleration Training in Team Sports: Another Potential 'Vaccine' for Sports-Related Injury?",
+    "journal": "Sports Medicine 52(1):1–12",
+    "year": 2021,
+    "doi": "10.1007/s40279-021-01583-x",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8761154",
+    "type": "Übersicht (Current Opinion)",
+    "supports": "Schnelles Abbremsen ist im Teamsport häufig und belastend; Training von Bremstechnik und exzentrischer Kraft wird empfohlen. Ein Beleg, dass es Verletzungen senkt, fehlt noch (nur Ersatzmessgrößen in kleinen Studien).",
+    "evidence": "begrenzt"
   }
 ]
