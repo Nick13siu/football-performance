@@ -1,5 +1,12 @@
 [
   {
+    "id": "n-2026-12-20-choice",
+    "date": "2026-12-20",
+    "title": "Du wählst deine Woche",
+    "text": "Unter Training → Woche: Lust antippen und aus drei Vorschlägen wählen (Kompakt, Ausgewogen, Ziel-Fokus). Dein Ziel ist immer dabei, Orte und Videos auch. Speed direkt vor dem Vereinstraining ist jetzt aus (einschaltbar).",
+    "to": "/training/week"
+  },
+  {
     "id": "n-2026-12-20-plans",
     "date": "2026-12-20",
     "title": "5 neue Pläne und Kernpläne oben",

@@ -11,6 +11,7 @@ import { isVacationActive, loadVacation, skiWorkouts } from './useVacation';
 import { loadEvents } from './loadEvents';
 import { loadPins } from './weekPins';
 import type { TrainingPrefs } from './useTrainingPrefs';
+import type { RunGoalLite, VariantId } from '../engine/weekOptions';
 
 export const VIDEOS: VideoPick[] = PICKS.map((p) => ({ n: p.n, title: pickTitle(p), kind: p.kind, min: pickMinutes(p), hard: p.hard, phases: p.phases, gear: p.gear }));
 const ZONE2_EX = new Set(['easy_run', 'long_run', 'peloton_recovery', 'tempo_run', 'int_4x4', 'int_15_15', 'rsa_sprints', 'fartlek']);
@@ -19,7 +20,7 @@ const ZONE2_EX = new Set(['easy_run', 'long_run', 'peloton_recovery', 'tempo_run
 export function useWeekPlanData() {
   return useLiveQuery(async () => {
     const now = new Date();
-    const [events, overrides, workouts, plans, rd, teamLoads, vacation, exercises, pins, homes] = await Promise.all([loadEvents(), db.eventOverrides.toArray(), db.workouts.toArray(), db.plans.toArray(), loadReadiness(now), db.teamLoads.toArray(), loadVacation(), db.exercises.toArray(), loadPins(), loadHomes()]);
+    const [events, overrides, workouts, plans, rd, teamLoads, vacation, exercises, pins, homes, runGoal, testGoals, weekChoice] = await Promise.all([loadEvents(), db.eventOverrides.toArray(), db.workouts.toArray(), db.plans.toArray(), loadReadiness(now), db.teamLoads.toArray(), loadVacation(), db.exercises.toArray(), loadPins(), loadHomes(), db.settings.get('runGoal'), db.settings.get('testGoals'), db.settings.get('weekChoice')]);
     const ov = new Map<number, EventType>();
     const expected = new Map<number, Expected>();
     overrides.forEach((o) => { if (o.typeOverride) ov.set(o.eventId, o.typeOverride); if (o.expected) expected.set(o.eventId, o.expected); });
@@ -30,17 +31,24 @@ export function useWeekPlanData() {
     const workoutKinds = new Map<number, Kind>();
     logs.forEach((l) => { if (ZONE2_EX.has(l.exerciseId)) workoutKinds.set(l.workoutId, 'zone2'); else if (l.exerciseId === 'strides') workoutKinds.set(l.workoutId, 'speed'); });
     workouts.forEach((w) => { const v = w.planId?.startsWith('video:') ? VIDEOS.find((x) => `video:${x.n}` === w.planId) : undefined; if (v?.kind && w.id != null) workoutKinds.set(w.id, v.kind); });
-    return { events, ov, expected, workouts, plans, readiness: rd.readiness, teamLoads, vacation, exercises, pins, workoutKinds, homes, gear: planGear(plans, exercises) };
+    return { events, ov, expected, workouts, plans, readiness: rd.readiness, teamLoads, vacation, exercises, pins, workoutKinds, homes, gear: planGear(plans, exercises),
+      runGoal: runGoal?.value as RunGoalLite | undefined, testGoals: testGoals?.value as Record<string, number> | undefined, weekChoice: weekChoice?.value as WeekChoice | undefined };
   }, []);
 }
 export type WeekPlanData = NonNullable<ReturnType<typeof useWeekPlanData>>;
 
-export function computeWeekPlan(data: WeekPlanData, prefs: TrainingPrefs, phase: Phase, budget: Budget, planOk: ((id: string) => boolean) | undefined, pins: Pins = data.pins) {
+/** Gewählter Wochenvorschlag (settings 'weekChoice'). */
+export interface WeekChoice { variant: VariantId; from: string; to: string; budget: Budget; maxSessionMin?: number; videoFirst?: Kind[] }
+/** Gilt ein gewählter Vorschlag heute? */
+export const activeChoice = (c: WeekChoice | undefined, todayKey: string) => (c && c.from <= todayKey && c.to >= todayKey ? c : undefined);
+
+export function computeWeekPlan(data: WeekPlanData, prefs: TrainingPrefs, phase: Phase, budget: Budget, planOk: ((id: string) => boolean) | undefined, pins: Pins = data.pins, extra: { maxSessionMin?: number; videoFirst?: Kind[] } = {}) {
   const vacOn = isVacationActive(data.vacation);
   return planDays({
     events: data.events, overrides: data.ov, expected: data.expected, workouts: [...data.workouts, ...skiWorkouts(data.vacation)], plans: data.plans,
     prefs: { budget, dayMinutes: prefs.dayMinutes, capacity: prefs.capacity }, readinessToday: data.readiness, teamLoads: data.teamLoads,
     pins, workoutKinds: data.workoutKinds, planOk, horizon: 10,
     homes: vacOn ? null : data.homes, planGear: data.gear, videos: VIDEOS, phase,
+    speedBeforeClub: prefs.speedBeforeClub ?? false, ...extra,
   });
 }

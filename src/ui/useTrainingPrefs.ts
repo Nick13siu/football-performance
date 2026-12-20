@@ -1,3 +1,4 @@
+import type { Lust } from '../engine/weekOptions';
 import { PHASES, budgetTotal, type Budget, type Phase, type PhaseSetting } from '../engine/phase';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
@@ -22,6 +23,10 @@ export interface TrainingPrefs {
   /** Zeit pro Wochentag in Minuten, Index wie Date.getDay() (0 = Sonntag). null = keine Grenze. */
   dayMinutes?: (number | null)[];
   capacity?: Capacity;
+  /** Speed direkt vor dem Vereinstraining planen (Standard aus, Nicks Wunsch vom 20.12.). */
+  speedBeforeClub?: boolean;
+  /** Worauf du Lust hast (für die Wochenvorschläge). */
+  lust?: Lust[];
 }
 export const DEFAULT_PREFS: TrainingPrefs = { stepKg: 2, maxKg: 13, extraPerWeek: 2, runsPerWeek: 1, phase: 'auto' };
 

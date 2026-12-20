@@ -6,7 +6,8 @@ import { loadPrefs, weeklyTarget } from './useTrainingPrefs';
 import { isVacationActive, loadVacation } from './useVacation';
 import { loadEvents } from './loadEvents';
 import type { EventType } from '../db/types';
-import { resolvePhase } from '../engine/phase';
+import { budgetTotal, resolvePhase } from '../engine/phase';
+import { activeChoice, type WeekChoice } from './useWeekPlan';
 import { loadTasks } from './useFeed';
 import { NUDGES, quickOptions, weekProgress } from '../engine/motivation';
 import { pickTitle, quickVideos } from './PlaylistPicks';
@@ -32,10 +33,11 @@ export function OpenEntriesCard() {
 }
 
 async function goalProgress() {
-  const [workouts, prefs, vac, events, overrides] = await Promise.all([db.workouts.toArray(), loadPrefs(), loadVacation(), loadEvents(), db.eventOverrides.toArray()]);
+  const [workouts, prefs, vac, events, overrides, wc] = await Promise.all([db.workouts.toArray(), loadPrefs(), loadVacation(), loadEvents(), db.eventOverrides.toArray(), db.settings.get('weekChoice')]);
   const ov = new Map<number, EventType>();
   overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));
-  const target = weeklyTarget(prefs, resolvePhase(prefs.phase, events, new Date(), ov, isVacationActive(vac)).phase);
+  const choice = activeChoice(wc?.value as WeekChoice | undefined, dateKey(new Date()));
+  const target = choice ? budgetTotal(choice.budget) : weeklyTarget(prefs, resolvePhase(prefs.phase, events, new Date(), ov, isVacationActive(vac)).phase);
   const vacWeek = (m: Date) => { if (!vac) return false; const e = new Date(m); e.setDate(m.getDate() + 6); return vac.from <= dateKey(e) && dateKey(m) <= vac.to; };
   return weekProgress(workouts, target, new Date(), vacWeek);
 }
@@ -59,10 +61,11 @@ export function WeekLine({ ctx }: { ctx: DayContext }) {
 export function MotivationCard({ ctx, planOk }: { ctx: LoadContext; planOk?: (id: string) => boolean }) {
   const [budget, setBudget] = useState<number | null>(null);
   const d = useLiveQuery(async () => {
-    const [workouts, prefs, vac, plans, events, overrides] = await Promise.all([db.workouts.toArray(), loadPrefs(), loadVacation(), db.plans.toArray(), loadEvents(), db.eventOverrides.toArray()]);
+    const [workouts, prefs, vac, plans, events, overrides, wc] = await Promise.all([db.workouts.toArray(), loadPrefs(), loadVacation(), db.plans.toArray(), loadEvents(), db.eventOverrides.toArray(), db.settings.get('weekChoice')]);
     const ov = new Map<number, EventType>();
     overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));
-    const target = weeklyTarget(prefs, resolvePhase(prefs.phase, events, new Date(), ov, isVacationActive(vac)).phase);
+    const choice = activeChoice(wc?.value as WeekChoice | undefined, dateKey(new Date()));
+    const target = choice ? budgetTotal(choice.budget) : weeklyTarget(prefs, resolvePhase(prefs.phase, events, new Date(), ov, isVacationActive(vac)).phase);
     const vacWeek = (m: Date) => { if (!vac) return false; const e = new Date(m); e.setDate(m.getDate() + 6); return vac.from <= dateKey(e) && dateKey(m) <= vac.to; };
     return { p: weekProgress(workouts, target, new Date(), vacWeek), plans };
   }, []);

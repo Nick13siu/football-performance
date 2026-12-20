@@ -97,6 +97,7 @@ const KIND_OF_PLAN: Record<string, Kind> = {
   run_football: 'zone2', hm12: 'zone2', m16: 'zone2',
   core_stability: 'core', core_huber: 'core', ankle_stability: 'core', foot_ankle: 'core',
   recovery: 'mobility', mobility_flow: 'mobility', regen_roll: 'mobility',
+  core_rotation: 'core', decel_accel: 'speed', minimum10: 'upper', peloton_football: 'zone2', comeback_week: 'zone2',
 };
 /** Art einer erledigten Einheit (für Soll-Ist). extra: Art für frei eingetragene Einheiten ohne Plan (z. B. Lauf, Peloton). */
 export function workoutKind(w: Workout, extra?: Map<number, Kind>): Kind | undefined {
@@ -135,11 +136,18 @@ export function planDays(opts: {
   homes?: Homes | null; planGear?: Map<string, Set<string>>;
   /** Videos aus der Playlist (als Alternative oder wenn kein Plan zum Material passt). */
   videos?: VideoPick[]; phase?: Phase;
+  /** Speed direkt vor dem Vereinstraining erlauben (Standard ja; in der App Nicks Einstellung, Standard aus). */
+  speedBeforeClub?: boolean;
+  /** Höchstdauer je Einheit in Minuten (Vorschlag „Kompakt“). */
+  maxSessionMin?: number;
+  /** Bei diesen Arten zuerst ein passendes Video aus der Playlist nehmen. */
+  videoFirst?: Kind[];
 }): WeekPlanResult {
   const today = opts.today ?? new Date();
   const todayKey = dayKey(today);
   const horizon = opts.horizon ?? 10;
   const cap = opts.prefs.capacity ?? DEFAULT_CAPACITY;
+  const speedBeforeClub = opts.speedBeforeClub ?? true;
   const plans = new Map(opts.plans.map((p) => [p.id, p]));
   const videos = (opts.videos ?? []).filter((v) => v.kind && v.min);
   for (const v of videos) plans.set(videoId(v.n), videoPlan(v));
@@ -181,7 +189,7 @@ export function planDays(opts: {
   }
 
   // Zeitpunkte für 48-h-Abstände
-  const slotTime = (d: PlanDay, kind: Kind) => (kind === 'speed' && d.club ? new Date(new Date(d.club.start).getTime() - 0.75 * H) : at(d.date, 17));
+  const slotTime = (d: PlanDay, kind: Kind) => (kind === 'speed' && d.club && speedBeforeClub ? new Date(new Date(d.club.start).getTime() - 0.75 * H) : at(d.date, 17));
   const hoursToMatch = (t: Date) => {
     const next = matches.find((m) => new Date(m.start) > t);
     return next ? (new Date(next.start).getTime() - t.getTime()) / H : Infinity;
@@ -216,14 +224,25 @@ export function planDays(opts: {
       && (!v.hard || (hoursToMatch(t) >= 48 && !mdPlus1.has(d.key))))
       .sort((a, b) => Number(!a.gear) - Number(!b.gear));
   };
+  const pickVideo = (kind: Kind, d: PlanDay, st: State, avail: number): Candidate | undefined => {
+    const vids = videosFor(kind, d, kind === 'core' || kind === 'mobility' || kind === 'speed' ? 4 : 10).filter((v) => !st.used.has(videoId(v.n)) && v.min! <= avail);
+    if (!vids.length) return undefined;
+    const v = vids[idx.get(d.key)! % vids.length];
+    return { kind, planId: videoId(v.n), sessionKey: '', title: v.title, minutes: v.min! };
+  };
   const candidateFor = (kind: Kind, d: PlanDay, st: State, short: boolean): Candidate | undefined => {
-    const avail = d.minutes ?? Infinity;
+    const avail = Math.min(d.minutes ?? Infinity, opts.maxSessionMin ?? Infinity);
     const have = haveOf(d);
     const list: Candidate[] = [];
+    if (opts.videoFirst?.includes(kind) && !opts.planOk) { const v = pickVideo(kind, d, st, avail); if (v) return v; }
     if (kind === 'speed') {
-      list.push(d.club ? { kind, planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 } : { kind, planId: 'speed_stages', sessionKey: 'S1', title: 'Schnelligkeit S1', minutes: 35 });
+      if (d.club && speedBeforeClub) list.push({ kind, planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 });
+      else {
+        const stages: Candidate = { kind, planId: 'speed_stages', sessionKey: 'S1', title: 'Schnelligkeit S1', minutes: 35 };
+        const decel: Candidate = { kind, planId: 'decel_accel', sessionKey: 'A', title: 'Abbremsen & Antritt', minutes: 20 };
+        list.push(...(st.used.has('speed_stages') ? [decel, stages] : [stages, decel]));
+      }
       list.push({ kind, planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC (kurz)', minutes: 15 });
-      if (!d.club) list.push({ kind, planId: 'decel_accel', sessionKey: 'A', title: 'Abbremsen & Antritt', minutes: 20 });
     } else if (kind === 'legs') {
       const ex: Candidate = { kind, planId: 'lower_explosive', sessionKey: 'A', title: 'Unterkörper Explosivkraft', minutes: 40 };
       const kr: Candidate = { kind, planId: 'upper_lower', sessionKey: 'L', title: 'Unterkörper Kraft', minutes: 45 };
@@ -250,12 +269,8 @@ export function planDays(opts: {
     }
     // Kein Plan passt zum Material oder zur Zeit: Video aus der Playlist (Ski-/Urlaubsregel über planOk bleibt)
     if (!opts.planOk || kind === 'upper' || kind === 'core' || kind === 'mobility') {
-      const vids = videosFor(kind, d, kind === 'core' || kind === 'mobility' || kind === 'speed' ? 4 : 10).filter((v) => !st.used.has(videoId(v.n)));
-      if (vids.length) {
-        const i = idx.get(d.key)!;
-        const v = vids[i % vids.length];
-        return { kind, planId: videoId(v.n), sessionKey: '', title: v.title, minutes: v.min! };
-      }
+      const v = pickVideo(kind, d, st, avail);
+      if (v) return v;
     }
     if (opts.planOk && kind !== 'zone2' && kind !== 'mobility') {
       const alt = FALLBACK.find((f) => !st.used.has(f.planId) && f.minutes <= avail && opts.planOk!(f.planId) && plans.has(f.planId));
@@ -271,6 +286,7 @@ export function planDays(opts: {
     if (d.fixed && !mdPlus1.has(d.key)) return undefined; // Spiel, MD-1, Ausgleich: keine Zusatzeinheit
     if (mdPlus1.has(d.key) && !['upper', 'core', 'mobility'].includes(kind)) return undefined; // Zone 2 steckt schon in der Regeneration (Peloton locker)
     if (kind === 'zone2' && d.club) return undefined; // Lauf nicht zusätzlich zum Vereinstraining (Planungsregel)
+    if (kind === 'speed' && d.club && !speedBeforeClub) return undefined; // Speed nur an freien Tagen (Nicks Einstellung)
     const c = candidateFor(kind, d, st, short);
     if (!c) return undefined;
     const plan = plans.get(c.planId)!;

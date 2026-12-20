@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { db } from '../../db/db';
 import type { Expected } from '../../db/types';
-import { DEFAULT_CAPACITY, type Kind, type Pin, type Pins, type PlanDay, type PlannedSession, type WeekInfo } from '../../engine/weekPlan';
+import { DEFAULT_CAPACITY, dayKey, type Kind, type Pin, type Pins, type PlanDay, type PlannedSession, type WeekInfo } from '../../engine/weekPlan';
 import { BUDGET_KINDS, PHASES, resolvePhase, type Budget } from '../../engine/phase';
 import PlaylistPicks, { PICKS, gearText } from '../../ui/PlaylistPicks';
 import { isVacationActive, vacationPlanOk } from '../../ui/useVacation';
@@ -11,7 +11,8 @@ import { VerdictPill } from '../../ui/bits';
 import { effectiveBudget, setPrefs, useTrainingPrefs, type TrainingPrefs } from '../../ui/useTrainingPrefs';
 import TrainingTabs from './TrainingTabs';
 import { savePins, setExpected } from '../../ui/weekPins';
-import { computeWeekPlan, useWeekPlanData, VIDEOS } from '../../ui/useWeekPlan';
+import { activeChoice, computeWeekPlan, useWeekPlanData, VIDEOS } from '../../ui/useWeekPlan';
+import WeekChoice from '../../ui/WeekChoice';
 import { MotivationCard } from '../../ui/MotivationCards';
 import { useLoadContext } from '../../ui/useTraining';
 
@@ -37,9 +38,11 @@ export default function Week() {
   const now = new Date();
   const vacOn = isVacationActive(data.vacation);
   const ph = resolvePhase(prefs.phase, data.events, now, data.ov, vacOn);
-  const budget = effectiveBudget(prefs, ph.phase);
+  const baseBudget = effectiveBudget(prefs, ph.phase);
+  const choice = activeChoice(data.weekChoice, dayKey(now));
+  const budget = choice?.budget ?? baseBudget;
   const planOk = vacOn ? vacationPlanOk(data.vacation!, data.plans, data.exercises) : undefined;
-  const run = (pins: Pins) => computeWeekPlan(data, prefs, ph.phase, budget, planOk, pins);
+  const run = (pins: Pins) => computeWeekPlan(data, prefs, ph.phase, budget, planOk, pins, { maxSessionMin: choice?.maxSessionMin, videoFirst: choice?.videoFirst });
   const { days, weeks, replanNote } = run(data.pins);
   const planOf = (id?: string) => data.plans.find((p) => p.id === id);
   const start = async (planId?: string, sessionKey?: string) => {
@@ -60,7 +63,7 @@ export default function Week() {
   const toPin = (s: PlannedSession | undefined, target: PlanDay): Pin | 'none' => {
     if (!s) return 'none';
     if (s.kind === 'speed' && s.planId === 'speed_pre_training' && !target.club) return { kind: 'speed', planId: 'speed_stages', sessionKey: 'S1', title: 'Schnelligkeit S1', minutes: 35 };
-    if (s.kind === 'speed' && s.planId === 'speed_stages' && target.club) return { kind: 'speed', planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 };
+    if (s.kind === 'speed' && s.planId === 'speed_stages' && target.club && prefs.speedBeforeClub) return { kind: 'speed', planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 };
     return { kind: s.kind, planId: s.planId, sessionKey: s.sessionKey, title: s.title, minutes: s.minutes };
   };
   const t0 = days[0], t1 = days[1];
@@ -88,6 +91,7 @@ export default function Week() {
   return (
     <>
       <TrainingTabs />
+      <WeekChoice data={data} prefs={prefs} phase={ph.phase} base={baseBudget} planOk={planOk} />
       <div className="card">
         <h2>Deine nächsten 10 Tage</h2>
         <WeekSummary w={week0} />
@@ -201,7 +205,7 @@ export default function Week() {
       })}
 
       <WeekGoal planOk={planOk} />
-      <PlannerSettings prefs={prefs} budget={budget} phaseName={PHASES[ph.phase].name} />
+      <PlannerSettings prefs={prefs} budget={baseBudget} phaseName={PHASES[ph.phase].name} />
       <p className="small muted" style={{ padding: '0 4px' }}>Die Ampel ist dieselbe wie bei der Tagesempfehlung. Reihenfolge, 48-h-Abstände, Kapazitätspunkte und Zeitgrenzen sind Planungsregeln der App, nicht wissenschaftlich belegt. 1–2 Kraft-Einheiten pro Woche in der Saison stützen sich auf Silva 2015 (<Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link>). Gestrichelt = geplant, durchgezogen = erledigt. Der Plan rechnet sich bei jedem Öffnen neu (Check-in, Anstrengung nach dem Training, neue Termine); von dir festgelegte Tage bleiben stehen.</p>
     </>
   );
@@ -235,6 +239,9 @@ function PlannerSettings({ prefs, budget, phaseName }: { prefs: TrainingPrefs; b
   return (
     <details className="card" id="planner-settings">
       <summary style={{ fontWeight: 700, cursor: 'pointer' }}>Planung einstellen</summary>
+      <h3 style={{ marginBottom: 4 }}>Speed vor dem Vereinstraining</h3>
+      <label className="row" style={{ gap: 8, color: 'var(--text)' }}><input type="checkbox" style={{ width: 20, minHeight: 20 }} checked={!!prefs.speedBeforeClub} onChange={(e) => setPrefs({ speedBeforeClub: e.target.checked || undefined })} />Speed darf direkt vor dem Vereinstraining liegen</label>
+      <p className="small muted" style={{ marginTop: 4 }}>Aus: Speed nur an freien Tagen mit 48 h Abstand zu Spiel und harter Beinlast.</p>
       <h3 style={{ marginBottom: 4 }}>Wochenbudget</h3>
       <p className="small muted" style={{ marginTop: 0 }}>{prefs.budget ? 'Eigene Werte.' : `Voreinstellung der Phase ${phaseName}.`} Einheiten pro Woche (Mo–So), zusätzlich zu Vereinstraining und Spiel.</p>
       <ul className="list">{BUDGET_KINDS.map((k) => (
