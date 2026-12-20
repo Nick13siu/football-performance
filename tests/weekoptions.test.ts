@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import plans from '../content/plans.json';
 import { planDays } from '../src/engine/weekPlan';
-import { choiceScope, longTermGoals, summarize, variantSetup } from '../src/engine/weekOptions';
+import { choiceScope, longTermGoals, neglected, summarize, variantSetup } from '../src/engine/weekOptions';
 import type { CalendarEvent, Plan, Workout } from '../src/db/types';
 
 let nextId = 1;
@@ -61,5 +61,33 @@ describe('Drei Vorschläge', () => {
     const fmt = (d: Date) => `${d.getMonth() + 1}/${d.getDate()}`;
     expect(fmt(choiceScope(new Date(2027, 0, 4)).to)).toBe('1/10'); // Mo → So
     expect(fmt(choiceScope(new Date(2027, 0, 9)).to)).toBe('1/17'); // Sa → nächster So
+  });
+});
+
+describe('Vernachlässigungs-Bremse (14 Tage)', () => {
+  const now = new Date(2027, 0, 20, 8);
+  const goals = longTermGoals(undefined, undefined, 'season');
+  it('ohne geloggte Einheiten keine Bremse', () => {
+    expect(neglected([], SEASON, goals, now)).toEqual([]);
+  });
+  it('Bereich seit ≥ 14 Tagen offen, nie geloggt zählt ab der ersten Einheit, Core ohne Budget zählt nicht', () => {
+    const logs = [
+      { at: new Date(2027, 0, 1, 18).toISOString(), kind: 'upper' as const },
+      { at: new Date(2027, 0, 18, 18).toISOString(), kind: 'speed' as const },
+      { at: new Date(2027, 0, 4, 18).toISOString(), kind: 'legs' as const },
+    ];
+    const n = neglected(logs, SEASON, goals, now);
+    expect(n.map((x) => x.kind)).toEqual(['upper', 'zone2', 'legs']);
+    expect(n.find((x) => x.kind === 'zone2')?.never).toBe(true);
+    expect(n.find((x) => x.kind === 'legs')?.days).toBe(15);
+  });
+  it('offene Bereiche stehen in jedem Vorschlag, der Schwerpunkt verdrängt sie nicht', () => {
+    const c = variantSetup('compact', SEASON, ['upper'], goals, ['legs', 'zone2']);
+    expect(c.budget.speed).toBe(1); // Ziel
+    expect(c.budget.legs).toBe(1);
+    expect(c.budget.zone2).toBe(1);
+    expect(c.budget.upper).toBe(0); // Schwerpunkt bekommt hier keinen Platz mehr
+    const b = variantSetup('balanced', { ...SEASON, legs: 0 }, ['upper'], goals, ['legs']);
+    expect(b.budget.legs).toBe(1);
   });
 });

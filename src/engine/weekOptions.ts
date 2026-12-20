@@ -51,19 +51,40 @@ export function bumpOrder(lust: Lust[], goals: Goal[]): BudgetKind[] {
 
 export interface VariantSetup { budget: Budget; maxSessionMin?: number; videoFirst?: Kind[] }
 
-export function variantSetup(id: VariantId, base: Budget, lust: Lust[], goals: Goal[]): VariantSetup {
+/** Vernachlässigungs-Bremse (Planungsregel der App): Kernbereich seit so vielen Tagen nicht geloggt → in jedem Vorschlag. */
+export const NEGLECT_DAYS = 14;
+export interface Neglect { kind: BudgetKind; days: number; never: boolean }
+/**
+ * Bereiche (Phasenbudget > 0 oder Ziel), die seit ≥ 14 Tagen nicht geloggt wurden. Nie geloggt zählt ab der ersten
+ * geloggten Einheit überhaupt; ohne jede Einheit gibt es keine Bremse (keine Daten).
+ */
+export function neglected(finishedAt: { at: string; kind?: Kind }[], base: Budget, goals: Goal[], now: Date): Neglect[] {
+  if (!finishedAt.length) return [];
+  const first = finishedAt.reduce((m, w) => (w.at < m ? w.at : m), finishedAt[0].at);
+  const kinds = ORDER.filter((k) => base[k] > 0 || goals.some((g) => g.kind === k));
+  const out: Neglect[] = [];
+  for (const k of kinds) {
+    const last = finishedAt.filter((w) => w.kind === k).reduce<string | undefined>((m, w) => (!m || w.at > m ? w.at : m), undefined);
+    const days = Math.floor((now.getTime() - new Date(last ?? first).getTime()) / 864e5);
+    if (days >= NEGLECT_DAYS) out.push({ kind: k, days, never: !last });
+  }
+  return out.sort((a, b) => b.days - a.days);
+}
+
+export function variantSetup(id: VariantId, base: Budget, lust: Lust[], goals: Goal[], neglect: BudgetKind[] = []): VariantSetup {
   const lk = lust.filter((l): l is BudgetKind => l !== 'video');
   const video = lust.includes('video');
   if (id === 'compact') {
-    // Langfristiges Ziel immer dabei, danach die Lust.
-    const prio = [...goals.slice(0, 1).map((g) => g.kind), ...lk, ...goals.map((g) => g.kind), ...ORDER.filter((k) => base[k] > 0)];
-    const pick = [...new Set(prio)].slice(0, 2);
+    // Ziel und offene Bereiche zuerst; die Lust bekommt nur einen freien Platz.
+    const prio = [...goals.slice(0, 1).map((g) => g.kind), ...neglect, ...lk, ...goals.map((g) => g.kind), ...ORDER.filter((k) => base[k] > 0)];
+    const pick = [...new Set(prio)].slice(0, neglect.length ? 3 : 2);
     const budget = Object.fromEntries(ORDER.map((k) => [k, pick.includes(k) ? 1 : 0])) as Budget;
     return { budget, maxSessionMin: 25, videoFirst: video ? ['legs', 'upper', 'core', 'mobility'] : ['upper', 'core', 'mobility'] };
   }
   const budget = { ...base };
   const g0 = goals[0]?.kind;
   if (g0 && budget[g0] === 0) budget[g0] = 1; // Ziel nie ohne Einheit
+  for (const k of neglect) if (budget[k] === 0) budget[k] = 1; // Bremse
   if (id === 'balanced') {
     const missing = lk.find((k) => budget[k] === 0);
     if (missing) budget[missing] = 1;

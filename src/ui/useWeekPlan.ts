@@ -25,7 +25,7 @@ export function useWeekPlanData() {
     const expected = new Map<number, Expected>();
     overrides.forEach((o) => { if (o.typeOverride) ov.set(o.eventId, o.typeOverride); if (o.expected) expected.set(o.eventId, o.expected); });
     // Frei eingetragene Läufe/Peloton (ohne Plan) als Zone 2 zählen
-    const since = new Date(now.getTime() - 14 * 864e5).toISOString();
+    const since = new Date(now.getTime() - 16 * 864e5).toISOString(); // reicht für Woche und 14-Tage-Bremse
     const free = workouts.filter((w) => !w.planId && w.id != null && w.startedAt >= since);
     const logs = free.length ? await db.setLogs.where('workoutId').anyOf(free.map((w) => w.id!)).toArray() : [];
     const workoutKinds = new Map<number, Kind>();

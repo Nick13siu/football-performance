@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { db } from '../db/db';
 import { BUDGET_KINDS, type Phase, type Budget } from '../engine/phase';
-import { dayKey, type Pin, type Pins } from '../engine/weekPlan';
-import { bumpOrder, choiceScope, LUST, longTermGoals, summarize, variantSetup, VARIANT, type Lust, type VariantId, type VariantSetup } from '../engine/weekOptions';
+import { dayKey, workoutKind, type Pin, type Pins } from '../engine/weekPlan';
+import { bumpOrder, choiceScope, LUST, neglected, NEGLECT_DAYS, longTermGoals, summarize, variantSetup, VARIANT, type Lust, type VariantId, type VariantSetup } from '../engine/weekOptions';
 import { activeChoice, computeWeekPlan, type WeekChoice as Choice, type WeekPlanData } from './useWeekPlan';
 import { setPrefs, type TrainingPrefs } from './useTrainingPrefs';
 import { savePins } from './weekPins';
@@ -23,6 +23,9 @@ export default function WeekChoice({ data, prefs, phase, base, planOk }: { data:
   const toKey = dayKey(to);
   const lust = prefs.lust ?? [];
   const goals = longTermGoals(data.runGoal, data.testGoals, phase);
+  const logged = data.workouts.filter((w) => w.finishedAt).map((w) => ({ at: w.finishedAt!, kind: workoutKind(w, data.workoutKinds) }));
+  const open14 = neglected(logged, base, goals, now);
+  const nk = open14.map((n) => n.kind);
   const toggle = (l: Lust) => setPrefs({ lust: lust.includes(l) ? lust.filter((x) => x !== l) : [...lust, l] });
 
   if (chosen && !open) {
@@ -46,7 +49,7 @@ export default function WeekChoice({ data, prefs, phase, base, planOk }: { data:
   const sig = (o: Opt) => o.days.map((d) => d.sessions.map((s) => s.planId).join('+')).join('|');
   const options: Opt[] = [];
   for (const id of IDS) {
-    let o = build(id, variantSetup(id, base, lust, goals));
+    let o = build(id, variantSetup(id, base, lust, goals, nk));
     // Ziel-Fokus passt nicht in den Kalender (z. B. 2. Speed-Einheit ohne 48 h Abstand)? Dann eine Einheit fürs nächste Ziel/Lust.
     if (id === 'goal' && options.some((x) => sig(x) === sig(o))) {
       for (const k of bumpOrder(lust, goals)) {
@@ -88,9 +91,13 @@ export default function WeekChoice({ data, prefs, phase, base, planOk }: { data:
   return (
     <div className="card" id="choice">
       <h2>Deine Woche bis {dm(to)}: wähl einen Vorschlag</h2>
-      <div className="small muted" style={{ marginBottom: 4 }}>Worauf hast du Lust?</div>
-      <div className="chips" style={{ marginBottom: 8 }}>{LUST.map((l) => <button key={l.id} className={`chip ${lust.includes(l.id) ? 'on' : ''}`} onClick={() => toggle(l.id)}>{l.label}</button>)}</div>
-      <div className="small muted" style={{ marginBottom: 10 }}>Ziel: {goals.map((g) => g.label).join(' · ')}</div>
+      <div className="small muted" style={{ marginBottom: 6 }}>Ziel: {goals.map((g) => g.label).join(' · ')}</div>
+      {open14.length > 0 && <div className="chips" style={{ marginBottom: 6 }}>{open14.map((n) => <span key={n.kind} className="chip on" title="Taucht in jedem Vorschlag auf">{kindName(n.kind)} · {n.never ? 'noch nie geloggt' : `${n.days} Tage offen`}</span>)}</div>}
+      <details style={{ marginBottom: 10 }} open={lust.length > 0}>
+        <summary className="small" style={{ cursor: 'pointer' }}>Anpassen ▾ <span className="muted">(optionaler Schwerpunkt{lust.length ? `: ${lust.map((l) => LUST.find((x) => x.id === l)?.label).join(', ')}` : ''})</span></summary>
+        <div className="small muted" style={{ margin: '6px 0 4px' }}>Setzt einen Akzent, lässt aber nichts Wichtiges weg.</div>
+        <div className="chips">{LUST.map((l) => <button key={l.id} className={`chip ${lust.includes(l.id) ? 'on' : ''}`} onClick={() => toggle(l.id)}>{l.label}</button>)}</div>
+      </details>
       {shown.map((o) => (
         <div key={o.id} className="choice-opt">
           <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}>
@@ -101,12 +108,13 @@ export default function WeekChoice({ data, prefs, phase, base, planOk }: { data:
             <li key={d.key + i}><span className="muted">{dm(d.date)}{d.place ? ` · ${d.place}` : ''}</span> {s.done ? '✓ ' : s.planId.startsWith('video:') ? '▶ ' : ''}{s.title} · {s.minutes} Min</li>
           )))}{o.days.every((d) => !d.sessions.length) && <li className="muted">Keine Zusatzeinheit (Kalender voll oder Ruhewoche)</li>}</ul>
           {o.note && <div className="small muted">{o.note}</div>}
+          {(() => { const miss = nk.filter((k) => !o.sum.byKind[k]); return miss.length ? <div className="small muted">Bleibt offen: {miss.map(kindName).join(', ')}</div> : null; })()}
           <div className="small muted">{o.sum.goals.map((g) => `${g.label}: ${g.n ? `${g.n}×` : '–'}`).join(' · ')}</div>
         </div>
       ))}
       {msg && <div className="notice small" style={{ marginTop: 8 }}>{msg}</div>}
       <details className="small muted" style={{ marginTop: 8 }}><summary>Wie entstehen die Vorschläge?</summary>
-        Kompakt: 2 Einheiten bis 25 Min, zuerst deine Lust, dann dein Ziel; Oberkörper und Rumpf bevorzugt als Video. Ausgewogen: dein Wochenbudget der Phase. Ziel-Fokus: eine Einheit mehr für dein erstes Ziel (und für deine Lust). Verteilt werden alle nach denselben Regeln: Abstände zu Spiel und Beinen, Ampel, Ort und Material, Zeit pro Wochentag. Die Anzahl der Einheiten ist eine Planungsregel der App.
+        Kompakt: 2 Einheiten bis 25 Min (3, wenn ein Bereich offen ist), zuerst dein Ziel, dann offene Bereiche, dann dein Schwerpunkt; Oberkörper und Rumpf bevorzugt als Video. Ausgewogen: dein Wochenbudget der Phase. Ziel-Fokus: eine Einheit mehr für dein Ziel (und für deinen Schwerpunkt). Offen = ein Bereich aus deinem Phasenbudget oder Ziel wurde seit {NEGLECT_DAYS} Tagen nicht geloggt; er steht dann in jedem Vorschlag. Der Schwerpunkt verdrängt nie Ziel oder offene Bereiche. Verteilt werden alle nach denselben Regeln: Abstände zu Spiel und Beinen, Ampel, Ort und Material, Zeit pro Wochentag. Die Anzahl der Einheiten ist eine Planungsregel der App.
         {chosen && <><br /><button className="linkbtn" style={{ color: 'var(--accent)', marginTop: 6 }} onClick={reset}>Wahl aufheben (zurück zur Automatik)</button></>}
       </details>
     </div>
