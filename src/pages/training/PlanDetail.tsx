@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
@@ -13,6 +14,9 @@ import HistoryNotes from '../../ui/HistoryNotes';
 import VideoEmbed from '../../ui/VideoEmbed';
 import videoLib from '../../../content/videos.json';
 import PlaylistPicks from '../../ui/PlaylistPicks';
+import { scaleSession } from '../../engine/scalePlan';
+import { PRESETS } from '../../engine/loadPresets';
+import type { ItemLoad } from '../../db/types';
 
 const VIDEO_TITLES = new Map(videoLib.flatMap((c) => c.videos.map((v) => [v.id, v.title ?? 'Video'] as const)));
 
@@ -26,6 +30,7 @@ export default function PlanDetail() {
   const eq = useEquipment();
   const pace = usePace();
   const history = useActiveHistory();
+  const [minutes, setMinutes] = useState<number | undefined>();
   if (!plan || !exercises || !lc || !eq) return null;
   const exName = (eid: string) => exercises.find((e) => e.id === eid)?.name ?? eid;
   const missingEq = new Set(plan.sessions.flatMap((s) => s.items).flatMap((i) => exercises.find((e) => e.id === i.exerciseId)?.equipment ?? []).filter((q) => !eq.has(q)));
@@ -43,18 +48,36 @@ export default function PlanDetail() {
         {missingEq.size > 0 && <div className="notice error">Fehlendes Equipment: {[...missingEq].join(', ')}</div>}
       </div>
       <HistoryNotes notes={history ? planNotes(plan, exercises, history) : []} />
+      {plan.durationMin > 15 && <div className="chips" style={{ marginBottom: 8 }}>
+        {[undefined, 45, 30, 15].filter((m) => m == null || m < plan.durationMin).map((m) => <button key={m ?? 0} className={`chip ${minutes === m ? 'on' : ''}`} onClick={() => setMinutes(m)}>{m == null ? `Voll (${plan.durationMin})` : `${m} Min`}</button>)}
+      </div>}
       {plan.sessions.map((s) => {
         const ev = evaluate(plan, s, lc.ctx);
+        const have = lc.home ? new Set(lc.home.equipment) : undefined;
+        const sc = scaleSession(s, exercises, { minutes, readiness: lc.readiness, have, planMinutes: plan.durationMin });
+        const seen = new Set<ItemLoad>();
         return (
           <div className="card" key={s.key}>
             <h2>{s.name}</h2>
             <VerdictBox ev={ev} />
-            <ul className="list">{s.items.map((it, i) => (
-              <li key={i}><Link to={`/training/exercise/${it.exerciseId}`} style={{ flex: 1 }}><b className="small">{i + 1}. {exName(it.exerciseId)}</b>{it.note && <div className="small muted">{it.note}</div>}{(() => { const z = exercises?.find((e) => e.id === it.exerciseId)?.zone; const t = z ? paceText(z, pace?.zones ?? null) : null; return t ? <div className="small" style={{ color: 'var(--accent)' }}>Pace {t}</div> : null; })()}</Link>
+            {sc.blocked ? <div className="notice small">{sc.blocked} <Link to="/training/plan/mobility_flow" style={{ textDecoration: 'underline' }}>Mobility</Link></div> : <>
+            <ul className="list">{sc.items.map((it, i) => {
+              const info = it.load && it.load in PRESETS && !seen.has(it.load) ? PRESETS[it.load as keyof typeof PRESETS].info : undefined;
+              if (it.load) seen.add(it.load);
+              return (
+              <li key={i}><div style={{ flex: 1 }}><Link to={`/training/exercise/${it.exerciseId}`}><b className="small">{i + 1}. {exName(it.exerciseId)}</b></Link>
+                {it.swappedFrom && <div className="small muted">statt {exName(it.swappedFrom)}</div>}
+                {it.note && <div className="small muted">{it.note}</div>}
+                {(() => { const z = exercises?.find((e) => e.id === it.exerciseId)?.zone; const t = z ? paceText(z, pace?.zones ?? null) : null; return t ? <div className="small" style={{ color: 'var(--accent)' }}>Pace {t}</div> : null; })()}
+                {info && <details className="small"><summary className="muted" style={{ cursor: 'pointer' }}>ℹ️ {PRESETS[it.load as keyof typeof PRESETS].name}</summary>{info}</details>}</div>
                 <span className="small muted" style={{ textAlign: 'right' }}>{it.sets} × {it.reps}<br />Pause {it.rest}</span></li>
-            ))}</ul>
-            <button className={`btn block ${ev.verdict === 'avoid' ? '' : 'primary'}`} style={{ marginTop: 12 }} disabled={missingEq.size > 0}
-              onClick={async () => nav(`/training/workout/${await startWorkout({ plan, sessionKey: s.key })}`)}>
+              );
+            })}</ul>
+            {sc.dropped.length > 0 && <div className="small muted" style={{ marginTop: 6 }}>Weggelassen: {sc.dropped.map((d) => `${exName(d.exerciseId)} (${d.why})`).join(', ')}</div>}
+            {minutes && <div className="small muted">ca. {sc.minutes} Min</div>}
+            </>}
+            <button className={`btn block ${ev.verdict === 'avoid' ? '' : 'primary'}`} style={{ marginTop: 12 }} disabled={(missingEq.size > 0 && !have) || sc.items.length === 0}
+              onClick={async () => nav(`/training/workout/${await startWorkout({ plan, sessionKey: s.key, items: sc.items })}`)}>
               {ev.verdict === 'avoid' ? 'Trotzdem starten' : 'Training starten'}
             </button>
           </div>

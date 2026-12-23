@@ -2,7 +2,7 @@ import type { CalendarEvent, EventType, Expected, Plan, TeamLoad, Workout } from
 import { effectiveType } from './dayContext';
 import { buildLoadContext, evaluate, type LoadContext, type Verdict } from './rules';
 import type { Readiness } from './readiness';
-import { BUDGET_KINDS, type Budget, type BudgetKind, type Phase } from './phase';
+import { BUDGET_KINDS, prepStage, type Budget, type BudgetKind, type Phase } from './phase';
 import { gearOk, homeFor, type Homes } from './homes';
 
 /**
@@ -147,6 +147,8 @@ export function planDays(opts: {
   maxSessionMin?: number;
   /** Bei diesen Arten zuerst ein passendes Video aus der Playlist nehmen. */
   videoFirst?: Kind[];
+  /** Woche der Vorbereitung (1 = erste); wählt die Stufe von „Vorbereitung in 3 Stufen“. */
+  prepWeek?: number;
 }): WeekPlanResult {
   const today = opts.today ?? new Date();
   const todayKey = dayKey(today);
@@ -253,6 +255,10 @@ export function planDays(opts: {
     } else if (kind === 'legs') {
       const ex: Candidate = { kind, planId: 'lower_explosive', sessionKey: 'A', title: 'Kontrast', minutes: 40 };
       const kr: Candidate = { kind, planId: 'legs_single', sessionKey: 'A', title: 'Beine einbeinig', minutes: 40 };
+      if (opts.phase === 'prep' && !st.used.has('prep_stages')) {
+        const stage = prepStage(opts.prepWeek);
+        list.push({ kind, planId: 'prep_stages', sessionKey: stage, title: `Vorbereitung: ${stage === 'EARLY' ? 'früh' : stage === 'MID' ? 'Mitte' : 'spät'}`, minutes: 60 });
+      }
       list.push(...(st.legsExplosiveNext ? [ex, kr] : [kr, ex]));
     } else if (kind === 'upper') {
       if (!short) list.push({ kind, planId: 'upper_physis', sessionKey: 'A', title: 'Oberkörper Aufbau', minutes: 45 });

@@ -103,3 +103,16 @@ export function resolvePhase(setting: PhaseSetting | undefined, events: Calendar
   if (vacation) return { phase: 'break' as Phase, reason: 'Urlaubsmodus aktiv.', auto: true };
   return { ...detectPhase(events, now, overrides), auto: true };
 }
+
+/** Woche der Vorbereitung (1 = erste Woche nach mindestens 14 Tagen ohne Vereinstermin), sonst undefined. */
+export function prepWeek(events: CalendarEvent[], now = new Date(), overrides?: Map<number, EventType>): number | undefined {
+  const team = events.filter((e) => !e.cancelled && ['match', 'club_training'].includes(effectiveType(e, overrides)));
+  const past = team.filter((e) => new Date(e.start) <= now).map((e) => new Date(e.start).getTime()).sort((a, b) => a - b);
+  for (let i = past.length - 1; i > 0; i--) {
+    if ((now.getTime() - past[i]) / 864e5 > 42) break;
+    if ((past[i] - past[i - 1]) / 864e5 >= 14) return Math.floor((now.getTime() - past[i]) / (7 * 864e5)) + 1;
+  }
+  return undefined;
+}
+/** Stufe der Vorbereitung: Woche 1–2 früh, 3–4 Mitte, ab 5 spät. */
+export const prepStage = (week = 1): 'EARLY' | 'MID' | 'LATE' => (week <= 2 ? 'EARLY' : week <= 4 ? 'MID' : 'LATE');

@@ -143,6 +143,8 @@ export interface Workout {
   sessionKey?: string;
   title: string;
   target?: string;      // Vorgabe, z. B. aus dem Laufplan
+  /** Angepasste Planpunkte (Zeit, Ampel, Ort), falls abweichend vom Plan. */
+  items?: PlanItem[];
   startedAt: string;
   finishedAt?: string;
   durationMin?: number;

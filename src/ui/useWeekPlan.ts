@@ -1,3 +1,4 @@
+import { prepWeek } from '../engine/phase';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import type { EventType, Expected } from '../db/types';
@@ -49,7 +50,7 @@ export function computeWeekPlan(data: WeekPlanData, prefs: TrainingPrefs, phase:
     events: data.events, overrides: data.ov, expected: data.expected, workouts: [...data.workouts, ...skiWorkouts(data.vacation)], plans: data.plans,
     prefs: { budget, dayMinutes: prefs.dayMinutes, capacity: prefs.capacity }, readinessToday: data.readiness, teamLoads: data.teamLoads,
     pins, workoutKinds: data.workoutKinds, planOk, horizon: 10,
-    homes: vacOn ? null : data.homes, planGear: data.gear, videos: VIDEOS, phase,
+    homes: vacOn ? null : data.homes, planGear: data.gear, videos: VIDEOS, phase, prepWeek: phase === 'prep' ? prepWeek(data.events, new Date(), data.ov) : undefined,
     speedBeforeClub: prefs.speedBeforeClub ?? false, ...extra,
   });
 }

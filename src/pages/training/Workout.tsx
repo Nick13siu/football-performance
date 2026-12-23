@@ -63,7 +63,7 @@ export default function Workout() {
     else if (timer <= 3) beep(100, 990);
   }, [timer]);
   if (!workout || !logs || !exercises) return null;
-  const items = plan?.sessions.find((s) => s.key === workout.sessionKey)?.items;
+  const items = workout.items ?? plan?.sessions.find((s) => s.key === workout.sessionKey)?.items;
   const order = [...new Set([...logs].sort((a, b) => a.id! - b.id!).map((l) => l.exerciseId))];
   const doneCount = logs.filter((l) => l.done).length;
   const finished = !!workout.finishedAt;
@@ -98,12 +98,13 @@ export default function Workout() {
             {!finished && <div className="row small" style={{ gap: 12, margin: '4px 0 2px' }}>
               {(ex.legLoad === 'medium' || ex.legLoad === 'high' || ex.impact !== 'none') && <button className="linkbtn" onClick={() => setSwap(swap?.eid === eid && swap.mode === 'joint' ? null : { eid, mode: 'joint' })}>Knie/Sprunggelenk zwickt</button>}
               <button className="linkbtn" onClick={() => setSwap(swap?.eid === eid && swap.mode === 'equipment' ? null : { eid, mode: 'equipment' })}>Ohne Geräte</button>
+              <button className="linkbtn" onClick={() => setSwap(swap?.eid === eid && swap.mode === 'other' ? null : { eid, mode: 'other' })}>Andere Übung</button>
             </div>}
             {swap?.eid === eid && allExercises && (() => {
               const alts = alternatives(ex, allExercises, swap.mode);
               return <div className="notice small" style={{ margin: '6px 0 10px' }}>
                 {alts.length === 0 ? 'Keine passende Ersatzübung gefunden. Lass die Übung heute weg.' : <>
-                  <b>{swap.mode === 'joint' ? 'Weniger Bein- und Sprungbelastung, ähnliche Muskeln:' : 'Nur Körpergewicht, Matte oder Band:'}</b>
+                  <b>{swap.mode === 'joint' ? 'Weniger Bein- und Sprungbelastung, ähnliche Muskeln:' : swap.mode === 'other' ? 'Gleiche Muskeln:' : 'Nur Körpergewicht, Matte oder Band:'}</b>
                   {alts.map((a) => <button key={a.id} className="btn block" style={{ marginTop: 6, minHeight: 40 }} onClick={async () => {
                     const open = logs.filter((x) => x.exerciseId === eid && !x.done);
                     await Promise.all(open.map((x) => db.setLogs.update(x.id!, { exerciseId: a.id, weightKg: undefined })));

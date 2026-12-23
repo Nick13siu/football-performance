@@ -1,17 +1,17 @@
 import { db } from './db';
 import type { Exercise, Plan, PlanItem, SetLog, Workout } from './types';
 
-export async function startWorkout(opts: { plan?: Plan; sessionKey?: string; exercise?: Exercise; title?: string; planId?: string; sets?: number; reps?: string; target?: string }): Promise<number> {
+export async function startWorkout(opts: { plan?: Plan; sessionKey?: string; exercise?: Exercise; title?: string; planId?: string; sets?: number; reps?: string; target?: string; items?: PlanItem[] }): Promise<number> {
   const { plan, sessionKey, exercise } = opts;
   const session = plan?.sessions.find((s) => s.key === sessionKey) ?? plan?.sessions[0];
-  const items: PlanItem[] = session?.items ?? (exercise ? [{ exerciseId: exercise.id, sets: opts.sets ?? (exercise.unit === 'run' ? 1 : 3), reps: opts.reps ?? Object.values(exercise.methods)[0]?.reps ?? '', rest: Object.values(exercise.methods)[0]?.rest ?? '' }] : []);
+  const items: PlanItem[] = opts.items ?? session?.items ?? (exercise ? [{ exerciseId: exercise.id, sets: opts.sets ?? (exercise.unit === 'run' ? 1 : 3), reps: opts.reps ?? Object.values(exercise.methods)[0]?.reps ?? '', rest: Object.values(exercise.methods)[0]?.rest ?? '' }] : []);
   const exList = await db.exercises.bulkGet(items.map((i) => i.exerciseId));
   const legOrder = { none: 0, low: 1, medium: 2, high: 3 } as const;
   const legLoad = plan ? (session?.legLoad ?? plan.legLoad) : exList.reduce<Workout['legLoad']>((m, e) => (e && legOrder[e.legLoad] > legOrder[m] ? e.legLoad : m), 'none');
   const impact = plan ? (session?.legLoad === 'none' ? 'none' : plan.impact) : exList.some((e) => e?.impact === 'high') ? 'high' : 'none';
   const title = opts.title ?? (plan ? (plan.sessions.length > 1 ? `${plan.name}: ${session!.name}` : plan.name) : exercise!.name);
   return db.transaction('rw', db.workouts, db.setLogs, async () => {
-    const workoutId = await db.workouts.add({ planId: plan?.id ?? opts.planId, sessionKey: session?.key ?? sessionKey, title, target: opts.target, startedAt: new Date().toISOString(), legLoad, impact });
+    const workoutId = await db.workouts.add({ planId: plan?.id ?? opts.planId, sessionKey: session?.key ?? sessionKey, title, target: opts.target, items: opts.items, startedAt: new Date().toISOString(), legLoad, impact });
     const logs: SetLog[] = [];
     items.forEach((it) => { for (let s = 0; s < it.sets; s++) logs.push({ workoutId, exerciseId: it.exerciseId, setIndex: s, done: false }); });
     await db.setLogs.bulkAdd(logs);
