@@ -6,7 +6,7 @@ export interface Vacation { from: string; to: string; equipment: string[]; /** S
 export const VACATION_EQUIPMENT: { id: string; label: string }[] = [
   { id: 'band', label: 'Bänder' }, { id: 'mat', label: 'Matte' }, { id: 'dumbbells', label: 'Kurzhanteln' },
   { id: 'pullup_bar', label: 'Klimmzugstange' }, { id: 'blackroll', label: 'Blackroll' }, { id: 'pitch', label: 'Platz/Wiese' },
-  { id: 'backpack', label: 'Rucksack' }, { id: 'ab_wheel', label: 'Ab-Roller' },
+  { id: 'backpack', label: 'Rucksack' }, { id: 'ab_roller', label: 'Ab-Roller' },
 ];
 
 const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };

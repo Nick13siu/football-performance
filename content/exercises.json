@@ -1862,7 +1862,7 @@
     ],
     "methods": {
       "e": {
-        "sets": "4–8",
+        "sets": "2–4",
         "reps": "10–20 m",
         "rest": "2–3 Min (volle Erholung)",
         "intensity": "maximal, nur gut aufgewärmt"
@@ -1911,7 +1911,7 @@
     ],
     "methods": {
       "e": {
-        "sets": "4–6",
+        "sets": "2–4",
         "reps": "1 Lauf",
         "rest": "2 Min",
         "intensity": "maximal, saubere Abbremsung"
@@ -4251,7 +4251,7 @@
     ],
     "methods": {
       "e": {
-        "sets": "3–5",
+        "sets": "2–4",
         "reps": "10–20 m maximal nach 20 m Anlauf",
         "rest": "3 Min",
         "intensity": "maximal im Messabschnitt"
@@ -7617,7 +7617,7 @@
     ],
     "methods": {
       "e": {
-        "sets": "4–6",
+        "sets": "2–4",
         "reps": "1 Lauf",
         "rest": "1,5 Min",
         "intensity": "zügig antreten, kontrolliert stoppen"
@@ -8037,7 +8037,7 @@
       "core"
     ],
     "equipment": [
-      "ab_wheel"
+      "ab_roller"
     ],
     "methods": {
       "c": {

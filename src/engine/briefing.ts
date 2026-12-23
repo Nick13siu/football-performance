@@ -49,6 +49,7 @@ const REASON: Record<PlannedSession['kind'], string> = {
   upper: 'Beine erholen sich ➔ heute Oberkörper.',
   zone2: 'Lockere Grundlage, schont die Beine.',
   core: 'Stabiler Rumpf für Zweikampf, kostet kaum Erholung.',
+  prehab: 'Knie, Knöchel und Leiste robust halten.',
   mobility: 'Locker bleiben ohne neue Ermüdung.',
 } as Record<PlannedSession['kind'], string>;
 
@@ -71,6 +72,8 @@ function whyFor(s: PlannedSession, inp: BriefingInput): string {
       return 'Lockere Ausdauer im Wechsel mit den harten Tagen: Sie baut deine Grundlage auf, ohne die Beine zu ermüden.';
     case 'core':
       return 'Ein stabiler Rumpf hilft dir im Zweikampf und bei Richtungswechseln, und die Einheit kostet kaum Erholung.';
+    case 'prehab':
+      return '15 Minuten für Knie, Knöchel und Leiste, kurz und ohne große Ermüdung.';
     default:
       return 'Beweglichkeit und Durchblutung ohne neue Ermüdung: So bleibst du locker für die nächste harte Einheit.';
   }

@@ -1,4 +1,4 @@
-import type { Exercise, MethodKey } from '../db/types';
+import type { Exercise, ItemLoad, MethodKey, Plan, PlanItem } from '../db/types';
 
 /**
  * Belastungsvorlagen (Nicks Vorgaben vom 23.12.). Jede Übungsdosis und jeder Planpunkt hält sich daran.
@@ -22,7 +22,7 @@ export const PRESETS: Record<LoadKind, LoadPreset> = {
   ik: { name: 'Intramuskulär (IK)', sets: [3, 5], rest: [180, 240], reps: '3–5 oder 3–5 s maximal halten', intensity: 'schwerste saubere Variante', info: 'Lehrbuch-IK: 85–100 %, 1–5 Wdh., 3–5 Min. Pause. Mit 13 kg und Körpergewicht geht das nur einbeinig, mit Rucksack oder als Band-Isometrie (Planungsregel).' },
   contrast: { name: 'Kontrast', sets: [3, 4], rest: [150, 180], reps: '4–5 schwer + 20 s + 3 explosiv', intensity: 'Abbruch bei Tempoabfall', info: 'Echte Nachbelastungs-Steigerung zeigt sich meist erst nach 6–10 Min (Blazevich & Babault 2019). Mit 20 s ist das Kontrasttraining.' },
   plyo: { name: 'Sprung/Plyo', sets: [2, 5], rest: [120, 180], reps: 'max. 30–60 Kontakte pro Einheit', intensity: 'nur bei Grün, volle Qualität' },
-  sprint: { name: 'Sprint', sets: [2, 8], rest: [60, 240], reps: '2–4 Sprints pro Block', intensity: 'nur bei Grün, maximal', info: 'Pause 1–2 Min pro 10 m Sprintstrecke.' },
+  sprint: { name: 'Sprint', sets: [2, 4], rest: [60, 240], reps: '2–4 Sprints pro Block', intensity: 'nur bei Grün, maximal', info: 'Pause 1–2 Min pro 10 m Sprintstrecke.' },
   ke: { name: 'Kraftausdauer', sets: [2, 4], rest: [30, 60], reps: '15–30', intensity: 'zügig, saubere Technik' },
   iso: { name: 'Isometrie/Prehab', sets: [2, 3], rest: [45, 60], reps: '30–45 s halten oder 8–12 Wdh.', intensity: 'kontrolliert, schmerzfrei' },
 };
@@ -90,5 +90,51 @@ export function checkDose(ex: Pick<Exercise, 'id' | 'primary' | 'impact'>, m: Me
   const minReps = /pullup|chinup/.test(ex.id) ? 5 : 8;
   if (kind === 'hyp' && reps && !/\d\s*(s|m)\b/.test(d.reps) && (reps[0] < minReps || reps[1] > 20)) out.push(`Wdh. ${d.reps} außerhalb ${minReps}–20`);
   if (kind === 'ik' && reps && (reps[0] < 3 || reps[1] > 5)) out.push(`Wdh. ${d.reps} statt 3–5`);
+  return out;
+}
+
+/** Reihenfolge-Garantie: Aufwärmen → Speed/Sprung → IK → Explosiv → Kraft → Ausdauer → Prehab → Mobility. */
+export const BLOCK_ORDER: Record<ItemLoad, number> = { warmup: 0, sprint: 1, plyo: 1, ik: 2, contrast: 3, hyp: 4, ke: 4, endurance: 5, iso: 6, mobility: 7 };
+
+const numReps = (reps: string) => { const r = parseRange(reps); return r ? r[1] : 0; };
+/** Bodenkontakte eines Planpunkts (Sprung/Plyo und Kontrast-Sprünge). */
+export function contactsOf(i: PlanItem, ex?: Pick<Exercise, 'impact'>): number {
+  if (i.load !== 'plyo' && !(i.load === 'contrast' && (i.contacts || ex?.impact === 'high'))) return 0;
+  const per = i.contacts ?? numReps(i.reps) * (/je (Bein|Seite)/.test(i.reps) ? 2 : 1);
+  return per * i.sets;
+}
+
+/** Prüft einen Planpunkt gegen seine Vorlage. Leere Liste = passt. */
+export function checkItem(i: PlanItem, next?: PlanItem): string[] {
+  const load = i.load;
+  if (!load || load === 'warmup' || load === 'endurance' || load === 'mobility') return [];
+  if (EXCEPTIONS[`${i.exerciseId}:p`] || EXCEPTIONS[`${i.exerciseId}:h`]) return [];
+  const p = PRESETS[load];
+  const out: string[] = [];
+  if (i.sets < p.sets[0] || i.sets > p.sets[1]) out.push(`${i.sets} Sätze statt ${p.sets.join('–')}`);
+  const r = parseRange(i.rest);
+  // Kontrast: schwere Übung mit 20 s Pause, direkt danach die explosive.
+  if (load === 'contrast' && r && r[1] <= 30) { if (next?.load !== 'contrast') out.push('Kontrast ohne explosive Folgeübung'); return out; }
+  if (!r || r[0] < p.rest[0] || r[1] > p.rest[1]) out.push(`Pause ${i.rest} statt ${p.rest[0]}–${p.rest[1]} s`);
+  return out;
+}
+
+/** Alle Abweichungen eines Plans (Vorlage, Reihenfolge, Bodenkontakte). */
+export function checkPlan(plan: Plan, exercises: Map<string, Pick<Exercise, 'impact'>>): string[] {
+  if (plan.presetExempt || plan.hidden || plan.group) return [];
+  const out: string[] = [];
+  for (const s of plan.sessions) {
+    let last = -1, contacts = 0;
+    s.items.forEach((i, n) => {
+      const tag = `${plan.id}/${s.key}/${i.exerciseId}`;
+      if (!i.load) { out.push(`${tag}: ohne Block`); return; }
+      for (const e of checkItem(i, s.items[n + 1])) out.push(`${tag}: ${e}`);
+      const o = BLOCK_ORDER[i.load];
+      if (o < last) out.push(`${tag}: Reihenfolge`);
+      last = Math.max(last, o);
+      contacts += contactsOf(i, exercises.get(i.exerciseId));
+    });
+    if (contacts > 60) out.push(`${plan.id}/${s.key}: ${contacts} Bodenkontakte (max. 60)`);
+  }
   return out;
 }

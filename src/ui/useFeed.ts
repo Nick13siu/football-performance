@@ -1,3 +1,4 @@
+import { workoutKind } from '../engine/weekPlan';
 import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
@@ -45,8 +46,8 @@ export async function loadTasks(now = new Date()): Promise<FeedTask[]> {
   if (phase === 'prep' && daysSinceTest > 28 && !tasks.some((t) => t.id === 'tests')) tasks.push({ id: 'tests', text: 'Vorbereitung läuft: Eingangstests machen, damit du am Ende vergleichen kannst', to: '/progress?focus=tests', label: 'Tests', prio: 5 });
   if (!vacation && phase !== 'break') {
     const mon = weekStart(now);
-    const fifa = workouts.filter((w) => w.planId === 'fifa11_part2' && w.finishedAt && new Date(w.finishedAt) >= mon).length;
-    if (fifa < 2 && now.getDay() !== 0) tasks.push({ id: 'fifa', text: `FIFA 11+ Teil 2 diese Woche ${fifa}/2 (12 Min)`, to: '/training/plan/fifa11_part2', label: 'Block', prio: 7 });
+    const prehab = workouts.filter((w) => w.finishedAt && new Date(w.finishedAt) >= mon && workoutKind(w) === 'prehab').length;
+    if (!prehab && now.getDay() !== 0) tasks.push({ id: 'fifa', text: 'Prehab diese Woche offen (15 Min)', to: '/training/plan/knee_thigh', label: 'Prehab', prio: 7 });
     const p = weekProgress(workouts, weeklyTarget(prefs, resolvePhase(prefs.phase, events, now, ov, vacation).phase), now);
     if (p.done < p.target) tasks.push({ id: 'goal', text: `Wochenziel ${p.done}/${p.target} Zusatzeinheiten`, to: '/training/week?focus=goal', label: 'Ziel', prio: 8 });
   }

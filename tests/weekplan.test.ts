@@ -167,3 +167,25 @@ describe('Verteilung über die Woche', () => {
     expect(idx[1] - idx[0]).toBeGreaterThan(1);
   });
 });
+
+describe('Trainingspläne-Umbau (23.12.)', () => {
+  it('Prehab: 1× pro Woche, auch an einem Vereinstrainingstag möglich', () => {
+    const r = planDays({ ...base, prefs: { budget: { ...SEASON, prehab: 1 } } });
+    const week0 = r.days.slice(0, 7).flatMap((d) => d.sessions.filter((s) => s.kind === 'prehab'));
+    expect(week0.length).toBe(1);
+    expect(['knee_thigh', 'ankle_stability', 'fifa11_part2']).toContain(week0[0].planId);
+  });
+  it('Joker MD+1 erst unter 25 Einsatzminuten', () => {
+    const played = (min: number) => planDays({ ...base, today: new Date(2027, 0, 11, 8), workouts: [], events: [...events], teamLoads: [{ eventId: events[4].id!, rpe: 7, minutes: min }] as never });
+    expect(played(20).days[0].fixed?.planId).toBe('joker_md1');
+    expect(played(28).days[0].fixed?.planId).toBe('recovery');
+  });
+  it('Art der neuen Pläne', () => {
+    const w = (planId: string, sessionKey?: string) => ({ planId, sessionKey, title: 'x', startedAt: '', legLoad: 'none', impact: 'none' }) as Workout;
+    expect(workoutKind(w('max_home', 'UK'))).toBe('legs');
+    expect(workoutKind(w('max_home', 'OK'))).toBe('upper');
+    expect(workoutKind(w('knee_thigh'))).toBe('prehab');
+    expect(workoutKind(w('top_speed'))).toBe('speed');
+    expect(workoutKind(w('legs_single'))).toBe('legs');
+  });
+});

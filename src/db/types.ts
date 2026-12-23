@@ -96,7 +96,16 @@ export interface Exercise {
   zone?: 'E' | 'M' | 'HM' | 'T' | 'I' | 'R' | 'MAX';
 }
 
-export interface PlanItem { exerciseId: string; sets: number; reps: string; rest: string; note?: string; }
+/** Block eines Planpunkts: Belastungsvorlage (src/engine/loadPresets.ts) oder Aufwärmen/Ausdauer/Mobility. */
+export type ItemLoad = 'hyp' | 'ik' | 'contrast' | 'plyo' | 'sprint' | 'ke' | 'iso' | 'warmup' | 'endurance' | 'mobility';
+export interface PlanItem {
+  exerciseId: string; sets: number; reps: string; rest: string; note?: string;
+  load?: ItemLoad;
+  /** Fällt bei wenig Zeit zuerst weg. */
+  optional?: boolean;
+  /** Bodenkontakte pro Satz, wenn die Wdh. sie nicht direkt angeben. */
+  contacts?: number;
+}
 export interface PlanSession { key: string; name: string; legLoad?: Load; items: PlanItem[]; }
 export interface Plan {
   id: string;
@@ -112,6 +121,15 @@ export interface Plan {
   sessions: PlanSession[];
   /** Optionale Mitmach-Videos (YouTube-IDs aus content/videos.json). */
   videos?: string[];
+  /** Filter-Chip auf der Plan-Seite. */
+  category?: 'kraft' | 'speed' | 'schutz' | 'ausdauer';
+  /** Eingeklappte Gruppe: ohne Verein oder weitere Pläne. */
+  group?: 'offseason' | 'more';
+  /** Zusammengelegt: bleibt für den Verlauf, wird nicht mehr angezeigt. */
+  hidden?: boolean;
+  mergedInto?: string;
+  /** Grund, warum die Belastungsvorlagen hier nicht gelten. */
+  presetExempt?: string;
 }
 
 export interface Source {

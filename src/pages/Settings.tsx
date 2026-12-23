@@ -69,7 +69,7 @@ export default function Settings() {
           })}</ul>
           <div className="row" style={{ justifyContent: 'space-between', marginTop: 8 }}><span className="small">Hinweise immer anzeigen</span>
             <button aria-label="Hinweise immer anzeigen" className={`switch ${historyAlways ? 'on' : ''}`} onClick={() => setHistoryAlways(!historyAlways)} /></div>
-          {history.includes('ankle') && <Link to="/training/plan/ankle_stability" className="small" style={{ textDecoration: 'underline' }}>Empfohlen: Sprunggelenk-Stabilität (8 Wochen)</Link>}
+          {history.includes('ankle') && <Link to="/training/plan/ankle_stability" className="small" style={{ textDecoration: 'underline' }}>Empfohlen: Sprunggelenk & Wade</Link>}
         </div>
       )}
       <div className="card">

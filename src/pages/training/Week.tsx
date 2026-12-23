@@ -96,11 +96,6 @@ export default function Week() {
         <h2>Deine nächsten 10 Tage</h2>
         <WeekSummary w={week0} />
         {replanNote && <div className="notice small" style={{ marginTop: 8 }}>🔁 {replanNote}</div>}
-        {!vacOn && ph.phase !== 'break' && (() => {
-          const mon = new Date(); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7)); mon.setHours(0, 0, 0, 0);
-          const n = data.workouts.filter((w) => w.planId === 'fifa11_part2' && w.finishedAt && new Date(w.finishedAt) >= mon).length;
-          return <div className="notice small" style={{ marginTop: 8 }}><b>Verletzungsschutz: FIFA 11+ Teil 2 diese Woche {n}/2.</b> 12 Min Kraft und Balance (Plank, Nordics, Copenhagen), am besten an MD-4/MD-3 oder vor dem Vereinstraining. Laut FIFA-11+-Handbuch mindestens 2× pro Woche, wenn das Team es nicht schon im Training macht. <Link to="/training/plan/fifa11_part2" style={{ textDecoration: 'underline' }}>Zum Block</Link></div>;
-        })()}
         {vacOn && <div className="notice small" style={{ marginTop: 8 }}>Urlaubsmodus bis {new Date(data.vacation!.to + 'T12:00').toLocaleDateString('de-DE')}: nur Pläne, die mit deinem Urlaubs-Equipment gehen.</div>}
         <p className="small" style={{ marginBottom: 0 }}>Phase: <b>{PHASES[ph.phase].name}</b>{ph.auto ? ' (automatisch)' : ''} · <Link to="/progress" style={{ textDecoration: 'underline' }}>Phase und Ziele</Link> · <a href="#planner-settings" onClick={(e) => { e.preventDefault(); document.getElementById('planner-settings')?.setAttribute('open', ''); document.getElementById('planner-settings')?.scrollIntoView({ behavior: 'smooth' }); }} style={{ textDecoration: 'underline' }}>Planung einstellen</a></p>
       </div>

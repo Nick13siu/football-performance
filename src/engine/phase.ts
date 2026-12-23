@@ -9,7 +9,7 @@ export type Phase = 'prep' | 'season' | 'break';
 export type PhaseSetting = Phase | 'auto';
 
 /** Wochenbudget nach Art der Zusatzeinheit (Anzahl pro Kalenderwoche). */
-export type BudgetKind = 'speed' | 'legs' | 'upper' | 'zone2' | 'core';
+export type BudgetKind = 'speed' | 'legs' | 'upper' | 'zone2' | 'core' | 'prehab';
 export type Budget = Record<BudgetKind, number>;
 export const BUDGET_KINDS: { id: BudgetKind; name: string; short: string }[] = [
   { id: 'speed', name: 'Schnelligkeit', short: 'Speed' },
@@ -17,6 +17,7 @@ export const BUDGET_KINDS: { id: BudgetKind; name: string; short: string }[] = [
   { id: 'upper', name: 'Oberkörper', short: 'Oberkörper' },
   { id: 'zone2', name: 'Zone 2 (Lauf oder Peloton)', short: 'Zone 2' },
   { id: 'core', name: 'Rumpf (Core)', short: 'Rumpf' },
+  { id: 'prehab', name: 'Prehab (Knie, Knöchel, Leiste)', short: 'Prehab' },
 ];
 export const budgetTotal = (b: Budget) => BUDGET_KINDS.reduce((n, k) => n + (b[k.id] ?? 0), 0);
 
@@ -33,7 +34,7 @@ export const PHASES: Record<Phase, PhaseInfo> = {
     id: 'prep', name: 'Vorbereitung', focus: 'Grundlagen und Kraft aufbauen, Schnelligkeit vorbereiten',
     strength: '2 Krafteinheiten pro Woche', running: '1 Lauf pro Woche zusätzlich zum Vereinstraining',
     extraPerWeek: 3, runsPerWeek: 1,
-    budget: { speed: 1, legs: 2, upper: 1, zone2: 1, core: 1 },
+    budget: { speed: 1, legs: 2, upper: 1, zone2: 1, core: 1, prehab: 1 },
     points: [
       '2 Krafteinheiten pro Woche für Zuwächse (Silva 2015).',
       'Schnelligkeit S1 → S2 → S3 der Reihe nach, nicht am Tag vor einem Testspiel.',
@@ -45,7 +46,7 @@ export const PHASES: Record<Phase, PhaseInfo> = {
     id: 'season', name: 'Saison', focus: 'Kraft und Schnelligkeit halten, frisch ins Spiel',
     strength: '1–2 Krafteinheiten pro Woche', running: 'höchstens 1 lockerer Zusatzlauf',
     extraPerWeek: 2, runsPerWeek: 1,
-    budget: { speed: 1, legs: 1, upper: 1, zone2: 1, core: 1 },
+    budget: { speed: 1, legs: 1, upper: 1, zone2: 1, core: 1, prehab: 1 },
     points: [
       '1 Krafteinheit pro Woche reicht, um die Kraft zu halten (Silva 2015). Eine zweite ist möglich, wenn die Ampel passt.',
       'Beine und Sprints mindestens 48 Stunden vor dem Spiel (Planungsregel der App).',
@@ -57,7 +58,7 @@ export const PHASES: Record<Phase, PhaseInfo> = {
     id: 'break', name: 'Pause (Winter oder Sommer)', focus: 'Erholen, dann Grundlagenausdauer und Kraft',
     strength: '2 Krafteinheiten pro Woche', running: '3 Läufe pro Woche, z. B. Halbmarathon- oder Marathon-Plan',
     extraPerWeek: 2, runsPerWeek: 3,
-    budget: { speed: 0, legs: 1, upper: 1, zone2: 3, core: 1 },
+    budget: { speed: 0, legs: 1, upper: 1, zone2: 3, core: 1, prehab: 1 },
     points: [
       'Erste Woche locker: Regeneration, Mobility, Blackroll.',
       'Sommerpause nach Saisonende (meist Ende Mai): gute Zeit für den Halbmarathon-Plan und Ausgleichssport wie Schwimmen.',

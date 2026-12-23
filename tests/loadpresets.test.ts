@@ -42,3 +42,37 @@ describe('Belastungsvorlagen', () => {
     expect(towel).toEqual([]);
   });
 });
+
+import plans from '../content/plans.json';
+import type { Plan } from '../src/db/types';
+import { checkPlan, contactsOf } from '../src/engine/loadPresets';
+describe('Pläne halten die Vorlagen ein', () => {
+  const PL = plans as unknown as Plan[];
+  const exMap = new Map(EX.map((e) => [e.id, e]));
+  it('Vorlage, Reihenfolge und max. 60 Bodenkontakte', () => {
+    expect(PL.flatMap((p) => checkPlan(p, exMap))).toEqual([]);
+  });
+  it('jede Übung in einem Plan existiert', () => {
+    const missing = PL.flatMap((p) => p.sessions.flatMap((s) => s.items.map((i) => i.exerciseId))).filter((id) => !exMap.has(id));
+    expect(missing).toEqual([]);
+  });
+  it('zählt Kontakte je Bein doppelt', () => {
+    expect(contactsOf({ exerciseId: 'sl_hops', sets: 2, reps: '5 je Bein', rest: '2 Min', load: 'plyo' })).toBe(20);
+  });
+  it('Kontrast-Fehler wird erkannt', () => {
+    const p: Plan = { id: 'x', name: 'x', method: 'explosive', goal: '', durationMin: 10, intensity: 'hoch', legLoad: 'high', impact: 'high', recovery: '', sources: [], sessions: [{ key: 'A', name: 'A', items: [
+      { exerciseId: 'bss', sets: 3, reps: '5', rest: '20 s', load: 'contrast' },
+      { exerciseId: 'goblet_squat', sets: 3, reps: '10', rest: '90 s', load: 'hyp' },
+      { exerciseId: 'box_jump', sets: 3, reps: '3', rest: '2 Min', load: 'plyo' },
+    ] }] };
+    const out = checkPlan(p, exMap);
+    expect(out.some((x) => x.includes('Kontrast ohne'))).toBe(true);
+    expect(out.some((x) => x.includes('Reihenfolge'))).toBe(true);
+  });
+  it('sichtbare Pläne haben eine Kategorie, zusammengelegte ein Ziel', () => {
+    for (const p of PL) {
+      expect(p.category, p.id).toBeTruthy();
+      if (p.hidden) expect(PL.some((q) => q.id === p.mergedInto && !q.hidden), p.id).toBe(true);
+    }
+  });
+});

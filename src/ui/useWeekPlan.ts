@@ -40,7 +40,8 @@ export type WeekPlanData = NonNullable<ReturnType<typeof useWeekPlanData>>;
 /** Gewählter Wochenvorschlag (settings 'weekChoice'). */
 export interface WeekChoice { variant: VariantId; from: string; to: string; budget: Budget; maxSessionMin?: number; videoFirst?: Kind[] }
 /** Gilt ein gewählter Vorschlag heute? */
-export const activeChoice = (c: WeekChoice | undefined, todayKey: string) => (c && c.from <= todayKey && c.to >= todayKey ? c : undefined);
+/** Gewählte Woche; ältere Wahl (vor dem Prehab-Bereich, 23.12.) bekommt 1× Prehab dazu. */
+export const activeChoice = (c: WeekChoice | undefined, todayKey: string) => (c && c.from <= todayKey && c.to >= todayKey ? { ...c, budget: { ...c.budget, prehab: c.budget.prehab ?? 1 } } : undefined);
 
 export function computeWeekPlan(data: WeekPlanData, prefs: TrainingPrefs, phase: Phase, budget: Budget, planOk: ((id: string) => boolean) | undefined, pins: Pins = data.pins, extra: { maxSessionMin?: number; videoFirst?: Kind[] } = {}) {
   const vacOn = isVacationActive(data.vacation);

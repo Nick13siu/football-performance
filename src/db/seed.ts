@@ -7,7 +7,7 @@ import sources from '../../content/sources.json';
 import runPlans from '../../content/runPlans.json';
 import type { Equipment, MuscleGroup, Exercise, Plan, Source, RunPlan } from './types';
 
-export const CONTENT_VERSION = 26;
+export const CONTENT_VERSION = 27;
 
 /** Lädt Inhalte aus /content in die DB. Nutzerdaten (z. B. Equipment-Verfügbarkeit) bleiben erhalten. */
 export async function seed(db: PerformanceDB = defaultDb) {

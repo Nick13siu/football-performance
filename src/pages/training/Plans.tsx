@@ -9,25 +9,20 @@ import { VerdictPill, LOAD_LABEL } from '../../ui/bits';
 import TrainingTabs from './TrainingTabs';
 
 /** Kernpläne für die Saison (Vereinstraining + Spiel). */
-export const CORE_PLANS = ['speed_pre_training', 'upper_emom', 'core_rotation', 'fifa11_part2', 'lower_explosive', 'peloton_football'];
-/** Klassische Gym-Splits: eher für Pause und Sommer, ohne Vereinstraining. */
-export const OFFSEASON_PLANS = ['fullbody', 'upper_lower', 'ppl', 'hypertrophy_split', 'explosive_split'];
-const GYM_EXPLOSIVE = ['lower_explosive', 'explosive_split', 'football_athletic'];
+export const CORE_PLANS = ['lower_explosive', 'decel_accel', 'upper_physis', 'core_rotation', 'knee_thigh', 'peloton_football'];
 
 type Filter = { id: string; label: string; test: (p: Plan) => boolean };
 const FILTERS: Filter[] = [
   { id: 'all', label: 'Alle', test: () => true },
-  { id: 'speed', label: 'Speed', test: (p) => p.method === 'explosive' && !GYM_EXPLOSIVE.includes(p.id) },
-  { id: 'strength', label: 'Kraft', test: (p) => p.method === 'hypertrophy' || GYM_EXPLOSIVE.includes(p.id) },
-  { id: 'core', label: 'Rumpf', test: (p) => p.method === 'core' },
-  { id: 'prevent', label: 'Schutz', test: (p) => p.method === 'prevention' },
-  { id: 'endurance', label: 'Ausdauer', test: (p) => p.method === 'endurance' },
-  { id: 'recovery', label: 'Erholung', test: (p) => p.method === 'recovery' },
-  { id: 'short', label: '≤ 15 Min', test: (p) => p.durationMin <= 15 },
+  { id: 'kraft', label: 'Kraft', test: (p) => p.category === 'kraft' },
+  { id: 'speed', label: 'Speed', test: (p) => p.category === 'speed' },
+  { id: 'schutz', label: 'Schutz', test: (p) => p.category === 'schutz' },
+  { id: 'ausdauer', label: 'Ausdauer', test: (p) => p.category === 'ausdauer' },
+  { id: 'short', label: '≤15 Min', test: (p) => p.durationMin <= 15 },
 ];
 
 export default function Plans() {
-  const plans = useLiveQuery(() => db.plans.toArray());
+  const plans = useLiveQuery(async () => (await db.plans.toArray()).filter((p) => !p.hidden));
   const lc = useLoadContext();
   const [f, setF] = useState('all');
   if (!plans || !lc) return null;
@@ -43,8 +38,13 @@ export default function Plans() {
   };
   const byName = (a: Plan, b: Plan) => a.name.localeCompare(b.name, 'de');
   const core = CORE_PLANS.map((id) => plans.find((p) => p.id === id)).filter((p): p is Plan => !!p);
-  const rest = plans.filter((p) => !CORE_PLANS.includes(p.id) && !OFFSEASON_PLANS.includes(p.id)).sort(byName);
-  const off = plans.filter((p) => OFFSEASON_PLANS.includes(p.id)).sort(byName);
+  const rest = plans.filter((p) => !CORE_PLANS.includes(p.id) && !p.group).sort(byName);
+  const fold = (title: string, list: Plan[]) => (
+    <details className="card" style={{ padding: '12px 16px' }}>
+      <summary><b>{title}</b> <span className="small muted">{list.length}</span></summary>
+      {list.map(card)}
+    </details>
+  );
   return (
     <>
       <TrainingTabs />
@@ -54,12 +54,9 @@ export default function Plans() {
         {core.map(card)}
         <h3 className="small muted" style={{ margin: '16px 4px 8px' }}>ALLE WEITEREN</h3>
         {rest.map(card)}
-        <details className="card" style={{ padding: '12px 16px' }}>
-          <summary><b>Ohne Verein (Pause, Sommer)</b> <span className="small muted">{off.length}</span></summary>
-          
-          {off.map(card)}
-        </details>
-      </>) : plans.filter(filter.test).sort(byName).map(card)}
+        {fold('Ohne Verein (Pause, Sommer)', plans.filter((p) => p.group === 'offseason').sort(byName))}
+        {fold('Mehr', plans.filter((p) => p.group === 'more').sort(byName))}
+      </>) : plans.filter(filter.test).sort((a, b) => Number(!!a.group) - Number(!!b.group) || byName(a, b)).map(card)}
     </>
   );
 }

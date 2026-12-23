@@ -86,16 +86,17 @@ const at = (d: Date, h: number, m = 0) => new Date(d.getFullYear(), d.getMonth()
 const mondayOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
 const rank: Record<Verdict, number> = { ok: 0, caution: 1, avoid: 2 };
 const H = 3600000;
-const ALL_KINDS: Kind[] = ['speed', 'legs', 'upper', 'zone2', 'core', 'mobility'];
-const zero = (): Record<Kind, number> => ({ speed: 0, legs: 0, upper: 0, zone2: 0, core: 0, mobility: 0 });
-const WEIGHT: Record<Kind, number> = { speed: 5, legs: 4, upper: 3, zone2: 2, core: 1, mobility: 1 };
+const ALL_KINDS: Kind[] = ['speed', 'legs', 'upper', 'zone2', 'core', 'prehab', 'mobility'];
+const zero = (): Record<Kind, number> => ({ speed: 0, legs: 0, upper: 0, zone2: 0, core: 0, prehab: 0, mobility: 0 });
+const WEIGHT: Record<Kind, number> = { speed: 5, legs: 4, upper: 3, zone2: 2, core: 1, prehab: 1, mobility: 1 };
 
 const KIND_OF_PLAN: Record<string, Kind> = {
   speed_stages: 'speed', speed_pre_training: 'speed', agility_markers: 'speed', running_technique: 'speed',
   lower_explosive: 'legs', explosive_split: 'legs', football_athletic: 'legs', running_strength: 'legs', fullbody: 'legs', hypertrophy_split: 'legs',
   upper_physis: 'upper', pullup_program: 'upper', upper_emom: 'upper',
   run_football: 'zone2', hm12: 'zone2', m16: 'zone2',
-  core_stability: 'core', core_huber: 'core', ankle_stability: 'core', foot_ankle: 'core',
+  core_stability: 'core', core_huber: 'core', ankle_stability: 'prehab', foot_ankle: 'prehab', knee_thigh: 'prehab', fifa11_part2: 'prehab',
+  legs_single: 'legs', top_speed: 'speed', prep_stages: 'legs', joker_md1: 'zone2',
   recovery: 'mobility', mobility_flow: 'mobility', regen_roll: 'mobility',
   core_rotation: 'core', decel_accel: 'speed', minimum10: 'upper', peloton_football: 'zone2', comeback_week: 'zone2',
 };
@@ -103,6 +104,7 @@ const KIND_OF_PLAN: Record<string, Kind> = {
 export function workoutKind(w: Workout, extra?: Map<number, Kind>): Kind | undefined {
   if (w.planId === 'upper_lower') return w.sessionKey === 'L' ? 'legs' : 'upper';
   if (w.planId === 'ppl') return w.sessionKey === 'LEGS' ? 'legs' : 'upper';
+  if (w.planId === 'max_home') return w.sessionKey === 'UK' ? 'legs' : 'upper';
   if (w.planId && !w.planId.startsWith('video:')) return KIND_OF_PLAN[w.planId];
   return w.id != null ? extra?.get(w.id) : undefined;
 }
@@ -118,10 +120,13 @@ interface Candidate { kind: Kind; planId: string; sessionKey: string; title: str
 interface State { sessions: Map<string, PlannedSession[]>; simulated: Workout[]; legsExplosiveNext: boolean; used: Set<string> }
 const clone = (s: State): State => ({ sessions: new Map([...s.sessions].map(([k, v]) => [k, [...v]])), simulated: [...s.simulated], legsExplosiveNext: s.legsExplosiveNext, used: new Set(s.used) });
 
+/** Joker MD+1 ab weniger als 25 Einsatzminuten (Nick, 23.12.). */
+export const JOKER_MINUTES = 25;
+
 const FALLBACK: Candidate[] = [
   { kind: 'core', planId: 'core_huber', sessionKey: 'A', title: 'Core-Zirkel', minutes: 15 },
   { kind: 'speed', planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC', minutes: 15 },
-  { kind: 'core', planId: 'ankle_stability', sessionKey: 'W1', title: 'Sprunggelenk', minutes: 15 },
+  { kind: 'core', planId: 'ankle_stability', sessionKey: 'W1', title: 'Sprunggelenk & Wade', minutes: 15 },
 ];
 
 export function planDays(opts: {
@@ -183,7 +188,7 @@ export function planDays(opts: {
     const ctx = ctxFor(d, finished);
     d.tag = ctx.day.matchdayTag;
     if (ctx.day.daysToMatch === 0) d.fixed = { title: 'Spiel', text: 'Spieltagsroutine statt Zusatzeinheit.' };
-    else if (ctx.day.daysSinceMatch === 1 && ctx.lastMatchMinutes != null && ctx.lastMatchMinutes < 30) d.fixed = { title: 'Ausgleichstraining', planId: 'run_football', sessionKey: '4X4', text: `Gestern ${ctx.lastMatchMinutes === 0 ? 'nicht eingesetzt' : 'weniger als 30 Min gespielt'}: Ausgleichsreiz statt Regeneration.` };
+    else if (ctx.day.daysSinceMatch === 1 && ctx.lastMatchMinutes != null && ctx.lastMatchMinutes < JOKER_MINUTES) { const h = homeFor(opts.homes, d.date); d.fixed = { title: 'Joker MD+1', planId: 'joker_md1', sessionKey: !h || h.equipment.includes('peloton') ? 'BIKE' : 'RUN', text: `Gestern ${ctx.lastMatchMinutes === 0 ? 'nicht eingesetzt' : `unter ${JOKER_MINUTES} Min gespielt`}: Ausgleich statt Regeneration.` }; }
     else if (ctx.day.daysSinceMatch === 1) { d.fixed = { title: 'Regeneration', planId: 'recovery', sessionKey: 'A', text: `Tag nach dem Spiel: lockere Bewegung, z. B. ${(() => { const h = homeFor(opts.homes, d.date); return !h || h.equipment.includes('peloton') ? '20–30 Min Peloton locker' : '20–30 Min locker gehen'; })()} und Mobility. Oberkörper nur, wenn du dich frisch fühlst.` }; mdPlus1.add(d.key); }
     else if (ctx.day.daysToMatch === 1) d.fixed = { title: 'Aktivierung / Mobility', planId: 'mobility_flow', sessionKey: 'A', text: 'Tag vor dem Spiel: keine Zusatzbelastung.' };
   }
@@ -238,17 +243,19 @@ export function planDays(opts: {
     if (kind === 'speed') {
       if (d.club && speedBeforeClub) list.push({ kind, planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 });
       else {
-        const stages: Candidate = { kind, planId: 'speed_stages', sessionKey: 'S1', title: 'Schnelligkeit S1', minutes: 35 };
-        const decel: Candidate = { kind, planId: 'decel_accel', sessionKey: 'A', title: 'Abbremsen & Antritt', minutes: 20 };
-        list.push(...(st.used.has('speed_stages') ? [decel, stages] : [stages, decel]));
+        const stages: Candidate = { kind, planId: 'speed_stages', sessionKey: 'S1', title: 'Sprungkraft S1', minutes: 35 };
+        const decel: Candidate = { kind, planId: 'decel_accel', sessionKey: 'A', title: 'Antritt & Abbremsen', minutes: 25 };
+        const top: Candidate = { kind, planId: 'top_speed', sessionKey: 'A', title: 'Top-Speed', minutes: 25 };
+        const all = [decel, stages, top];
+        list.push(...all.filter((c) => !st.used.has(c.planId)), ...all.filter((c) => st.used.has(c.planId)));
       }
       list.push({ kind, planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC (kurz)', minutes: 15 });
     } else if (kind === 'legs') {
-      const ex: Candidate = { kind, planId: 'lower_explosive', sessionKey: 'A', title: 'Unterkörper Explosivkraft', minutes: 40 };
-      const kr: Candidate = { kind, planId: 'upper_lower', sessionKey: 'L', title: 'Unterkörper Kraft', minutes: 45 };
+      const ex: Candidate = { kind, planId: 'lower_explosive', sessionKey: 'A', title: 'Kontrast', minutes: 40 };
+      const kr: Candidate = { kind, planId: 'legs_single', sessionKey: 'A', title: 'Beine einbeinig', minutes: 40 };
       list.push(...(st.legsExplosiveNext ? [ex, kr] : [kr, ex]));
     } else if (kind === 'upper') {
-      if (!short) list.push({ kind, planId: 'upper_physis', sessionKey: 'A', title: 'Oberkörper Physis', minutes: 45 });
+      if (!short) list.push({ kind, planId: 'upper_physis', sessionKey: 'A', title: 'Oberkörper Aufbau', minutes: 45 });
       list.push({ kind, planId: 'upper_emom', sessionKey: 'A', title: 'Oberkörper-EMOM (kurz)', minutes: 15 });
       list.push({ kind, planId: 'minimum10', sessionKey: 'A', title: '10-Minuten-Minimum', minutes: 10 });
     } else if (kind === 'zone2') {
@@ -256,7 +263,13 @@ export function planDays(opts: {
       const bike = !have || have.has('peloton');
       if (m >= 20) list.push({ kind, planId: 'run_football', sessionKey: 'EASY', title: `Zone 2: lockerer Lauf${bike ? ' oder Peloton' : ''} (${m} Min)`, minutes: m });
     } else if (kind === 'core') {
-      list.push({ kind, planId: 'core_stability', sessionKey: 'A', title: 'Core & Stabilität', minutes: 25 }, { kind, planId: 'core_huber', sessionKey: 'A', title: 'Core-Zirkel', minutes: 15 }, { kind, planId: 'core_rotation', sessionKey: 'A', title: 'Zweikampf-Rumpf', minutes: 15 });
+      list.push({ kind, planId: 'core_rotation', sessionKey: 'A', title: 'Rumpf Anti-Rotation', minutes: 20 }, { kind, planId: 'core_huber', sessionKey: 'A', title: 'Core-Zirkel', minutes: 15 });
+    } else if (kind === 'prehab') {
+      const knee: Candidate = { kind, planId: 'knee_thigh', sessionKey: 'A', title: 'Knie & Oberschenkel', minutes: 15 };
+      const ankle: Candidate = { kind, planId: 'ankle_stability', sessionKey: 'W1', title: 'Sprunggelenk & Wade', minutes: 15 };
+      const fifa: Candidate = { kind, planId: 'fifa11_part2', sessionKey: 'A', title: 'FIFA 11+ Teil 2', minutes: 12 };
+      const all = [knee, ankle, fifa];
+      list.push(...all.filter((c) => !st.used.has(c.planId)), ...all.filter((c) => st.used.has(c.planId)));
     } else {
       list.push({ kind, planId: 'mobility_flow', sessionKey: 'A', title: 'Mobility', minutes: 10 });
     }
@@ -281,7 +294,10 @@ export function planDays(opts: {
 
   /** Bewertung eines Tages für eine Art; undefined = nicht erlaubt. Niedriger ist besser. */
   const scoreFor = (kind: Kind, d: PlanDay, st: State, short: boolean): { c: Candidate; v: Verdict; reasons: string[]; score: number } | undefined => {
-    if (d.pinned || (st.sessions.get(d.key) ?? []).length > 0) return undefined;
+    const already = st.sessions.get(d.key) ?? [];
+    // Prehab (15 Min) darf zu einer anderen Einheit dazu, sonst eine Einheit pro Tag.
+    const stack = kind === 'prehab' && already.length === 1 && already[0].kind !== 'prehab' && (d.minutes == null || already[0].minutes + 15 <= d.minutes);
+    if (!stack && (d.pinned || already.length > 0)) return undefined;
     if (d.minutes === 0) return undefined;
     if (d.fixed && !mdPlus1.has(d.key)) return undefined; // Spiel, MD-1, Ausgleich: keine Zusatzeinheit
     if (mdPlus1.has(d.key) && !['upper', 'core', 'mobility'].includes(kind)) return undefined; // Zone 2 steckt schon in der Regeneration (Peloton locker)
@@ -294,7 +310,7 @@ export function planDays(opts: {
     if (ev.verdict === 'avoid') return undefined;
     const i = idx.get(d.key)!;
     const t = slotTime(d, kind);
-    let score = i * 0.1;
+    let score = i * 0.1 + (stack ? 20 : 0);
     if (kind === 'speed') {
       const since = hoursSinceLeg(t, st.simulated), to = hoursToMatch(t);
       if (since < 48 || to < 48 || near(st, d, ['legs'])) return undefined;
@@ -316,7 +332,7 @@ export function planDays(opts: {
     // Über die Woche verteilen statt alles an den Anfang (Nick, 20.12.): Nachbartage mit Zusatzeinheit kosten Punkte.
     for (const dist of [1, 2]) for (const j of [i - dist, i + dist]) {
       const o = days[j];
-      if (o && (st.sessions.get(o.key) ?? []).some((x) => x.kind !== 'mobility')) score += dist === 1 ? 8 : 3;
+      if (o && (st.sessions.get(o.key) ?? []).some((x) => x.kind !== 'mobility' && x.kind !== 'prehab')) score += dist === 1 ? 8 : 3;
     }
     return { c, v: ev.verdict, reasons: ev.reasons.map((r) => r.text), score };
   };
@@ -377,10 +393,10 @@ export function planDays(opts: {
     for (const w of finished) if (inWeek(w.finishedAt!)) { const k = workoutKind(w, opts.workoutKinds); if (k) done[k]++; }
     for (const k of pinnedKeys) if (wdays.some((d) => d.key === k)) for (const s of st.sessions.get(k) ?? []) if (s.pinned) done[s.kind]++;
     const budget: Budget & { mobility: number } = full
-      ? { speed: 0, legs: 0, zone2: 0, core: 0, upper: Math.min(2, Math.max(1, target.upper)), mobility: 1 }
+      ? { speed: 0, legs: 0, zone2: 0, core: 0, prehab: Math.min(1, target.prehab ?? 0), upper: Math.min(2, Math.max(1, target.upper)), mobility: 1 }
       : { ...target, mobility: 0 };
     const remaining = zero();
-    for (const k of ALL_KINDS) remaining[k] = Math.max(0, budget[k] - done[k]);
+    for (const k of ALL_KINDS) remaining[k] = Math.max(0, (budget[k] ?? 0) - done[k]);
     // Angeschnittene Folgewoche: nur anteilig vorplanen
     const partial = wdays.length < 7 && wk !== weekKeys[0];
     if (partial) {

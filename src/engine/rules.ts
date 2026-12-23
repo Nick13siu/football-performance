@@ -110,8 +110,8 @@ export function evaluate(plan: Plan, session: PlanSession | undefined, ctx: Load
   if (ctx.returnAfterBreakDays && (isHeavyLegs(legLoad) || impact === 'high' || intensity === 'hoch') && !lowKey) add('caution', `Erste Woche nach ${ctx.returnAfterBreakDays} Tagen ohne Teamtraining: neben dem Teamtraining noch keine harten Bein-, Sprung- oder Sprinteinheiten. Der Körper muss sich erst wieder an die Belastung gewöhnen.`);
   if (ctx.legEventTomorrow && (isHeavyLegs(legLoad) || impact === 'high')) add('caution', `Morgen „${ctx.legEventTomorrow}“ mit starker Beinbelastung: heute keine schweren Bein- oder Sprungeinheiten.`);
   if (ctx.examTomorrow && intensity === 'hoch') add('caution', `Morgen „${ctx.examTomorrow}“: heute Abend keine harte Einheit, lieber kurze Mobility. Guter Schlaf geht vor.`);
-  const bench = daysSinceMatch === 1 && ctx.lastMatchMinutes != null && ctx.lastMatchMinutes < 30;
-  if (bench && !lowKey) add('ok', `Gestern ${ctx.lastMatchMinutes === 0 ? 'nicht eingesetzt' : 'weniger als 30 Min gespielt'}: ein Ausgleichsreiz ist heute möglich (Planungsregel der App).`);
+  const bench = daysSinceMatch === 1 && ctx.lastMatchMinutes != null && ctx.lastMatchMinutes < 25;
+  if (bench && !lowKey) add('ok', `Gestern ${ctx.lastMatchMinutes === 0 ? 'nicht eingesetzt' : 'unter 25 Min gespielt'}: Ausgleich ist heute möglich.`);
   if (daysSinceMatch === 1 && !lowKey && !bench) {
     if (legLoad !== 'none' || intensity === 'hoch') add('avoid', 'Gestern war Spiel: Heute steht Regeneration im Vordergrund.');
     else add('caution', 'Gestern war Spiel: Oberkörper nur, wenn du dich frisch fühlst, sonst Regeneration.');
@@ -166,7 +166,7 @@ export function recommendToday(ctx: LoadContext, weekWorkouts: Workout[]): Recom
   if (rd.level === 'red') return { title: rd.complaints.length ? 'Regeneration und schmerzfreie Mobility' : 'Nur Regeneration oder lockere Bewegung', planId: 'mobility_flow', sessionKey: 'A', reasons: ['Dein Check-in zeigt deutliche Warnsignale (Details unter Regenerationsstatus). Heute nur lockere, schmerzfreie Bewegung.'], sources: ['heuristic'] };
   const legPlan = base.planId === 'lower_explosive' || (base.planId === 'upper_lower' && base.sessionKey === 'L');
   if ((rd.avoidLegHeavy || rd.avoidImpact || rd.maxIntensity !== 'hoch') && legPlan) {
-    return { title: 'Oberkörper Physis (statt Beine)', planId: 'upper_physis', sessionKey: 'A', reasons: ['Laut Kalender wäre heute eine Beineinheit dran, dein Check-in spricht dagegen (Details unter Regenerationsstatus).'], sources: ['heuristic'] };
+    return { title: 'Oberkörper Aufbau (statt Beine)', planId: 'upper_physis', sessionKey: 'A', reasons: ['Laut Kalender wäre heute eine Beineinheit dran, dein Check-in spricht dagegen (Details unter Regenerationsstatus).'], sources: ['heuristic'] };
   }
   if (rd.level === 'yellow') return { ...base, reasons: [...base.reasons, 'Check-in mit Einschränkungen: Umfang reduzieren und nicht bis zur Ausbelastung.'] };
   return base;
@@ -175,23 +175,23 @@ export function recommendToday(ctx: LoadContext, weekWorkouts: Workout[]): Recom
 function recommendByCalendar(ctx: LoadContext, weekWorkouts: Workout[]): Recommendation {
   const { daysToMatch, daysSinceMatch } = ctx.day;
   if (daysToMatch === 0) return { title: 'Spieltag: Aktivierung statt Training', reasons: ['Heute ist Spiel. Energie für das Spiel sparen.'], sources: ['heuristic'] };
-  if (daysSinceMatch === 1 && ctx.lastMatchMinutes != null && ctx.lastMatchMinutes < 30) return { title: 'Ausgleichstraining (wenig Einsatzzeit)', planId: 'run_football', sessionKey: '4X4', reasons: [`Gestern ${ctx.lastMatchMinutes === 0 ? 'nicht eingesetzt' : 'weniger als 30 Min gespielt'}: statt Regeneration ein Ausgleichsreiz, z. B. 4 × 4 Min, damit die Fitness nicht leidet.`, 'Wie viel Ausgleich nötig ist, ist eine Planungsregel der App.'], sources: ['helgerud2001', 'heuristic'] };
+  if (daysSinceMatch === 1 && ctx.lastMatchMinutes != null && ctx.lastMatchMinutes < 25) return { title: 'Joker MD+1', planId: 'joker_md1', sessionKey: 'BIKE', reasons: [`Gestern ${ctx.lastMatchMinutes === 0 ? 'nicht eingesetzt' : 'unter 25 Min gespielt'}: Ausgleich statt Regeneration.`], sources: ['helgerud2001', 'heuristic'] };
   if (daysSinceMatch === 1) return { title: 'Regeneration', planId: 'recovery', sessionKey: 'A', reasons: ['Gestern war Spiel. Lockere Bewegung statt Belastung.'], sources: ['heuristic'] };
-  if (daysToMatch === 1) return { title: 'Core & Stabilität (reduziert) oder Pause', planId: 'core_stability', sessionKey: 'A', reasons: ['Morgen ist Spiel. Nur geringe Belastung ohne Beinermüdung.'], sources: ['heuristic'] };
+  if (daysToMatch === 1) return { title: 'Rumpf (reduziert) oder Pause', planId: 'core_rotation', sessionKey: 'A', reasons: ['Morgen ist Spiel. Nur geringe Belastung ohne Beinermüdung.'], sources: ['heuristic'] };
   const heavyLegsThisWeek = weekWorkouts.filter((w) => w.finishedAt && w.legLoad === 'high').length;
   const nearMatch = daysToMatch !== undefined && daysToMatch <= 2;
   if (ctx.clubTrainingToday) {
     return nearMatch
       ? { title: 'Heute nur Vereinstraining', reasons: ['Vereinstraining und Spiel in Kürze: keine Zusatzeinheit.'], sources: ['heuristic'] }
-      : { title: 'Oberkörper Physis (beinneutral)', planId: 'upper_physis', sessionKey: 'A', reasons: ['Heute ist Vereinstraining. Eine beinneutrale Oberkörpereinheit lässt sich ergänzen.'], sources: ['heuristic'] };
+      : { title: 'Oberkörper Aufbau (beinneutral)', planId: 'upper_physis', sessionKey: 'A', reasons: ['Heute ist Vereinstraining. Eine beinneutrale Oberkörpereinheit lässt sich ergänzen.'], sources: ['heuristic'] };
   }
-  if (nearMatch) return { title: 'Oberkörper Physis', planId: 'upper_physis', sessionKey: 'A', reasons: [`Spiel in ${daysToMatch} Tagen: Beine schonen, Oberkörper möglich.`], sources: ['heuristic'] };
+  if (nearMatch) return { title: 'Oberkörper Aufbau', planId: 'upper_physis', sessionKey: 'A', reasons: [`Spiel in ${daysToMatch} Tagen: Beine schonen, Oberkörper möglich.`], sources: ['heuristic'] };
   const legBlocked = ctx.clubTrainingTomorrow || ctx.recentWorkouts.some((w) => w.legLoad === 'high' && ctx.now.getTime() - new Date(w.finishedAt!).getTime() < 48 * 3600000);
   if (heavyLegsThisWeek === 0 && !legBlocked) {
     const lastExplosive = weekWorkouts.some((w) => w.planId === 'lower_explosive');
     return lastExplosive
-      ? { title: 'Unterkörper (Kraft)', planId: 'upper_lower', sessionKey: 'L', reasons: ['Freier Tag mit Abstand zum Spiel. Diese Woche noch keine Beineinheit.', 'In der Saison reicht laut Review 1 Krafteinheit pro Woche, um Kraft zu halten.'], sources: ['silva2015soccer', 'heuristic'] }
-      : { title: 'Unterkörper Explosivkraft', planId: 'lower_explosive', sessionKey: 'A', reasons: ['Freier Tag mit Abstand zum Spiel. Diese Woche noch keine Beineinheit.', 'In der Saison reicht laut Review 1 Krafteinheit pro Woche, um Kraft zu halten.'], sources: ['silva2015soccer', 'heuristic'] };
+      ? { title: 'Beine einbeinig', planId: 'legs_single', sessionKey: 'A', reasons: ['Freier Tag mit Abstand zum Spiel. Diese Woche noch keine Beineinheit.', 'In der Saison reicht laut Review 1 Krafteinheit pro Woche, um Kraft zu halten.'], sources: ['silva2015soccer', 'heuristic'] }
+      : { title: 'Kontrast', planId: 'lower_explosive', sessionKey: 'A', reasons: ['Freier Tag mit Abstand zum Spiel. Diese Woche noch keine Beineinheit.', 'In der Saison reicht laut Review 1 Krafteinheit pro Woche, um Kraft zu halten.'], sources: ['silva2015soccer', 'heuristic'] };
   }
-  return { title: 'Oberkörper Physis', planId: 'upper_physis', sessionKey: 'A', reasons: [legBlocked ? 'Beine aktuell vorbelastet oder morgen Vereinstraining.' : 'Beine wurden diese Woche schon trainiert.'], sources: ['heuristic'] };
+  return { title: 'Oberkörper Aufbau', planId: 'upper_physis', sessionKey: 'A', reasons: [legBlocked ? 'Beine aktuell vorbelastet oder morgen Vereinstraining.' : 'Beine wurden diese Woche schon trainiert.'], sources: ['heuristic'] };
 }
