@@ -395,6 +395,28 @@
       "pullup_program",
       "max_home",
       "diy_upper"
+    ],
+    "videoPicks": [
+      {
+        "n": 19
+      },
+      {
+        "n": 15
+      },
+      {
+        "n": 20
+      },
+      {
+        "n": 26
+      },
+      {
+        "n": 5,
+        "label": "Kurz"
+      },
+      {
+        "n": 8,
+        "label": "Kurz"
+      }
     ]
   },
   {
@@ -1721,7 +1743,25 @@
         "durationMin": 25
       }
     ],
-    "category": "speed"
+    "category": "speed",
+    "videoPicks": [
+      {
+        "n": 21,
+        "sessions": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      },
+      {
+        "n": 45,
+        "sessions": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      }
+    ]
   },
   {
     "id": "ankle_stability",
@@ -2336,6 +2376,17 @@
       "3qHz932KZps",
       "raHbcZqXWBY",
       "YRUJ98_bRxc"
+    ],
+    "videoPicks": [
+      {
+        "n": 9
+      },
+      {
+        "n": 25
+      },
+      {
+        "n": 1
+      }
     ]
   },
   {
@@ -2904,6 +2955,15 @@
     "related": [
       "legs_light",
       "diy_legs"
+    ],
+    "videoPicks": [
+      {
+        "n": 22,
+        "sessions": [
+          "A"
+        ],
+        "label": "Alternative: Bein-Workout (34 Min)"
+      }
     ]
   },
   {
@@ -3212,6 +3272,17 @@
     "category": "schutz",
     "related": [
       "fifa11_part2"
+    ],
+    "videoPicks": [
+      {
+        "n": 17,
+        "sessions": [
+          "A"
+        ]
+      },
+      {
+        "n": 48
+      }
     ]
   },
   {
@@ -3505,7 +3576,13 @@
       }
     ],
     "category": "schutz",
-    "presetExempt": "Kurze Aktivierung ohne Belastungsvorlage"
+    "presetExempt": "Kurze Aktivierung ohne Belastungsvorlage",
+    "videoPicks": [
+      {
+        "n": 11,
+        "label": "Ruhige Mobility-Alternative"
+      }
+    ]
   },
   {
     "id": "legs_light",
@@ -3580,6 +3657,14 @@
     "presetExempt": "Bewusst leicht: 2 Sätze, Reserve statt RIR 1–2",
     "related": [
       "diy_legs"
+    ],
+    "videoPicks": [
+      {
+        "n": 6
+      },
+      {
+        "n": 48
+      }
     ]
   },
   {

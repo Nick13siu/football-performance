@@ -6,6 +6,7 @@ import { planDays, type Kind, type Pins, type VideoPick } from '../engine/weekPl
 import type { Budget, Phase } from '../engine/phase';
 import { PICKS, pickTitle, pickMinutes } from './PlaylistPicks';
 import { loadHomes } from './useHomes';
+import { needsTowel } from './videoRules';
 import { planGear } from '../engine/homes';
 import { loadReadiness } from './readinessData';
 import { isVacationActive, loadVacation, skiWorkouts } from './useVacation';
@@ -14,7 +15,8 @@ import { loadPins } from './weekPins';
 import { modeOf, type TrainingPrefs } from './useTrainingPrefs';
 import type { RunGoalLite, VariantId } from '../engine/weekOptions';
 
-export const VIDEOS: VideoPick[] = PICKS.map((p) => ({ n: p.n, title: pickTitle(p), kind: p.kind, min: pickMinutes(p), hard: p.hard, phases: p.phases, gear: p.gear }));
+/** Videos für den Planer; Handtuch-Videos nicht als Standard (Nick, 23.12.). */
+export const VIDEOS: VideoPick[] = PICKS.filter((p) => !needsTowel(p)).map((p) => ({ n: p.n, title: pickTitle(p), kind: p.kind, min: pickMinutes(p), hard: p.hard, phases: p.phases, gear: p.gear }));
 const ZONE2_EX = new Set(['easy_run', 'long_run', 'peloton_recovery', 'tempo_run', 'int_4x4', 'int_15_15', 'rsa_sprints', 'fartlek']);
 
 /** Alle Daten, die der Wochenplaner braucht (Wochenansicht und Coach-Karte im Cockpit). */
@@ -31,7 +33,7 @@ export function useWeekPlanData() {
     const logs = free.length ? await db.setLogs.where('workoutId').anyOf(free.map((w) => w.id!)).toArray() : [];
     const workoutKinds = new Map<number, Kind>();
     logs.forEach((l) => { if (ZONE2_EX.has(l.exerciseId)) workoutKinds.set(l.workoutId, 'zone2'); else if (l.exerciseId === 'strides') workoutKinds.set(l.workoutId, 'speed'); });
-    workouts.forEach((w) => { const v = w.planId?.startsWith('video:') ? VIDEOS.find((x) => `video:${x.n}` === w.planId) : undefined; if (v?.kind && w.id != null) workoutKinds.set(w.id, v.kind); });
+    workouts.forEach((w) => { const v = w.planId?.startsWith("video:") ? PICKS.find((x) => `video:${x.n}` === w.planId) : undefined; if (v?.kind && w.id != null) workoutKinds.set(w.id, v.kind); });
     return { events, ov, expected, workouts, plans, readiness: rd.readiness, teamLoads, vacation, exercises, pins, workoutKinds, homes, gear: planGear(plans, exercises),
       runGoal: runGoal?.value as RunGoalLite | undefined, testGoals: testGoals?.value as Record<string, number> | undefined, weekChoice: weekChoice?.value as WeekChoice | undefined };
   }, []);

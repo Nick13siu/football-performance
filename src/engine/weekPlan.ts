@@ -245,7 +245,7 @@ export function planDays(opts: {
     const t = slotTime(d, kind);
     return videos.filter((v) => v.kind === kind && v.min! <= avail && v.min! >= minMin
       && (!v.phases || !opts.phase || v.phases.includes(opts.phase))
-      && (!v.gear || !have || v.gear.every((q) => have.has(q)))
+      && (!have || (mode ? !!v.gear && v.gear.every((q) => have.has(q)) : !v.gear || v.gear.every((q) => have.has(q))))
       && (!v.hard || (hoursToMatch(t) >= 48 && !mdPlus1.has(d.key) && (!mode || intenseOk(d)))))
       .sort((a, b) => Number(!a.gear) - Number(!b.gear));
   };

@@ -50,7 +50,7 @@ export default function Plans() {
           <b>{p.name}</b>
           {badge ? <span className={`pill ${badge.cls}`}>{badge.text}</span> : <span className="okdot" title="Passt heute" aria-label="Passt heute" />}
         </div>
-        <div className="small muted" style={{ marginTop: 4 }}>{planTimeLabel(p)} · Beine {planLegLabel(p)}{p.videos?.length ? ' · ▶ Video' : ''}</div>
+        <div className="small muted" style={{ marginTop: 4 }}>{planTimeLabel(p)} · Beine {planLegLabel(p)}{p.videoPicks?.length || p.videos?.length ? ' · ▶ Video' : ''}</div>
       </Link>
     );
   };

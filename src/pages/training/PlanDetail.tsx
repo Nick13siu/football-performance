@@ -11,7 +11,8 @@ import { paceText } from '../../engine/pace';
 import { useActiveHistory } from '../../ui/useHistory';
 import { planNotes } from '../../engine/history';
 import HistoryNotes from '../../ui/HistoryNotes';
-import VideoEmbed from '../../ui/VideoEmbed';
+import VideoEmbed, { useOnline } from '../../ui/VideoEmbed';
+import SessionVideos, { sessionVideos } from '../../ui/SessionVideos';
 import videoLib from '../../../content/videos.json';
 import PlaylistPicks from '../../ui/PlaylistPicks';
 import { scaleSession } from '../../engine/scalePlan';
@@ -32,6 +33,8 @@ export default function PlanDetail() {
   const history = useActiveHistory();
   const [minutes, setMinutes] = useState<number | undefined>();
   const [pick, setPick] = useState<string | undefined>();
+  const [view, setView] = useState<Record<string, 'ex' | 'video'>>({});
+  const online = useOnline();
   const related = useLiveQuery(async () => (plan?.related?.length ? (await db.plans.bulkGet(plan.related)).filter((p) => p && !p.hidden) : []), [plan]);
   if (plan?.mergedInto) return <Navigate to={`/training/plan/${plan.mergedInto}`} replace />;
   if (plan?.diy) return <Navigate to={`/training/diy/${plan.diy}`} replace />;
@@ -66,6 +69,13 @@ export default function PlanDetail() {
           <div className="card" key={s.key}>
             <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}><h2>{s.name}</h2>{plan.sessions.length > 1 && <span className="small muted">{s.durationMin ?? plan.durationMin} Min</span>}</div>
             <VerdictBox ev={ev} />
+            {(() => { const vids = sessionVideos(plan, s.key, have ?? eq); return vids.length > 0 && (
+              <div className="chips" style={{ margin: '8px 0' }}>
+                <button className={`chip ${view[s.key] !== 'video' || !online ? 'on' : ''}`} onClick={() => setView({ ...view, [s.key]: 'ex' })}>Übungen</button>
+                <button className={`chip ${view[s.key] === 'video' && online ? 'on' : ''}`} onClick={() => setView({ ...view, [s.key]: 'video' })}>▶ Video {vids.length}</button>
+              </div>); })()}
+            {view[s.key] === 'video' && !online && <div className="small muted" style={{ marginBottom: 6 }}>Offline: Übungen statt Video.</div>}
+            {view[s.key] === 'video' && online && sessionVideos(plan, s.key, have ?? eq).length > 0 ? <SessionVideos plan={plan} sessionKey={s.key} list={sessionVideos(plan, s.key, have ?? eq)} /> : <>
             {sc.blocked ? <div className="notice small">{sc.blocked} <Link to="/training/plan/mobility_flow" style={{ textDecoration: 'underline' }}>Mobility</Link></div> : <>
             <ul className="list">{sc.items.map((it, i) => {
               const info = it.load && it.load in PRESETS && !seen.has(it.load) ? PRESETS[it.load as keyof typeof PRESETS].info : undefined;
@@ -86,6 +96,7 @@ export default function PlanDetail() {
               onClick={async () => nav(`/training/workout/${await startWorkout({ plan, sessionKey: s.key, items: sc.items })}`)}>
               {ev.verdict === 'avoid' ? 'Trotzdem starten' : 'Training starten'}
             </button>
+            </>}
           </div>
         );
       })}

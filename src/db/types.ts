@@ -134,6 +134,8 @@ export interface Plan {
   related?: string[];
   /** Baukasten: Seite #/training/diy/<diy> statt Planseite. */
   diy?: 'upper' | 'legs';
+  /** Videos aus der Playlist als Alternative je Einheit (n = Nummer in playlistPicks; sessions fehlt = alle). */
+  videoPicks?: { n: number; sessions?: string[]; label?: string }[];
 }
 
 export interface Source {
