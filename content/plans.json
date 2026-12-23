@@ -390,11 +390,15 @@
     "videos": [
       "W7xtSKhb6jk"
     ],
-    "category": "kraft"
+    "category": "kraft",
+    "related": [
+      "pullup_program",
+      "max_home"
+    ]
   },
   {
     "id": "upper_emom",
-    "name": "Oberkörper-EMOM (kurz)",
+    "name": "Oberkörper-EMOM",
     "method": "hypertrophy",
     "goal": "Kurze Oberkörpereinheit für volle Wochen: 15 Minuten, jede Minute eine Übung, Rest der Minute Pause. Beinneutral.",
     "durationMin": 15,
@@ -657,7 +661,7 @@
   },
   {
     "id": "hypertrophy_split",
-    "name": "Hypertrophie-Split (2 Tage)",
+    "name": "Hypertrophie-Split",
     "method": "hypertrophy",
     "goal": "Zwei Ganzkörper-Varianten mit Schwerpunkt Muskelaufbau, jeder Muskel ca. 2× pro Woche.",
     "durationMin": 50,
@@ -750,7 +754,7 @@
   },
   {
     "id": "explosive_split",
-    "name": "Explosivkraft-Split (2 Tage)",
+    "name": "Explosivkraft-Split",
     "method": "explosive",
     "goal": "Tag A: Kraft schnell entwickeln (intramuskuläre Koordination, schwerste saubere Varianten). Tag B: Sprünge, Sprints, Oberkörper-Schnellkraft.",
     "durationMin": 40,
@@ -1116,7 +1120,7 @@
   },
   {
     "id": "run_football",
-    "name": "Laufen für Fußball (Vorbereitung & Saisonpause)",
+    "name": "Laufen für Fußball",
     "method": "endurance",
     "goal": "Ausdauer für Fußball in der Saisonpause und Vorbereitung. Pro Woche 2–3 Läufe: 1–2 lockere Dauerläufe plus 1–2 harte Einheiten (4×4 oder 15/15). In den letzten 2–3 Vorbereitungswochen wiederholte Sprints statt eines Intervalltags.",
     "durationMin": 45,
@@ -1149,7 +1153,8 @@
             "rest": "Gehpause",
             "load": "endurance"
           }
-        ]
+        ],
+        "durationMin": 45
       },
       {
         "key": "4X4",
@@ -1179,7 +1184,8 @@
             "note": "Auslaufen",
             "load": "mobility"
           }
-        ]
+        ],
+        "durationMin": 40
       },
       {
         "key": "1515",
@@ -1209,7 +1215,8 @@
             "note": "Auslaufen",
             "load": "mobility"
           }
-        ]
+        ],
+        "durationMin": 30
       },
       {
         "key": "RSA",
@@ -1239,7 +1246,8 @@
             "note": "Auslaufen",
             "load": "mobility"
           }
-        ]
+        ],
+        "durationMin": 30
       },
       {
         "key": "FART",
@@ -1253,14 +1261,15 @@
             "rest": "–",
             "load": "endurance"
           }
-        ]
+        ],
+        "durationMin": 40
       }
     ],
     "category": "ausdauer"
   },
   {
     "id": "core_huber",
-    "name": "Core-Zirkel (aus Sascha-Huber-Video)",
+    "name": "Core-Zirkel",
     "method": "core",
     "goal": "Bauch und Rumpf mit den Übungen aus deinem Lieblingsvideo, ergänzt um Plank und Dead Bug. Kurz, ohne Beinbelastung.",
     "durationMin": 15,
@@ -1321,11 +1330,12 @@
       "YRUJ98_bRxc"
     ],
     "category": "schutz",
-    "group": "more"
+    "hidden": true,
+    "mergedInto": "core_rotation"
   },
   {
     "id": "running_technique",
-    "name": "Lauf-ABC (Lauftechnik)",
+    "name": "Lauf-ABC",
     "method": "explosive",
     "goal": "Lauftechnik-Drills vor einem Lauf oder vor dem Vereinstraining: Fußaufsatz, Kniehub, Körperhaltung. Danach 3–4 Steigerungsläufe.",
     "durationMin": 15,
@@ -1393,7 +1403,7 @@
   },
   {
     "id": "running_strength",
-    "name": "Laufkraft (8–12 Wochen)",
+    "name": "Laufkraft",
     "method": "hypertrophy",
     "goal": "Krafttraining für einen ökonomischeren Laufschritt und stabilere Beine: Waden, Gesäß, Oberschenkel-Rückseite, Hüftbeuger, dazu wenige Sprünge. 2 Einheiten pro Woche im Wechsel A/B.",
     "durationMin": 40,
@@ -1502,7 +1512,7 @@
   },
   {
     "id": "speed_stages",
-    "name": "Sprungkraft",
+    "name": "Sprungkraft & Top-Speed",
     "method": "explosive",
     "goal": "Sprünge in drei Stufen: explosiv, reaktiv, plyometrisch.",
     "durationMin": 35,
@@ -1511,10 +1521,10 @@
     "impact": "high",
     "recovery": "Nur ausgeruht: nicht an MD-1, MD+1 und nicht innerhalb von 48 h nach einer anderen Sprung- oder Sprinteinheit. Vorher 10–15 Min aufwärmen (z. B. Lauf-ABC).",
     "sources": [
-      "upload_video_speed",
+      "heuristic",
       "ramirez2020pjt",
       "upload_speed",
-      "heuristic"
+      "upload_video_speed"
     ],
     "sessions": [
       {
@@ -1566,7 +1576,8 @@
             "load": "plyo",
             "note": "Landung halten"
           }
-        ]
+        ],
+        "durationMin": 35
       },
       {
         "key": "S2",
@@ -1608,7 +1619,8 @@
             "rest": "2–3 Min",
             "load": "plyo"
           }
-        ]
+        ],
+        "durationMin": 25
       },
       {
         "key": "S3",
@@ -1659,7 +1671,53 @@
             "load": "plyo",
             "contacts": 8
           }
-        ]
+        ],
+        "durationMin": 40
+      },
+      {
+        "key": "TS",
+        "name": "Top-Speed",
+        "legLoad": "medium",
+        "items": [
+          {
+            "exerciseId": "a_skip",
+            "sets": 2,
+            "reps": "20 m",
+            "rest": "Gehpause",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "b_skip",
+            "sets": 2,
+            "reps": "20 m",
+            "rest": "Gehpause",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "wall_drill",
+            "sets": 2,
+            "reps": "5 Wechsel je Seite",
+            "rest": "1 Min",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "strides",
+            "sets": 3,
+            "reps": "60–80 m",
+            "rest": "Gehpause",
+            "load": "warmup",
+            "note": "Steigerungslauf"
+          },
+          {
+            "exerciseId": "flying_sprint",
+            "sets": 3,
+            "reps": "10–20 m fliegend",
+            "rest": "3 Min",
+            "load": "sprint",
+            "note": "20 m Anlauf"
+          }
+        ],
+        "durationMin": 25
       }
     ],
     "category": "speed"
@@ -1849,7 +1907,9 @@
         ]
       }
     ],
-    "category": "schutz"
+    "category": "schutz",
+    "hidden": true,
+    "mergedInto": "knee_thigh"
   },
   {
     "id": "regen_roll",
@@ -1912,7 +1972,7 @@
   },
   {
     "id": "mobility_flow",
-    "name": "Mobility (10 Min)",
+    "name": "Mobility",
     "method": "recovery",
     "goal": "Kurze Beweglichkeitsroutine für Hüfte und Brustwirbelsäule, z. B. am Ruhetag oder abends.",
     "durationMin": 10,
@@ -2070,12 +2130,12 @@
       }
     ],
     "hidden": true,
-    "mergedInto": "ankle_stability",
+    "mergedInto": "knee_thigh",
     "category": "schutz"
   },
   {
     "id": "fifa11_part2",
-    "name": "FIFA 11+ Teil 2 (Kraft und Balance)",
+    "name": "FIFA 11+ Teil 2",
     "method": "prevention",
     "goal": "Kraft-, Balance- und Sprungblock nach dem Muster von Teil 2 des FIFA 11+, plus Copenhagen für die Adduktoren. Laut Handbuch an Trainingstagen, mindestens 2× pro Woche. Am besten an MD-4 und MD-3 oder vor dem Vereinstraining.",
     "durationMin": 12,
@@ -2150,9 +2210,9 @@
   },
   {
     "id": "core_rotation",
-    "name": "Rumpf Anti-Rotation",
+    "name": "Rumpf",
     "method": "core",
-    "goal": "Rumpf, der im Zweikampf nicht nachgibt.",
+    "goal": "Rumpf, der im Zweikampf nicht nachgibt. Anti-Rotation oder kurzer Zirkel.",
     "durationMin": 20,
     "intensity": "mittel",
     "legLoad": "none",
@@ -2160,7 +2220,8 @@
     "recovery": "Beinneutral, fast jeden Tag möglich. Am Tag vor dem Spiel nur 2 Sätze.",
     "sources": [
       "haroy2019adductor",
-      "heuristic"
+      "heuristic",
+      "video_huber_core"
     ],
     "sessions": [
       {
@@ -2215,10 +2276,66 @@
             "note": "Stufe wählen",
             "optional": true
           }
-        ]
+        ],
+        "durationMin": 20
+      },
+      {
+        "key": "B",
+        "name": "Core-Zirkel",
+        "items": [
+          {
+            "exerciseId": "mountain_climber",
+            "sets": 2,
+            "reps": "30 s",
+            "rest": "30 s",
+            "load": "ke"
+          },
+          {
+            "exerciseId": "flutter_kick",
+            "sets": 2,
+            "reps": "30 s",
+            "rest": "30 s",
+            "load": "ke"
+          },
+          {
+            "exerciseId": "toe_touch",
+            "sets": 2,
+            "reps": "30 s",
+            "rest": "30 s",
+            "load": "ke"
+          },
+          {
+            "exerciseId": "side_plank_crunch",
+            "sets": 2,
+            "reps": "30 s je Seite",
+            "rest": "30 s",
+            "load": "ke"
+          },
+          {
+            "exerciseId": "hollow_hold",
+            "sets": 2,
+            "reps": "20–30 s",
+            "rest": "30 s",
+            "load": "ke"
+          },
+          {
+            "exerciseId": "dead_bug",
+            "sets": 2,
+            "reps": "8 je Seite",
+            "rest": "30 s",
+            "load": "ke"
+          }
+        ],
+        "legLoad": "none",
+        "durationMin": 15
       }
     ],
-    "category": "schutz"
+    "category": "schutz",
+    "videos": [
+      "3qHz932KZps",
+      "raHbcZqXWBY",
+      "YRUJ98_bRxc"
+    ]
   },
   {
     "id": "decel_accel",
@@ -2325,7 +2442,8 @@
             "note": "hohe Trittfrequenz, niedriger Widerstand",
             "load": "endurance"
           }
-        ]
+        ],
+        "durationMin": 20
       },
       {
         "key": "Z2",
@@ -2339,7 +2457,8 @@
             "rest": "–",
             "load": "endurance"
           }
-        ]
+        ],
+        "durationMin": 45
       },
       {
         "key": "4X4",
@@ -2369,7 +2488,8 @@
             "note": "Ausfahren",
             "load": "mobility"
           }
-        ]
+        ],
+        "durationMin": 35
       },
       {
         "key": "1515",
@@ -2399,7 +2519,8 @@
             "note": "Ausfahren",
             "load": "mobility"
           }
-        ]
+        ],
+        "durationMin": 30
       }
     ],
     "category": "ausdauer"
@@ -2505,7 +2626,8 @@
             "reps": "20 s",
             "rest": "45 s"
           }
-        ]
+        ],
+        "durationMin": 30
       },
       {
         "key": "T3",
@@ -2550,7 +2672,8 @@
             "reps": "20 s je Seite",
             "rest": "30 s"
           }
-        ]
+        ],
+        "durationMin": 40
       },
       {
         "key": "T5",
@@ -2595,7 +2718,8 @@
             "reps": "30 s",
             "rest": "45 s"
           }
-        ]
+        ],
+        "durationMin": 50
       }
     ],
     "category": "ausdauer",
@@ -2603,14 +2727,14 @@
   },
   {
     "id": "max_home",
-    "name": "Maximalkraft Home",
+    "name": "Maximalkraft Oberkörper",
     "method": "hypertrophy",
-    "goal": "Maximale Kraft mit Rucksack, Band und einem Bein.",
+    "goal": "Maximale Kraft im Oberkörper mit Rucksack und Band.",
     "durationMin": 40,
     "intensity": "hoch",
     "legLoad": "none",
     "impact": "none",
-    "recovery": "Oberkörper beinneutral. Unterkörper wie eine Beineinheit: 48 h vor dem Spiel.",
+    "recovery": "Beinneutral, fast immer möglich. Nicht am Tag vor dem Spiel.",
     "sources": [
       "acsm2009progression",
       "heuristic"
@@ -2651,45 +2775,6 @@
             "rest": "3 Min",
             "load": "ik",
             "note": "Zug: Band doppelt, kurz greifen",
-            "optional": true
-          }
-        ]
-      },
-      {
-        "key": "UK",
-        "name": "Unterkörper",
-        "legLoad": "high",
-        "items": [
-          {
-            "exerciseId": "goblet_squat",
-            "sets": 2,
-            "reps": "8",
-            "rest": "–",
-            "load": "warmup",
-            "note": "leicht, Aufwärmen"
-          },
-          {
-            "exerciseId": "bss",
-            "sets": 4,
-            "reps": "3–5 je Bein",
-            "rest": "3–4 Min",
-            "load": "ik",
-            "note": "Hanteln + Rucksack"
-          },
-          {
-            "exerciseId": "band_iso_hold",
-            "sets": 3,
-            "reps": "3–5 s maximal halten",
-            "rest": "3 Min",
-            "load": "ik",
-            "note": "Halbe Kniebeuge gegen das Band"
-          },
-          {
-            "exerciseId": "sl_rdl",
-            "sets": 3,
-            "reps": "8–12 je Bein",
-            "rest": "90–120 s",
-            "load": "hyp",
             "optional": true
           }
         ]
@@ -2770,10 +2855,54 @@
             "load": "iso",
             "note": "langsam ablassen"
           }
-        ]
+        ],
+        "durationMin": 40
+      },
+      {
+        "key": "MAX",
+        "name": "Maximalkraft",
+        "legLoad": "high",
+        "items": [
+          {
+            "exerciseId": "goblet_squat",
+            "sets": 2,
+            "reps": "8",
+            "rest": "–",
+            "load": "warmup",
+            "note": "leicht, Aufwärmen"
+          },
+          {
+            "exerciseId": "bss",
+            "sets": 4,
+            "reps": "3–5 je Bein",
+            "rest": "3–4 Min",
+            "load": "ik",
+            "note": "Hanteln + Rucksack"
+          },
+          {
+            "exerciseId": "band_iso_hold",
+            "sets": 3,
+            "reps": "3–5 s maximal halten",
+            "rest": "3 Min",
+            "load": "ik",
+            "note": "Halbe Kniebeuge gegen das Band"
+          },
+          {
+            "exerciseId": "sl_rdl",
+            "sets": 3,
+            "reps": "8–12 je Bein",
+            "rest": "90–120 s",
+            "load": "hyp",
+            "optional": true
+          }
+        ],
+        "durationMin": 35
       }
     ],
-    "category": "kraft"
+    "category": "kraft",
+    "related": [
+      "legs_light"
+    ]
   },
   {
     "id": "top_speed",
@@ -2834,23 +2963,27 @@
         ]
       }
     ],
-    "category": "speed"
+    "category": "speed",
+    "hidden": true,
+    "mergedInto": "speed_stages"
   },
   {
     "id": "knee_thigh",
-    "name": "Knie & Oberschenkel",
+    "name": "Knie & Sprunggelenk",
     "method": "prevention",
-    "goal": "Knie, Hamstrings und Leiste stark machen.",
+    "goal": "Knie, Hamstrings, Leiste und Sprunggelenk stark machen.",
     "durationMin": 15,
     "intensity": "niedrig",
     "legLoad": "medium",
     "impact": "none",
-    "recovery": "Nicht am Tag vor dem Spiel (Nordic).",
+    "recovery": "Knie-Einheit nicht am Tag vor dem Spiel (Nordic). Sprunggelenk-Einheiten fast immer möglich.",
     "sources": [
-      "vanderhorst2015nordic",
       "haroy2019adductor",
+      "heuristic",
+      "hupperets2009ankle",
       "muaidi2020patellar",
-      "heuristic"
+      "upload_video_speed",
+      "vanderhorst2015nordic"
     ],
     "sessions": [
       {
@@ -2897,10 +3030,187 @@
             "load": "iso",
             "optional": true
           }
-        ]
+        ],
+        "durationMin": 15
+      },
+      {
+        "key": "W1",
+        "name": "Sprunggelenk & Wade W1",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "ankle_rocker",
+            "sets": 1,
+            "reps": "10 je Seite",
+            "rest": "–",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 3,
+            "reps": "30 s je Bein",
+            "rest": "45 s",
+            "load": "iso",
+            "note": "Augen offen"
+          },
+          {
+            "exerciseId": "sl_calf_raise",
+            "sets": 2,
+            "reps": "10 je Bein",
+            "rest": "45–60 s",
+            "load": "iso"
+          },
+          {
+            "exerciseId": "tibialis_raise",
+            "sets": 2,
+            "reps": "12–15",
+            "rest": "45–60 s",
+            "load": "iso",
+            "optional": true
+          }
+        ],
+        "durationMin": 15
+      },
+      {
+        "key": "W3",
+        "name": "Sprunggelenk & Wade W3",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "ankle_rocker",
+            "sets": 1,
+            "reps": "10 je Seite",
+            "rest": "–",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 3,
+            "reps": "30 s je Bein",
+            "rest": "45 s",
+            "load": "iso",
+            "note": "Augen zu"
+          },
+          {
+            "exerciseId": "ankle_balance_ball",
+            "sets": 2,
+            "reps": "10 Pässe je Standbein",
+            "rest": "45 s",
+            "load": "iso"
+          },
+          {
+            "exerciseId": "sl_calf_raise",
+            "sets": 2,
+            "reps": "12 je Bein",
+            "rest": "45–60 s",
+            "load": "iso"
+          },
+          {
+            "exerciseId": "soleus_raise",
+            "sets": 2,
+            "reps": "30–45 s halten",
+            "rest": "45–60 s",
+            "load": "iso",
+            "optional": true
+          }
+        ],
+        "durationMin": 15
+      },
+      {
+        "key": "W5",
+        "name": "Sprunggelenk & Wade W5",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "ankle_rocker",
+            "sets": 1,
+            "reps": "10 je Seite",
+            "rest": "–",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 3,
+            "reps": "30 s je Bein",
+            "rest": "45 s",
+            "load": "iso",
+            "note": "auf gefalteter Matte"
+          },
+          {
+            "exerciseId": "ankle_balance_ball",
+            "sets": 3,
+            "reps": "15 Pässe je Standbein",
+            "rest": "45 s",
+            "load": "iso"
+          },
+          {
+            "exerciseId": "band_lateral_walk",
+            "sets": 2,
+            "reps": "10 Schritte je Richtung",
+            "rest": "45–60 s",
+            "load": "iso"
+          },
+          {
+            "exerciseId": "tibialis_raise",
+            "sets": 2,
+            "reps": "12–15",
+            "rest": "45–60 s",
+            "load": "iso",
+            "optional": true
+          }
+        ],
+        "durationMin": 15
+      },
+      {
+        "key": "W7",
+        "name": "Sprunggelenk & Wade W7",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "ankle_rocker",
+            "sets": 1,
+            "reps": "10 je Seite",
+            "rest": "–",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "sl_hops",
+            "sets": 2,
+            "reps": "5 je Bein, Landung halten",
+            "rest": "2 Min",
+            "load": "plyo",
+            "note": "nur beschwerdefrei"
+          },
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 3,
+            "reps": "30 s je Bein",
+            "rest": "45 s",
+            "load": "iso",
+            "note": "Matte, kleine Kniebeugen"
+          },
+          {
+            "exerciseId": "ankle_balance_ball",
+            "sets": 3,
+            "reps": "15 Pässe je Standbein",
+            "rest": "45 s",
+            "load": "iso"
+          },
+          {
+            "exerciseId": "sl_calf_raise",
+            "sets": 2,
+            "reps": "8 je Bein, 3 s absenken",
+            "rest": "45–60 s",
+            "load": "iso"
+          }
+        ],
+        "durationMin": 15
       }
     ],
-    "category": "schutz"
+    "category": "schutz",
+    "related": [
+      "fifa11_part2"
+    ]
   },
   {
     "id": "prep_stages",
@@ -2960,7 +3270,8 @@
             "load": "endurance",
             "note": "oder locker laufen"
           }
-        ]
+        ],
+        "durationMin": 60
       },
       {
         "key": "MID",
@@ -3004,7 +3315,8 @@
             "load": "endurance",
             "note": "oder Peloton 4 × 4"
           }
-        ]
+        ],
+        "durationMin": 60
       },
       {
         "key": "LATE",
@@ -3040,7 +3352,8 @@
             "rest": "3 Min",
             "load": "endurance"
           }
-        ]
+        ],
+        "durationMin": 25
       }
     ],
     "category": "ausdauer"

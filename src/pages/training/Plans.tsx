@@ -3,13 +3,24 @@ import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
 import type { Plan } from '../../db/types';
-import { evaluate } from '../../engine/rules';
+import type { WeekMode } from '../../engine/phase';
+import { evaluate, type Verdict } from '../../engine/rules';
 import { useLoadContext } from '../../ui/useTraining';
-import { VerdictPill, LOAD_LABEL } from '../../ui/bits';
+import { useWeekMode } from '../../ui/useWeekMode';
+import { planLegLabel, planTimeLabel } from '../../ui/bits';
 import TrainingTabs from './TrainingTabs';
 
-/** Kernpläne für die Saison (Vereinstraining + Spiel). */
-export const CORE_PLANS = ['lower_explosive', 'decel_accel', 'upper_physis', 'core_rotation', 'knee_thigh', 'peloton_football'];
+/** Kernpläne je Modus (Nick, 23.12.). */
+export const CORE_PLANS: Record<WeekMode, string[]> = {
+  season: ['upper_physis', 'core_rotation', 'pre_activation', 'legs_light', 'knee_thigh', 'peloton_football'],
+  holiday: ['lower_explosive', 'legs_single', 'decel_accel', 'speed_stages', 'upper_physis', 'prep_stages'],
+};
+/** Sonderfälle: erscheinen situativ im Cockpit, sonst eingeklappt. */
+export const SPECIAL_PLANS = ['joker_md1', 'comeback_week', 'recovery', 'minimum10'];
+/** Nicht in der Liste (eigener Reiter). */
+const NOT_LISTED = ['mobility_flow'];
+/** Intensive Pläne: in der Saison nur mit Abstand, eigentlich für Ferien und Pause. */
+export const isIntense = (p: Plan) => p.legLoad === 'high' || p.impact === 'high' || p.method === 'explosive';
 
 type Filter = { id: string; label: string; test: (p: Plan) => boolean };
 const FILTERS: Filter[] = [
@@ -17,46 +28,58 @@ const FILTERS: Filter[] = [
   { id: 'kraft', label: 'Kraft', test: (p) => p.category === 'kraft' },
   { id: 'speed', label: 'Speed', test: (p) => p.category === 'speed' },
   { id: 'schutz', label: 'Schutz', test: (p) => p.category === 'schutz' },
-  { id: 'ausdauer', label: 'Ausdauer', test: (p) => p.category === 'ausdauer' },
-  { id: 'short', label: '≤15 Min', test: (p) => p.durationMin <= 15 },
+  { id: 'ausdauer', label: 'Cardio', test: (p) => p.category === 'ausdauer' },
 ];
+const RANK: Record<Verdict, number> = { ok: 0, caution: 1, avoid: 2 };
 
 export default function Plans() {
-  const plans = useLiveQuery(async () => (await db.plans.toArray()).filter((p) => !p.hidden));
+  const plans = useLiveQuery(async () => (await db.plans.toArray()).filter((p) => !p.hidden && !NOT_LISTED.includes(p.id)));
   const lc = useLoadContext();
+  const wm = useWeekMode();
   const [f, setF] = useState('all');
-  if (!plans || !lc) return null;
+  if (!plans || !lc || !wm) return null;
   const filter = FILTERS.find((x) => x.id === f)!;
   const card = (p: Plan) => {
-    const best = p.sessions.map((s) => evaluate(p, s, lc.ctx).verdict).sort((a, b) => ['ok', 'caution', 'avoid'].indexOf(a) - ['ok', 'caution', 'avoid'].indexOf(b))[0];
+    const best = p.sessions.map((s) => evaluate(p, s, lc.ctx).verdict).sort((a, b) => RANK[a] - RANK[b])[0];
+    const badge = best === 'avoid' ? { cls: 'danger', text: 'Heute nicht' }
+      : wm.mode === 'season' && isIntense(p) ? { cls: 'warn', text: 'Ferien-Fokus' }
+      : best === 'caution' ? { cls: 'warn', text: 'Eingeschränkt' } : undefined;
     return (
       <Link key={p.id} to={`/training/plan/${p.id}`} className="card" style={{ display: 'block', padding: '12px 16px' }}>
-        <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}><b>{p.name}</b><VerdictPill v={best} /></div>
-        <div className="small muted" style={{ marginTop: 4 }}>{p.durationMin} Min · Beine {LOAD_LABEL[p.legLoad]}{p.sessions.length > 1 ? ` · ${p.sessions.length} Einheiten` : ''}</div>
+        <div className="row" style={{ justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
+          <b>{p.name}</b>
+          {badge ? <span className={`pill ${badge.cls}`}>{badge.text}</span> : <span className="okdot" title="Passt heute" aria-label="Passt heute" />}
+        </div>
+        <div className="small muted" style={{ marginTop: 4 }}>{planTimeLabel(p)} · Beine {planLegLabel(p)}{p.videos?.length ? ' · ▶ Video' : ''}</div>
       </Link>
     );
   };
   const byName = (a: Plan, b: Plan) => a.name.localeCompare(b.name, 'de');
-  const core = CORE_PLANS.map((id) => plans.find((p) => p.id === id)).filter((p): p is Plan => !!p);
-  const rest = plans.filter((p) => !CORE_PLANS.includes(p.id) && !p.group).sort(byName);
-  const fold = (title: string, list: Plan[]) => (
+  const coreIds = CORE_PLANS[wm.mode];
+  const core = coreIds.map((id) => plans.find((p) => p.id === id)).filter((p): p is Plan => !!p);
+  const special = SPECIAL_PLANS.map((id) => plans.find((p) => p.id === id)).filter((p): p is Plan => !!p);
+  const rest = plans.filter((p) => !coreIds.includes(p.id) && !SPECIAL_PLANS.includes(p.id)).sort(byName);
+  const mobilityLink = <Link to="/mobility" className="card small" style={{ display: 'block', padding: '10px 16px' }}>Mobility → Reiter Mobility</Link>;
+  const fold = (title: string, list: Plan[], extra?: React.ReactNode) => (
     <details className="card" style={{ padding: '12px 16px' }}>
       <summary><b>{title}</b> <span className="small muted">{list.length}</span></summary>
       {list.map(card)}
+      {extra}
     </details>
   );
   return (
     <>
       <TrainingTabs />
-      <div className="chips" style={{ marginBottom: 8 }}>{FILTERS.map((x) => <button key={x.id} className={`chip ${f === x.id ? 'on' : ''}`} onClick={() => setF(x.id)}>{x.label}</button>)}</div>
+      <div className="chips" style={{ marginBottom: 8, gap: 6 }}>{FILTERS.map((x) => <button key={x.id} className={`chip ${f === x.id ? 'on' : ''}`} onClick={() => setF(x.id)}>{x.label}</button>)}</div>
       {f === 'all' ? (<>
-        <h3 className="small muted" style={{ margin: '4px 4px 8px' }}>DEINE KERNPLÄNE</h3>
+        <h3 className="small muted" style={{ margin: '4px 4px 8px' }}>{wm.mode === 'season' ? 'KERNPLÄNE SAISON' : 'KERNPLÄNE FERIEN'}</h3>
         {core.map(card)}
-        <h3 className="small muted" style={{ margin: '16px 4px 8px' }}>ALLE WEITEREN</h3>
-        {rest.map(card)}
-        {fold('Ohne Verein (Pause, Sommer)', plans.filter((p) => p.group === 'offseason').sort(byName))}
-        {fold('Mehr', plans.filter((p) => p.group === 'more').sort(byName))}
-      </>) : plans.filter(filter.test).sort((a, b) => Number(!!a.group) - Number(!!b.group) || byName(a, b)).map(card)}
+        {fold('Sonderfälle', special)}
+        {fold('Weitere Pläne (Ferien / Archiv)', rest, mobilityLink)}
+      </>) : (<>
+        {plans.filter((p) => filter.test(p) && !SPECIAL_PLANS.includes(p.id)).sort((a, b) => Number(!coreIds.includes(a.id)) - Number(!coreIds.includes(b.id)) || byName(a, b)).map(card)}
+        {f === 'schutz' && mobilityLink}
+      </>)}
     </>
   );
 }

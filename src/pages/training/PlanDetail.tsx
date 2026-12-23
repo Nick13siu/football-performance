@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
 import { evaluate } from '../../engine/rules';
 import { startWorkout } from '../../db/workouts';
 import { useEquipment, useLoadContext } from '../../ui/useTraining';
-import { LOAD_LABEL, VerdictBox } from '../../ui/bits';
+import { VerdictBox, planLegLabel, planTimeLabel } from '../../ui/bits';
 import { usePace } from '../../ui/usePace';
 import { paceText } from '../../engine/pace';
 import { useActiveHistory } from '../../ui/useHistory';
@@ -31,6 +31,9 @@ export default function PlanDetail() {
   const pace = usePace();
   const history = useActiveHistory();
   const [minutes, setMinutes] = useState<number | undefined>();
+  const [pick, setPick] = useState<string | undefined>();
+  const related = useLiveQuery(async () => (plan?.related?.length ? (await db.plans.bulkGet(plan.related)).filter((p) => p && !p.hidden) : []), [plan]);
+  if (plan?.mergedInto) return <Navigate to={`/training/plan/${plan.mergedInto}`} replace />;
   if (!plan || !exercises || !lc || !eq) return null;
   const exName = (eid: string) => exercises.find((e) => e.id === eid)?.name ?? eid;
   const missingEq = new Set(plan.sessions.flatMap((s) => s.items).flatMap((i) => exercises.find((e) => e.id === i.exerciseId)?.equipment ?? []).filter((q) => !eq.has(q)));
@@ -40,9 +43,9 @@ export default function PlanDetail() {
       <p className="small muted">{plan.goal}</p>
       <div className="card small">
         <ul className="list">
-          <li><span className="muted">Dauer</span><span>ca. {plan.durationMin} Min</span></li>
+          <li><span className="muted">Dauer</span><span>{plan.sessions.length > 1 ? planTimeLabel(plan) : `ca. ${planTimeLabel(plan)}`}</span></li>
           <li><span className="muted">Intensität</span><span>{plan.intensity}</span></li>
-          <li><span className="muted">Beinbelastung</span><span>{LOAD_LABEL[plan.legLoad]}</span></li>
+          <li><span className="muted">Beinbelastung</span><span>{planLegLabel(plan)}</span></li>
           <li><span className="muted">Regeneration</span><span style={{ textAlign: 'right', maxWidth: '65%' }}>{plan.recovery}</span></li>
         </ul>
         {missingEq.size > 0 && <div className="notice error">Fehlendes Equipment: {[...missingEq].join(', ')}</div>}
@@ -51,14 +54,16 @@ export default function PlanDetail() {
       {plan.durationMin > 15 && <div className="chips" style={{ marginBottom: 8 }}>
         {[undefined, 45, 30, 15].filter((m) => m == null || m < plan.durationMin).map((m) => <button key={m ?? 0} className={`chip ${minutes === m ? 'on' : ''}`} onClick={() => setMinutes(m)}>{m == null ? `Voll (${plan.durationMin})` : `${m} Min`}</button>)}
       </div>}
-      {plan.sessions.map((s) => {
+      {related && related.length > 0 && <p className="small" style={{ margin: '0 4px 8px' }}>Dazu: {related.map((r, i) => <span key={r!.id}>{i > 0 && ' · '}<Link to={`/training/plan/${r!.id}`} style={{ textDecoration: 'underline' }}>{r!.name}</Link></span>)}</p>}
+      {plan.sessions.length > 2 && <div className="chips" style={{ marginBottom: 8 }}>{plan.sessions.map((s, i) => <button key={s.key} className={`chip ${(pick ?? plan.sessions[0].key) === s.key ? 'on' : ''}`} onClick={() => setPick(s.key)}>{s.name.replace(/^Sprunggelenk & Wade /, 'Sprunggelenk ') || `Einheit ${i + 1}`}</button>)}</div>}
+      {plan.sessions.filter((s) => plan.sessions.length <= 2 || s.key === (pick ?? plan.sessions[0].key)).map((s) => {
         const ev = evaluate(plan, s, lc.ctx);
         const have = lc.home ? new Set(lc.home.equipment) : undefined;
-        const sc = scaleSession(s, exercises, { minutes, readiness: lc.readiness, have, planMinutes: plan.durationMin });
+        const sc = scaleSession(s, exercises, { minutes, readiness: lc.readiness, have, planMinutes: s.durationMin ?? plan.durationMin });
         const seen = new Set<ItemLoad>();
         return (
           <div className="card" key={s.key}>
-            <h2>{s.name}</h2>
+            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}><h2>{s.name}</h2>{plan.sessions.length > 1 && <span className="small muted">{s.durationMin ?? plan.durationMin} Min</span>}</div>
             <VerdictBox ev={ev} />
             {sc.blocked ? <div className="notice small">{sc.blocked} <Link to="/training/plan/mobility_flow" style={{ textDecoration: 'underline' }}>Mobility</Link></div> : <>
             <ul className="list">{sc.items.map((it, i) => {

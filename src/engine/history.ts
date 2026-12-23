@@ -28,7 +28,7 @@ export function exerciseNotes(ex: Exercise, flags: HistoryFlag[]): HistoryNote[]
   const has = (f: HistoryFlag) => flags.includes(f);
   const out: HistoryNote[] = [];
   if (has('ankle') && (ex.impact === 'high' || ANKLE_RISK.has(ex.id) || SPRINT.has(ex.id)))
-    out.push({ flag: 'ankle', planId: 'ankle_stability', sources: ['hupperets2009ankle'], text: 'Früheres Umknicken: Landungen sauber über dem Fuß, bei Unsicherheit weniger Kontakte. Das Sprunggelenk-Programm (Gleichgewicht, 3× pro Woche) hat in einer Studie erneutes Umknicken verringert (22 % statt 33 %). Eine Bandage kannst du tragen, sie ersetzt das Training aber nicht.' });
+    out.push({ flag: 'ankle', planId: 'knee_thigh', sources: ['hupperets2009ankle'], text: 'Früheres Umknicken: Landungen sauber über dem Fuß, bei Unsicherheit weniger Kontakte. Das Sprunggelenk-Programm (Gleichgewicht, 3× pro Woche) hat in einer Studie erneutes Umknicken verringert (22 % statt 33 %). Eine Bandage kannst du tragen, sie ersetzt das Training aber nicht.' });
   if (has('hamstring') && (SPRINT.has(ex.id) || HAM_LOAD.has(ex.id) || ex.zone === 'MAX' || ex.zone === 'R'))
     out.push({ flag: 'hamstring', planId: undefined, sources: ['green2020hamstring', 'vanderhorst2015nordic'], text: 'Frühere Verletzung am hinteren Oberschenkel ist ein Risikofaktor für eine erneute (in einer Meta-Analyse etwa 2,7-faches Risiko). Gründlich aufwärmen, Tempo über mehrere Läufe steigern, nicht ermüdet maximal sprinten und Nordic Curls regelmäßig einbauen.' });
   if (has('knee') && (ex.legLoad === 'high' || DEEP_KNEE.has(ex.id) || (ex.impact === 'high' && ex.legLoad !== 'none')))

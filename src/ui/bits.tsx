@@ -4,6 +4,20 @@ import type { Evaluation, Verdict } from '../engine/rules';
 
 export const METHOD_LABEL: Record<string, string> = { h: 'Hypertrophie', i: 'Intramuskuläre Koordination', e: 'Explosiv/Schnellkraft', p: 'Prävention', c: 'Core', r: 'Regeneration', m: 'Mobility' };
 export const LOAD_LABEL: Record<string, string> = { none: 'keine', low: 'gering', medium: 'mittel', high: 'hoch' };
+const LOAD_ORDER = ['none', 'low', 'medium', 'high'];
+/** Dauer einer Planseite: „40 Min“ oder „4 Einheiten · je 20–40 Min“. */
+export function planTimeLabel(p: { durationMin: number; sessions: { durationMin?: number }[] }): string {
+  if (p.sessions.length < 2) return `${p.sessions[0]?.durationMin ?? p.durationMin} Min`;
+  const m = p.sessions.map((s) => s.durationMin ?? p.durationMin);
+  const lo = Math.min(...m), hi = Math.max(...m);
+  return `${p.sessions.length} Einheiten · je ${lo === hi ? lo : `${lo}–${hi}`} Min`;
+}
+/** Beinlast über alle Einheiten: „keine“ oder „keine–hoch“. */
+export function planLegLabel(p: { legLoad: string; sessions: { legLoad?: string }[] }): string {
+  const l = p.sessions.map((s) => s.legLoad ?? p.legLoad).sort((a, b) => LOAD_ORDER.indexOf(a) - LOAD_ORDER.indexOf(b));
+  const lo = l[0] ?? p.legLoad, hi = l[l.length - 1] ?? p.legLoad;
+  return lo === hi ? LOAD_LABEL[lo] : `${LOAD_LABEL[lo]}–${LOAD_LABEL[hi]}`;
+}
 
 export function EvidenceBadge({ e }: { e: Evidence }) {
   const cls = e === 'gut' ? 'ok' : e === 'moderat' ? '' : 'warn';

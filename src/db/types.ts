@@ -106,7 +106,7 @@ export interface PlanItem {
   /** Bodenkontakte pro Satz, wenn die Wdh. sie nicht direkt angeben. */
   contacts?: number;
 }
-export interface PlanSession { key: string; name: string; legLoad?: Load; items: PlanItem[]; }
+export interface PlanSession { key: string; name: string; legLoad?: Load; items: PlanItem[]; /** Dauer dieser Einheit, wenn sie von der Plan-Dauer abweicht. */ durationMin?: number }
 export interface Plan {
   id: string;
   name: string;
@@ -130,6 +130,8 @@ export interface Plan {
   mergedInto?: string;
   /** Grund, warum die Belastungsvorlagen hier nicht gelten. */
   presetExempt?: string;
+  /** Verwandte Pläne, direkt verlinkt (z. B. Klimmzug-Stufen bei Oberkörper Aufbau). */
+  related?: string[];
 }
 
 export interface Source {

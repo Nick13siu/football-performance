@@ -122,13 +122,14 @@ interface Candidate { kind: Kind; planId: string; sessionKey: string; title: str
 interface State { sessions: Map<string, PlannedSession[]>; simulated: Workout[]; legsExplosiveNext: boolean; used: Set<string> }
 const clone = (s: State): State => ({ sessions: new Map([...s.sessions].map(([k, v]) => [k, [...v]])), simulated: [...s.simulated], legsExplosiveNext: s.legsExplosiveNext, used: new Set(s.used) });
 
+const useKey = (c: { planId: string; sessionKey: string }) => `${c.planId}:${c.sessionKey}`;
 /** Joker MD+1 ab weniger als 25 Einsatzminuten (Nick, 23.12.). */
 export const JOKER_MINUTES = 25;
 
 const FALLBACK: Candidate[] = [
-  { kind: 'core', planId: 'core_huber', sessionKey: 'A', title: 'Core-Zirkel', minutes: 15 },
+  { kind: 'core', planId: 'core_rotation', sessionKey: 'B', title: 'Core-Zirkel', minutes: 15 },
   { kind: 'speed', planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC', minutes: 15 },
-  { kind: 'core', planId: 'ankle_stability', sessionKey: 'W1', title: 'Sprunggelenk & Wade', minutes: 15 },
+  { kind: 'core', planId: 'knee_thigh', sessionKey: 'W1', title: 'Sprunggelenk & Wade', minutes: 15 },
 ];
 
 export function planDays(opts: {
@@ -265,21 +266,21 @@ export function planDays(opts: {
         const all: Candidate[] = [
           { kind, planId: 'decel_accel', sessionKey: 'A', title: 'Antritt & Abbremsen', minutes: 25 },
           { kind, planId: 'speed_stages', sessionKey: 'S1', title: 'Sprungkraft S1', minutes: 35 },
-          { kind, planId: 'top_speed', sessionKey: 'A', title: 'Top-Speed', minutes: 25 },
+          { kind, planId: 'speed_stages', sessionKey: 'TS', title: 'Top-Speed', minutes: 25 },
         ];
-        list.push(...all.filter((c) => !st.used.has(c.planId)), ...all.filter((c) => st.used.has(c.planId)));
+        list.push(...all.filter((c) => !st.used.has(useKey(c))), ...all.filter((c) => st.used.has(useKey(c))));
       }
-      if (hoursToMatch(at(d.date, 17)) >= 36) list.push({ kind, planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC (kurz)', minutes: 15 });
+      if (hoursToMatch(at(d.date, 17)) >= 36) list.push({ kind, planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC', minutes: 15 });
     } else if (kind === 'speed') {
       if (d.club && speedBeforeClub) list.push({ kind, planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 });
       else {
         const stages: Candidate = { kind, planId: 'speed_stages', sessionKey: 'S1', title: 'Sprungkraft S1', minutes: 35 };
         const decel: Candidate = { kind, planId: 'decel_accel', sessionKey: 'A', title: 'Antritt & Abbremsen', minutes: 25 };
-        const top: Candidate = { kind, planId: 'top_speed', sessionKey: 'A', title: 'Top-Speed', minutes: 25 };
+        const top: Candidate = { kind, planId: 'speed_stages', sessionKey: 'TS', title: 'Top-Speed', minutes: 25 };
         const all = [decel, stages, top];
-        list.push(...all.filter((c) => !st.used.has(c.planId)), ...all.filter((c) => st.used.has(c.planId)));
+        list.push(...all.filter((c) => !st.used.has(useKey(c))), ...all.filter((c) => st.used.has(useKey(c))));
       }
-      list.push({ kind, planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC (kurz)', minutes: 15 });
+      list.push({ kind, planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC', minutes: 15 });
     } else if (kind === 'legs' && mode) {
       const light: Candidate = { kind, planId: 'legs_light', sessionKey: 'A', title: 'Beine & Stabilität leicht', minutes: 20 };
       if (intenseOk(d)) {
@@ -302,24 +303,26 @@ export function planDays(opts: {
       list.push(...(st.legsExplosiveNext ? [ex, kr] : [kr, ex]));
     } else if (kind === 'upper') {
       if (!short) list.push({ kind, planId: 'upper_physis', sessionKey: 'A', title: 'Oberkörper Aufbau', minutes: 45 });
-      list.push({ kind, planId: 'upper_emom', sessionKey: 'A', title: 'Oberkörper-EMOM (kurz)', minutes: 15 });
+      list.push({ kind, planId: 'upper_emom', sessionKey: 'A', title: 'Oberkörper-EMOM', minutes: 15 });
       list.push({ kind, planId: 'minimum10', sessionKey: 'A', title: '10-Minuten-Minimum', minutes: 10 });
     } else if (kind === 'zone2') {
       const m = Math.min(45, avail);
       const bike = !have || have.has('peloton');
       if (m >= 20) list.push({ kind, planId: 'run_football', sessionKey: 'EASY', title: `Zone 2: lockerer Lauf${bike ? ' oder Peloton' : ''} (${m} Min)`, minutes: m });
     } else if (kind === 'core') {
-      list.push({ kind, planId: 'core_rotation', sessionKey: 'A', title: 'Rumpf Anti-Rotation', minutes: 20 }, { kind, planId: 'core_huber', sessionKey: 'A', title: 'Core-Zirkel', minutes: 15 });
+      list.push({ kind, planId: 'core_rotation', sessionKey: 'A', title: 'Rumpf Anti-Rotation', minutes: 20 }, { kind, planId: 'core_rotation', sessionKey: 'B', title: 'Core-Zirkel', minutes: 15 });
     } else if (kind === 'prehab') {
       const knee: Candidate = { kind, planId: 'knee_thigh', sessionKey: 'A', title: 'Knie & Oberschenkel', minutes: 15 };
-      const ankle: Candidate = { kind, planId: 'ankle_stability', sessionKey: 'W1', title: 'Sprunggelenk & Wade', minutes: 15 };
+      const ankle: Candidate = { kind, planId: 'knee_thigh', sessionKey: 'W1', title: 'Sprunggelenk & Wade', minutes: 15 };
       const fifa: Candidate = { kind, planId: 'fifa11_part2', sessionKey: 'A', title: 'FIFA 11+ Teil 2', minutes: 12 };
       const all = mode && d.club ? [fifa] : [knee, ankle, fifa];
-      list.push(...all.filter((c) => !st.used.has(c.planId)), ...all.filter((c) => st.used.has(c.planId)));
+      list.push(...all.filter((c) => !st.used.has(useKey(c))), ...all.filter((c) => st.used.has(useKey(c))));
     } else {
       list.push({ kind, planId: 'mobility_flow', sessionKey: 'A', title: 'Mobility', minutes: 10 });
     }
-    for (const c of list) {
+    for (const c0 of list) {
+      const sm = plans.get(c0.planId)?.sessions.find((x) => x.key === c0.sessionKey)?.durationMin;
+      const c = sm ? { ...c0, minutes: sm } : c0;
       if (c.minutes > avail) continue;
       if (opts.planOk && !opts.planOk(c.planId)) continue;
       if (!plans.has(c.planId)) continue;
@@ -393,7 +396,7 @@ export function planDays(opts: {
 
   const commit = (st: State, d: PlanDay, c: Candidate, v: Verdict, reasons: string[], pinned = false) => {
     st.sessions.set(d.key, [...(st.sessions.get(d.key) ?? []), { ...c, verdict: v, reasons, pinned }]);
-    if ((c.kind !== 'zone2' && c.kind !== 'mobility') || c.planId.startsWith('video:')) st.used.add(c.planId);
+    if ((c.kind !== 'zone2' && c.kind !== 'mobility') || c.planId.startsWith('video:')) { st.used.add(c.planId); st.used.add(useKey(c)); }
     if (c.kind === 'legs') st.legsExplosiveNext = c.planId !== 'lower_explosive';
     const plan = plans.get(c.planId);
     const session = plan?.sessions.find((s) => s.key === c.sessionKey);
