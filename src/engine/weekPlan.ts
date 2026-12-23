@@ -98,7 +98,7 @@ const KIND_OF_PLAN: Record<string, Kind> = {
   upper_physis: 'upper', pullup_program: 'upper', upper_emom: 'upper',
   run_football: 'zone2', hm12: 'zone2', m16: 'zone2',
   core_stability: 'core', core_huber: 'core', ankle_stability: 'prehab', foot_ankle: 'prehab', knee_thigh: 'prehab', fifa11_part2: 'prehab',
-  legs_single: 'legs', top_speed: 'speed', prep_stages: 'legs', joker_md1: 'zone2', legs_light: 'legs', pre_activation: 'mobility',
+  legs_single: 'legs', top_speed: 'speed', prep_stages: 'legs', joker_md1: 'zone2', legs_light: 'legs', pre_activation: 'mobility', diy_upper: 'upper', diy_legs: 'legs',
   recovery: 'mobility', mobility_flow: 'mobility', regen_roll: 'mobility',
   core_rotation: 'core', decel_accel: 'speed', minimum10: 'upper', peloton_football: 'zone2', comeback_week: 'zone2',
 };
@@ -122,7 +122,7 @@ interface Candidate { kind: Kind; planId: string; sessionKey: string; title: str
 interface State { sessions: Map<string, PlannedSession[]>; simulated: Workout[]; legsExplosiveNext: boolean; used: Set<string> }
 const clone = (s: State): State => ({ sessions: new Map([...s.sessions].map(([k, v]) => [k, [...v]])), simulated: [...s.simulated], legsExplosiveNext: s.legsExplosiveNext, used: new Set(s.used) });
 
-const useKey = (c: { planId: string; sessionKey: string }) => `${c.planId}:${c.sessionKey}`;
+const slotKey = (c: { planId: string; sessionKey: string }) => `${c.planId}:${c.sessionKey}`;
 /** Joker MD+1 ab weniger als 25 Einsatzminuten (Nick, 23.12.). */
 export const JOKER_MINUTES = 25;
 
@@ -268,7 +268,7 @@ export function planDays(opts: {
           { kind, planId: 'speed_stages', sessionKey: 'S1', title: 'Sprungkraft S1', minutes: 35 },
           { kind, planId: 'speed_stages', sessionKey: 'TS', title: 'Top-Speed', minutes: 25 },
         ];
-        list.push(...all.filter((c) => !st.used.has(useKey(c))), ...all.filter((c) => st.used.has(useKey(c))));
+        list.push(...all.filter((c) => !st.used.has(slotKey(c))), ...all.filter((c) => st.used.has(slotKey(c))));
       }
       if (hoursToMatch(at(d.date, 17)) >= 36) list.push({ kind, planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC', minutes: 15 });
     } else if (kind === 'speed') {
@@ -278,7 +278,7 @@ export function planDays(opts: {
         const decel: Candidate = { kind, planId: 'decel_accel', sessionKey: 'A', title: 'Antritt & Abbremsen', minutes: 25 };
         const top: Candidate = { kind, planId: 'speed_stages', sessionKey: 'TS', title: 'Top-Speed', minutes: 25 };
         const all = [decel, stages, top];
-        list.push(...all.filter((c) => !st.used.has(useKey(c))), ...all.filter((c) => st.used.has(useKey(c))));
+        list.push(...all.filter((c) => !st.used.has(slotKey(c))), ...all.filter((c) => st.used.has(slotKey(c))));
       }
       list.push({ kind, planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC', minutes: 15 });
     } else if (kind === 'legs' && mode) {
@@ -316,7 +316,7 @@ export function planDays(opts: {
       const ankle: Candidate = { kind, planId: 'knee_thigh', sessionKey: 'W1', title: 'Sprunggelenk & Wade', minutes: 15 };
       const fifa: Candidate = { kind, planId: 'fifa11_part2', sessionKey: 'A', title: 'FIFA 11+ Teil 2', minutes: 12 };
       const all = mode && d.club ? [fifa] : [knee, ankle, fifa];
-      list.push(...all.filter((c) => !st.used.has(useKey(c))), ...all.filter((c) => st.used.has(useKey(c))));
+      list.push(...all.filter((c) => !st.used.has(slotKey(c))), ...all.filter((c) => st.used.has(slotKey(c))));
     } else {
       list.push({ kind, planId: 'mobility_flow', sessionKey: 'A', title: 'Mobility', minutes: 10 });
     }
@@ -396,7 +396,7 @@ export function planDays(opts: {
 
   const commit = (st: State, d: PlanDay, c: Candidate, v: Verdict, reasons: string[], pinned = false) => {
     st.sessions.set(d.key, [...(st.sessions.get(d.key) ?? []), { ...c, verdict: v, reasons, pinned }]);
-    if ((c.kind !== 'zone2' && c.kind !== 'mobility') || c.planId.startsWith('video:')) { st.used.add(c.planId); st.used.add(useKey(c)); }
+    if ((c.kind !== 'zone2' && c.kind !== 'mobility') || c.planId.startsWith('video:')) { st.used.add(c.planId); st.used.add(slotKey(c)); }
     if (c.kind === 'legs') st.legsExplosiveNext = c.planId !== 'lower_explosive';
     const plan = plans.get(c.planId);
     const session = plan?.sessions.find((s) => s.key === c.sessionKey);

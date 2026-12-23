@@ -11,16 +11,16 @@ import { planLegLabel, planTimeLabel } from '../../ui/bits';
 import TrainingTabs from './TrainingTabs';
 
 /** Kernpläne je Modus (Nick, 23.12.). */
-export const CORE_PLANS: Record<WeekMode, string[]> = {
+const CORE_PLANS: Record<WeekMode, string[]> = {
   season: ['upper_physis', 'core_rotation', 'pre_activation', 'legs_light', 'knee_thigh', 'peloton_football'],
   holiday: ['lower_explosive', 'legs_single', 'decel_accel', 'speed_stages', 'upper_physis', 'prep_stages'],
 };
 /** Sonderfälle: erscheinen situativ im Cockpit, sonst eingeklappt. */
-export const SPECIAL_PLANS = ['joker_md1', 'comeback_week', 'recovery', 'minimum10'];
+const SPECIAL_PLANS = ['joker_md1', 'comeback_week', 'recovery', 'minimum10'];
 /** Nicht in der Liste (eigener Reiter). */
 const NOT_LISTED = ['mobility_flow'];
 /** Intensive Pläne: in der Saison nur mit Abstand, eigentlich für Ferien und Pause. */
-export const isIntense = (p: Plan) => p.legLoad === 'high' || p.impact === 'high' || p.method === 'explosive';
+const isIntense = (p: Plan) => p.legLoad === 'high' || p.impact === 'high' || p.method === 'explosive';
 
 type Filter = { id: string; label: string; test: (p: Plan) => boolean };
 const FILTERS: Filter[] = [
@@ -33,7 +33,7 @@ const FILTERS: Filter[] = [
 const RANK: Record<Verdict, number> = { ok: 0, caution: 1, avoid: 2 };
 
 export default function Plans() {
-  const plans = useLiveQuery(async () => (await db.plans.toArray()).filter((p) => !p.hidden && !NOT_LISTED.includes(p.id)));
+  const plans = useLiveQuery(async () => (await db.plans.toArray()).filter((p) => !p.hidden && !p.diy && !NOT_LISTED.includes(p.id)));
   const lc = useLoadContext();
   const wm = useWeekMode();
   const [f, setF] = useState('all');
@@ -74,6 +74,7 @@ export default function Plans() {
       {f === 'all' ? (<>
         <h3 className="small muted" style={{ margin: '4px 4px 8px' }}>{wm.mode === 'season' ? 'KERNPLÄNE SAISON' : 'KERNPLÄNE FERIEN'}</h3>
         {core.map(card)}
+        <p className="small" style={{ margin: '4px 4px 12px' }}>Selbst zusammenstellen: <Link to="/training/diy/upper" style={{ textDecoration: 'underline' }}>Oberkörper DIY</Link> · <Link to="/training/diy/legs" style={{ textDecoration: 'underline' }}>Beine DIY</Link></p>
         {fold('Sonderfälle', special)}
         {fold('Weitere Pläne (Ferien / Archiv)', rest, mobilityLink)}
       </>) : (<>

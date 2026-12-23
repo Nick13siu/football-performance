@@ -34,6 +34,7 @@ export default function PlanDetail() {
   const [pick, setPick] = useState<string | undefined>();
   const related = useLiveQuery(async () => (plan?.related?.length ? (await db.plans.bulkGet(plan.related)).filter((p) => p && !p.hidden) : []), [plan]);
   if (plan?.mergedInto) return <Navigate to={`/training/plan/${plan.mergedInto}`} replace />;
+  if (plan?.diy) return <Navigate to={`/training/diy/${plan.diy}`} replace />;
   if (!plan || !exercises || !lc || !eq) return null;
   const exName = (eid: string) => exercises.find((e) => e.id === eid)?.name ?? eid;
   const missingEq = new Set(plan.sessions.flatMap((s) => s.items).flatMap((i) => exercises.find((e) => e.id === i.exerciseId)?.equipment ?? []).filter((q) => !eq.has(q)));

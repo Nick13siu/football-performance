@@ -132,6 +132,8 @@ export interface Plan {
   presetExempt?: string;
   /** Verwandte Pläne, direkt verlinkt (z. B. Klimmzug-Stufen bei Oberkörper Aufbau). */
   related?: string[];
+  /** Baukasten: Seite #/training/diy/<diy> statt Planseite. */
+  diy?: 'upper' | 'legs';
 }
 
 export interface Source {

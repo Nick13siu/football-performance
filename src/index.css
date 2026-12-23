@@ -150,3 +150,5 @@ details.card[open] > summary::after { content: ' ▴'; }
 .choice-days li { padding: 2px 0; }
 
 .okdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); flex-shrink: 0; margin-top: 6px; }
+.anim-mini figcaption { display: none; }
+.anim-mini .anim { margin: 0; padding: 0; border: 0; background: none; min-height: 0; }

@@ -393,7 +393,8 @@
     "category": "kraft",
     "related": [
       "pullup_program",
-      "max_home"
+      "max_home",
+      "diy_upper"
     ]
   },
   {
@@ -2901,7 +2902,8 @@
     ],
     "category": "kraft",
     "related": [
-      "legs_light"
+      "legs_light",
+      "diy_legs"
     ]
   },
   {
@@ -3575,6 +3577,117 @@
       }
     ],
     "category": "kraft",
-    "presetExempt": "Bewusst leicht: 2 Sätze, Reserve statt RIR 1–2"
+    "presetExempt": "Bewusst leicht: 2 Sätze, Reserve statt RIR 1–2",
+    "related": [
+      "diy_legs"
+    ]
+  },
+  {
+    "id": "diy_upper",
+    "name": "Oberkörper DIY",
+    "method": "hypertrophy",
+    "goal": "Eigene Auswahl je Bereich.",
+    "durationMin": 30,
+    "intensity": "mittel",
+    "legLoad": "none",
+    "impact": "none",
+    "recovery": "Beinneutral.",
+    "sources": [
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Eigene Auswahl",
+        "legLoad": "none",
+        "items": [
+          {
+            "exerciseId": "pushup",
+            "sets": 3,
+            "reps": "10–20",
+            "rest": "90–120 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "pullup",
+            "sets": 3,
+            "reps": "5–12",
+            "rest": "90–120 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "band_face_pull",
+            "sets": 3,
+            "reps": "12–20",
+            "rest": "60 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "band_pallof_press",
+            "sets": 3,
+            "reps": "8–10 je Seite",
+            "rest": "45 s",
+            "load": "ke"
+          }
+        ]
+      }
+    ],
+    "category": "kraft",
+    "diy": "upper",
+    "presetExempt": "Eigene Auswahl"
+  },
+  {
+    "id": "diy_legs",
+    "name": "Beine DIY",
+    "method": "hypertrophy",
+    "goal": "Eigene Auswahl mit festen Schutz-Bereichen.",
+    "durationMin": 30,
+    "intensity": "mittel",
+    "legLoad": "medium",
+    "impact": "none",
+    "recovery": "Nicht am Tag vor dem Spiel.",
+    "sources": [
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Eigene Auswahl",
+        "legLoad": "medium",
+        "items": [
+          {
+            "exerciseId": "reverse_lunge",
+            "sets": 3,
+            "reps": "8–12 je Bein",
+            "rest": "90 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "sl_rdl",
+            "sets": 3,
+            "reps": "8–12 je Bein",
+            "rest": "90 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "copenhagen",
+            "sets": 2,
+            "reps": "3–8 je Seite",
+            "rest": "60 s",
+            "load": "iso"
+          },
+          {
+            "exerciseId": "soleus_raise",
+            "sets": 3,
+            "reps": "12–20",
+            "rest": "60 s",
+            "load": "hyp"
+          }
+        ]
+      }
+    ],
+    "category": "kraft",
+    "diy": "legs",
+    "presetExempt": "Eigene Auswahl"
   }
 ]

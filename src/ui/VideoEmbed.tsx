@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-function useOnline() {
+export function useOnline() {
   const [on, setOn] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);
   useEffect(() => {
     const up = () => setOn(true), down = () => setOn(false);
