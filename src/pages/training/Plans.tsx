@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DIY_KINDS, DIY_TITLE, type DiyKind } from '../../engine/diy';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
@@ -30,6 +31,7 @@ const FILTERS: Filter[] = [
   { id: 'schutz', label: 'Schutz', test: (p) => p.category === 'schutz' },
   { id: 'ausdauer', label: 'Cardio', test: (p) => p.category === 'ausdauer' },
 ];
+const DIY_OF_FILTER: Record<string, DiyKind[]> = { all: DIY_KINDS, kraft: ['upper', 'legs', 'core'], speed: ['speed'], schutz: ['prehab'], ausdauer: ['zone2'] };
 const RANK: Record<Verdict, number> = { ok: 0, caution: 1, avoid: 2 };
 
 export default function Plans() {
@@ -54,6 +56,15 @@ export default function Plans() {
       </Link>
     );
   };
+  const diyKinds = DIY_OF_FILTER[f] ?? [];
+  const diyRow = diyKinds.length > 0 && (
+    <>
+      <h3 className="small muted" style={{ margin: '12px 4px 8px' }}>SELBST ZUSAMMENSTELLEN</h3>
+      <div className="chips" style={{ margin: '0 0 12px', gap: 6, flexWrap: 'wrap', overflow: 'visible' }}>
+        {diyKinds.map((k) => <Link key={k} to={`/training/diy/${k}`} className="chip">{DIY_TITLE[k]}</Link>)}
+      </div>
+    </>
+  );
   const byName = (a: Plan, b: Plan) => a.name.localeCompare(b.name, 'de');
   const coreIds = CORE_PLANS[wm.mode];
   const core = coreIds.map((id) => plans.find((p) => p.id === id)).filter((p): p is Plan => !!p);
@@ -74,10 +85,11 @@ export default function Plans() {
       {f === 'all' ? (<>
         <h3 className="small muted" style={{ margin: '4px 4px 8px' }}>{wm.mode === 'season' ? 'KERNPLÄNE SAISON' : 'KERNPLÄNE FERIEN'}</h3>
         {core.map(card)}
-        <p className="small" style={{ margin: '4px 4px 12px' }}>Selbst zusammenstellen: <Link to="/training/diy/upper" style={{ textDecoration: 'underline' }}>Oberkörper DIY</Link> · <Link to="/training/diy/legs" style={{ textDecoration: 'underline' }}>Beine DIY</Link></p>
+        {diyRow}
         {fold('Sonderfälle', special)}
         {fold('Weitere Pläne (Ferien / Archiv)', rest, mobilityLink)}
       </>) : (<>
+        {diyRow}
         {plans.filter((p) => filter.test(p) && !SPECIAL_PLANS.includes(p.id)).sort((a, b) => Number(!coreIds.includes(a.id)) - Number(!coreIds.includes(b.id)) || byName(a, b)).map(card)}
         {f === 'schutz' && mobilityLink}
       </>)}

@@ -5,6 +5,7 @@ import picks from '../content/playlistPicks.json';
 import { DIY_SLOTS, diyItem, pushHeavy, slotExercises, videoSlots } from '../src/engine/diy';
 import { needsTowel } from '../src/ui/videoRules';
 import type { Exercise, Plan } from '../src/db/types';
+import { workoutKind } from '../src/engine/weekPlan';
 
 const EX = exercises as unknown as Exercise[];
 const byId = new Map(EX.map((e) => [e.id, e]));
@@ -46,9 +47,10 @@ describe('DIY-Baukasten (Nick, 23.12.)', () => {
     expect(needsTowel(P.find((p) => p.n === 20) as never)).toBe(true);
     expect(needsTowel(P.find((p) => p.n === 22) as never)).toBe(false);
   });
-  it('DIY-Pläne existieren und zählen als Oberkörper/Beine', () => {
-    const ids = (plans as Plan[]).filter((p) => p.diy).map((p) => p.id);
-    expect(ids.sort()).toEqual(['diy_legs', 'diy_upper']);
+  it('DIY-Pläne für alle 6 Bereiche, Art passt zum Budget', () => {
+    const list = (plans as Plan[]).filter((p) => p.diy);
+    expect(list.map((p) => p.id).sort()).toEqual(['diy_core', 'diy_legs', 'diy_prehab', 'diy_speed', 'diy_upper', 'diy_zone2']);
+    for (const p of list) expect(workoutKind({ planId: p.id } as never), p.id).toBe(p.diy);
   });
 });
 
@@ -60,5 +62,34 @@ describe('Handtuch-Videos mit Band (Nick, 23.12. abends)', () => {
     expect(videoGear(pull)).toContain('band');
     expect(videoGearOk(pull, new Set(['band']))).toBe(true);
     expect(videoGearOk(pull, new Set(['dumbbells']))).toBe(false);
+  });
+});
+
+import { DIY_KINDS, DIY_SLOTS as SLOTS2, DIY_VIDEO_KINDS, diyItem as item2, slotExercises as slotEx2, videoSlots as vs2 } from '../src/engine/diy';
+describe('DIY für alle Bereiche (Nick, 23.12. abends)', () => {
+  it('alle Übungen existieren, jeder Pflichtbereich hat in Saison und Ferien eine Übung', () => {
+    for (const k of DIY_KINDS) for (const s of SLOTS2[k]) {
+      for (const id of s.ids) expect(byId.has(id), `${k}/${s.id}: ${id}`).toBe(true);
+      if (!s.optional) { expect(slotEx2(k, s, EX, undefined, 'season').length, `${k}/${s.id} Saison`).toBeGreaterThan(0); expect(slotEx2(k, s, EX, undefined, 'holiday').length).toBeGreaterThan(0); }
+    }
+  });
+  it('Saison: Speed ohne Sprünge und harte Sprints, Cardio ohne harte Intervalle', () => {
+    const sp = SLOTS2.speed.flatMap((s) => slotEx2('speed', s, EX, undefined, 'season')).map((e) => e.id);
+    expect(sp).not.toContain('sprint_10'); expect(sp).not.toContain('pogo'); expect(sp).toContain('a_skip');
+    const z = SLOTS2.zone2.flatMap((s) => slotEx2('zone2', s, EX, undefined, 'season')).map((e) => e.id);
+    expect(z).not.toContain('int_4x4'); expect(z).not.toContain('peloton_4x4'); expect(z).toContain('peloton_zone2');
+    const zh = SLOTS2.zone2.flatMap((s) => slotEx2('zone2', s, EX, undefined, 'holiday')).map((e) => e.id);
+    expect(zh).toContain('int_4x4');
+  });
+  it('Dosis: Cardio 1 Block, Lauf-ABC als Aufwärmen, Antritt als Sprint', () => {
+    expect(item2('zone2', byId.get('peloton_zone2')!)).toMatchObject({ sets: 1, load: 'endurance' });
+    expect(item2('speed', byId.get('a_skip')!).load).toBe('warmup');
+    expect(item2('speed', byId.get('half_kneeling_start')!).load).toBe('sprint');
+    expect(item2('core', byId.get('plank')!).load).toBe('ke');
+  });
+  it('Speed ohne Videos, Cardio-Videos nur Laufen', () => {
+    expect(DIY_VIDEO_KINDS.speed).toEqual([]);
+    expect(vs2('zone2', ['running', 'phase:break'])).toEqual(['main']);
+    expect(vs2('prehab', ['muscle:quads'])).toEqual([]);
   });
 });

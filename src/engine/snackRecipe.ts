@@ -23,3 +23,13 @@ export function recipeTotals(r: Recipe) {
   };
 }
 export const recipesFor = (situation: string) => RECIPES.filter((r) => r.situations.includes(situation));
+
+/** Tagesrezepte: jeden Tag n andere Rezepte der Situation (feste Reihenfolge, Startpunkt wandert mit dem Datum). */
+export function recipesOfDay(situation: string, dateKey: string, n = 2): { today: Recipe[]; more: Recipe[] } {
+  const list = recipesFor(situation);
+  if (list.length <= n) return { today: list, more: [] };
+  const day = Math.floor(Date.parse(dateKey + 'T12:00:00Z') / 864e5);
+  const start = (day * n) % list.length;
+  const today = Array.from({ length: n }, (_, i) => list[(start + i) % list.length]);
+  return { today, more: list.filter((r) => !today.includes(r)) };
+}

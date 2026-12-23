@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import snacks from '../content/snacks.json';
 import foods from '../content/foods.json';
-import { RECIPES, recipeTotals } from '../src/engine/snackRecipe';
+import { RECIPES, recipeTotals, recipesOfDay } from '../src/engine/snackRecipe';
 
 describe('Snack-Rezepte', () => {
   it('jede Situation hat Rezepte, alle Zutaten haben Nährwerte', () => {
@@ -16,6 +16,12 @@ describe('Snack-Rezepte', () => {
   });
   it('Nach-Spiel-Rezepte liefern mindestens 20 g Protein', () => {
     for (const r of RECIPES.filter((x) => x.situations.includes('post'))) expect(recipeTotals(r).protein, r.id).toBeGreaterThanOrEqual(20);
+  });
+  it('Tagesrezepte wechseln täglich, jede Situation hat mindestens 5 Rezepte', () => {
+    for (const s of snacks.situations) expect(RECIPES.filter((r) => r.situations.includes(s.id)).length, s.id).toBeGreaterThanOrEqual(5);
+    const a = recipesOfDay('post', '2027-01-05'), b = recipesOfDay('post', '2027-01-06');
+    expect(a.today).toHaveLength(2); expect(a.today.map((r) => r.id)).not.toEqual(b.today.map((r) => r.id));
+    expect(a.today.length + a.more.length).toBe(RECIPES.filter((r) => r.situations.includes('post')).length);
   });
   it('Rechenbeispiel Banane', () => {
     const t = recipeTotals(RECIPES.find((r) => r.id === 'banana_ricecake')!);

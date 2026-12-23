@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
 import type { Exercise } from '../../db/types';
-import { DIY_SLOTS, diyItem, pushHeavy, slotExercises, videoSlots, type DiyKind, type DiyPick, type DiySelection, type DiySlot } from '../../engine/diy';
+import { DIY_KINDS, DIY_SLOTS, DIY_TITLE, DIY_VIDEO_KINDS, diyItem, isDiyKind, pushHeavy, slotExercises, videoSlots, type DiyKind, type DiyPick, type DiySelection, type DiySlot } from '../../engine/diy';
 import { startWorkout } from '../../db/workouts';
 import ExerciseAnim from '../../ui/anim/ExerciseAnim';
 import { animFor } from '../../ui/anim/library';
@@ -16,19 +16,22 @@ import TrainingTabs from './TrainingTabs';
 
 const KEY = 'diySelection';
 type Saved = Partial<Record<DiyKind, DiySelection>>;
-const TITLE: Record<DiyKind, string> = { upper: 'Oberkörper DIY', legs: 'Beine DIY' };
+const TITLE = DIY_TITLE;
+const SHORT: Record<DiyKind, string> = { upper: 'Oberkörper', legs: 'Beine', core: 'Rumpf', speed: 'Speed', prehab: 'Schutz', zone2: 'Cardio' };
+const SEASON_NOTE: Partial<Record<DiyKind, string>> = { legs: 'Saison: ohne Sprünge.', speed: 'Saison: nur Technik und leichte Antritte.', zone2: 'Saison: ohne harte Intervalle.' };
+const ago = (iso?: string) => { if (!iso) return 'neu'; const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5); return d <= 0 ? 'zuletzt heute' : `zuletzt vor ${d} ${d === 1 ? 'Tag' : 'Tagen'}`; };
 
 /** Videos für einen Bereich: passende Art, Muskel, Material am Ort; Beine in der Saison ohne harte Videos. */
 function slotVideos(kind: DiyKind, slot: DiySlot, have: Set<string> | undefined, season: boolean): Pick[] {
-  const kinds = kind === 'upper' ? ['upper', 'core'] : ['legs', 'core', 'speed'];
-  return PICKS.filter((p) => p.kind && kinds.includes(p.kind) && pickMinutes(p) && videoSlots(kind, p.use).includes(slot.id) && videoGearOk(p, have) && !(season && kind === 'legs' && p.hard)
+  const kinds = DIY_VIDEO_KINDS[kind];
+  return PICKS.filter((p) => p.kind && kinds.includes(p.kind) && pickMinutes(p) && videoSlots(kind, p.use).includes(slot.id) && videoGearOk(p, have) && !(season && p.hard)
     && !(kind === 'upper' && p.use.includes('muscle:legs')))
     .sort((a, b) => (pickMinutes(a) ?? 0) - (pickMinutes(b) ?? 0));
 }
 
 export default function Diy() {
   const { kind: k = 'upper' } = useParams();
-  const kind: DiyKind = k === 'legs' ? 'legs' : 'upper';
+  const kind: DiyKind = isDiyKind(k) ? k : 'upper';
   const nav = useNavigate();
   const exercises = useLiveQuery(() => db.exercises.toArray());
   const plan = useLiveQuery(() => db.plans.get(`diy_${kind}`), [kind]);
@@ -37,9 +40,15 @@ export default function Diy() {
   const eq = useEquipment();
   const wm = useWeekMode();
   const online = useOnline();
+  const last = useLiveQuery(async () => {
+    const done = new Map((await db.workouts.toArray()).filter((w) => w.finishedAt && w.id != null).map((w) => [w.id!, w.finishedAt!]));
+    const m = new Map<string, string>();
+    for (const l of await db.setLogs.toArray()) { const at = done.get(l.workoutId); if (at && (!m.has(l.exerciseId) || m.get(l.exerciseId)! < at)) m.set(l.exerciseId, at); }
+    return m;
+  }, []);
   const [open, setOpen] = useState<string | null>(null);
   const [tab, setTab] = useState<'ex' | 'video'>('ex');
-  if (!exercises || !saved || !lc || !eq || !wm) return null;
+  if (!exercises || !saved || !lc || !eq || !wm || !last) return null;
   const have = lc.home ? new Set(lc.home.equipment) : eq;
   const season = wm.mode === 'season';
   const sel: DiySelection = saved[kind] ?? {};
@@ -67,11 +76,9 @@ export default function Diy() {
   return (
     <>
       <TrainingTabs />
-      <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline', margin: '0 4px 8px' }}>
-        <h2 style={{ margin: 0 }}>{TITLE[kind]}</h2>
-        <Link to={`/training/diy/${kind === 'upper' ? 'legs' : 'upper'}`} className="small" style={{ textDecoration: 'underline' }}>{TITLE[kind === 'upper' ? 'legs' : 'upper']}</Link>
-      </div>
-      {kind === 'legs' && season && <p className="small muted" style={{ margin: '0 4px 8px' }}>Saison: ohne Sprünge.</p>}
+      <div className="chips" style={{ marginBottom: 8, gap: 6, flexWrap: 'wrap', overflow: 'visible' }}>{DIY_KINDS.map((x) => <Link key={x} to={`/training/diy/${x}`} replace className={`chip ${x === kind ? 'on' : ''}`}>{SHORT[x]}</Link>)}</div>
+      <h2 style={{ margin: '0 4px 8px' }}>{TITLE[kind]}</h2>
+      {season && SEASON_NOTE[kind] && <p className="small muted" style={{ margin: '0 4px 8px' }}>{SEASON_NOTE[kind]}</p>}
       {lc.home && <p className="small muted" style={{ margin: '0 4px 8px' }}>📍 {lc.home.name}: nur Material vor Ort.</p>}
       {slots.map((s) => {
         const isOpen = open === s.id;
@@ -87,7 +94,7 @@ export default function Diy() {
             {isOpen && <>
               <div className="chips" style={{ margin: '10px 0 6px' }}>
                 <button className={`chip ${tab === 'ex' ? 'on' : ''}`} onClick={() => setTab('ex')}>Übungen {exs.length}</button>
-                <button className={`chip ${tab === 'video' ? 'on' : ''}`} onClick={() => setTab('video')}>Videos {vids.length}</button>
+                {DIY_VIDEO_KINDS[kind].length > 0 && <button className={`chip ${tab === 'video' ? 'on' : ''}`} onClick={() => setTab('video')}>Videos {vids.length}</button>}
                 {cur && <button className="chip" onClick={() => save(s.id, undefined)}>Leeren</button>}
               </div>
               {tab === 'ex' && (exs.length ? <ul className="list">{exs.map((e) => {
@@ -96,7 +103,7 @@ export default function Diy() {
                   <li key={e.id} style={{ alignItems: 'center', gap: 8 }}>
                     <div className="anim-mini" style={{ width: 64, flexShrink: 0 }}>{a ? <ExerciseAnim anim={a} height={56} /> : null}</div>
                     <div style={{ flex: 1 }}><Link to={`/training/exercise/${e.id}`} className="small"><b>{e.name}</b></Link>
-                      <div className="small muted">{it.sets} × {it.reps} · {e.equipment.filter((q) => q !== 'bodyweight' && q !== 'mat').map((q) => ({ dumbbells: 'Kurzhanteln', pullup_bar: 'Stange', band: 'Band', plyobox: 'Box', backpack: 'Rucksack', ab_roller: 'Ab-Roller', rebounder: 'Rebounder' } as Record<string, string>)[q] ?? q).join(', ') || 'ohne Gerät'}</div></div>
+                      <div className="small muted">{it.sets} × {it.reps} · {ago(last.get(e.id))} · {e.equipment.filter((q) => q !== 'bodyweight' && q !== 'mat').map((q) => ({ dumbbells: 'Kurzhanteln', pullup_bar: 'Stange', band: 'Band', plyobox: 'Box', backpack: 'Rucksack', ab_roller: 'Ab-Roller', rebounder: 'Rebounder', peloton: 'Peloton', blackroll: 'Blackroll', pitch: 'Platz' } as Record<string, string>)[q] ?? q).join(', ') || 'ohne Gerät'}</div></div>
                     <button className={`btn ${on ? 'primary' : ''}`} onClick={() => { save(s.id, { type: 'ex', id: e.id }); setOpen(null); }}>{on ? '✓' : 'Nehmen'}</button>
                   </li>
                 );

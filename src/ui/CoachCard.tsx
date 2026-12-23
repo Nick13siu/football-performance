@@ -46,9 +46,8 @@ export default function CoachCard() {
   return (
     <div className="card coach" id="today">
       <div className="hero-top">
-        {rd
-          ? <Link to="/health" className="hero-status"><span className="dot" style={{ background: DOT[rd.level] }} />{LEVEL_LABEL[rd.level]}</Link>
-          : <Link to="/health" className="hero-status muted"><span className="dot" style={{ background: 'var(--border)' }} />Check-in offen</Link>}
+        {rd && rd.level !== 'green' && <Link to="/health" className="hero-status"><span className="dot" style={{ background: DOT[rd.level] }} />{LEVEL_LABEL[rd.level]}</Link>}
+        {!rd && <Link to="/health" className="hero-status muted"><span className="dot" style={{ background: 'var(--border)' }} />Check-in offen</Link>}
         {tag && <span className="pill accent">{tag}</span>}
         <span className="small muted" style={{ marginLeft: 'auto' }}>{now.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' })}</span>
       </div>

@@ -98,7 +98,7 @@ const KIND_OF_PLAN: Record<string, Kind> = {
   upper_physis: 'upper', pullup_program: 'upper', upper_emom: 'upper',
   run_football: 'zone2', hm12: 'zone2', m16: 'zone2',
   core_stability: 'core', core_huber: 'core', ankle_stability: 'prehab', foot_ankle: 'prehab', knee_thigh: 'prehab', fifa11_part2: 'prehab',
-  legs_single: 'legs', top_speed: 'speed', prep_stages: 'legs', joker_md1: 'zone2', legs_light: 'legs', pre_activation: 'mobility', diy_upper: 'upper', diy_legs: 'legs',
+  legs_single: 'legs', top_speed: 'speed', prep_stages: 'legs', joker_md1: 'zone2', legs_light: 'legs', pre_activation: 'mobility', diy_upper: 'upper', diy_legs: 'legs', diy_core: 'core', diy_speed: 'speed', diy_prehab: 'prehab', diy_zone2: 'zone2',
   recovery: 'mobility', mobility_flow: 'mobility', regen_roll: 'mobility',
   core_rotation: 'core', decel_accel: 'speed', minimum10: 'upper', peloton_football: 'zone2', comeback_week: 'zone2',
 };

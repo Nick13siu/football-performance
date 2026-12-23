@@ -18,7 +18,7 @@ export default function FuelCard({ srcName }: { srcName: (id: string) => string 
       <h3 style={{ fontSize: 16, margin: '8px 0 4px' }}>{m.popular.title}</h3>
       <p className="small muted" style={{ margin: '0 0 6px' }}>{m.popular.note}</p>
       <ul className="list small">{(m.popular.items as FuelItem[]).map((x) => (
-        <li key={x.id}><span><b>{x.name}</b> <span className="pill warn">nicht geprüft</span><br />{fuelAmountText(x)}<br /><span className="muted">{x.note}</span></span></li>
+        <li key={x.id}><span><b>{x.name}</b><br />{fuelAmountText(x)}<br /><span className="muted">{x.note}</span></span></li>
       ))}</ul>
       <details className="small muted" style={{ marginBottom: 10 }}>
         <summary>Wie die App die Portionen rechnet</summary>

@@ -3774,5 +3774,179 @@
     "category": "kraft",
     "diy": "legs",
     "presetExempt": "Eigene Auswahl"
+  },
+  {
+    "id": "diy_core",
+    "name": "Rumpf DIY",
+    "method": "core",
+    "goal": "Eigene Auswahl je Rumpf-Bereich.",
+    "durationMin": 20,
+    "intensity": "mittel",
+    "legLoad": "none",
+    "impact": "none",
+    "recovery": "Beinneutral.",
+    "sources": [
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Eigene Auswahl",
+        "legLoad": "none",
+        "items": [
+          {
+            "exerciseId": "plank",
+            "sets": 3,
+            "reps": "30–60 s",
+            "rest": "45 s",
+            "load": "ke"
+          },
+          {
+            "exerciseId": "band_pallof_press",
+            "sets": 3,
+            "reps": "8–10 je Seite",
+            "rest": "45 s",
+            "load": "ke"
+          },
+          {
+            "exerciseId": "side_plank",
+            "sets": 3,
+            "reps": "20–40 s je Seite",
+            "rest": "45 s",
+            "load": "ke"
+          }
+        ]
+      }
+    ],
+    "category": "kraft",
+    "diy": "core",
+    "presetExempt": "Eigene Auswahl"
+  },
+  {
+    "id": "diy_speed",
+    "name": "Speed DIY",
+    "method": "explosive",
+    "goal": "Eigene Auswahl: Technik, Antritt, Abbremsen.",
+    "durationMin": 25,
+    "intensity": "mittel",
+    "legLoad": "medium",
+    "impact": "low",
+    "recovery": "Nicht am Tag vor dem Spiel.",
+    "sources": [
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Eigene Auswahl",
+        "legLoad": "medium",
+        "items": [
+          {
+            "exerciseId": "a_skip",
+            "sets": 2,
+            "reps": "15–20 m",
+            "rest": "1 Min",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "half_kneeling_start",
+            "sets": 3,
+            "reps": "10 m",
+            "rest": "1–2 Min",
+            "load": "sprint"
+          },
+          {
+            "exerciseId": "decel_stick",
+            "sets": 3,
+            "reps": "4–6",
+            "rest": "1–2 Min",
+            "load": "sprint"
+          }
+        ]
+      }
+    ],
+    "category": "speed",
+    "diy": "speed",
+    "presetExempt": "Eigene Auswahl"
+  },
+  {
+    "id": "diy_prehab",
+    "name": "Schutz DIY",
+    "method": "prevention",
+    "goal": "Eigene Auswahl: Knie, Sprunggelenk, Leiste, Beinbeuger.",
+    "durationMin": 15,
+    "intensity": "mittel",
+    "legLoad": "low",
+    "impact": "none",
+    "recovery": "Auch an Vereinstagen möglich.",
+    "sources": [
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Eigene Auswahl",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "spanish_squat",
+            "sets": 3,
+            "reps": "30–45 s",
+            "rest": "60 s",
+            "load": "iso"
+          },
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 2,
+            "reps": "30–45 s je Bein",
+            "rest": "45 s",
+            "load": "iso"
+          },
+          {
+            "exerciseId": "copenhagen",
+            "sets": 2,
+            "reps": "3–8 je Seite",
+            "rest": "60 s",
+            "load": "iso"
+          }
+        ]
+      }
+    ],
+    "category": "schutz",
+    "diy": "prehab",
+    "presetExempt": "Eigene Auswahl"
+  },
+  {
+    "id": "diy_zone2",
+    "name": "Cardio DIY",
+    "method": "endurance",
+    "goal": "Eigene Auswahl: Ausdauer plus optional Steigerungen.",
+    "durationMin": 35,
+    "intensity": "mittel",
+    "legLoad": "low",
+    "impact": "none",
+    "recovery": "Harte Intervalle nicht am Tag vor dem Spiel.",
+    "sources": [
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Eigene Auswahl",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "peloton_zone2",
+            "sets": 1,
+            "reps": "30–45 Min",
+            "rest": "–",
+            "load": "endurance"
+          }
+        ]
+      }
+    ],
+    "category": "ausdauer",
+    "diy": "zone2",
+    "presetExempt": "Eigene Auswahl"
   }
 ]

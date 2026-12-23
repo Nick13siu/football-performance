@@ -1,11 +1,15 @@
-import type { Exercise, PlanItem } from '../db/types';
-import type { WeekMode } from './phase';
+import type { Exercise, ItemLoad, MethodKey, PlanItem } from '../db/types';
+import { DRILLS, kindFor } from './loadPresets';
+import type { BudgetKind, WeekMode } from './phase';
 
 /**
  * Baukasten „DIY“ (Nick, 23.12.): feste Bereiche, Übungen frei wählbar aus dem vorhandenen Pool.
  * Zuordnung der Übungen zu den Bereichen = Planungsregel der App.
  */
-export type DiyKind = 'upper' | 'legs';
+export type DiyKind = BudgetKind;
+export const DIY_KINDS: DiyKind[] = ['upper', 'legs', 'core', 'speed', 'prehab', 'zone2'];
+export const DIY_TITLE: Record<DiyKind, string> = { upper: 'Oberkörper DIY', legs: 'Beine DIY', core: 'Rumpf DIY', speed: 'Speed DIY', prehab: 'Schutz DIY', zone2: 'Cardio DIY' };
+export const isDiyKind = (k: string | undefined): k is DiyKind => !!k && (DIY_KINDS as string[]).includes(k);
 export interface DiySlot { id: string; name: string; optional?: boolean; ids: string[]; muscles: string[]; side?: 'push' | 'pull' }
 
 export const DIY_SLOTS: Record<DiyKind, DiySlot[]> = {
@@ -24,28 +28,65 @@ export const DIY_SLOTS: Record<DiyKind, DiySlot[]> = {
     { id: 'calf', name: 'Wade / Soleus / Sprunggelenk', muscles: ['calves'], ids: ['soleus_raise', 'sl_calf_raise', 'tibialis_raise', 'ankle_balance', 'ankle_balance_ball', 'band_calf_press', 'pogo', 'line_hops'] },
     { id: 'knee', name: 'Knie-Isometrie', optional: true, muscles: [], ids: ['spanish_squat', 'wall_sit'] },
   ],
+  core: [
+    { id: 'front', name: 'Vorne / Anti-Streckung', muscles: ['abs'], ids: ['plank', 'long_lever_plank', 'ab_wheel', 'dead_bug', 'hollow_hold', 'mountain_climber'] },
+    { id: 'rotation', name: 'Anti-Rotation', muscles: ['core'], ids: ['band_pallof_press', 'band_reverse_woodchop', 'band_twist', 'farmer_carry'] },
+    { id: 'side', name: 'Seitlich', muscles: [], ids: ['side_plank', 'side_plank_crunch', 'band_side_bend'] },
+    { id: 'flex', name: 'Bauch / Hüftbeuger', optional: true, muscles: [], ids: ['hanging_knee_raise', 'band_reverse_crunch', 'band_kneeling_crunch', 'flutter_kick', 'toe_touch', 'band_bicycle', 'band_russian_twist'] },
+  ],
+  speed: [
+    { id: 'tech', name: 'Lauf-ABC / Technik', muscles: [], ids: ['a_skip', 'b_skip', 'ankling', 'pop_skip', 'high_knee_run', 'butt_kick', 'wall_drill'] },
+    { id: 'accel', name: 'Antritt', muscles: [], ids: ['half_kneeling_start', 'lunge_start', 'rebounder_react', 'sprint_10'] },
+    { id: 'cod', name: 'Abbremsen / Richtungswechsel', muscles: [], ids: ['decel_stick', 'cone_sprint_backpedal', 'cod_505'] },
+    { id: 'jump', name: 'Sprung / Reaktivkraft', optional: true, muscles: [], ids: ['pogo', 'line_hops', 'cmj', 'squat_jump', 'box_jump', 'broad_jump', 'lateral_bound', 'drop_jump'] },
+    { id: 'top', name: 'Top-Speed', optional: true, muscles: [], ids: ['strides', 'flying_sprint'] },
+  ],
+  prehab: [
+    { id: 'knee', name: 'Knie', muscles: ['quads', 'glutes'], ids: ['spanish_squat', 'wall_sit', 'step_down'] },
+    { id: 'ankle', name: 'Sprunggelenk / Balance', muscles: [], ids: ['ankle_balance', 'ankle_balance_ball', 'tibialis_raise', 'soleus_raise'] },
+    { id: 'groin', name: 'Leiste / Adduktoren', muscles: ['adductors'], ids: ['copenhagen', 'band_hip_adduction', 'band_lateral_walk'] },
+    { id: 'ham', name: 'Beinbeuger', muscles: ['hamstrings'], ids: ['nordic', 'band_hamstring_curl'] },
+    { id: 'shoulder', name: 'Schulter', optional: true, muscles: [], ids: ['band_external_rotation', 'band_face_pull', 'band_pull_apart'] },
+  ],
+  zone2: [
+    { id: 'main', name: 'Ausdauer', muscles: [], ids: ['peloton_zone2', 'easy_run', 'fartlek', 'tempo_run', 'peloton_4x4', 'int_4x4', 'peloton_15_15', 'int_15_15', 'rsa_sprints'] },
+    { id: 'strides', name: 'Steigerungsläufe', optional: true, muscles: [], ids: ['strides'] },
+    { id: 'cool', name: 'Ausrollen / Lockern', optional: true, muscles: [], ids: ['peloton_recovery', 'roll_calves', 'roll_quads', 'roll_hamstrings'] },
+  ],
 };
+/** Video-Arten je DIY; Speed nie als Video (Plyo-HIIT ist kein Sprinttraining). */
+export const DIY_VIDEO_KINDS: Record<DiyKind, string[]> = { upper: ['upper', 'core'], legs: ['legs', 'core', 'speed'], core: ['core'], speed: [], prehab: ['legs', 'core'], zone2: ['zone2'] };
 
 /** Material, das überall geht (wie in scalePlan). */
 const SOFT = new Set(['bodyweight', 'mat', 'backpack', 'pitch']);
 /** Schwere Sprünge: in der Saison nicht im Beine-DIY (Nick, 23.12.). */
 export const isJump = (e: Pick<Exercise, 'impact'>) => e.impact === 'high';
+const HARD_CARDIO = new Set(['peloton_4x4', 'peloton_15_15', 'int_4x4', 'int_15_15', 'rsa_sprints', 'tempo_run']);
+/** In der Saison raus (Nick, 23.12.: intensive Reize nur in Ferien/Pause): Beine ohne Sprünge, Speed/Cardio ohne Sprünge und ohne hohe Beinlast. */
+export function seasonBlocked(kind: DiyKind, e: Pick<Exercise, 'id' | 'impact' | 'legLoad'>): boolean {
+  if (kind === 'legs') return isJump(e);
+  if (kind === 'speed') return isJump(e) || e.legLoad === 'high';
+  if (kind === 'zone2') return e.legLoad === 'high' || HARD_CARDIO.has(e.id);
+  return false;
+}
 
 /** Übungen eines Bereichs: Material am Ort (have, fehlt = alles), in der Saison bei Beinen ohne Sprünge. */
 export function slotExercises(kind: DiyKind, slot: DiySlot, exercises: Exercise[], have: Set<string> | undefined, mode: WeekMode): Exercise[] {
   const byId = new Map(exercises.map((e) => [e.id, e]));
   return slot.ids.map((id) => byId.get(id)).filter((e): e is Exercise => !!e)
     .filter((e) => !have || e.equipment.every((q) => SOFT.has(q) || have.has(q)))
-    .filter((e) => !(kind === 'legs' && mode === 'season' && isJump(e)));
+    .filter((e) => !(mode === 'season' && seasonBlocked(kind, e)));
 }
 
-const PREF: Record<DiyKind, string[]> = { upper: ['h', 'c', 'p', 'i'], legs: ['h', 'p', 'c', 'e', 'i'] };
+const PREF: Record<DiyKind, string[]> = { upper: ['h', 'c', 'p', 'i'], legs: ['h', 'p', 'c', 'e', 'i'], core: ['c', 'h', 'p', 'i'], speed: ['e'], prehab: ['p', 'h', 'c', 'i'], zone2: ['r'] };
 /** Satz-/Wdh.-Vorschlag aus der Übung (Dosierung der App). */
 export function diyItem(kind: DiyKind, e: Exercise): PlanItem {
   const key = PREF[kind].find((k) => (e.methods as Record<string, unknown>)[k]) ?? Object.keys(e.methods)[0];
   const d = (e.methods as Record<string, { sets: string; reps: string; rest: string }>)[key];
   const sets = Number(String(d?.sets ?? '3').match(/\d+/)?.[0] ?? 3);
-  const load = key === 'h' ? 'hyp' : key === 'c' ? 'ke' : key === 'i' ? 'ik' : key === 'e' ? 'plyo' : 'iso';
+  if (key === 'r') return { exerciseId: e.id, sets: Math.max(1, sets), reps: d?.reps ?? '', rest: d?.rest ?? '', load: 'endurance' };
+  if (key === 'e' && DRILLS.has(e.id)) return { exerciseId: e.id, sets: Math.max(1, sets), reps: d?.reps ?? '', rest: d?.rest ?? '', load: 'warmup' };
+  const load = (kindFor(e, key as MethodKey) ?? 'iso') as ItemLoad;
   return { exerciseId: e.id, sets: Math.max(2, Math.min(4, sets)), reps: d?.reps ?? '', rest: d?.rest ?? '', load };
 }
 
@@ -55,6 +96,8 @@ export type DiySelection = Record<string, DiyPick | undefined>;
 
 /** Welche Bereiche ein Video abdeckt (über die Muskel-Zuordnung der Playlist). */
 export function videoSlots(kind: DiyKind, use: string[]): string[] {
+  if (kind === 'zone2') return use.includes('running') ? ['main'] : [];
+  if (kind === 'prehab' && !use.some((u) => ['fifa11_part2', 'ankle_stability', 'symptom:knee'].includes(u))) return [];
   const m = new Set(use.filter((u) => u.startsWith('muscle:')).map((u) => u.slice(7)));
   return DIY_SLOTS[kind].filter((s) => s.muscles.some((x) => m.has(x))).map((s) => s.id);
 }

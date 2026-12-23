@@ -44,7 +44,7 @@ export function PickRow({ pick, mine }: { pick: Pick; mine: MyVideo[] }) {
       <div className="row small" style={{ gap: 6, flexWrap: 'wrap', marginTop: 2 }}>
         {(pick.min || pick.videoMin) && <span className="pill">{pick.min && pick.videoMin && pick.videoMin !== pick.min ? `${pick.min} Min Training · Video ${pick.videoMin} Min` : `${pickMinutes(pick)} Min`}</span>}
         {pick.hard && <span className="pill warn">hart: 48 h vor dem Spiel nicht</span>}
-        {(pick.kind || pick.checked) && <span className={`pill${pick.gear ? '' : ' warn'}`}>{gearText(pick)}</span>}
+        {(pick.kind || pick.checked) && <span className={`pill wrap${pick.gear ? '' : ' warn'}`}>{gearText(pick)}</span>}
       </div>
       {pick.content && <div className="small muted">Inhalt: {pick.content}</div>}
       {why && <div className="small muted">{why}</div>}
@@ -77,5 +77,26 @@ export default function PlaylistPicks({ use, title = 'Passend aus deiner Playlis
       <ul className="list">{list.map((p) => <PickRow key={p.n} pick={p} mine={mine} />)}</ul>
       
     </div>
+  );
+}
+
+/** Kompakte Videoliste (Cockpit): eingeklappt, je Video eine Zeile, Antippen öffnet das Video. */
+export function CompactPicks({ use, title }: { use: string; title: string }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const list = picksFor(use).filter((p) => p.id);
+  if (list.length === 0) return null;
+  return (
+    <details className="card">
+      <summary><b>{title}</b> <span className="muted small">· {list.length} Videos</span></summary>
+      <ul className="list" style={{ marginTop: 8 }}>{list.map((p) => (
+        <li key={p.n} style={{ display: 'block' }}>
+          <button className="linklike" style={{ textAlign: 'left', width: '100%', display: 'flex', gap: 8, alignItems: 'center', color: 'inherit', textDecoration: 'none' }} aria-expanded={open === p.n} onClick={() => setOpen(open === p.n ? null : p.n)}>
+            <span style={{ flex: 1, minWidth: 0 }}><b className="small">{pickTitle(p)}</b><br /><span className="small muted">▶ {pickMinutes(p)} Min{p.gear && p.gear.length ? ` · ${p.gear.map((g) => GEAR_LABEL[g] ?? g).join(', ')}` : ' · ohne Gerät'}</span></span>
+            <span className="muted">{open === p.n ? '▴' : '▾'}</span>
+          </button>
+          {open === p.n && <div style={{ marginTop: 8 }}><VideoEmbed id={p.id!} title={pickTitle(p)} /></div>}
+        </li>
+      ))}</ul>
+    </details>
   );
 }

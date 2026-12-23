@@ -7,7 +7,10 @@ import { BUDGET_KINDS, PHASES, resolvePhase, type Budget } from '../../engine/ph
 import PlaylistPicks, { PICKS, gearText } from '../../ui/PlaylistPicks';
 import { isVacationActive, vacationPlanOk } from '../../ui/useVacation';
 import { startWorkout } from '../../db/workouts';
-import { VerdictPill } from '../../ui/bits';
+import { LOAD_LABEL } from '../../ui/bits';
+import { DIY_KINDS } from '../../engine/diy';
+import { shortTitle } from '../../ui/videoRules';
+import type { Verdict } from '../../engine/rules';
 import { effectiveBudget, holidayActive, modeOf, setPrefs, useTrainingPrefs, type TrainingPrefs } from '../../ui/useTrainingPrefs';
 import TrainingTabs from './TrainingTabs';
 import { savePins, setExpected } from '../../ui/weekPins';
@@ -15,6 +18,11 @@ import { activeChoice, computeWeekPlan, useWeekPlanData, VIDEOS } from '../../ui
 import WeekChoice from '../../ui/WeekChoice';
 import { MotivationCard } from '../../ui/MotivationCards';
 import { useLoadContext } from '../../ui/useTraining';
+
+/** Wie auf der Pläne-Seite: grüner Punkt, sonst „Eingeschränkt“ / „Heute nicht“. */
+function VerdictMark({ v }: { v: Verdict }) {
+  return v === 'ok' ? <span className="okdot" title="Passt" aria-label="Passt" /> : <span className={`pill ${v === 'caution' ? 'warn' : 'danger'}`}>{v === 'caution' ? 'Eingeschränkt' : 'Heute nicht'}</span>;
+}
 
 function WeekGoal({ planOk }: { planOk?: (id: string) => boolean }) {
   const lc = useLoadContext();
@@ -36,6 +44,7 @@ export default function Week() {
   const data = useWeekPlanData();
   if (!data || !prefs) return null;
   const now = new Date();
+  const legOf = (planId: string, key: string) => { const pl = data.plans.find((p) => p.id === planId); if (!pl) return undefined; const l = pl.sessions.find((x) => x.key === key)?.legLoad ?? pl.legLoad; return LOAD_LABEL[l]; };
   const vacOn = isVacationActive(data.vacation);
   const ph = resolvePhase(prefs.phase, data.events, now, data.ov, vacOn);
   const baseBudget = effectiveBudget(prefs, ph.phase);
@@ -153,8 +162,9 @@ export default function Week() {
               {d.pre && <div className="small" style={{ marginTop: 6 }}>Optional vorher: <Link to={`/training/plan/${d.pre.planId}`} style={{ textDecoration: 'underline' }}>{d.pre.title}</Link> · {d.pre.minutes} Min</div>}
               {d.fixed && (
                 <div className="notice" style={{ marginTop: 8 }}>
-                  <b className="small">{d.fixed.title}</b> <span className="small muted">{d.fixed.text}</span>
-                  {d.fixed.planId && <div style={{ marginTop: 8 }}><button className="btn" onClick={() => start(d.fixed!.planId, d.fixed!.sessionKey)}>Starten</button> <Link className="btn" to={`/training/plan/${d.fixed.planId}`}>Ansehen</Link></div>}
+                  <b className="small">{d.fixed.title}</b>
+                  {d.fixed.text && <details className="small muted"><summary>Warum? ▾</summary>{d.fixed.text}</details>}
+                  {d.fixed.planId && <div className="row" style={{ marginTop: 8 }}>{isToday && <button className="btn primary" onClick={() => start(d.fixed!.planId, d.fixed!.sessionKey)}>Starten</button>}<Link className="btn" to={`/training/plan/${d.fixed.planId}`}>Plan ansehen</Link></div>}
                   {d.match && <div style={{ marginTop: 8 }}><Link className="btn" to="/matchday">Spieltag-Ablauf</Link></div>}
                 </div>
               )}
@@ -166,9 +176,9 @@ export default function Week() {
                       {s.done
                         ? <b className="small" style={{ color: 'var(--ok)' }}>✓ {s.title}</b>
                         : <button className="linklike" onClick={() => setOpen(open === k ? null : k)} style={{ textAlign: 'left', fontWeight: 700 }}>{s.title} {open === k ? '▴' : '▾'}</button>}
-                      {s.done ? <span className="small muted">erledigt</span> : <VerdictPill v={s.verdict} text={isToday ? undefined : s.verdict === 'ok' ? 'Passt' : s.verdict === 'caution' ? 'Mit Vorsicht' : 'Abgeraten'} />}
+                      {s.done ? <span className="small muted">erledigt</span> : <VerdictMark v={s.verdict} />}
                     </div>
-                    {!s.done && <div className="small muted">{s.minutes} Min{d.club && (s.planId === 'speed_pre_training' || s.kind === 'prehab') ? ' · direkt vor dem Training' : ''}{s.pinned ? ' · von dir festgelegt' : ''}</div>}
+                    {!s.done && <div className="small muted">{s.minutes} Min{legOf(s.planId, s.sessionKey) ? ` · Beine ${legOf(s.planId, s.sessionKey)}` : ''}{s.videos?.length ? ' · ▶ Video' : ''}{d.club && (s.planId === 'speed_pre_training' || s.kind === 'prehab') ? ' · vor dem Training' : ''}{s.pinned ? ' · 📌' : ''}</div>}
                     {open === k && <ul style={{ margin: '6px 0', paddingLeft: 18 }}>{s.reasons.map((r, j) => <li key={j} className="small muted">{r}</li>)}</ul>}
                     {!s.done && s.planId.startsWith('video:') && (
                       <>
@@ -183,10 +193,11 @@ export default function Week() {
                       <div className="row" style={{ marginTop: 6 }}>
                         {isToday && <button className="btn primary" onClick={() => start(s.planId, s.sessionKey)}>Starten</button>}
                         <Link className="btn" to={`/training/plan/${s.planId}`}>Plan ansehen</Link>
+                        {(DIY_KINDS as string[]).includes(s.kind) && !s.planId.startsWith('diy_') && <Link className="btn" to={`/training/diy/${s.kind}`}>DIY</Link>}
                       </div>
                     )}
                     {!s.done && s.videos && s.videos.length > 0 && (
-                      <div className="small" style={{ marginTop: 6 }}>{s.planId.startsWith('video:') ? 'Andere Videos' : 'Oder als Video'}: {s.videos.map((v, j) => <span key={v.n}>{j > 0 && ' · '}<Link to={`/training/videos?focus=pick-${v.n}`} style={{ textDecoration: 'underline' }}>{v.title}</Link> ({v.min} Min{v.hard ? ', hart' : ''})</span>)}</div>
+                      <div className="small" style={{ marginTop: 6 }}>{s.videos.map((v) => <div key={v.n}><Link to={`/training/videos?focus=pick-${v.n}`} style={{ textDecoration: 'underline' }}>▶ {shortTitle(v.title)}</Link> <span className="muted">· {v.min} Min{v.hard ? ' · hart' : ''}</span></div>)}</div>
                     )}
                   </div>
                 );
