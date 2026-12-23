@@ -10,7 +10,7 @@ export const MY_VIDEOS = 'myVideos';
 export const loadMyVideos = async () => ((await db.settings.get(MY_VIDEOS))?.value as MyVideo[] | undefined) ?? [];
 export const saveMyVideos = (list: MyVideo[]) => db.settings.put({ key: MY_VIDEOS, value: list });
 export const useMyVideos = () => useLiveQuery(loadMyVideos, []);
-const GEAR_LABEL: Record<string, string> = { dumbbells: 'Kurzhanteln', pullup_bar: 'Klimmzugstange', band: 'Bänder', plyobox: 'Plyobox', mat: 'Matte', table: 'Tisch' };
+const GEAR_LABEL: Record<string, string> = { dumbbells: 'Kurzhanteln', pullup_bar: 'Klimmzugstange', band: 'Bänder', plyobox: 'Plyobox', mat: 'Matte', table: 'Tisch', backpack: 'Rucksack', ab_wheel: 'Ab-Roller' };
 /** Material eines Videos in einem Satz (geprüft aus Transkript/Beschreibung, siehe checked). */
 export function gearText(p: Pick): string {
   const src = p.checked === 'chapters' ? 'laut Kapiteln' : 'laut Transkript';

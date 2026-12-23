@@ -747,5 +747,38 @@
     "type": "Übersicht (Current Opinion)",
     "supports": "Schnelles Abbremsen ist im Teamsport häufig und belastend; Training von Bremstechnik und exzentrischer Kraft wird empfohlen. Ein Beleg, dass es Verletzungen senkt, fehlt noch (nur Ersatzmessgrößen in kleinen Studien).",
     "evidence": "begrenzt"
+  },
+  {
+    "id": "muaidi2020patellar",
+    "authors": "Muaidi QI",
+    "title": "Rehabilitation of patellar tendinopathy",
+    "journal": "J Musculoskelet Neuronal Interact 20(4):535–540",
+    "year": 2020,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7716685",
+    "type": "Review",
+    "supports": "Isometrische Übungen werden in der frühen Reha zur Schmerzlinderung bei Patellasehnen-Reizung eingesetzt. Studien zur Vorbeugung bei Gesunden nennt der Review nicht.",
+    "evidence": "begrenzt"
+  },
+  {
+    "id": "blazevich2019pape",
+    "authors": "Blazevich AJ, Babault N",
+    "title": "Post-activation Potentiation Versus Post-activation Performance Enhancement in Humans: Historical Perspective, Underlying Mechanisms, and Current Issues",
+    "journal": "Frontiers in Physiology 10:1359",
+    "year": 2019,
+    "doi": "10.3389/fphys.2019.01359",
+    "type": "Review",
+    "supports": "Leistungssteigerung nach einer schweren Vorbelastung zeigt sich meist erst nach etwa 6–10 Minuten; die beste Pause ist individuell, nach gutem Aufwärmen ist der Zusatznutzen klein.",
+    "evidence": "moderat"
+  },
+  {
+    "id": "wilson2012pap",
+    "authors": "Wilson JM, Marin PJ, Duncan N et al.",
+    "title": "Post-activation potentiation: a meta-analysis examining the effects of volume, rest period length, and conditioning mode on power (Kongressbeitrag ACSM 2012, Zusammenfassung)",
+    "journal": "59th Annual Meeting ACSM",
+    "year": 2012,
+    "url": "https://coachsci.sdsu.edu/csa/vol212/wilson.htm",
+    "type": "Meta-Analyse (Kongressbeitrag)",
+    "supports": "Mehrere Sätze mit mittlerer Last (ca. 60–80 %) und 3–7 Min Pause wirkten besser als schwere Last oder über 10 Min Pause.",
+    "evidence": "begrenzt"
   }
 ]

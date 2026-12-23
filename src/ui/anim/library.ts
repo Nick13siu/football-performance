@@ -578,13 +578,6 @@ export const ANIMS: Record<string, Anim> = {
       lab({ hip: [-24, 88], torso: -6, hands: [[-22, 88], [-26, 88]], feet: [[0, 5], [-4, 5]], toe: [40, 40] }, 'Fußspitzen hoch, Fersen bleiben unten', 600, 1000),
     ],
   },
-  towel_curl: {
-    props: [{ t: 'box', x: -40, y: 0, w: 40, h: 45 }, { t: 'mat', x: 18, w: 30 }],
-    frames: [
-      lab({ hip: [-14, 50], torso: 0, hands: [[-6, 52], [-10, 52]], feet: [[30, 5], [26, 5]], knee: ['u', 'u'], toe: [0, 0] }, 'Barfuß, Handtuch unter dem Fuß', 300, 700),
-      lab({ hip: [-14, 50], torso: 0, hands: [[-6, 52], [-10, 52]], feet: [[30, 5], [26, 5]], knee: ['u', 'u'], toe: [-25, 0] }, 'Zehen greifen und Handtuch heranziehen', 400, 700),
-    ],
-  },
   // ---- Regeneration ----
   roll_calves: {
     props: [{ t: 'mat', x: -60, w: 160 }, { t: 'roller', x: 58, r: 8 }],
@@ -805,6 +798,41 @@ ANIMS.decel_stick = {
     { ...ANIMS.cod_505.frames[1], label: 'Stopp: 2 s still halten', hold: 900, ms: 200 },
   ],
   cycle: true,
+};
+
+// 23.12.: Übungen für den Trainingspläne-Umbau (Rucksack, Ab-Roller, Knie-Isometrie)
+ANIMS.weighted_pullup = { ...pullup, frames: [lab(hang, 'Rucksack eng, ganz aushängen', 500, 1100), lab(chinTop, 'Kinn über die Stange', 300, 1600)] };
+ANIMS.weighted_pushup = { frames: [lab(pushTop, 'Rucksack oben auf dem Rücken', 300, 1400), lab(pushBottom, 'Brust knapp über den Boden', 200, 1000)], guides: [{ a: 'ankle0', b: 'shoulder' }] };
+ANIMS.spanish_squat = {
+  props: [{ t: 'anchor', x: 74, y: 50 }],
+  band: [[[74, 50], [10, 49]]],
+  frames: [
+    lab(stand({ hip: [-4, 92], torso: -4, hands: [[24, 104], [22, 104]], feet: [[10, 5], [6, 5]] }), 'Band in den Kniekehlen, nach hinten lehnen', 300, 1000),
+    lab({ hip: [-30, 50], torso: -6, hands: [[20, 100], [18, 100]], feet: [[10, 5], [6, 5]] }, 'Schienbeine senkrecht, halten', 1500, 1100),
+  ],
+};
+ANIMS.wall_sit = {
+  props: [{ t: 'wall', x: -42, h: 170 }],
+  arrow: 'hip',
+  frames: [
+    lab({ hip: [-32, 74], torso: 0, hands: [[-22, 80], [-24, 80]], feet: [[12, 5], [8, 5]] }, 'Rücken an der Wand, nach unten gleiten', 300, 1000),
+    lab({ hip: [-32, 50], torso: 0, hands: [[-20, 56], [-22, 56]], feet: [[12, 5], [8, 5]] }, 'Knie ca. 90°, halten', 1500, 1000),
+  ],
+};
+ANIMS.ab_wheel = {
+  props: [{ t: 'mat', x: -70, w: 200 }],
+  db: ['h0'],
+  frames: [
+    lab({ hip: [-4, 50], torso: 70, hands: [[46, 14], [44, 14]], feet: [[-50, 8], [-50, 8]], knee: ['d', 'd'], toe: [180, 180] }, 'Kniend, Roller unter den Schultern', 300, 1400),
+    lab({ hip: [20, 32], torso: 82, hands: [[116, 14], [114, 14]], feet: [[-50, 8], [-50, 8]], knee: ['d', 'd'], toe: [180, 180] }, 'Nur so weit, wie der Rücken gerade bleibt', 300, 1400),
+  ],
+};
+ANIMS.band_iso_hold = {
+  band: [['f0', 'h0'], ['f0', 'h1']],
+  frames: [
+    lab({ hip: [-20, 74], torso: 28, hands: [[10, 64], [8, 64]], feet: [[4, 5], [0, 5]] }, 'Auf dem Band stehen, kurz greifen', 300, 1000),
+    lab({ hip: [-19, 76], torso: 26, hands: [[10, 66], [8, 66]], feet: [[4, 5], [0, 5]] }, 'Maximal gegen das Band, 3–5 s', 1800, 600),
+  ],
 };
 
 // Technik-Hilfen: Pfeil auf den Punkt, um den es geht, und gestrichelte Linien für die Körperhaltung.
