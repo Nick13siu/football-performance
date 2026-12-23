@@ -51,3 +51,14 @@ describe('DIY-Baukasten (Nick, 23.12.)', () => {
     expect(ids.sort()).toEqual(['diy_legs', 'diy_upper']);
   });
 });
+
+import { videoGear, videoGearOk } from '../src/ui/videoRules';
+describe('Handtuch-Videos mit Band (Nick, 23.12. abends)', () => {
+  const P = picks.picks as never[];
+  const pull = (P as { n: number }[]).find((p) => p.n === 20) as never;
+  it('Pull Day braucht das Band statt Handtuch', () => {
+    expect(videoGear(pull)).toContain('band');
+    expect(videoGearOk(pull, new Set(['band']))).toBe(true);
+    expect(videoGearOk(pull, new Set(['dumbbells']))).toBe(false);
+  });
+});

@@ -5,14 +5,13 @@ import { videoPlan } from '../engine/weekPlan';
 import { LOAD_LABEL } from './bits';
 import { PICKS, pickMinutes, pickTitle, type Pick } from './PlaylistPicks';
 import VideoEmbed from './VideoEmbed';
-import { gearTag, needsTowel, videoGearOk } from './videoRules';
+import { gearTag, videoGearOk } from './videoRules';
 
-/** Videos einer Einheit: aus plan.videoPicks, nur mit Material am Ort; Handtuch-Videos hinten. */
+/** Videos einer Einheit: aus plan.videoPicks, nur mit Material am Ort (Handtuch-Übungen mit Band). */
 export function sessionVideos(plan: Plan, sessionKey: string, have?: Set<string>): { pick: Pick; label?: string }[] {
   return (plan.videoPicks ?? []).filter((v) => !v.sessions || v.sessions.includes(sessionKey))
     .map((v) => ({ pick: PICKS.find((p) => p.n === v.n)!, label: v.label }))
-    .filter((x) => x.pick && pickMinutes(x.pick) && videoGearOk(x.pick, have))
-    .sort((a, b) => Number(needsTowel(a.pick)) - Number(needsTowel(b.pick)));
+    .filter((x) => x.pick && pickMinutes(x.pick) && videoGearOk(x.pick, have));
 }
 /** Beinlast eines Videos (Planungsregel der App, wie im Wochenplaner). */
 export const videoLegLoad = (p: Pick) => videoPlan({ n: p.n, title: p.title, kind: p.kind, min: pickMinutes(p), hard: p.hard }).legLoad;

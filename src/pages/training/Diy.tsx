@@ -11,7 +11,7 @@ import { PICKS, pickMinutes, pickTitle, type Pick } from '../../ui/PlaylistPicks
 import { useEquipment, useLoadContext } from '../../ui/useTraining';
 import { useWeekMode } from '../../ui/useWeekMode';
 import { useOnline } from '../../ui/VideoEmbed';
-import { gearTag, needsTowel, videoGearOk } from '../../ui/videoRules';
+import { gearTag, videoGearOk } from '../../ui/videoRules';
 import TrainingTabs from './TrainingTabs';
 
 const KEY = 'diySelection';
@@ -23,7 +23,7 @@ function slotVideos(kind: DiyKind, slot: DiySlot, have: Set<string> | undefined,
   const kinds = kind === 'upper' ? ['upper', 'core'] : ['legs', 'core', 'speed'];
   return PICKS.filter((p) => p.kind && kinds.includes(p.kind) && pickMinutes(p) && videoSlots(kind, p.use).includes(slot.id) && videoGearOk(p, have) && !(season && kind === 'legs' && p.hard)
     && !(kind === 'upper' && p.use.includes('muscle:legs')))
-    .sort((a, b) => Number(needsTowel(a)) - Number(needsTowel(b)) || (pickMinutes(a) ?? 0) - (pickMinutes(b) ?? 0));
+    .sort((a, b) => (pickMinutes(a) ?? 0) - (pickMinutes(b) ?? 0));
 }
 
 export default function Diy() {
