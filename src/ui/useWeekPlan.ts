@@ -11,7 +11,7 @@ import { loadReadiness } from './readinessData';
 import { isVacationActive, loadVacation, skiWorkouts } from './useVacation';
 import { loadEvents } from './loadEvents';
 import { loadPins } from './weekPins';
-import type { TrainingPrefs } from './useTrainingPrefs';
+import { modeOf, type TrainingPrefs } from './useTrainingPrefs';
 import type { RunGoalLite, VariantId } from '../engine/weekOptions';
 
 export const VIDEOS: VideoPick[] = PICKS.map((p) => ({ n: p.n, title: pickTitle(p), kind: p.kind, min: pickMinutes(p), hard: p.hard, phases: p.phases, gear: p.gear }));
@@ -51,6 +51,6 @@ export function computeWeekPlan(data: WeekPlanData, prefs: TrainingPrefs, phase:
     prefs: { budget, dayMinutes: prefs.dayMinutes, capacity: prefs.capacity }, readinessToday: data.readiness, teamLoads: data.teamLoads,
     pins, workoutKinds: data.workoutKinds, planOk, horizon: 10,
     homes: vacOn ? null : data.homes, planGear: data.gear, videos: VIDEOS, phase, prepWeek: phase === 'prep' ? prepWeek(data.events, new Date(), data.ov) : undefined,
-    speedBeforeClub: prefs.speedBeforeClub ?? false, ...extra,
+    speedBeforeClub: prefs.speedBeforeClub ?? false, mode: modeOf(prefs, phase), ...extra,
   });
 }

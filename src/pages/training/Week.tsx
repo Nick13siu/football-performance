@@ -8,7 +8,7 @@ import PlaylistPicks, { PICKS, gearText } from '../../ui/PlaylistPicks';
 import { isVacationActive, vacationPlanOk } from '../../ui/useVacation';
 import { startWorkout } from '../../db/workouts';
 import { VerdictPill } from '../../ui/bits';
-import { effectiveBudget, setPrefs, useTrainingPrefs, type TrainingPrefs } from '../../ui/useTrainingPrefs';
+import { effectiveBudget, holidayActive, modeOf, setPrefs, useTrainingPrefs, type TrainingPrefs } from '../../ui/useTrainingPrefs';
 import TrainingTabs from './TrainingTabs';
 import { savePins, setExpected } from '../../ui/weekPins';
 import { activeChoice, computeWeekPlan, useWeekPlanData, VIDEOS } from '../../ui/useWeekPlan';
@@ -97,7 +97,8 @@ export default function Week() {
         <WeekSummary w={week0} />
         {replanNote && <div className="notice small" style={{ marginTop: 8 }}>🔁 {replanNote}</div>}
         {vacOn && <div className="notice small" style={{ marginTop: 8 }}>Urlaubsmodus bis {new Date(data.vacation!.to + 'T12:00').toLocaleDateString('de-DE')}: nur Pläne, die mit deinem Urlaubs-Equipment gehen.</div>}
-        <p className="small" style={{ marginBottom: 0 }}>Phase: <b>{PHASES[ph.phase].name}</b>{ph.auto ? ' (automatisch)' : ''} · <Link to="/progress" style={{ textDecoration: 'underline' }}>Phase und Ziele</Link> · <a href="#planner-settings" onClick={(e) => { e.preventDefault(); document.getElementById('planner-settings')?.setAttribute('open', ''); document.getElementById('planner-settings')?.scrollIntoView({ behavior: 'smooth' }); }} style={{ textDecoration: 'underline' }}>Planung einstellen</a></p>
+        <HolidaySwitch prefs={prefs} now={now} phaseSeason={ph.phase === 'season'} />
+        <p className="small" style={{ marginBottom: 0 }}>Phase: <b>{PHASES[ph.phase].name}</b>{ph.auto ? ' (automatisch)' : ''} · Modus: <b>{modeOf(prefs, ph.phase, now) === 'season' ? 'Saison' : 'Ferien'}</b> · <Link to="/progress" style={{ textDecoration: 'underline' }}>Phase und Ziele</Link> · <a href="#planner-settings" onClick={(e) => { e.preventDefault(); document.getElementById('planner-settings')?.setAttribute('open', ''); document.getElementById('planner-settings')?.scrollIntoView({ behavior: 'smooth' }); }} style={{ textDecoration: 'underline' }}>Planung einstellen</a></p>
       </div>
 
       {briefing.length > 0 && (
@@ -149,6 +150,7 @@ export default function Week() {
               </div>
               {d.match && <div className="small" style={{ marginTop: 6 }}>⚽ Spiel {time(d.match.start)}{d.match.title ? ` · ${d.match.title}` : ''}</div>}
               {d.club && <div className="small" style={{ marginTop: 6 }}>👥 Vereinstraining {time(d.club.start)}{d.clubExpected ? ` · ${EXPECTED.find((x) => x.id === d.clubExpected)?.label}` : ''}</div>}
+              {d.pre && <div className="small" style={{ marginTop: 6 }}>Optional vorher: <Link to={`/training/plan/${d.pre.planId}`} style={{ textDecoration: 'underline' }}>{d.pre.title}</Link> · {d.pre.minutes} Min</div>}
               {d.fixed && (
                 <div className="notice" style={{ marginTop: 8 }}>
                   <b className="small">{d.fixed.title}</b> <span className="small muted">{d.fixed.text}</span>
@@ -166,7 +168,7 @@ export default function Week() {
                         : <button className="linklike" onClick={() => setOpen(open === k ? null : k)} style={{ textAlign: 'left', fontWeight: 700 }}>{s.title} {open === k ? '▴' : '▾'}</button>}
                       {s.done ? <span className="small muted">erledigt</span> : <VerdictPill v={s.verdict} text={isToday ? undefined : s.verdict === 'ok' ? 'Passt' : s.verdict === 'caution' ? 'Mit Vorsicht' : 'Abgeraten'} />}
                     </div>
-                    {!s.done && <div className="small muted">{s.minutes} Min{s.kind === 'speed' && d.club && s.planId === 'speed_pre_training' ? ' · direkt vor dem Training' : ''}{s.pinned ? ' · von dir festgelegt' : ''}</div>}
+                    {!s.done && <div className="small muted">{s.minutes} Min{d.club && (s.planId === 'speed_pre_training' || s.kind === 'prehab') ? ' · direkt vor dem Training' : ''}{s.pinned ? ' · von dir festgelegt' : ''}</div>}
                     {open === k && <ul style={{ margin: '6px 0', paddingLeft: 18 }}>{s.reasons.map((r, j) => <li key={j} className="small muted">{r}</li>)}</ul>}
                     {!s.done && s.planId.startsWith('video:') && (
                       <>
@@ -189,7 +191,7 @@ export default function Week() {
                   </div>
                 );
               })}
-              {!d.fixed && d.sessions.length === 0 && <div className="small muted" style={{ marginTop: 6 }}>{d.pinned ? 'Von dir freigehalten.' : d.club ? 'Nur Vereinstraining.' : d.minutes === 0 ? 'Keine Zeit eingeplant.' : 'Frei / Erholung.'}</div>}
+              {!d.fixed && d.sessions.length === 0 && <div className="small muted" style={{ marginTop: 6 }}>{d.pinned ? 'Von dir freigehalten.' : d.club ? (d.pre ? '' : 'Nur Vereinstraining.') : d.minutes === 0 ? 'Keine Zeit eingeplant.' : 'Frei / Erholung.'}</div>}
               {d.doneTitles.length > 0 && !d.sessions.some((s) => s.done) && <div className="small" style={{ marginTop: 8, color: 'var(--ok)' }}>✓ Erledigt: {d.doneTitles.join(', ')}</div>}
               {isToday && canSwap && <button className="btn block" style={{ marginTop: 10 }} onClick={swap}>⇄ Heute mit morgen tauschen</button>}
               {isToday && swapMsg && <div className="notice small" style={{ marginTop: 8, borderColor: swapMsg.bad ? 'var(--danger)' : undefined }}>{swapMsg.text.map((t, j) => <div key={j}>{t}</div>)}</div>}
@@ -222,6 +224,19 @@ function WeekSummary({ w, compact }: { w: WeekInfo; compact?: boolean }) {
   );
 }
 
+/** Schalter „Ferien / spielfreie Woche“ (Nick, 23.12.): intensive Reize erlaubt, bis einschließlich Datum. */
+function HolidaySwitch({ prefs, now, phaseSeason }: { prefs: TrainingPrefs; now: Date; phaseSeason: boolean }) {
+  if (!phaseSeason) return null;
+  const on = holidayActive(prefs, now);
+  const sunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ((7 - now.getDay()) % 7));
+  return (
+    <div className="row" style={{ gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
+      <label className="row" style={{ gap: 8, color: 'var(--text)' }}><input type="checkbox" style={{ width: 20, minHeight: 20 }} checked={on} onChange={(e) => setPrefs({ holidayUntil: e.target.checked ? dayKey(sunday) : undefined })} />Ferien / spielfreie Woche</label>
+      {on && <label className="row small" style={{ gap: 6 }}>bis <input type="date" aria-label="Ferien bis" style={{ width: 'auto', padding: '6px 8px' }} value={prefs.holidayUntil} min={dayKey(now)} onChange={(e) => setPrefs({ holidayUntil: e.target.value || undefined })} /></label>}
+    </div>
+  );
+}
+
 function PlannerSettings({ prefs, budget }: { prefs: TrainingPrefs; budget: Budget }) {
   const cap = prefs.capacity ?? DEFAULT_CAPACITY;
   const setBudget = (k: keyof Budget, v: number) => setPrefs({ budget: { ...budget, [k]: Math.max(0, Math.min(4, v)) } });
@@ -247,6 +262,7 @@ function PlannerSettings({ prefs, budget }: { prefs: TrainingPrefs; budget: Budg
           </span></li>
       ))}</ul>
       {prefs.budget && <button className="btn block" style={{ marginTop: 8 }} onClick={() => setPrefs({ budget: undefined })}>Zurück zur Voreinstellung der Phase</button>}
+      {holidayActive(prefs) && <p className="small muted" style={{ marginBottom: 0 }}>Ferien-Schalter an: Ferien-Budget gilt.</p>}
 
       <h3 style={{ marginBottom: 4 }}>Zeit pro Wochentag</h3>
       

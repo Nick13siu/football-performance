@@ -28,7 +28,7 @@ const TEST_GOAL: Record<string, Goal> = {
   pushups: { kind: 'upper', label: 'Liegestütze' }, plank: { kind: 'core', label: 'Unterarmstütz' }, run5k: { kind: 'zone2', label: '5-km-Lauf' },
 };
 const PHASE_GOAL: Record<Phase, Goal> = {
-  season: { kind: 'speed', label: 'Saison: Schnelligkeit halten' },
+  season: { kind: 'upper', label: 'Saison: Kraft halten' },
   prep: { kind: 'legs', label: 'Vorbereitung: Kraft aufbauen' },
   break: { kind: 'zone2', label: 'Pause: Grundlage' },
 };

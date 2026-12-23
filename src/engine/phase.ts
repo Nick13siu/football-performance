@@ -32,9 +32,10 @@ export interface PhaseInfo {
 export const PHASES: Record<Phase, PhaseInfo> = {
   prep: {
     id: 'prep', name: 'Vorbereitung', focus: 'Grundlagen und Kraft aufbauen, Schnelligkeit vorbereiten',
-    strength: '2 Krafteinheiten pro Woche', running: '1 Lauf pro Woche zusätzlich zum Vereinstraining',
-    extraPerWeek: 3, runsPerWeek: 1,
-    budget: { speed: 1, legs: 2, upper: 1, zone2: 1, core: 1, prehab: 1 },
+    strength: '2 Krafteinheiten pro Woche', running: 'Laufen steckt im Vereinstraining',
+    extraPerWeek: 3, runsPerWeek: 0,
+    // Mit Vereinstraining kleiner als in der Pause (Nick, 23.12.); intensive Reize nur an freien Tagen mit Abstand.
+    budget: { speed: 1, legs: 1, upper: 1, zone2: 0, core: 1, prehab: 1 },
     points: [
       '2 Krafteinheiten pro Woche für Zuwächse (Silva 2015).',
       'Schnelligkeit S1 → S2 → S3 der Reihe nach, nicht am Tag vor einem Testspiel.',
@@ -44,9 +45,10 @@ export const PHASES: Record<Phase, PhaseInfo> = {
   },
   season: {
     id: 'season', name: 'Saison', focus: 'Kraft und Schnelligkeit halten, frisch ins Spiel',
-    strength: '1–2 Krafteinheiten pro Woche', running: 'höchstens 1 lockerer Zusatzlauf',
-    extraPerWeek: 2, runsPerWeek: 1,
-    budget: { speed: 1, legs: 1, upper: 1, zone2: 1, core: 1, prehab: 1 },
+    strength: 'Oberkörper 2×, Beine 1× leicht', running: 'Peloton locker am Tag nach dem Spiel',
+    extraPerWeek: 2, runsPerWeek: 0,
+    // Nicks Wochenrhythmus (23.12.): in der Saison keine intensiven Zusatzreize, Beine nur leicht.
+    budget: { speed: 0, legs: 1, upper: 2, zone2: 0, core: 1, prehab: 1 },
     points: [
       '1 Krafteinheit pro Woche reicht, um die Kraft zu halten (Silva 2015). Eine zweite ist möglich, wenn die Ampel passt.',
       'Beine und Sprints mindestens 48 Stunden vor dem Spiel (Planungsregel der App).',
@@ -56,9 +58,9 @@ export const PHASES: Record<Phase, PhaseInfo> = {
   },
   break: {
     id: 'break', name: 'Pause (Winter oder Sommer)', focus: 'Erholen, dann Grundlagenausdauer und Kraft',
-    strength: '2 Krafteinheiten pro Woche', running: '3 Läufe pro Woche, z. B. Halbmarathon- oder Marathon-Plan',
-    extraPerWeek: 2, runsPerWeek: 3,
-    budget: { speed: 0, legs: 1, upper: 1, zone2: 3, core: 1, prehab: 1 },
+    strength: '2 Krafteinheiten pro Woche', running: '2 Läufe pro Woche, mit Laufziel mehr',
+    extraPerWeek: 2, runsPerWeek: 2,
+    budget: { speed: 1, legs: 2, upper: 2, zone2: 2, core: 1, prehab: 1 },
     points: [
       'Erste Woche locker: Regeneration, Mobility, Blackroll.',
       'Sommerpause nach Saisonende (meist Ende Mai): gute Zeit für den Halbmarathon-Plan und Ausgleichssport wie Schwimmen.',
@@ -68,6 +70,20 @@ export const PHASES: Record<Phase, PhaseInfo> = {
     sources: ['heuristic'],
   },
 };
+
+/**
+ * Modus der Woche (Nick, 23.12.): Saison = kurze, leichte Reize rund ums Vereinstraining.
+ * Ferien = intensive Reize (Kontrast, Sprint, Sprung), aber nur mit Abstand zu Spiel und Vereinstraining.
+ * Pause und Vorbereitung gelten als Ferien-Modus; in der Saison per Schalter „Ferien / spielfreie Woche“.
+ */
+export type WeekMode = 'season' | 'holiday';
+/** Wochenbudget, wenn der Schalter „Ferien / spielfreie Woche“ in der Saison an ist (Planungsregel der App). */
+export const HOLIDAY_BUDGET: Budget = { speed: 1, legs: 2, upper: 2, zone2: 1, core: 1, prehab: 1 };
+/** Ist der Ferien-Schalter heute an? until = letzter Tag (JJJJ-MM-TT). */
+export const holidayOn = (until: string | undefined, todayKey: string) => !!until && todayKey <= until;
+export function weekMode(phase: Phase, holiday: boolean): WeekMode {
+  return phase === 'season' && !holiday ? 'season' : 'holiday';
+}
 
 /** Nicks Saisonrhythmus (seine Angabe vom 18.12.2026), Grundlage für Hinweise und Tests. */
 export const SEASON_RHYTHM = [

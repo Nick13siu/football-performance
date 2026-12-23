@@ -136,14 +136,16 @@ export function coachBriefing(inp: BriefingInput): Briefing {
   const open = day.sessions.filter((s) => !s.done);
   if (open.length) {
     const s = open[0];
-    const when = day.club ? (s.planId === 'speed_pre_training' ? ` (direkt vor deinem Teamtraining um ${club})` : `, dazu Teamtraining um ${club}`) : '';
+    const when = day.club ? (s.planId === 'speed_pre_training' || s.kind === 'prehab' ? ` (direkt vor deinem Teamtraining um ${club})` : `, dazu Teamtraining um ${club}`) : '';
     const more = open[1] ? ` Danach noch: ${open[1].title}.` : '';
     return done(`${s.title} · ${s.minutes} Min${day.club && s.planId === 'speed_pre_training' ? ` · vor ${hm(new Date(day.club.start))}` : ''}`, cautionShort || (ctx.returnAfterBreakDays ? 'Nach der Pause ➔ dosiert einsteigen.' : REASON[s.kind] ?? REASON.mobility), `${s.title}, ${s.minutes} Min${when}.${more}`, `${whyFor(s, inp)}${caution}${comeback}`, { session: s });
   }
   if (day.sessions.length) return done('Alles erledigt ✓', 'Gut gemacht ➔ jetzt erholen.', `Erledigt: ${day.sessions.map((s) => s.title).join(', ')}. Gut gemacht.`, 'Jetzt zählt die Erholung, damit du für die nächste Einheit wieder frisch bist.');
   if (day.club) {
     const near = ctx.day.daysToMatch !== undefined && ctx.day.daysToMatch <= 2;
-    return done(`Teamtraining · ${club}`, cautionShort || 'Teamtraining reicht heute als Belastung.', `Nur Teamtraining um ${club}, keine Zusatzeinheit.`, `Das Teamtraining ist heute deine Belastung${near ? ', so kurz vor dem Spiel braucht es nicht mehr' : ''}.${caution}${comeback}`);
+    const pre = day.pre;
+    return done(`Teamtraining · ${club}`, cautionShort || (pre ? `Vorher optional ${pre.minutes} Min Aktivierung.` : 'Teamtraining reicht heute als Belastung.'), `Nur Teamtraining um ${club}${pre ? `, vorher optional ${pre.title} (${pre.minutes} Min)` : ', keine Zusatzeinheit'}.`, `Das Teamtraining ist heute deine Belastung${near ? ', so kurz vor dem Spiel braucht es nicht mehr' : ''}.${caution}${comeback}`,
+      pre ? { fixedPlan: { planId: pre.planId, sessionKey: pre.sessionKey } } : {});
   }
   return done('Ruhetag', 'Erholung holt dir die Frische zurück.', 'Ruhetag, keine Einheit geplant.', 'Erholung gehört zum Training: Heute holst du dir die Frische für die nächsten Einheiten.');
 }

@@ -3137,5 +3137,131 @@
       }
     ],
     "category": "ausdauer"
+  },
+  {
+    "id": "pre_activation",
+    "name": "Aktivierung vor dem Training",
+    "method": "prevention",
+    "goal": "Kurz wach machen vor dem Vereinstraining: Sprunggelenk, Hüfte, Balance.",
+    "durationMin": 8,
+    "intensity": "niedrig",
+    "legLoad": "low",
+    "impact": "low",
+    "recovery": "Direkt vor dem Training, kein Muskelkater-Risiko.",
+    "sources": [
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Aktivierung",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "ankle_rocker",
+            "sets": 1,
+            "reps": "8 je Seite",
+            "rest": "–",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "band_lateral_walk",
+            "sets": 2,
+            "reps": "10 Schritte je Richtung",
+            "rest": "15 s",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 1,
+            "reps": "30 s je Bein",
+            "rest": "–",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "a_skip",
+            "sets": 2,
+            "reps": "15 m",
+            "rest": "Zurückgehen",
+            "load": "warmup",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "category": "schutz",
+    "presetExempt": "Kurze Aktivierung ohne Belastungsvorlage"
+  },
+  {
+    "id": "legs_light",
+    "name": "Beine & Stabilität leicht",
+    "method": "prevention",
+    "goal": "Beine stabil halten ohne schwere Ermüdung, auch kurz vor dem Wochenende.",
+    "durationMin": 20,
+    "intensity": "niedrig",
+    "legLoad": "low",
+    "impact": "none",
+    "recovery": "Nicht am Tag vor dem Spiel. Deutlich vor der Ausbelastung aufhören (2–3 Wdh. Reserve).",
+    "sources": [
+      "haroy2019adductor",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "A",
+        "name": "Beine leicht",
+        "legLoad": "low",
+        "items": [
+          {
+            "exerciseId": "reverse_lunge",
+            "sets": 2,
+            "reps": "8 je Bein",
+            "rest": "60 s",
+            "load": "hyp",
+            "note": "ohne Gewicht oder leicht"
+          },
+          {
+            "exerciseId": "sl_rdl",
+            "sets": 2,
+            "reps": "8 je Bein",
+            "rest": "60 s",
+            "load": "hyp",
+            "note": "leicht, sauber"
+          },
+          {
+            "exerciseId": "copenhagen",
+            "sets": 2,
+            "reps": "3–6 je Seite",
+            "rest": "45 s",
+            "load": "iso",
+            "note": "leichte Stufe"
+          },
+          {
+            "exerciseId": "soleus_raise",
+            "sets": 2,
+            "reps": "12–15",
+            "rest": "45 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 2,
+            "reps": "30 s je Bein",
+            "rest": "20 s",
+            "load": "iso"
+          },
+          {
+            "exerciseId": "spanish_squat",
+            "sets": 2,
+            "reps": "30 s halten",
+            "rest": "45 s",
+            "load": "iso",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "category": "kraft",
+    "presetExempt": "Bewusst leicht: 2 Sätze, Reserve statt RIR 1–2"
   }
 ]

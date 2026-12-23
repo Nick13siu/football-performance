@@ -10,6 +10,8 @@ const NUDGE_TEXT = [
   'Eine Einheit heute, und dein Wochenziel ist näher.',
   'Kurz und sauber ist besser als gar nicht. Wähl im Cockpit dein Zeitfenster.',
 ];
+/** Schultage: Zusatzeinheiten und Anstöße erst ab dieser Stunde (Nick, 23.12.: morgens vor der Schule kein Training). */
+export const SCHOOL_END_HOUR = 14;
 const addDays = (key: string, n: number) => { const d = new Date(`${key}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 /** Stunde und Datum in Berlin (Sommer-/Winterzeit über Intl). */
@@ -39,7 +41,8 @@ export function dueReminders(events: CalendarEvent[], now: Date, plan: PushPlan 
     // Anstoß für eine Zusatzeinheit an freien Tagen: kein Vereinstermin heute, kein Spiel gestern, heute oder morgen.
     const teamOn = (key: string, types: string[]) => active.some((e) => types.includes(e.type) && berlin(new Date(e.start)).key === key);
     const free = !teamOn(b.key, ['match', 'club_training']) && !teamOn(addDays(b.key, 1), ['match']) && !teamOn(addDays(b.key, -1), ['match']);
-    const hour = b.weekday === 0 || b.weekday === 6 ? plan.nudgeHourWeekend : plan.nudgeHourWeekday;
+    // Mo–Fr kein Training vor der Schule (Nick, 23.12.): Anstoß an Schultagen frühestens um 14 Uhr.
+    const hour = b.weekday === 0 || b.weekday === 6 ? plan.nudgeHourWeekend : plan.nudgeHourWeekday === undefined ? undefined : Math.max(SCHOOL_END_HOUR, plan.nudgeHourWeekday);
     if (free && hour !== undefined && b.hour === hour) out.push({ title: 'Zusatzeinheit?', body: NUDGE_TEXT[b.day % NUDGE_TEXT.length], url: './#/', tag: 'nudge' });
     if ((plan.testDates ?? []).includes(b.key) && b.hour === 17) out.push({ title: 'Testtag', body: 'Heute die Tests machen und eintragen: Sprint, Sprung, Klimmzüge. Dann siehst du deinen Fortschritt.', url: './#/progress', tag: 'tests' });
     if (plan.weeklyReview && b.weekday === plan.weeklyReview.weekday && b.hour === plan.weeklyReview.hour) out.push({ title: 'Wochenrückblick', body: 'Offene Einträge prüfen (Cockpit) und die neue Woche ansehen.', url: './#/training/week', tag: 'week' });

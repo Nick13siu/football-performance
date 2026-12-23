@@ -27,6 +27,7 @@ describe('Langfristige Ziele', () => {
   it('Laufziel und Testziele, sonst Phase', () => {
     expect(longTermGoals({ distance: 'hm' }, { pullups: 10 }, 'season').map((g) => g.kind)).toEqual(['zone2', 'upper']);
     expect(longTermGoals(undefined, undefined, 'prep')[0].kind).toBe('legs');
+    expect(longTermGoals(undefined, undefined, 'season')[0].kind).toBe('upper'); // Saison: kein Speed als Standardziel (23.12.)
   });
 });
 
@@ -66,7 +67,7 @@ describe('Drei Vorschläge', () => {
 
 describe('Vernachlässigungs-Bremse (14 Tage)', () => {
   const now = new Date(2027, 0, 20, 8);
-  const goals = longTermGoals(undefined, undefined, 'season');
+  const goals = longTermGoals(undefined, { sprint30: 4 }, 'season');
   it('ohne geloggte Einheiten keine Bremse', () => {
     expect(neglected([], SEASON, goals, now)).toEqual([]);
   });
@@ -94,7 +95,7 @@ describe('Vernachlässigungs-Bremse (14 Tage)', () => {
 
 describe('Rumpf immer dabei (Nicks Wunsch)', () => {
   it('Kompakt enthält Rumpf, wenn er im Budget ist', () => {
-    const v = variantSetup('compact', { ...SEASON, core: 1 }, ['upper'], longTermGoals(undefined, undefined, 'season'));
+    const v = variantSetup('compact', { ...SEASON, core: 1 }, ['upper'], longTermGoals(undefined, { sprint30: 4 }, 'season'));
     expect(v.budget.core).toBe(1);
     expect(v.budget.speed).toBe(1);
   });
