@@ -3526,7 +3526,7 @@
   },
   {
     "id": "pre_activation",
-    "name": "Aktivierung vor dem Training",
+    "name": "Pre-Training-Routine",
     "method": "prevention",
     "goal": "Kurz wach machen vor dem Vereinstraining: Sprunggelenk, Hüfte, Balance.",
     "durationMin": 8,
@@ -3948,5 +3948,724 @@
     "category": "ausdauer",
     "diy": "zone2",
     "presetExempt": "Eigene Auswahl"
+  },
+  {
+    "id": "wk_upper_a",
+    "name": "Oberkörper Druck",
+    "method": "hypertrophy",
+    "goal": "Video Druck + Klimmzüge.",
+    "durationMin": 30,
+    "intensity": "mittel",
+    "legLoad": "none",
+    "impact": "none",
+    "recovery": "Beinneutral.",
+    "sources": [
+      "acsm2009progression",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "30",
+        "name": "30 Min",
+        "durationMin": 30,
+        "video": 5,
+        "items": [
+          {
+            "exerciseId": "pullup",
+            "sets": 3,
+            "reps": "5–10",
+            "rest": "90–120 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "band_face_pull",
+            "sets": 3,
+            "reps": "15–20",
+            "rest": "60–90 s",
+            "load": "hyp"
+          }
+        ]
+      },
+      {
+        "key": "15",
+        "name": "15 Min",
+        "durationMin": 15,
+        "video": 39,
+        "items": [
+          {
+            "exerciseId": "pullup",
+            "sets": 3,
+            "reps": "5–10",
+            "rest": "90–120 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "band_face_pull",
+            "sets": 3,
+            "reps": "15–20",
+            "rest": "60–90 s",
+            "load": "hyp"
+          }
+        ]
+      },
+      {
+        "key": "45",
+        "name": "45 Min",
+        "durationMin": 45,
+        "video": 19,
+        "items": [
+          {
+            "exerciseId": "pullup",
+            "sets": 3,
+            "reps": "5–10",
+            "rest": "90–120 s",
+            "load": "hyp"
+          }
+        ]
+      },
+      {
+        "key": "U",
+        "name": "Urlaub 30 Min",
+        "durationMin": 30,
+        "video": 5,
+        "items": [
+          {
+            "exerciseId": "band_row",
+            "sets": 3,
+            "reps": "12–15",
+            "rest": "90–120 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "band_face_pull",
+            "sets": 3,
+            "reps": "15–20",
+            "rest": "60–90 s",
+            "load": "hyp"
+          }
+        ]
+      }
+    ],
+    "category": "kraft",
+    "versions": true,
+    "weekly": true
+  },
+  {
+    "id": "wk_upper_b",
+    "name": "Oberkörper Zug",
+    "method": "hypertrophy",
+    "goal": "Video Zug + Klimmzüge.",
+    "durationMin": 30,
+    "intensity": "mittel",
+    "legLoad": "none",
+    "impact": "none",
+    "recovery": "Beinneutral.",
+    "sources": [
+      "acsm2009progression",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "30",
+        "name": "30 Min",
+        "durationMin": 30,
+        "video": 8,
+        "items": [
+          {
+            "exerciseId": "pullup",
+            "sets": 3,
+            "reps": "5–10",
+            "rest": "90–120 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "weighted_pushup",
+            "sets": 3,
+            "reps": "8–12",
+            "rest": "90–120 s",
+            "load": "hyp"
+          }
+        ]
+      },
+      {
+        "key": "15",
+        "name": "15 Min",
+        "durationMin": 15,
+        "video": 35,
+        "items": [
+          {
+            "exerciseId": "pullup",
+            "sets": 3,
+            "reps": "5–10",
+            "rest": "90–120 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "band_row",
+            "sets": 3,
+            "reps": "12–15",
+            "rest": "90–120 s",
+            "load": "hyp"
+          }
+        ]
+      },
+      {
+        "key": "45",
+        "name": "45 Min",
+        "durationMin": 45,
+        "video": 20,
+        "items": [
+          {
+            "exerciseId": "pullup",
+            "sets": 3,
+            "reps": "5–10",
+            "rest": "90–120 s",
+            "load": "hyp"
+          }
+        ]
+      },
+      {
+        "key": "U",
+        "name": "Urlaub 30 Min",
+        "durationMin": 30,
+        "video": 8,
+        "items": [
+          {
+            "exerciseId": "band_row",
+            "sets": 3,
+            "reps": "12–15",
+            "rest": "90–120 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "band_chest_press",
+            "sets": 3,
+            "reps": "12–15",
+            "rest": "90–120 s",
+            "load": "hyp"
+          }
+        ]
+      }
+    ],
+    "category": "kraft",
+    "versions": true,
+    "weekly": true
+  },
+  {
+    "id": "wk_legs",
+    "name": "Beine leicht",
+    "method": "hypertrophy",
+    "goal": "Video ohne Springen + Schutzübungen.",
+    "durationMin": 30,
+    "intensity": "mittel",
+    "legLoad": "low",
+    "impact": "none",
+    "recovery": "Nicht am Tag vor dem Spiel.",
+    "sources": [
+      "acsm2009progression",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "30",
+        "name": "30 Min",
+        "durationMin": 30,
+        "video": 6,
+        "items": [
+          {
+            "exerciseId": "sl_rdl",
+            "sets": 3,
+            "reps": "8–12 je Bein",
+            "rest": "90–120 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "copenhagen",
+            "sets": 2,
+            "reps": "3–8 je Seite",
+            "rest": "60 s",
+            "load": "iso"
+          }
+        ],
+        "legLoad": "low"
+      },
+      {
+        "key": "15",
+        "name": "15 Min",
+        "durationMin": 15,
+        "video": 6,
+        "items": [
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 2,
+            "reps": "30–45 s je Bein",
+            "rest": "45 s",
+            "load": "iso"
+          }
+        ],
+        "legLoad": "low"
+      },
+      {
+        "key": "45",
+        "name": "45 Min",
+        "durationMin": 45,
+        "video": 6,
+        "items": [
+          {
+            "exerciseId": "sl_rdl",
+            "sets": 3,
+            "reps": "8–12 je Bein",
+            "rest": "90–120 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "soleus_raise",
+            "sets": 3,
+            "reps": "12–20",
+            "rest": "60–90 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "copenhagen",
+            "sets": 2,
+            "reps": "3–8 je Seite",
+            "rest": "60 s",
+            "load": "iso"
+          },
+          {
+            "exerciseId": "ankle_balance",
+            "sets": 2,
+            "reps": "30–45 s je Bein",
+            "rest": "45 s",
+            "load": "iso"
+          }
+        ],
+        "legLoad": "medium"
+      },
+      {
+        "key": "U",
+        "name": "Urlaub 30 Min",
+        "durationMin": 30,
+        "video": 6,
+        "items": [
+          {
+            "exerciseId": "band_hamstring_curl",
+            "sets": 3,
+            "reps": "12–15",
+            "rest": "60–90 s",
+            "load": "hyp"
+          },
+          {
+            "exerciseId": "band_hip_adduction",
+            "sets": 3,
+            "reps": "12–15",
+            "rest": "60–90 s",
+            "load": "hyp"
+          }
+        ],
+        "legLoad": "low"
+      }
+    ],
+    "category": "kraft",
+    "versions": true,
+    "weekly": true
+  },
+  {
+    "id": "wk_core",
+    "name": "Rumpf",
+    "method": "core",
+    "goal": "Video Bauch + Anti-Rotation.",
+    "durationMin": 15,
+    "intensity": "mittel",
+    "legLoad": "none",
+    "impact": "none",
+    "recovery": "Beinneutral.",
+    "sources": [
+      "acsm2009progression",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "15",
+        "name": "15 Min",
+        "durationMin": 15,
+        "video": 9,
+        "items": [
+          {
+            "exerciseId": "band_pallof_press",
+            "sets": 3,
+            "reps": "8–10 je Seite",
+            "rest": "45 s",
+            "load": "ke"
+          }
+        ]
+      },
+      {
+        "key": "30",
+        "name": "30 Min",
+        "durationMin": 30,
+        "video": 1,
+        "items": [
+          {
+            "exerciseId": "band_pallof_press",
+            "sets": 3,
+            "reps": "8–10 je Seite",
+            "rest": "45 s",
+            "load": "ke"
+          }
+        ]
+      },
+      {
+        "key": "45",
+        "name": "45 Min",
+        "durationMin": 45,
+        "video": 1,
+        "items": [
+          {
+            "exerciseId": "band_pallof_press",
+            "sets": 3,
+            "reps": "8–10 je Seite",
+            "rest": "45 s",
+            "load": "ke"
+          },
+          {
+            "exerciseId": "side_plank",
+            "sets": 3,
+            "reps": "20–40 s je Seite",
+            "rest": "45 s",
+            "load": "ke"
+          },
+          {
+            "exerciseId": "dead_bug",
+            "sets": 3,
+            "reps": "6–10 je Seite",
+            "rest": "45 s",
+            "load": "ke"
+          }
+        ]
+      }
+    ],
+    "category": "kraft",
+    "versions": true,
+    "weekly": true
+  },
+  {
+    "id": "wk_prehab",
+    "name": "Prehab",
+    "method": "prevention",
+    "goal": "Knie, Leiste, Beinbeuger.",
+    "durationMin": 15,
+    "intensity": "mittel",
+    "legLoad": "low",
+    "impact": "none",
+    "recovery": "Auch an Vereinstagen möglich.",
+    "sources": [
+      "acsm2009progression",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "15",
+        "name": "15 Min",
+        "durationMin": 15,
+        "video": 17,
+        "items": [
+          {
+            "exerciseId": "copenhagen",
+            "sets": 2,
+            "reps": "3–8 je Seite",
+            "rest": "60 s",
+            "load": "iso"
+          },
+          {
+            "exerciseId": "nordic",
+            "sets": 2,
+            "reps": "3–5",
+            "rest": "90 s",
+            "load": "iso"
+          }
+        ],
+        "legLoad": "low"
+      }
+    ],
+    "category": "schutz",
+    "versions": true,
+    "weekly": true
+  },
+  {
+    "id": "erg_speed",
+    "name": "Ferien-Speed",
+    "method": "explosive",
+    "goal": "Antritt, Abbremsen, Top-Speed.",
+    "durationMin": 30,
+    "intensity": "mittel",
+    "legLoad": "high",
+    "impact": "high",
+    "recovery": "Nur in Ferien, 48 h vor dem Spiel nicht.",
+    "sources": [
+      "acsm2009progression",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "30",
+        "name": "30 Min",
+        "durationMin": 30,
+        "items": [
+          {
+            "exerciseId": "a_skip",
+            "sets": 2,
+            "reps": "15–20 m",
+            "rest": "1 Min",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "b_skip",
+            "sets": 2,
+            "reps": "15–20 m",
+            "rest": "1 Min",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "sprint_10",
+            "sets": 3,
+            "reps": "10–20 m",
+            "rest": "2–3 Min",
+            "load": "sprint"
+          },
+          {
+            "exerciseId": "pogo",
+            "sets": 3,
+            "reps": "10–15",
+            "rest": "2 Min",
+            "load": "plyo"
+          },
+          {
+            "exerciseId": "decel_stick",
+            "sets": 3,
+            "reps": "4–6",
+            "rest": "90 s",
+            "load": "sprint"
+          }
+        ],
+        "legLoad": "high"
+      },
+      {
+        "key": "15",
+        "name": "15 Min",
+        "durationMin": 15,
+        "items": [
+          {
+            "exerciseId": "a_skip",
+            "sets": 2,
+            "reps": "15–20 m",
+            "rest": "1 Min",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "half_kneeling_start",
+            "sets": 3,
+            "reps": "10 m",
+            "rest": "1–2 Min",
+            "load": "sprint"
+          },
+          {
+            "exerciseId": "decel_stick",
+            "sets": 3,
+            "reps": "4–6",
+            "rest": "90 s",
+            "load": "sprint"
+          }
+        ],
+        "legLoad": "medium"
+      },
+      {
+        "key": "45",
+        "name": "45 Min",
+        "durationMin": 45,
+        "items": [
+          {
+            "exerciseId": "a_skip",
+            "sets": 2,
+            "reps": "15–20 m",
+            "rest": "1 Min",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "b_skip",
+            "sets": 2,
+            "reps": "15–20 m",
+            "rest": "1 Min",
+            "load": "warmup"
+          },
+          {
+            "exerciseId": "sprint_10",
+            "sets": 3,
+            "reps": "10–20 m",
+            "rest": "2–3 Min",
+            "load": "sprint"
+          },
+          {
+            "exerciseId": "flying_sprint",
+            "sets": 3,
+            "reps": "20 m",
+            "rest": "3 Min",
+            "load": "sprint"
+          },
+          {
+            "exerciseId": "cod_505",
+            "sets": 3,
+            "reps": "2 je Seite",
+            "rest": "2 Min",
+            "load": "sprint"
+          },
+          {
+            "exerciseId": "pogo",
+            "sets": 3,
+            "reps": "10–15",
+            "rest": "2 Min",
+            "load": "plyo"
+          }
+        ],
+        "legLoad": "high"
+      }
+    ],
+    "category": "speed",
+    "versions": true,
+    "extra": true
+  },
+  {
+    "id": "erg_legs",
+    "name": "Ferien-Beine",
+    "method": "explosive",
+    "goal": "Einbeinig schwer, Sprünge, Beinbeuger.",
+    "durationMin": 30,
+    "intensity": "mittel",
+    "legLoad": "high",
+    "impact": "high",
+    "recovery": "Nur in Ferien, 48 h vor dem Spiel nicht.",
+    "sources": [
+      "acsm2009progression",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "30",
+        "name": "30 Min",
+        "durationMin": 30,
+        "video": 2,
+        "items": [
+          {
+            "exerciseId": "bss",
+            "sets": 3,
+            "reps": "8–12 je Bein",
+            "rest": "90–120 s",
+            "load": "hyp"
+          }
+        ],
+        "legLoad": "high"
+      },
+      {
+        "key": "15",
+        "name": "15 Min",
+        "durationMin": 15,
+        "video": 43,
+        "items": [
+          {
+            "exerciseId": "bss",
+            "sets": 3,
+            "reps": "8–12 je Bein",
+            "rest": "90–120 s",
+            "load": "hyp"
+          }
+        ],
+        "legLoad": "medium"
+      },
+      {
+        "key": "45",
+        "name": "45 Min",
+        "durationMin": 45,
+        "video": 22,
+        "items": [
+          {
+            "exerciseId": "nordic",
+            "sets": 2,
+            "reps": "3–5",
+            "rest": "90 s",
+            "load": "iso"
+          }
+        ],
+        "legLoad": "high"
+      }
+    ],
+    "category": "kraft",
+    "versions": true,
+    "extra": true
+  },
+  {
+    "id": "erg_cardio",
+    "name": "Cardio",
+    "method": "endurance",
+    "goal": "Peloton oder Laufen.",
+    "durationMin": 30,
+    "intensity": "mittel",
+    "legLoad": "low",
+    "impact": "none",
+    "recovery": "Harte Intervalle nicht am Tag vor dem Spiel.",
+    "sources": [
+      "acsm2009progression",
+      "heuristic"
+    ],
+    "sessions": [
+      {
+        "key": "30",
+        "name": "30 Min",
+        "durationMin": 30,
+        "video": 4,
+        "items": [
+          {
+            "exerciseId": "easy_run",
+            "sets": 1,
+            "reps": "30 Min",
+            "rest": "–",
+            "load": "endurance"
+          }
+        ],
+        "legLoad": "medium"
+      },
+      {
+        "key": "15",
+        "name": "15 Min",
+        "durationMin": 15,
+        "items": [
+          {
+            "exerciseId": "peloton_15_15",
+            "sets": 1,
+            "reps": "8 × 15 s schnell / 15 s locker",
+            "rest": "–",
+            "load": "endurance"
+          }
+        ],
+        "legLoad": "medium"
+      },
+      {
+        "key": "45",
+        "name": "45 Min",
+        "durationMin": 45,
+        "items": [
+          {
+            "exerciseId": "peloton_4x4",
+            "sets": 1,
+            "reps": "4 × 4 Min hart",
+            "rest": "3 Min locker",
+            "load": "endurance"
+          }
+        ],
+        "legLoad": "medium"
+      }
+    ],
+    "category": "ausdauer",
+    "versions": true,
+    "extra": true
   }
 ]

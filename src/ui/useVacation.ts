@@ -4,7 +4,7 @@ import { db } from '../db/db';
 export interface Vacation { from: string; to: string; equipment: string[]; /** Skiurlaub: jeder Urlaubstag zählt als starke Beinbelastung. */ ski?: boolean }
 /** Equipment, das im Urlaub zur Wahl steht. Körpergewicht ist immer dabei. */
 export const VACATION_EQUIPMENT: { id: string; label: string }[] = [
-  { id: 'band', label: 'Bänder' }, { id: 'mat', label: 'Matte' }, { id: 'dumbbells', label: 'Kurzhanteln' },
+  { id: 'band', label: 'Terra-Band' }, { id: 'mat', label: 'Matte' }, { id: 'dumbbells', label: 'Kurzhanteln' },
   { id: 'pullup_bar', label: 'Klimmzugstange' }, { id: 'blackroll', label: 'Blackroll' }, { id: 'pitch', label: 'Platz/Wiese' },
   { id: 'backpack', label: 'Rucksack' }, { id: 'ab_roller', label: 'Ab-Roller' },
 ];
@@ -45,11 +45,14 @@ export function skiWorkouts(v: Vacation | null | undefined, now = new Date()): W
 export function vacationPlanOk(v: Vacation, plans: Plan[], exercises: Exercise[]) {
   const have = new Set(['bodyweight', ...v.equipment]);
   const exMap = new Map(exercises.map((e) => [e.id, e]));
-  return (planId: string) => {
+  /** sessionKey fehlt: geht irgendeine Einheit (Versionen) bzw. alle Einheiten (normale Pläne)? */
+  return (planId: string, sessionKey?: string) => {
     const p = plans.find((x) => x.id === planId);
     if (!p) return false;
     // Im Skiurlaub sind die Beine täglich belastet: keine zusätzlichen Bein- oder Sprungeinheiten.
     if (v.ski && (p.legLoad === 'high' || p.legLoad === 'medium' || p.impact === 'high')) return false;
-    return p.sessions.every((s) => s.items.every((i) => (exMap.get(i.exerciseId)?.equipment ?? []).every((q) => have.has(q))));
+    const ok = (s: Plan['sessions'][number]) => s.items.every((i) => (exMap.get(i.exerciseId)?.equipment ?? []).every((q) => have.has(q)));
+    if (sessionKey) { const s = p.sessions.find((x) => x.key === sessionKey); return !!s && ok(s); }
+    return p.versions ? p.sessions.some(ok) : p.sessions.every(ok);
   };
 }

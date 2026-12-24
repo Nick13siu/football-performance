@@ -44,6 +44,7 @@ export default function Week() {
   const data = useWeekPlanData();
   if (!data || !prefs) return null;
   const now = new Date();
+  const baseVideoOf = (planId: string, key: string) => data.plans.find((p) => p.id === planId)?.sessions.find((x) => x.key === key)?.video;
   const legOf = (planId: string, key: string) => { const pl = data.plans.find((p) => p.id === planId); if (!pl) return undefined; const l = pl.sessions.find((x) => x.key === key)?.legLoad ?? pl.legLoad; return LOAD_LABEL[l]; };
   const vacOn = isVacationActive(data.vacation);
   const ph = resolvePhase(prefs.phase, data.events, now, data.ov, vacOn);
@@ -100,7 +101,6 @@ export default function Week() {
   return (
     <>
       <TrainingTabs />
-      <WeekChoice data={data} prefs={prefs} phase={ph.phase} base={baseBudget} planOk={planOk} />
       <div className="card">
         <h2>Deine nächsten 10 Tage</h2>
         <WeekSummary w={week0} />
@@ -159,7 +159,7 @@ export default function Week() {
               </div>
               {d.match && <div className="small" style={{ marginTop: 6 }}>⚽ Spiel {time(d.match.start)}{d.match.title ? ` · ${d.match.title}` : ''}</div>}
               {d.club && <div className="small" style={{ marginTop: 6 }}>👥 Vereinstraining {time(d.club.start)}{d.clubExpected ? ` · ${EXPECTED.find((x) => x.id === d.clubExpected)?.label}` : ''}</div>}
-              {d.pre && <div className="small" style={{ marginTop: 6 }}>Optional vorher: <Link to={`/training/plan/${d.pre.planId}`} style={{ textDecoration: 'underline' }}>{d.pre.title}</Link> · {d.pre.minutes} Min</div>}
+              {d.pre && <div className="small" style={{ marginTop: 6 }}>Routine: <Link to={d.pre.planId === 'matchday' ? '/matchday' : `/training/plan/${d.pre.planId}`} style={{ textDecoration: 'underline' }}>{d.pre.title}</Link> · {d.pre.minutes} Min</div>}
               {d.fixed && (
                 <div className="notice" style={{ marginTop: 8 }}>
                   <b className="small">{d.fixed.title}</b>
@@ -178,7 +178,7 @@ export default function Week() {
                         : <button className="linklike" onClick={() => setOpen(open === k ? null : k)} style={{ textAlign: 'left', fontWeight: 700 }}>{s.title} {open === k ? '▴' : '▾'}</button>}
                       {s.done ? <span className="small muted">erledigt</span> : <VerdictMark v={s.verdict} />}
                     </div>
-                    {!s.done && <div className="small muted">{s.minutes} Min{legOf(s.planId, s.sessionKey) ? ` · Beine ${legOf(s.planId, s.sessionKey)}` : ''}{s.videos?.length ? ' · ▶ Video' : ''}{d.club && (s.planId === 'speed_pre_training' || s.kind === 'prehab') ? ' · vor dem Training' : ''}{s.pinned ? ' · 📌' : ''}</div>}
+                    {!s.done && <div className="small muted">{s.minutes} Min{legOf(s.planId, s.sessionKey) ? ` · Beine ${legOf(s.planId, s.sessionKey)}` : ''}{s.videos?.length || baseVideoOf(s.planId, s.sessionKey) != null ? ' · ▶ Video' : ''}{d.club && (s.planId === 'speed_pre_training' || s.kind === 'prehab') ? ' · vor dem Training' : ''}{s.pinned ? ' · 📌' : ''}</div>}
                     {open === k && <ul style={{ margin: '6px 0', paddingLeft: 18 }}>{s.reasons.map((r, j) => <li key={j} className="small muted">{r}</li>)}</ul>}
                     {!s.done && s.planId.startsWith('video:') && (
                       <>
@@ -196,7 +196,8 @@ export default function Week() {
                         {(DIY_KINDS as string[]).includes(s.kind) && !s.planId.startsWith('diy_') && <Link className="btn" to={`/training/diy/${s.kind}`}>DIY</Link>}
                       </div>
                     )}
-                    {!s.done && s.videos && s.videos.length > 0 && (
+                    {!s.done && baseVideoOf(s.planId, s.sessionKey) != null && (() => { const v = PICKS.find((x) => x.n === baseVideoOf(s.planId, s.sessionKey)); return v ? <div className="small" style={{ marginTop: 6 }}>▶ Basis: {shortTitle(v.titleDe ?? v.title)} <span className="muted">· {v.videoMin ?? v.min} Min</span></div> : null; })()}
+                    {!s.done && baseVideoOf(s.planId, s.sessionKey) == null && s.videos && s.videos.length > 0 && (
                       <div className="small" style={{ marginTop: 6 }}>{s.videos.map((v) => <div key={v.n}><Link to={`/training/videos?focus=pick-${v.n}`} style={{ textDecoration: 'underline' }}>▶ {shortTitle(v.title)}</Link> <span className="muted">· {v.min} Min{v.hard ? ' · hart' : ''}</span></div>)}</div>
                     )}
                   </div>
@@ -212,6 +213,10 @@ export default function Week() {
         );
       })}
 
+      <details className="card" style={{ padding: '12px 16px' }}>
+        <summary><b>Andere Wochen-Vorschläge</b></summary>
+        <WeekChoice data={data} prefs={prefs} phase={ph.phase} base={baseBudget} planOk={planOk} />
+      </details>
       <WeekGoal planOk={planOk} />
       <PlannerSettings prefs={prefs} budget={baseBudget} />
       

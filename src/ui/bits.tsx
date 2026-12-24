@@ -6,7 +6,8 @@ export const METHOD_LABEL: Record<string, string> = { h: 'Hypertrophie', i: 'Int
 export const LOAD_LABEL: Record<string, string> = { none: 'keine', low: 'gering', medium: 'mittel', high: 'hoch' };
 const LOAD_ORDER = ['none', 'low', 'medium', 'high'];
 /** Dauer einer Planseite: „40 Min“ oder „4 Einheiten · je 20–40 Min“. */
-export function planTimeLabel(p: { durationMin: number; sessions: { durationMin?: number }[] }): string {
+export function planTimeLabel(p: { durationMin: number; versions?: boolean; sessions: { key?: string; durationMin?: number }[] }): string {
+  if (p.versions) return `${[...new Set(p.sessions.filter((s) => Number(s.key)).map((s) => s.durationMin ?? p.durationMin))].sort((a, b) => a - b).join(' · ')} Min`;
   if (p.sessions.length < 2) return `${p.sessions[0]?.durationMin ?? p.durationMin} Min`;
   const m = p.sessions.map((s) => s.durationMin ?? p.durationMin);
   const lo = Math.min(...m), hi = Math.max(...m);

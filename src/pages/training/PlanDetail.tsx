@@ -13,6 +13,7 @@ import { planNotes } from '../../engine/history';
 import HistoryNotes from '../../ui/HistoryNotes';
 import VideoEmbed, { useOnline } from '../../ui/VideoEmbed';
 import SessionVideos, { sessionVideos } from '../../ui/SessionVideos';
+import BaseVideo from '../../ui/BaseVideo';
 import videoLib from '../../../content/videos.json';
 import PlaylistPicks from '../../ui/PlaylistPicks';
 import { scaleSession } from '../../engine/scalePlan';
@@ -39,8 +40,10 @@ export default function PlanDetail() {
   if (plan?.mergedInto) return <Navigate to={`/training/plan/${plan.mergedInto}`} replace />;
   if (plan?.diy) return <Navigate to={`/training/diy/${plan.diy}`} replace />;
   if (!plan || !exercises || !lc || !eq) return null;
+  const curKey = pick ?? plan.sessions[0].key;
+  const chipOrder = plan.versions ? [...plan.sessions].sort((a, b) => (Number(a.key) || 99) - (Number(b.key) || 99)) : plan.sessions;
   const exName = (eid: string) => exercises.find((e) => e.id === eid)?.name ?? eid;
-  const missingEq = new Set(plan.sessions.flatMap((s) => s.items).flatMap((i) => exercises.find((e) => e.id === i.exerciseId)?.equipment ?? []).filter((q) => !eq.has(q)));
+  const missingEq = new Set(plan.sessions.filter((s) => !plan.versions || s.key === curKey).flatMap((s) => s.items).flatMap((i) => exercises.find((e) => e.id === i.exerciseId)?.equipment ?? []).filter((q) => !eq.has(q)));
   return (
     <>
       <h2 style={{ fontSize: 24, margin: '0 0 4px' }}>{plan.name}</h2>
@@ -55,20 +58,22 @@ export default function PlanDetail() {
         {missingEq.size > 0 && <div className="notice error">Fehlendes Equipment: {[...missingEq].join(', ')}</div>}
       </div>
       <HistoryNotes notes={history ? planNotes(plan, exercises, history) : []} />
-      {plan.durationMin > 15 && <div className="chips" style={{ marginBottom: 8 }}>
+      {plan.durationMin > 15 && !plan.versions && <div className="chips" style={{ marginBottom: 8 }}>
         {[undefined, 45, 30, 15].filter((m) => m == null || m < plan.durationMin).map((m) => <button key={m ?? 0} className={`chip ${minutes === m ? 'on' : ''}`} onClick={() => setMinutes(m)}>{m == null ? `Voll (${plan.durationMin})` : `${m} Min`}</button>)}
       </div>}
       {related && related.length > 0 && <p className="small" style={{ margin: '0 4px 8px' }}>Dazu: {related.map((r, i) => <span key={r!.id}>{i > 0 && ' · '}<Link to={`/training/plan/${r!.id}`} style={{ textDecoration: 'underline' }}>{r!.name}</Link></span>)}</p>}
-      {plan.sessions.length > 2 && <div className="chips" style={{ marginBottom: 8 }}>{plan.sessions.map((s, i) => <button key={s.key} className={`chip ${(pick ?? plan.sessions[0].key) === s.key ? 'on' : ''}`} onClick={() => setPick(s.key)}>{s.name.replace(/^Sprunggelenk & Wade /, 'Sprunggelenk ') || `Einheit ${i + 1}`}</button>)}</div>}
-      {plan.sessions.filter((s) => plan.sessions.length <= 2 || s.key === (pick ?? plan.sessions[0].key)).map((s) => {
+      {(plan.sessions.length > 2 || (plan.versions && plan.sessions.length > 1)) && <div className="chips" style={{ marginBottom: 8 }}>{chipOrder.map((s, i) => <button key={s.key} className={`chip ${curKey === s.key ? 'on' : ''}`} onClick={() => setPick(s.key)}>{s.name.replace(/^Sprunggelenk & Wade /, 'Sprunggelenk ') || `Einheit ${i + 1}`}</button>)}</div>}
+      {plan.sessions.filter((s) => (plan.sessions.length <= 2 && !plan.versions) || s.key === curKey).map((s) => {
         const ev = evaluate(plan, s, lc.ctx);
         const have = lc.home ? new Set(lc.home.equipment) : undefined;
         const sc = scaleSession(s, exercises, { minutes, readiness: lc.readiness, have, planMinutes: s.durationMin ?? plan.durationMin });
         const seen = new Set<ItemLoad>();
         return (
           <div className="card" key={s.key}>
-            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}><h2>{s.name}</h2>{plan.sessions.length > 1 && <span className="small muted">{s.durationMin ?? plan.durationMin} Min</span>}</div>
+            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}><h2>{s.name}</h2>{plan.sessions.length > 1 && !plan.versions && <span className="small muted">{s.durationMin ?? plan.durationMin} Min</span>}</div>
             <VerdictBox ev={ev} />
+            {s.video != null && <BaseVideo n={s.video} />}
+            {s.video != null && <h3 className="small muted" style={{ margin: '4px 0' }}>DAZU</h3>}
             {(() => { const vids = sessionVideos(plan, s.key, have ?? eq); return vids.length > 0 && (
               <div className="chips" style={{ margin: '8px 0' }}>
                 <button className={`chip ${view[s.key] !== 'video' || !online ? 'on' : ''}`} onClick={() => setView({ ...view, [s.key]: 'ex' })}>Übungen</button>

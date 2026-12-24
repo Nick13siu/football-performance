@@ -36,7 +36,7 @@ describe('Saison-Modus (Nick, 23.12.)', () => {
   it('kein Speed, Beine nur leicht, höchstens 2 Einheiten am Tag', () => {
     const all = r.days.flatMap((d) => d.sessions);
     expect(all.some((s) => s.kind === 'speed')).toBe(false);
-    expect(all.filter((s) => s.kind === 'legs').every((s) => s.planId === 'legs_light')).toBe(true);
+    expect(all.filter((s) => s.kind === 'legs').every((s) => s.planId === 'wk_legs')).toBe(true);
     expect(all.filter((s) => s.kind === 'legs')).toHaveLength(1);
     for (const d of r.days) expect(d.sessions.length).toBeLessThanOrEqual(2);
     expect(all.filter((s) => s.kind === 'upper').length).toBeGreaterThanOrEqual(1);
@@ -53,10 +53,34 @@ describe('Saison-Modus (Nick, 23.12.)', () => {
   });
 });
 
+describe('Feste Wochentrainings (Nick, 24.12.)', () => {
+  const r = planDays({ ...base, horizon: 10, prefs: { budget: PHASES.season.budget }, phase: 'season', mode: 'season' });
+  const all = r.days.flatMap((d) => d.sessions);
+  it('Oberkörper 2×: erst Druck, dann Zug; Rumpf und Prehab aus den Wochentrainings', () => {
+    const upper = all.filter((s) => s.kind === 'upper').map((s) => s.planId);
+    expect(upper.slice(0, 2)).toEqual(['wk_upper_a', 'wk_upper_b']);
+    expect(all.filter((s) => s.kind === 'core').every((s) => s.planId === 'wk_core')).toBe(true);
+    expect(all.filter((s) => s.kind === 'prehab').every((s) => ['wk_prehab', 'fifa11_part2'].includes(s.planId))).toBe(true);
+  });
+  it('Standard 30 Min, jede Version hat ein Video als Grundlage', () => {
+    expect(all.find((s) => s.planId === 'wk_upper_a')?.sessionKey).toBe('30');
+    for (const id of ['wk_upper_a', 'wk_upper_b', 'wk_legs', 'wk_core', 'wk_prehab']) for (const s of planById.get(id)!.sessions) expect(s.video, `${id}/${s.key}`).toBeTypeOf('number');
+  });
+  it('Spieltag hat immer die Pre-Match-Routine, Vereinstage die Pre-Training-Routine', () => {
+    for (const d of r.days.filter((x) => x.match)) expect(d.pre?.planId).toBe('matchday');
+    for (const d of r.days.filter((x) => x.club && !x.match && !x.sessions.some((s) => s.kind === 'prehab'))) expect(d.pre?.planId).toBe('pre_activation');
+  });
+  it('gleiche Woche, gleiche Pläne: zwei Wochen nutzen dieselben Pläne', () => {
+    const ids = (from: number, to: number) => [...new Set(r.days.slice(from, to).flatMap((d) => d.sessions.map((s) => s.planId)))].sort();
+    expect(ids(0, 5).every((id) => id.startsWith('wk_') || id === 'fifa11_part2')).toBe(true);
+    expect(ids(5, 10).every((id) => id.startsWith('wk_') || id === 'fifa11_part2')).toBe(true);
+  });
+});
+
 describe('Ferien-Modus', () => {
   it('intensive Reize nur mit 48 h bis zum Spiel und ohne Vereinstraining heute oder morgen', () => {
     const r = planDays({ ...base, horizon: 10, prefs: { budget: HOLIDAY_BUDGET }, phase: 'season', mode: 'holiday' });
-    const intense = ['lower_explosive', 'legs_single', 'decel_accel', 'speed_stages', 'top_speed', 'prep_stages'];
+    const intense = ['lower_explosive', 'legs_single', 'decel_accel', 'speed_stages', 'top_speed', 'prep_stages', 'erg_speed', 'erg_legs'];
     for (let i = 0; i < r.days.length; i++) {
       const d = r.days[i];
       for (const s of d.sessions.filter((x) => intense.includes(x.planId))) {
@@ -70,7 +94,7 @@ describe('Ferien-Modus', () => {
     const r = planDays({ ...base, events: [], horizon: 7, prefs: { budget: PHASES.break.budget }, phase: 'break', mode: 'holiday' });
     const all = r.days.flatMap((d) => d.sessions);
     expect(all.some((s) => s.kind === 'speed' && s.planId !== 'running_technique')).toBe(true);
-    expect(all.some((s) => ['lower_explosive', 'legs_single'].includes(s.planId))).toBe(true);
+    expect(all.some((s) => s.planId === 'erg_legs')).toBe(true);
     expect(all.filter((s) => s.kind === 'zone2').length).toBeGreaterThanOrEqual(1);
   });
 });

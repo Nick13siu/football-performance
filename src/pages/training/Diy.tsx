@@ -65,6 +65,17 @@ export default function Diy() {
     if (!plan || !chosenEx.length) return;
     nav(`/training/workout/${await startWorkout({ plan, sessionKey: 'A', items: chosenEx.map((e) => diyItem(kind, e)), title: TITLE[kind] })}`);
   };
+  /** Coach-Vorschlag: je Pflichtbereich die Übung, die am längsten her ist (Abwechslung), nur Material vor Ort. */
+  const coach = () => {
+    const next: DiySelection = { ...sel };
+    for (const s of slots) {
+      if (s.optional) continue;
+      const list = slotExercises(kind, s, exercises, have, wm.mode);
+      const best = [...list].sort((a, b) => (last.get(a.id) ?? '').localeCompare(last.get(b.id) ?? ''))[0];
+      if (best) next[s.id] = { type: 'ex', id: best.id };
+    }
+    return db.settings.put({ key: KEY, value: { ...saved, [kind]: next } });
+  };
   const label = (s: DiySlot) => {
     const p = sel[s.id];
     if (p?.type === 'ex') { const e = exById.get(p.id); const it = e && diyItem(kind, e); return e ? `${e.name} · ${it!.sets} × ${it!.reps}` : 'wählen'; }
@@ -79,6 +90,7 @@ export default function Diy() {
       <div className="chips" style={{ marginBottom: 8, gap: 6, flexWrap: 'wrap', overflow: 'visible' }}>{DIY_KINDS.map((x) => <Link key={x} to={`/training/diy/${x}`} replace className={`chip ${x === kind ? 'on' : ''}`}>{SHORT[x]}</Link>)}</div>
       <h2 style={{ margin: '0 4px 8px' }}>{TITLE[kind]}</h2>
       {season && SEASON_NOTE[kind] && <p className="small muted" style={{ margin: '0 4px 8px' }}>{SEASON_NOTE[kind]}</p>}
+      <button className="btn block" style={{ marginBottom: 10 }} onClick={coach}>Coach-Vorschlag</button>
       {lc.home && <p className="small muted" style={{ margin: '0 4px 8px' }}>📍 {lc.home.name}: nur Material vor Ort.</p>}
       {slots.map((s) => {
         const isOpen = open === s.id;

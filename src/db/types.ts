@@ -106,7 +106,7 @@ export interface PlanItem {
   /** Bodenkontakte pro Satz, wenn die Wdh. sie nicht direkt angeben. */
   contacts?: number;
 }
-export interface PlanSession { key: string; name: string; legLoad?: Load; items: PlanItem[]; /** Dauer dieser Einheit, wenn sie von der Plan-Dauer abweicht. */ durationMin?: number }
+export interface PlanSession { key: string; name: string; legLoad?: Load; items: PlanItem[]; /** Dauer dieser Einheit, wenn sie von der Plan-Dauer abweicht. */ durationMin?: number; /** Video aus der Playlist als Grundlage (Nick, 24.12.), Übungen ergänzen es. */ video?: number }
 export interface Plan {
   id: string;
   name: string;
@@ -134,6 +134,12 @@ export interface Plan {
   related?: string[];
   /** Baukasten: Seite #/training/diy/<diy> statt Planseite. */
   diy?: 'upper' | 'legs' | 'core' | 'speed' | 'prehab' | 'zone2';
+  /** Einheiten sind feste Versionen nach Dauer (15/30/45, U = Urlaub). */
+  versions?: boolean;
+  /** Festes Wochentraining (jede Woche gleich). */
+  weekly?: boolean;
+  /** Ergänzungsplan: nicht durch die Wochentrainings abgedeckt. */
+  extra?: boolean;
   /** Videos aus der Playlist als Alternative je Einheit (n = Nummer in playlistPicks; sessions fehlt = alle). */
   videoPicks?: { n: number; sessions?: string[]; label?: string }[];
 }

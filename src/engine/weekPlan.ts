@@ -139,7 +139,7 @@ export function planDays(opts: {
   /** Art frei eingetragener Einheiten ohne Plan (Workout-ID → Art). */
   workoutKinds?: Map<number, Kind>;
   /** Darf der Plan genutzt werden (z. B. Equipment im Urlaub)? */
-  planOk?: (planId: string) => boolean;
+  planOk?: (planId: string, sessionKey?: string) => boolean;
   /** Zwei Wohnorte mit eigenem Material; planGear = Material je Plan. */
   homes?: Homes | null; planGear?: Map<string, Set<string>>;
   /** Videos aus der Playlist (als Alternative oder wenn kein Plan zum Material passt). */
@@ -260,7 +260,34 @@ export function planDays(opts: {
     const have = haveOf(d);
     const list: Candidate[] = [];
     if (opts.videoFirst?.includes(kind) && !opts.planOk) { const v = pickVideo(kind, d, st, avail); if (v) return v; }
-    if (kind === 'speed' && mode) {
+    /** Feste Versionen eines Wochentrainings (Nick, 24.12.): Standard zuerst, dann Urlaub, dann kurz. */
+    const ver = (planId: string, title: string, keys: string[]): Candidate[] => keys.map((k) => ({ kind, planId, sessionKey: k, title, minutes: Number(k) || 30 }));
+    const weekly = !!mode && plans.has('wk_upper_a');
+    if (weekly && kind === 'upper') {
+      const aDone = [...st.used].some((k) => k.startsWith('wk_upper_a')), bDone = [...st.used].some((k) => k.startsWith('wk_upper_b'));
+      const a = ver('wk_upper_a', 'Oberkörper Druck', ['30', 'U', '15']), b = ver('wk_upper_b', 'Oberkörper Zug', ['30', 'U', '15']);
+      list.push(...(aDone && !bDone ? [...b, ...a] : [...a, ...b]));
+    } else if (weekly && kind === 'core') {
+      list.push(...ver('wk_core', 'Rumpf', ['15', '30']));
+    } else if (weekly && kind === 'prehab') {
+      if (d.club) list.push({ kind, planId: 'fifa11_part2', sessionKey: 'A', title: 'FIFA 11+ Teil 2', minutes: 12 });
+      else list.push(...ver('wk_prehab', 'Prehab', ['15']), { kind, planId: 'fifa11_part2', sessionKey: 'A', title: 'FIFA 11+ Teil 2', minutes: 12 });
+    } else if (weekly && kind === 'legs') {
+      if (intenseOk(d)) {
+        if (opts.phase === 'prep' && !st.used.has('prep_stages')) {
+          const stage = prepStage(opts.prepWeek);
+          list.push({ kind, planId: 'prep_stages', sessionKey: stage, title: `Vorbereitung: ${stage === 'EARLY' ? 'früh' : stage === 'MID' ? 'Mitte' : 'spät'}`, minutes: 60 });
+        }
+        list.push(...ver('erg_legs', 'Ferien-Beine', ['30', '15']));
+      }
+      list.push(...ver('wk_legs', 'Beine leicht', ['30', 'U', '15']));
+    } else if (weekly && kind === 'speed') {
+      if (d.club && speedBeforeClub && mode === 'holiday') list.push({ kind, planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 });
+      else if (intenseOk(d)) list.push(...ver('erg_speed', 'Ferien-Speed', ['30', '15']));
+      if (hoursToMatch(at(d.date, 17)) >= 36) list.push({ kind, planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC', minutes: 15 });
+    } else if (weekly && kind === 'zone2') {
+      list.push(...ver('erg_cardio', 'Cardio', ['30', '15']));
+    } else if (kind === 'speed' && mode) {
       if (d.club && speedBeforeClub && mode === 'holiday') list.push({ kind, planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 });
       else if (intenseOk(d)) {
         const all: Candidate[] = [
@@ -324,7 +351,7 @@ export function planDays(opts: {
       const sm = plans.get(c0.planId)?.sessions.find((x) => x.key === c0.sessionKey)?.durationMin;
       const c = sm ? { ...c0, minutes: sm } : c0;
       if (c.minutes > avail) continue;
-      if (opts.planOk && !opts.planOk(c.planId)) continue;
+      if (opts.planOk && !opts.planOk(c.planId, plans.get(c.planId)?.versions ? c.sessionKey : undefined)) continue;
       if (!plans.has(c.planId)) continue;
       if (have && kind !== 'zone2' && !gearOk(opts.planGear?.get(c.planId), have, { club: !!d.club })) continue;
       return c;
@@ -516,7 +543,17 @@ export function planDays(opts: {
   }
 
   // Vereinstag ohne Einheit: optionale kurze Aktivierung vor dem Training
-  if (mode && plans.has('pre_activation')) for (const d of days) if (d.club && !d.match && !d.sessions.length) d.pre = { title: 'Aktivierung vor dem Training', planId: 'pre_activation', sessionKey: 'A', minutes: 8 };
+  if (mode && plans.has('pre_activation')) for (const d of days) if (d.club && !d.match && !d.sessions.some((x) => x.kind === 'prehab')) d.pre = { title: 'Pre-Training-Routine', planId: 'pre_activation', sessionKey: 'A', minutes: 8 };
+  // Oberkörper je Kalenderwoche in fester Reihenfolge: erst Druck, dann Zug (Nick, 24.12.: jede Woche gleich).
+  if (mode) {
+    const byWeek = new Map<string, PlannedSession[]>();
+    for (const d of days) for (const x of d.sessions) if (!x.done && !x.pinned && (x.planId === 'wk_upper_a' || x.planId === 'wk_upper_b')) {
+      const wk = dayKey(mondayOf(d.date)); byWeek.set(wk, [...(byWeek.get(wk) ?? []), x]);
+    }
+    for (const list of byWeek.values()) list.forEach((x, i) => { const a = i % 2 === 0; x.planId = a ? 'wk_upper_a' : 'wk_upper_b'; x.title = a ? 'Oberkörper Druck' : 'Oberkörper Zug'; });
+  }
+  // Spieltag: Pre-Match-Routine = FIFA 11+ Teil 1 und 3 (Ablauf auf der Spieltag-Seite).
+  if (mode) for (const d of days) if (d.match) d.pre = { title: 'Pre-Match-Routine · FIFA 11+ Teil 1 + 3', planId: 'matchday', sessionKey: '', minutes: 10 };
 
   // Hinweis zur Neuplanung
   let replanNote: string | undefined;
