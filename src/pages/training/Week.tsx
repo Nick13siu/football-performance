@@ -1,3 +1,5 @@
+import { effectiveType } from '../../engine/dayContext';
+import { setEventSkipped } from '../../ui/loadEvents';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { db } from '../../db/db';
@@ -195,8 +197,16 @@ export default function Week() {
                 <b>{isToday ? 'Heute' : i === 1 ? 'Morgen' : WD[d.date.getDay()]} {dm(d.date)}{d.minutes != null && <span className="small muted" style={{ fontWeight: 400 }}> · {d.minutes} Min Zeit</span>}</b>
                 <span className="row" style={{ gap: 6 }}>{d.place && <span className="pill">📍 {d.place}</span>}{d.pinned && ownPin(d.key) && <span className="pill" title="Von dir festgelegt">📌</span>}{d.tag && <span className="pill">{d.tag}</span>}</span>
               </div>
-              {d.match && <div className="small wk-ev match" style={{ marginTop: 6 }}>⚽ Spiel {time(d.match.start)}{d.match.title ? ` · ${d.match.title}` : ''}</div>}
-              {d.club && <div className="small wk-ev club" style={{ marginTop: 6 }}>👥 Vereinstraining {time(d.club.start)}{d.clubExpected ? ` · ${EXPECTED.find((x) => x.id === d.clubExpected)?.label}` : ''}</div>}
+              {d.match && <div className="small wk-ev match" style={{ marginTop: 6 }}>⚽ Spiel {time(d.match.start)}{d.match.title ? ` · ${d.match.title}` : ''}<button className="ev-x" onClick={() => setEventSkipped(d.match!.id!, true)}>Fällt aus</button></div>}
+              {d.club && <div className="small wk-ev club" style={{ marginTop: 6 }}>👥 Vereinstraining {time(d.club.start)}{d.clubExpected ? ` · ${EXPECTED.find((x) => x.id === d.clubExpected)?.label}` : ''}<button className="ev-x" onClick={() => setEventSkipped(d.club!.id!, true)}>Fällt aus</button></div>}
+              {/* Weitere SpielerPlus-Termine und eigene Absagen (Nick, 24.12.) */}
+              {data.events.filter((e) => dayKey(new Date(e.start)) === d.key).sort((a, b) => a.start.localeCompare(b.start)).map((e) => {
+                const t = effectiveType(e, data.ov);
+                const team = t === 'match' || t === 'club_training';
+                if (e.cancelled && team && e.skipReason === 'von dir abgesagt') return <div key={e.id} className="small wk-ev off" style={{ marginTop: 6 }}><s>{t === 'match' ? '⚽' : '👥'} {time(e.start)}</s> fällt aus<button className="ev-x" onClick={() => setEventSkipped(e.id!, false)}>Findet doch statt</button></div>;
+                if (e.cancelled || team) return null;
+                return <div key={e.id} className="small wk-ev other" style={{ marginTop: 6 }}>📅 {e.title} · {time(e.start)}</div>;
+              })}
               {d.pre && <div className="small" style={{ marginTop: 6 }}>Routine: <Link to={d.pre.planId === 'matchday' ? '/matchday' : `/training/plan/${d.pre.planId}`} style={{ textDecoration: 'underline' }}>{d.pre.title}</Link> · {d.pre.minutes} Min</div>}
               {d.fixed && (
                 <div className="notice" style={{ marginTop: 8 }}>

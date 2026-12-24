@@ -178,6 +178,8 @@ export function planDays(opts: {
   const cap = opts.prefs.capacity ?? DEFAULT_CAPACITY;
   const speedBeforeClub = opts.speedBeforeClub ?? true;
   const mode = opts.mode;
+  /** Ferien/Pause (nicht Vorbereitung): Volumen runter, Grundfitness halten (Nick, 24.12. 23:05) – Einheiten bis 30 Min, nur Prehab als zweite Einheit am Tag. */
+  const lowVol = mode === 'holiday' && opts.phase !== 'prep';
   const plans = new Map(opts.plans.map((p) => [p.id, p]));
   const videos = (opts.videos ?? []).filter((v) => v.kind && v.min);
   for (const v of videos) plans.set(videoId(v.n), videoPlan(v));
@@ -269,7 +271,7 @@ export function planDays(opts: {
     return { kind, planId: videoId(v.n), sessionKey: '', title: v.title, minutes: v.min! };
   };
   const candidateFor = (kind: Kind, d: PlanDay, st: State, short: boolean): Candidate | undefined => {
-    const avail = Math.min(d.minutes ?? Infinity, opts.maxSessionMin ?? Infinity);
+    const avail = Math.min(d.minutes ?? Infinity, opts.maxSessionMin ?? Infinity, lowVol ? 30 : Infinity);
     const have = haveOf(d);
     const list: Candidate[] = [];
     if (opts.videoFirst?.includes(kind) && !opts.planOk) { const v = pickVideo(kind, d, st, avail); if (v) return v; }
@@ -406,7 +408,7 @@ export function planDays(opts: {
     const already = st.sessions.get(d.key) ?? [];
     // Prehab (15 Min) darf zu einer anderen Einheit dazu, sonst eine Einheit pro Tag.
     // Mit Wochenrhythmus: an freien Tagen bis zu 2 Einheiten, die zweite nur Oberkörper, Rumpf oder Prehab (Nick, 23.12.).
-    const STACK: Kind[] = mode ? ['upper', 'core', 'prehab'] : ['prehab'];
+    const STACK: Kind[] = mode && !lowVol ? ['upper', 'core', 'prehab'] : ['prehab'];
     const stack = STACK.includes(kind) && already.length === 1 && already[0].kind !== kind && !d.club && (mode ? already[0].kind !== 'speed' || already[0].planId === 'running_technique' || already[0].planId.startsWith('video:') : already[0].kind !== 'prehab')
       && (mode ? !(kind === 'upper' && already[0].kind === 'upper') : true)
       && already[0].minutes + 15 <= (d.minutes ?? (mode ? 70 : Infinity));
@@ -512,7 +514,7 @@ export function planDays(opts: {
       else if (ty === 'club_training') { const x = clubIntensity(e, teamLoads, opts.expected) ?? 'normal'; points += cap[x]; }
     }
     const full = points >= cap.limit;
-    // Ferien (Nick, 24.12. 22:52): Peloton oder Läufe nur statt ausfallender Vereinstrainings (Standard 3 pro Woche).
+    // Ferien (Nick, 24.12. 22:52): Peloton oder Läufe nur statt ausfallender Vereinstrainings (höchstens 2, Erholung geht vor).
     const clubN = active.filter((e) => inWeek(e.start) && typeOf(e) === 'club_training').length;
     const target = mode === 'holiday' ? { ...opts.prefs.budget, zone2: Math.max(0, (opts.prefs.budget.zone2 ?? 0) - clubN) } : opts.prefs.budget;
     const done = zero();

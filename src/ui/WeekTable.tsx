@@ -24,19 +24,24 @@ export default function WeekTable() {
   const rows = week.map((date) => {
     const key = dayKey(date);
     const pd: PlanDay | undefined = days.find((d) => d.key === key);
-    const evs = data.events.filter((e) => !e.cancelled && dayKey(new Date(e.start)) === key);
+    const all = data.events.filter((e) => dayKey(new Date(e.start)) === key).sort((a, b) => a.start.localeCompare(b.start));
+    const evs = all.filter((e) => !e.cancelled);
     const match = evs.find((e) => effectiveType(e, data.ov) === 'match');
     const club = evs.find((e) => effectiveType(e, data.ov) === 'club_training');
+    // Weitere SpielerPlus-Termine (Nick, 24.12.) und abgesagte Team-Termine durchgestrichen.
+    const other = evs.filter((e) => !['match', 'club_training'].includes(effectiveType(e, data.ov)));
+    const off = all.filter((e) => e.cancelled && e.skipReason === 'von dir abgesagt' && ['match', 'club_training'].includes(effectiveType(e, data.ov)));
     // Vergangene Tage: erledigte Einheiten; heute und später: Plan.
     const done = data.workouts.filter((w) => w.finishedAt && dayKey(new Date(w.finishedAt)) === key && w.planId);
-    return { date, key, pd, match, club, done, past: key < today };
+    return { date, key, pd, match, club, other, off, done, past: key < today };
   });
   return (
-    <Link to="/training/week" className="card wt" aria-label="Diese Woche, zur Wochenansicht">
+    <div className="card wt">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 }}>
-        <h2 style={{ margin: 0 }}>Diese Woche</h2>
-        <span className="pill accent">{g.done}/{g.target}</span>
+        <Link to="/training/week" style={{ color: 'inherit', textDecoration: 'none' }}><h2 style={{ margin: 0 }}>Diese Woche ›</h2></Link>
+        <span className="row" style={{ gap: 6 }}><Link to="/calendar" className="pill" aria-label="Termine anpassen">✏️ Termine</Link><span className="pill accent">{g.done}/{g.target}</span></span>
       </div>
+      <Link to="/training/week" aria-label="Zur Wochenansicht" style={{ color: 'inherit', textDecoration: 'none', display: 'block' }}>
       <table className="wt-table">
         <tbody>{rows.map((r) => {
           const sessions = r.past ? [] : r.pd?.sessions ?? [];
@@ -47,6 +52,8 @@ export default function WeekTable() {
               <td>
                 {r.match && <span className="wt-chip match">⚽ Spiel {hm(r.match.start)}</span>}
                 {r.club && <span className="wt-chip club">👥 Training {hm(r.club.start)}</span>}
+                {r.off.map((e) => <span key={e.id} className="wt-chip off">{effectiveType(e, data.ov) === 'match' ? '⚽' : '👥'} fällt aus</span>)}
+                {r.other.map((e) => <span key={e.id} className="wt-chip other">📅 {e.title} {hm(e.start)}</span>)}
                 {r.pd?.fixed && !r.match && <span className="wt-chip fixed">🧘 {r.pd.fixed.title}</span>}
                 {sessions.map((s) => <span key={s.planId + s.title} className={`wt-chip${s.done ? ' done' : ''}`} style={{ '--k': KIND_STYLE[s.kind].color } as React.CSSProperties}>{s.done ? '✓' : KIND_STYLE[s.kind].icon} {s.title}</span>)}
                 {r.past && r.done.map((w) => <span key={w.id} className="wt-chip done">✓ {w.title}</span>)}
@@ -56,6 +63,7 @@ export default function WeekTable() {
           );
         })}</tbody>
       </table>
-    </Link>
+      </Link>
+    </div>
   );
 }

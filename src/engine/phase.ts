@@ -61,10 +61,11 @@ export const PHASES: Record<Phase, PhaseInfo> = {
   },
   break: {
     id: 'break', name: 'Pause (Winter oder Sommer)', focus: 'Erholen, dann Grundlagenausdauer und Kraft',
-    strength: 'Oberkörper 2× mit Rumpf, 1× intensiv', running: 'Peloton oder Lauf statt Vereinstraining (3× pro Woche)',
+    strength: 'Oberkörper 2× mit Rumpf, 1× intensiv', running: 'Peloton oder Lauf statt Vereinstraining (2× pro Woche)',
     extraPerWeek: 2, runsPerWeek: 2,
-    // Nick (24.12. 22:52): wie Saison, dazu Peloton oder Läufe statt der Vereinstrainings (bis 3× pro Woche).
-    budget: { speed: 1, legs: 0, upper: 2, zone2: 3, core: 0, prehab: 1 },
+    // Nick (24.12. 22:52): wie Saison, dazu Peloton oder Läufe statt der Vereinstrainings.
+    // 23:05: Volumen runter für Erholung, Grundfitness halten → höchstens 2 Ausdauereinheiten, Einheiten bis 30 Min.
+    budget: { speed: 1, legs: 0, upper: 2, zone2: 2, core: 0, prehab: 1 },
     points: [
       'Erste Woche locker: Regeneration, Mobility, Blackroll.',
       'Sommerpause nach Saisonende (meist Ende Mai): gute Zeit für den Halbmarathon-Plan und Ausgleichssport wie Schwimmen.',
@@ -82,8 +83,8 @@ export const PHASES: Record<Phase, PhaseInfo> = {
  */
 export type WeekMode = 'season' | 'holiday';
 /** Wochenbudget, wenn der Schalter „Ferien / spielfreie Woche“ in der Saison an ist (Planungsregel der App). */
-/** Nick (24.12. 22:52): wie Saison; jedes ausfallende Vereinstraining (Standard 3) wird zu Peloton oder Lauf. */
-export const HOLIDAY_BUDGET: Budget = { speed: 1, legs: 0, upper: 2, zone2: 3, core: 0, prehab: 1 };
+/** Nick (24.12.): wie Saison; ausfallende Vereinstrainings werden zu Peloton oder Lauf, Volumen reduziert (höchstens 2, je bis 30 Min). */
+export const HOLIDAY_BUDGET: Budget = { speed: 1, legs: 0, upper: 2, zone2: 2, core: 0, prehab: 1 };
 /** Ist der Ferien-Schalter heute an? until = letzter Tag (JJJJ-MM-TT). */
 export const holidayOn = (until: string | undefined, todayKey: string) => !!until && todayKey <= until;
 export function weekMode(phase: Phase, holiday: boolean): WeekMode {

@@ -101,15 +101,18 @@ describe('Ferien-Modus', () => {
     expect(all.filter((s) => s.kind === 'upper')).toHaveLength(2);
     expect(all.filter((s) => s.kind === 'prehab')).toHaveLength(1);
     expect(all.filter((s) => s.kind === 'legs')).toHaveLength(0);
-    expect(all.filter((s) => s.kind === 'zone2')).toHaveLength(3);
+    expect(all.filter((s) => s.kind === 'zone2')).toHaveLength(2);
+    // Volumen runter (Nick 23:05): Einheiten bis 30 Min, höchstens Prehab als zweite Einheit am Tag.
+    for (const s of all) expect(s.minutes).toBeLessThanOrEqual(30);
+    for (const d of r.days) expect(d.sessions.filter((s) => s.kind !== 'prehab').length).toBeLessThanOrEqual(1);
   });
   it('Ferien mit Vereinstraining: Zone 2 nur für die fehlenden Vereinstrainings', () => {
-    // Woche 4.–10.1.: 3 Vereinstrainings → kein Zusatzlauf; nur 1 Vereinstraining → 2 Läufe/Peloton.
+    // Woche 4.–10.1.: 3 Vereinstrainings → kein Zusatzlauf; nur 1 Vereinstraining → 1 Lauf/Peloton.
     const r = planDays({ ...base, horizon: 7, prefs: { budget: HOLIDAY_BUDGET }, phase: 'season', mode: 'holiday' });
     expect(r.weeks[0].budget.zone2).toBe(0);
     const one = planDays({ ...base, events: [ev('club_training', '2027-01-12', 19)], today: new Date(2027, 0, 11, 8), horizon: 7, prefs: { budget: HOLIDAY_BUDGET }, phase: 'season', mode: 'holiday' });
-    expect(one.weeks[0].budget.zone2).toBe(2);
-    expect(one.days.flatMap((d) => d.sessions).filter((s) => s.kind === 'zone2')).toHaveLength(2);
+    expect(one.weeks[0].budget.zone2).toBe(1);
+    expect(one.days.flatMap((d) => d.sessions).filter((s) => s.kind === 'zone2')).toHaveLength(1);
   });
 });
 

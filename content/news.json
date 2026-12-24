@@ -1,5 +1,12 @@
 [
   {
+    "id": "n-2026-12-24-ferien",
+    "date": "2026-12-24",
+    "title": "Ferien mit weniger Volumen, Termine absagen",
+    "text": "Ferien und Pause: höchstens 2× Peloton oder Lauf, Einheiten bis 30 Min, eine Einheit pro Tag plus Prehab. Alle SpielerPlus-Termine stehen jetzt in der Wochentabelle. Trainings, die nicht stattfinden: in der Woche auf „Fällt aus“ tippen.",
+    "to": "/training/week"
+  },
+  {
     "id": "n-2026-12-24-runde3b",
     "date": "2026-12-24",
     "title": "Intensiv auch mit Sprüngen, Ferien mit Peloton",
