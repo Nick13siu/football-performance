@@ -32,6 +32,8 @@ export function VerdictPill({ v, text }: { v: Verdict; text?: string }) {
 }
 
 export function VerdictBox({ ev }: { ev: Evaluation }) {
+  // „Passt heute“ + Warum nicht mehr zeigen (Nick, 24.12.); Vorsicht/ungünstig bleibt sichtbar.
+  if (ev.verdict === 'ok') return null;
   return (
     <div className={`notice ${ev.verdict === 'avoid' ? 'error' : ''}`} style={{ marginBottom: 12 }}>
       <div className="row" style={{ justifyContent: 'space-between', marginBottom: 6 }}><strong className="small">Warum?</strong><VerdictPill v={ev.verdict} /></div>

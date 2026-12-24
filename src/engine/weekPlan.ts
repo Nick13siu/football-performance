@@ -243,8 +243,8 @@ export function planDays(opts: {
   };
 
   /** Intensive Reize (Ferien-Modus): 48 h bis zum Spiel, kein Vereinstraining heute oder morgen (Nick, 23.12.). */
-  const intenseOk = (d: PlanDay) => {
-    if (mode === 'season') return false;
+  const intenseOk = (d: PlanDay, anyMode = false) => {
+    if (mode === 'season' && !anyMode) return false;
     const next = days[idx.get(d.key)! + 1];
     const clubTomorrow = next ? !!next.club : clubs.some((c) => dayKey(new Date(c.start)) === dayKey(new Date(d.date.getFullYear(), d.date.getMonth(), d.date.getDate() + 1)));
     return !d.club && !clubTomorrow && hoursToMatch(at(d.date, 17)) >= 48;
@@ -296,14 +296,15 @@ export function planDays(opts: {
       list.push(...ver('wk_legs', 'Beine leicht', ['30', 'U', '15']));
     } else if (weekly && kind === 'speed') {
       if (d.club && speedBeforeClub && mode === 'holiday') list.push({ kind, planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 });
-      else if (intenseOk(d)) list.push(...ver('erg_speed', 'Explosivkraft', ['30', '15']));
-      // Intensiv ohne Sprünge (Nick, 24.12.: immer 1× intensiv, z. B. HIIT oder Muay Thai), auch in der Saison:
+      // Intensiv (Nick, 24.12.: immer 1×, HIIT, Explosivkraft oder Muay Thai; 22:52: darf auch mit Sprüngen sein), auch in der Saison:
       // nicht am Vereinstag, nicht am Tag nach dem Spiel, mindestens 48 h bis zum Spiel (Planungsregel der App).
       if (!d.club && !mdPlus1.has(d.key) && hoursToMatch(at(d.date, 17)) >= 48) {
         const have = haveOf(d);
-        for (const v of videos.filter((x) => x.kind === 'speed' && x.area === 'cardio' && x.min! <= avail && (!have || (x.gear ?? []).every((q) => have.has(q))) && !st.used.has(videoId(x.n))).sort((a, b) => Number(!!a.hard) - Number(!!b.hard) || (a.min! - b.min!))) {
-          list.push({ kind, planId: videoId(v.n), sessionKey: '', title: v.title, minutes: v.min! });
-        }
+        const vids = videos.filter((x) => x.kind === 'speed' && x.min! >= 15 && x.min! <= avail && (!have || (x.gear ?? []).every((q) => have.has(q))) && !st.used.has(videoId(x.n))).sort((a, b) => a.min! - b.min!)
+          .map((v): Candidate => ({ kind, planId: videoId(v.n), sessionKey: '', title: v.title, minutes: v.min! }));
+        // Explosivkraft (mit Sprüngen) zusätzlich nur ohne Vereinstraining morgen; Ferien zuerst, Saison nach den Videos.
+        const erg = intenseOk(d, true) ? ver('erg_speed', 'Explosivkraft', ['30', '15']) : [];
+        list.push(...(mode === 'season' ? [...vids, ...erg] : [...erg, ...vids]));
       }
     } else if (weekly && kind === 'zone2') {
       list.push({ kind, planId: 'erg_cardio', sessionKey: '30', title: 'Laufen locker', minutes: 30 }, { kind, planId: 'erg_cardio', sessionKey: '45', title: 'Peloton 4 × 4', minutes: 45 }, { kind, planId: 'erg_cardio', sessionKey: '15', title: 'Peloton 15/15', minutes: 15 },
@@ -511,7 +512,9 @@ export function planDays(opts: {
       else if (ty === 'club_training') { const x = clubIntensity(e, teamLoads, opts.expected) ?? 'normal'; points += cap[x]; }
     }
     const full = points >= cap.limit;
-    const target = opts.prefs.budget;
+    // Ferien (Nick, 24.12. 22:52): Peloton oder Läufe nur statt ausfallender Vereinstrainings (Standard 3 pro Woche).
+    const clubN = active.filter((e) => inWeek(e.start) && typeOf(e) === 'club_training').length;
+    const target = mode === 'holiday' ? { ...opts.prefs.budget, zone2: Math.max(0, (opts.prefs.budget.zone2 ?? 0) - clubN) } : opts.prefs.budget;
     const done = zero();
     for (const w of finished) if (inWeek(w.finishedAt!)) { const k = workoutKind(w, opts.workoutKinds); if (k) done[k]++; }
     // Festgelegte Einheiten (eigene und Montags-Vorbefüllung) zählen als eingeplant, nicht als erledigt.

@@ -32,11 +32,12 @@ export interface PhaseInfo {
 export const PHASES: Record<Phase, PhaseInfo> = {
   prep: {
     id: 'prep', name: 'Vorbereitung', focus: 'Grundlagen und Kraft aufbauen, Schnelligkeit vorbereiten',
-    strength: '2 Krafteinheiten pro Woche', running: 'Laufen steckt im Vereinstraining',
+    strength: 'Oberkörper 2× mit Rumpf, 1× intensiv', running: 'Laufen steckt im Vereinstraining',
     extraPerWeek: 3, runsPerWeek: 0,
     // Mit Vereinstraining kleiner als in der Pause (Nick, 23.12.); intensive Reize nur an freien Tagen mit Abstand.
     // Nick (24.12. 22:27): immer 2× Oberkörper (mit Rumpf), 1× intensiv, Prehab; Recovery dazu.
-    budget: { speed: 1, legs: 1, upper: 2, zone2: 0, core: 0, prehab: 1 },
+    // Nick (24.12. 22:52): Vorbereitung genauso wie Saison (2× Oberkörper, 1× intensiv, Prehab, Recovery).
+    budget: { speed: 1, legs: 0, upper: 2, zone2: 0, core: 0, prehab: 1 },
     points: [
       '2 Krafteinheiten pro Woche für Zuwächse (Silva 2015).',
       'Schnelligkeit S1 → S2 → S3 der Reihe nach, nicht am Tag vor einem Testspiel.',
@@ -60,9 +61,10 @@ export const PHASES: Record<Phase, PhaseInfo> = {
   },
   break: {
     id: 'break', name: 'Pause (Winter oder Sommer)', focus: 'Erholen, dann Grundlagenausdauer und Kraft',
-    strength: '2 Krafteinheiten pro Woche', running: '2 Läufe pro Woche, mit Laufziel mehr',
+    strength: 'Oberkörper 2× mit Rumpf, 1× intensiv', running: 'Peloton oder Lauf statt Vereinstraining (3× pro Woche)',
     extraPerWeek: 2, runsPerWeek: 2,
-    budget: { speed: 1, legs: 2, upper: 2, zone2: 2, core: 0, prehab: 1 },
+    // Nick (24.12. 22:52): wie Saison, dazu Peloton oder Läufe statt der Vereinstrainings (bis 3× pro Woche).
+    budget: { speed: 1, legs: 0, upper: 2, zone2: 3, core: 0, prehab: 1 },
     points: [
       'Erste Woche locker: Regeneration, Mobility, Blackroll.',
       'Sommerpause nach Saisonende (meist Ende Mai): gute Zeit für den Halbmarathon-Plan und Ausgleichssport wie Schwimmen.',
@@ -80,7 +82,8 @@ export const PHASES: Record<Phase, PhaseInfo> = {
  */
 export type WeekMode = 'season' | 'holiday';
 /** Wochenbudget, wenn der Schalter „Ferien / spielfreie Woche“ in der Saison an ist (Planungsregel der App). */
-export const HOLIDAY_BUDGET: Budget = { speed: 1, legs: 2, upper: 2, zone2: 1, core: 0, prehab: 1 };
+/** Nick (24.12. 22:52): wie Saison; jedes ausfallende Vereinstraining (Standard 3) wird zu Peloton oder Lauf. */
+export const HOLIDAY_BUDGET: Budget = { speed: 1, legs: 0, upper: 2, zone2: 3, core: 0, prehab: 1 };
 /** Ist der Ferien-Schalter heute an? until = letzter Tag (JJJJ-MM-TT). */
 export const holidayOn = (until: string | undefined, todayKey: string) => !!until && todayKey <= until;
 export function weekMode(phase: Phase, holiday: boolean): WeekMode {

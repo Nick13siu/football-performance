@@ -74,7 +74,7 @@ const HARD_CARDIO = new Set(['peloton_4x4', 'peloton_15_15', 'int_4x4', 'int_15_
 /** In der Saison hinten einsortiert und nicht im Coach-Vorschlag. Wählbar bleibt alles (Nick, 24.12.: harte Beinkraft auch in der Saison, wenn es passt). */
 export function seasonBlocked(kind: DiyKind, e: Pick<Exercise, 'id' | 'impact' | 'legLoad'>): boolean {
   if (kind === 'legs') return isJump(e);
-  if (kind === 'speed') return isJump(e) || e.legLoad === 'high';
+  // Intensiv darf auch mit Sprüngen sein (Nick, 24.12. 22:52).
   if (kind === 'zone2') return e.legLoad === 'high' || HARD_CARDIO.has(e.id);
   return false;
 }
