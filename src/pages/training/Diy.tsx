@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
 import type { Exercise } from '../../db/types';
@@ -49,7 +49,9 @@ export default function Diy() {
     for (const l of await db.setLogs.toArray()) { const at = done.get(l.workoutId); if (at && (!m.has(l.exerciseId) || m.get(l.exerciseId)! < at)) m.set(l.exerciseId, at); }
     return m;
   }, []);
-  const [open, setOpen] = useState<string | null>(null);
+  const [sp] = useSearchParams();
+  // Von der „Ich“-Figur: passenden Bereich gleich öffnen.
+  const [open, setOpen] = useState<string | null>(sp.get('slot'));
   const [tab, setTab] = useState<'ex' | 'video'>('ex');
   if (!exercises || !saved || !lc || !eq || !wm || !last || vac === undefined) return null;
   // Urlaub: nur das Urlaubs-Material (wie im Wochenplan), sonst Material am Ort.
