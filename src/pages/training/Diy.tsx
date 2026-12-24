@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
@@ -46,10 +46,30 @@ export default function Diy() {
     for (const l of await db.setLogs.toArray()) { const at = done.get(l.workoutId); if (at && (!m.has(l.exerciseId) || m.get(l.exerciseId)! < at)) m.set(l.exerciseId, at); }
     return m;
   }, []);
-  const [sp] = useSearchParams();
+  const [sp, setSp] = useSearchParams();
   // Von der „Ich“-Figur: passenden Bereich gleich aufklappen.
   const [more, setMore] = useState<string | null>(sp.get('slot'));
   const [moreVid, setMoreVid] = useState(false);
+  // Aus der Woche: Einheit (Video + Übungen) in den DIY-Rahmen übernehmen, danach frei tauschbar.
+  const from = sp.get('from');
+  useEffect(() => {
+    if (!from || !saved || !frames) return;
+    (async () => {
+      const [pid, key] = from.split(':');
+      const pl = await db.plans.get(pid);
+      const ses = pl?.sessions.find((x) => x.key === key) ?? pl?.sessions[0];
+      if (ses) {
+        const next: DiySelection = {};
+        for (const it of ses.items) { const slot = DIY_SLOTS[kind].find((x) => x.ids.includes(it.exerciseId) && !next[x.id]); if (slot) next[slot.id] = { type: 'ex', id: it.exerciseId }; }
+        const vids = ses.video != null ? [ses.video] : [];
+        const v = PICKS.find((p) => p.n === ses.video);
+        await db.settings.put({ key: FRAME_KEY, value: { ...frames, [kind]: { mode: vids.length ? (v && (pickMinutes(v) ?? 0) >= 25 ? 'long' : 'short') : 'none', videos: vids } } });
+        await db.settings.put({ key: KEY, value: { ...saved, [kind]: next } });
+      }
+      sp.delete('from'); setSp(sp, { replace: true });
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [from, !!saved, !!frames, kind]);
   if (!exercises || !saved || !frames || !lc || !eq || !wm || !last || vac === undefined) return null;
   // Urlaub: nur das Urlaubs-Material (wie im Wochenplan), sonst Material am Ort.
   const vacOn = isVacationActive(vac);

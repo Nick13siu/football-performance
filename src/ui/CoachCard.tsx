@@ -10,6 +10,7 @@ import { dayKey } from '../engine/weekPlan';
 import { effectiveBudget, useTrainingPrefs } from './useTrainingPrefs';
 import { isVacationActive, vacationPlanOk } from './useVacation';
 import { useLoadContext } from './useTraining';
+import WeekPrefill from './WeekPrefill';
 import { setEventSkipped } from './loadEvents';
 
 const DOT: Record<string, string> = { green: 'var(--ok)', yellow: 'var(--warn)', red: 'var(--danger)', sick: 'var(--danger)' };
@@ -45,6 +46,7 @@ export default function CoachCard() {
   const matchSoon = match?.id != null && new Date(match.start).getTime() - now.getTime() < 3 * 864e5;
   return (
     <div className="card coach" id="today">
+      <WeekPrefill days={days} pins={data.pins} />
       <div className="hero-top">
         {rd && rd.level !== 'green' && <Link to="/health" className="hero-status"><span className="dot" style={{ background: DOT[rd.level] }} />{LEVEL_LABEL[rd.level]}</Link>}
         {!rd && <Link to="/health" className="hero-status muted"><span className="dot" style={{ background: 'var(--border)' }} />Check-in offen</Link>}

@@ -16,6 +16,8 @@ import { savePins, setExpected } from '../../ui/weekPins';
 import { activeChoice, computeWeekPlan, useWeekPlanData, VIDEOS } from '../../ui/useWeekPlan';
 import WeekChoice from '../../ui/WeekChoice';
 import { MotivationCard } from '../../ui/MotivationCards';
+import WeekPrefill from '../../ui/WeekPrefill';
+import { replanWeek } from '../../ui/weekPins';
 import { useLoadContext } from '../../ui/useTraining';
 
 /** Wie auf der Pläne-Seite: grüner Punkt, sonst „Eingeschränkt“ / „Heute nicht“. */
@@ -67,7 +69,9 @@ export default function Week() {
   const todayKey = days[0].key;
   const briefing = days.slice(0, 7).filter((d) => d.club);
   const openBrief = briefing.filter((d) => !d.clubExpected).length;
-  const pinnedInView = days.some((d) => d.pinned);
+  // Eigene Festlegungen (nicht die Montags-Vorbefüllung)
+  const ownPin = (k: string) => { const v = data.pins[k]; return !!v && !(Array.isArray(v) && v.every((x) => x.auto)); };
+  const pinnedInView = days.some((d) => d.pinned && ownPin(d.key));
 
   const toPin = (s: PlannedSession | undefined, target: PlanDay): Pin | 'none' => {
     if (!s) return 'none';
@@ -92,13 +96,14 @@ export default function Week() {
   };
   const unpin = async () => {
     const next: Pins = { ...data.pins };
-    days.forEach((d) => delete next[d.key]);
+    days.forEach((d) => { if (ownPin(d.key)) delete next[d.key]; });
     await savePins(next, todayKey);
     setSwapMsg(null);
   };
 
   return (
     <>
+      <WeekPrefill days={days} pins={data.pins} />
       <TrainingTabs />
       <div className="card">
         <h2>Deine nächsten 10 Tage</h2>
@@ -154,7 +159,7 @@ export default function Week() {
             <div className="card week-day" style={isToday ? { borderColor: 'var(--accent)' } : undefined}>
               <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
                 <b>{isToday ? 'Heute' : i === 1 ? 'Morgen' : WD[d.date.getDay()]} {dm(d.date)}{d.minutes != null && <span className="small muted" style={{ fontWeight: 400 }}> · {d.minutes} Min Zeit</span>}</b>
-                <span className="row" style={{ gap: 6 }}>{d.place && <span className="pill">📍 {d.place}</span>}{d.pinned && <span className="pill" title="Von dir festgelegt">📌</span>}{d.tag && <span className="pill">{d.tag}</span>}</span>
+                <span className="row" style={{ gap: 6 }}>{d.place && <span className="pill">📍 {d.place}</span>}{d.pinned && ownPin(d.key) && <span className="pill" title="Von dir festgelegt">📌</span>}{d.tag && <span className="pill">{d.tag}</span>}</span>
               </div>
               {d.match && <div className="small" style={{ marginTop: 6 }}>⚽ Spiel {time(d.match.start)}{d.match.title ? ` · ${d.match.title}` : ''}</div>}
               {d.club && <div className="small" style={{ marginTop: 6 }}>👥 Vereinstraining {time(d.club.start)}{d.clubExpected ? ` · ${EXPECTED.find((x) => x.id === d.clubExpected)?.label}` : ''}</div>}
@@ -177,7 +182,7 @@ export default function Week() {
                         : <button className="linklike" onClick={() => setOpen(open === k ? null : k)} style={{ textAlign: 'left', fontWeight: 700 }}>{s.title} {open === k ? '▴' : '▾'}</button>}
                       {s.done ? <span className="small muted">erledigt</span> : <VerdictMark v={s.verdict} />}
                     </div>
-                    {!s.done && <div className="small muted"><span className="nowrap">{s.minutes} Min</span>{legOf(s.planId, s.sessionKey) ? ` · Beine ${legOf(s.planId, s.sessionKey)}` : ''}{s.videos?.length || baseVideoOf(s.planId, s.sessionKey) != null ? <> · <span className="nowrap">▶ Video</span></> : ''}{d.club && (s.planId === 'speed_pre_training' || s.kind === 'prehab') ? ' · vor dem Training' : ''}{s.pinned ? ' · 📌' : ''}</div>}
+                    {!s.done && <div className="small muted"><span className="nowrap">{s.minutes} Min</span>{legOf(s.planId, s.sessionKey) ? ` · Beine ${legOf(s.planId, s.sessionKey)}` : ''}{s.videos?.length || baseVideoOf(s.planId, s.sessionKey) != null ? <> · <span className="nowrap">▶ Video</span></> : ''}{d.club && (s.planId === 'speed_pre_training' || s.kind === 'prehab') ? ' · vor dem Training' : ''}{s.pinned && !s.auto ? ' · 📌' : ''}</div>}
                     {open === k && <ul style={{ margin: '6px 0', paddingLeft: 18 }}>{s.reasons.map((r, j) => <li key={j} className="small muted">{r}</li>)}</ul>}
                     {!s.done && s.planId.startsWith('video:') && (
                       <>
@@ -190,9 +195,11 @@ export default function Week() {
                     )}
                     {!s.done && s.planId && !s.planId.startsWith('video:') && (
                       <div className="row" style={{ marginTop: 6 }}>
-                        {isToday && <button className="btn primary" onClick={() => start(s.planId, s.sessionKey)}>Starten</button>}
-                        <Link className="btn" to={`/training/plan/${s.planId}`}>Plan ansehen</Link>
-                        {(DIY_KINDS as string[]).includes(s.kind) && !s.planId.startsWith('diy_') && <Link className="btn" to={`/training/diy/${s.kind}`}>DIY</Link>}
+                        {(DIY_KINDS as string[]).includes(s.kind)
+                          // Jeder Tag öffnet direkt im DIY, vorbefüllt mit Video und Übungen der Einheit (Nick, 24.12.).
+                          ? <Link className={`btn ${isToday ? 'primary' : ''}`} style={{ flex: 1 }} to={`/training/diy/${s.kind}${s.planId.startsWith('diy_') ? '' : `?from=${s.planId}:${s.sessionKey}`}`}>{isToday ? 'Öffnen' : 'Ansehen'}</Link>
+                          : isToday && <button className="btn primary" onClick={() => start(s.planId, s.sessionKey)}>Starten</button>}
+                        <Link className="btn" to={`/training/plan/${s.planId}`}>Plan</Link>
                       </div>
                     )}
                     {!s.done && baseVideoOf(s.planId, s.sessionKey) != null && (() => { const v = PICKS.find((x) => x.n === baseVideoOf(s.planId, s.sessionKey)); return v ? <div className="small" style={{ marginTop: 6 }}>▶ Basis: <span className="nowrap">{pickLabel(v)}</span></div> : null; })()}
@@ -202,16 +209,17 @@ export default function Week() {
                   </div>
                 );
               })}
-              {!d.fixed && d.sessions.length === 0 && <div className="small muted" style={{ marginTop: 6 }}>{d.pinned ? 'Von dir freigehalten.' : d.club ? (d.pre ? '' : 'Nur Vereinstraining.') : d.minutes === 0 ? 'Keine Zeit eingeplant.' : 'Frei / Erholung.'}</div>}
+              {!d.fixed && d.sessions.length === 0 && <div className="small muted" style={{ marginTop: 6 }}>{d.pinned && ownPin(d.key) ? 'Von dir freigehalten.' : d.club ? (d.pre ? '' : 'Nur Vereinstraining.') : d.minutes === 0 ? 'Keine Zeit eingeplant.' : 'Frei / Erholung.'}</div>}
               {d.doneTitles.length > 0 && !d.sessions.some((s) => s.done) && <div className="small" style={{ marginTop: 8, color: 'var(--ok)' }}>✓ Erledigt: {d.doneTitles.join(', ')}</div>}
               {isToday && canSwap && <button className="btn block" style={{ marginTop: 10 }} onClick={swap}>⇄ Heute mit morgen tauschen</button>}
               {isToday && swapMsg && <div className="notice small" style={{ marginTop: 8, borderColor: swapMsg.bad ? 'var(--danger)' : undefined }}>{swapMsg.text.map((t, j) => <div key={j}>{t}</div>)}</div>}
-              {isToday && pinnedInView && <button className="linklike small" style={{ marginTop: 8, textDecoration: 'underline' }} onClick={unpin}>Festlegungen aufheben, wieder automatisch planen</button>}
+              {isToday && pinnedInView && <button className="linklike small" style={{ marginTop: 8, textDecoration: 'underline', display: 'block' }} onClick={unpin}>Festlegungen aufheben, wieder automatisch planen</button>}
             </div>
           </div>
         );
       })}
 
+      {Object.values(data.pins).some((v) => Array.isArray(v) && v.some((x) => x.auto)) && <button className="btn block" style={{ marginBottom: 10 }} onClick={() => replanWeek(data.pins, todayKey)}>Woche neu planen</button>}
       <details className="card" style={{ padding: '12px 16px' }}>
         <summary><b>Andere Wochen-Vorschläge</b></summary>
         <WeekChoice data={data} prefs={prefs} phase={ph.phase} base={baseBudget} planOk={planOk} />

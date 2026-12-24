@@ -95,7 +95,7 @@ export default function MuscleFigure() {
     <div className="card mf">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
         <h2 style={{ margin: 0 }}>Ich</h2>
-        <span className="small muted mf-legend"><i className="dot red" />{count('red')} <i className="dot yellow" />{count('yellow')} <i className="dot green" />{count('green')}</span>
+        <span className="small muted mf-legend"><i className="mf-dot red" />{count('red')} <i className="mf-dot yellow" />{count('yellow')} <i className="mf-dot green" />{count('green')}</span>
       </div>
       <div className="mf-figs">
         <Figure shapes={FRONT} states={states} sel={sel} onPick={(m) => setSel(sel === m ? null : m)} label="Vorne" />

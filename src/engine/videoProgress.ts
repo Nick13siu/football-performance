@@ -21,7 +21,7 @@ export function videoLevel(rpes: number[]): number {
 /** RPE-Werte der abgeschlossenen Einheiten mit diesem Video, älteste zuerst. */
 export function videoRpes(n: number, plans: Plan[], workouts: Workout[], excludeId?: number): number[] {
   const withVideo = new Set(plans.flatMap((p) => p.sessions.filter((s) => s.video === n).map((s) => `${p.id}:${s.key}`)));
-  return workouts.filter((w) => w.finishedAt && w.id !== excludeId && w.rpe != null && withVideo.has(`${w.planId}:${w.sessionKey}`))
+  return workouts.filter((w) => w.finishedAt && w.id !== excludeId && w.rpe != null && (withVideo.has(`${w.planId}:${w.sessionKey}`) || !!w.videos?.includes(n)))
     .sort((a, b) => a.finishedAt!.localeCompare(b.finishedAt!)).map((w) => w.rpe!);
 }
 

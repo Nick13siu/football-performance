@@ -185,7 +185,7 @@ details.card[open] > summary::after { content: ' ▴'; }
 @keyframes mf-pulse { 50% { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .mf-g, .mf-g.red { animation: none; } }
 .mf-legend { display: inline-flex; align-items: center; gap: 4px; }
-.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-left: 6px; }
-.dot.red { background: var(--danger); } .dot.yellow { background: var(--warn); } .dot.green { background: var(--ok); }
+.mf-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-left: 6px; }
+.mf-dot.red { background: var(--danger); } .mf-dot.yellow { background: var(--warn); } .mf-dot.green { background: var(--ok); }
 .mf-info { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
 .quote { margin: 0 4px 10px; font-size: 15px; font-style: italic; color: var(--muted); }

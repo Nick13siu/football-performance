@@ -17,3 +17,12 @@ export async function setExpected(eventId: number, expected: Expected | undefine
   else if (expected) await db.eventOverrides.add({ eventId, expected });
 }
 
+
+export const PREFILL_KEY = 'weekPrefill';
+/** Vorbefüllung verwerfen und die Woche frisch planen lassen (eigene Festlegungen bleiben). */
+export async function replanWeek(pins: Pins, todayKey: string) {
+  const next: Pins = {};
+  for (const [k, v] of Object.entries(pins)) if (!(Array.isArray(v) && v.every((x) => x.auto))) next[k] = v;
+  await savePins(next, todayKey);
+  await db.settings.delete(PREFILL_KEY);
+}

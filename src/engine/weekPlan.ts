@@ -18,6 +18,8 @@ export interface PlannedSession {
   pinned?: boolean;
   /** Schon erledigt (heute). */
   done?: boolean;
+  /** Aus der Montags-Vorbefüllung. */
+  auto?: boolean;
   /** Passende Videos aus der Playlist als Alternative (gleiche Art, Material, Zeit, Spielabstand). */
   videos?: VideoRef[];
   /** Material unbekannt (nur bei Video-Einheiten). */
@@ -39,9 +41,9 @@ export function videoPlan(v: VideoPick): Plan {
     sessions: [{ key: '', name: v.title, items: [] }],
   } as Plan;
 }
-export interface Pin { planId: string; sessionKey: string; kind: Kind; title: string; minutes: number }
-/** Festgelegte Tage: Einheit oder 'none' (bewusst frei). Schlüssel = Datum JJJJ-MM-TT. */
-export type Pins = Record<string, Pin | 'none'>;
+export interface Pin { planId: string; sessionKey: string; kind: Kind; title: string; minutes: number; /** Von der Montags-Vorbefüllung (nicht von dir). */ auto?: boolean }
+/** Festgelegte Tage: Einheit(en) oder 'none' (bewusst frei). Schlüssel = Datum JJJJ-MM-TT. */
+export type Pins = Record<string, Pin | Pin[] | 'none'>;
 export interface PlanDay {
   date: Date;
   key: string;
@@ -459,7 +461,8 @@ export function planDays(opts: {
     const p = pins[d.key];
     if (!p || (d.key === todayKey && doneToday.length)) continue;
     d.pinned = true;
-    if (p !== 'none' && plans.has(p.planId)) { commit(state, d, p, 'ok', [], true); pinnedKeys.push(d.key); }
+    const list = p === 'none' ? [] : Array.isArray(p) ? p : [p];
+    for (const x of list) if (plans.has(x.planId)) { commit(state, d, x, 'ok', [], true); if (!pinnedKeys.includes(d.key)) pinnedKeys.push(d.key); }
   }
 
   // Wochen in der Vorschau
@@ -482,12 +485,14 @@ export function planDays(opts: {
     const target = opts.prefs.budget;
     const done = zero();
     for (const w of finished) if (inWeek(w.finishedAt!)) { const k = workoutKind(w, opts.workoutKinds); if (k) done[k]++; }
-    for (const k of pinnedKeys) if (wdays.some((d) => d.key === k)) for (const s of st.sessions.get(k) ?? []) if (s.pinned) done[s.kind]++;
+    // Festgelegte Einheiten (eigene und Montags-Vorbefüllung) zählen als eingeplant, nicht als erledigt.
+    const pinnedN = zero();
+    for (const k of pinnedKeys) if (wdays.some((d) => d.key === k)) for (const s of st.sessions.get(k) ?? []) if (s.pinned && !s.done) pinnedN[s.kind]++;
     const budget: Budget & { mobility: number } = full
       ? { speed: 0, legs: 0, zone2: 0, core: 0, prehab: Math.min(1, target.prehab ?? 0), upper: Math.min(2, Math.max(1, target.upper)), mobility: 1 }
       : { ...target, mobility: 0 };
     const remaining = zero();
-    for (const k of ALL_KINDS) remaining[k] = Math.max(0, (budget[k] ?? 0) - done[k]);
+    for (const k of ALL_KINDS) remaining[k] = Math.max(0, (budget[k] ?? 0) - done[k] - pinnedN[k]);
     // Angeschnittene Folgewoche: nur anteilig vorplanen
     const partial = wdays.length < 7 && wk !== weekKeys[0];
     if (partial) {
@@ -515,7 +520,7 @@ export function planDays(opts: {
     }
     st = chosen.s;
     const planned = zero();
-    for (const d of wdays) for (const s of st.sessions.get(d.key) ?? []) if (!s.done && !s.pinned) planned[s.kind]++;
+    for (const d of wdays) for (const s of st.sessions.get(d.key) ?? []) if (!s.done) planned[s.kind]++;
     weeks.push({ key: wk, monday, points, limit: cap.limit, full, budget, target, done, planned, partial, missing: chosen.miss });
   }
 

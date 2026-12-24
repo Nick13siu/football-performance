@@ -1,5 +1,12 @@
 [
   {
+    "id": "n-2026-12-24-prefill",
+    "date": "2026-12-24",
+    "title": "Woche füllt sich selbst",
+    "text": "Beim ersten Öffnen der Woche plant die App bis Sonntag aus deinen SpielerPlus-Terminen. Ändert sich ein Termin, plant sie den Rest neu. Jeder Tag öffnet direkt im DIY.",
+    "to": "/training/week"
+  },
+  {
     "id": "n-2026-12-24-diy-frame",
     "date": "2026-12-24",
     "title": "DIY mit Video-Basis",
