@@ -8,31 +8,32 @@ import type { BudgetKind, WeekMode } from './phase';
  */
 export type DiyKind = BudgetKind;
 export const DIY_KINDS: DiyKind[] = ['upper', 'legs', 'core', 'speed', 'prehab', 'zone2'];
-export const DIY_TITLE: Record<DiyKind, string> = { upper: 'Oberkörper DIY', legs: 'Beine DIY', core: 'Rumpf DIY', speed: 'Speed DIY', prehab: 'Schutz DIY', zone2: 'Cardio DIY' };
+export const DIY_TITLE: Record<DiyKind, string> = { upper: 'Oberkörper DIY', legs: 'Beine DIY', core: 'Rumpf DIY', speed: 'Speed DIY', prehab: 'Schutz DIY', zone2: 'Laufen & Peloton DIY' };
 export const isDiyKind = (k: string | undefined): k is DiyKind => !!k && (DIY_KINDS as string[]).includes(k);
+/** Reihenfolge in ids = Wirksamkeit laut App (Nick, 24.12.: „Die effektiveren haben Vorrang“): belastbare Grundübungen zuerst, Band-Varianten danach. Planungsregel der App. */
 export interface DiySlot { id: string; name: string; optional?: boolean; ids: string[]; muscles: string[]; side?: 'push' | 'pull' }
 
 export const DIY_SLOTS: Record<DiyKind, DiySlot[]> = {
   upper: [
-    { id: 'chest', name: 'Brust / Druck horizontal', side: 'push', muscles: ['chest'], ids: ['pushup', 'weighted_pushup', 'deficit_pushup', 'feet_elevated_pushup', 'db_floor_press', 'band_chest_press', 'band_pushup', 'band_chest_fly', 'plyo_pushup'] },
-    { id: 'back', name: 'Rücken / Zug', side: 'pull', muscles: ['back'], ids: ['pullup', 'chinup', 'weighted_pullup', 'negative_pullup', 'band_assisted_pullup', 'db_row', 'band_row', 'band_seated_row', 'band_single_arm_pulldown', 'band_lat_pull_hinged', 'band_straight_arm_pulldown'] },
-    { id: 'shoulder', name: 'Schultern / Druck vertikal', side: 'push', muscles: ['shoulders'], ids: ['db_shoulder_press', 'pike_pushup', 'band_shoulder_press', 'db_lateral_raise', 'band_front_lateral_raise', 'push_press'] },
-    { id: 'rear', name: 'Hintere Schulter / Haltung', side: 'pull', muscles: [], ids: ['band_face_pull', 'band_pull_apart', 'band_external_rotation', 'band_bent_over_raise', 'scapular_pullup', 'dead_hang'] },
-    { id: 'arms', name: 'Arme (Bizeps / Trizeps)', optional: true, muscles: ['biceps', 'triceps'], ids: ['db_curl', 'band_curl', 'chinup', 'close_pushup', 'db_overhead_ext', 'band_triceps_pushdown', 'band_triceps_kickback', 'band_overhead_ext'] },
-    { id: 'core', name: 'Rumpf / Anti-Rotation', muscles: ['core', 'abs'], ids: ['band_pallof_press', 'side_plank', 'dead_bug', 'ab_wheel', 'ab_wheel_oblique', 'plank', 'band_reverse_woodchop', 'hollow_hold', 'hanging_knee_raise', 'farmer_carry'] },
+    { id: 'chest', name: 'Brust / Druck horizontal', side: 'push', muscles: ['chest'], ids: ['weighted_pushup', 'deficit_pushup', 'pushup', 'feet_elevated_pushup', 'db_floor_press', 'band_pushup', 'band_chest_press', 'band_chest_fly', 'plyo_pushup'] },
+    { id: 'back', name: 'Rücken / Zug', side: 'pull', muscles: ['back'], ids: ['weighted_pullup', 'pullup', 'chinup', 'db_row', 'negative_pullup', 'band_assisted_pullup', 'band_row', 'band_seated_row', 'band_single_arm_pulldown', 'band_lat_pull_hinged', 'band_straight_arm_pulldown'] },
+    { id: 'shoulder', name: 'Schultern / Druck vertikal', side: 'push', muscles: ['shoulders'], ids: ['db_shoulder_press', 'pike_pushup', 'db_lateral_raise', 'band_shoulder_press', 'band_front_lateral_raise', 'push_press'] },
+    { id: 'rear', name: 'Hintere Schulter / Haltung', side: 'pull', muscles: [], ids: ['band_face_pull', 'band_bent_over_raise', 'band_pull_apart', 'band_external_rotation', 'scapular_pullup', 'dead_hang'] },
+    { id: 'arms', name: 'Arme (Bizeps / Trizeps)', optional: true, muscles: ['biceps', 'triceps'], ids: ['chinup', 'close_pushup', 'db_curl', 'db_overhead_ext', 'band_curl', 'band_triceps_pushdown', 'band_triceps_kickback', 'band_overhead_ext'] },
+    { id: 'core', name: 'Rumpf / Anti-Rotation', muscles: ['core', 'abs'], ids: ['ab_wheel', 'band_pallof_press', 'ab_wheel_oblique', 'side_plank', 'hanging_knee_raise', 'dead_bug', 'plank', 'band_reverse_woodchop', 'hollow_hold', 'farmer_carry'] },
   ],
   legs: [
     { id: 'single', name: 'Einbeinig / Quad', muscles: ['quads'], ids: ['bss', 'reverse_lunge', 'step_up', 'step_down', 'band_lunge', 'split_jump', 'skater_hop'] },
-    { id: 'hinge', name: 'Hüfte / Beinbeuger', muscles: ['hamstrings', 'glutes'], ids: ['sl_rdl', 'db_rdl', 'nordic', 'band_hamstring_curl', 'sl_hip_thrust', 'band_pull_through'] },
+    { id: 'hinge', name: 'Hüfte / Beinbeuger', muscles: ['hamstrings', 'glutes'], ids: ['nordic', 'sl_rdl', 'db_rdl', 'sl_hip_thrust', 'band_hamstring_curl', 'band_pull_through'] },
     { id: 'groin', name: 'Leiste / Adduktoren', muscles: ['adductors'], ids: ['copenhagen', 'band_hip_adduction', 'band_lateral_walk'] },
-    { id: 'calf', name: 'Wade / Soleus / Sprunggelenk', muscles: ['calves'], ids: ['soleus_raise', 'sl_calf_raise', 'tibialis_raise', 'ankle_balance', 'ankle_balance_ball', 'band_calf_press', 'pogo', 'line_hops'] },
+    { id: 'calf', name: 'Wade / Soleus / Sprunggelenk', muscles: ['calves'], ids: ['sl_calf_raise', 'soleus_raise', 'tibialis_raise', 'ankle_balance', 'ankle_balance_ball', 'band_calf_press', 'pogo', 'line_hops'] },
     { id: 'knee', name: 'Knie-Isometrie', optional: true, muscles: [], ids: ['spanish_squat', 'wall_sit'] },
   ],
   core: [
-    { id: 'front', name: 'Vorne / Anti-Streckung', muscles: ['abs'], ids: ['ab_wheel', 'ab_wheel_pause', 'plank', 'long_lever_plank', 'dead_bug', 'hollow_hold', 'mountain_climber'] },
+    { id: 'front', name: 'Vorne / Anti-Streckung', muscles: ['abs'], ids: ['ab_wheel', 'ab_wheel_pause', 'long_lever_plank', 'dead_bug', 'hollow_hold', 'plank', 'mountain_climber'] },
     { id: 'rotation', name: 'Anti-Rotation', muscles: ['core'], ids: ['band_pallof_press', 'ab_wheel_oblique', 'band_reverse_woodchop', 'band_twist', 'farmer_carry'] },
     { id: 'side', name: 'Seitlich', muscles: [], ids: ['side_plank', 'side_plank_crunch', 'band_side_bend'] },
-    { id: 'flex', name: 'Bauch / Hüftbeuger', optional: true, muscles: [], ids: ['hanging_knee_raise', 'band_reverse_crunch', 'band_kneeling_crunch', 'flutter_kick', 'toe_touch', 'band_bicycle', 'band_russian_twist'] },
+    { id: 'flex', name: 'Bauch / Hüftbeuger', optional: true, muscles: [], ids: ['hanging_knee_raise', 'band_kneeling_crunch', 'band_reverse_crunch', 'flutter_kick', 'toe_touch', 'band_bicycle', 'band_russian_twist'] },
   ],
   speed: [
     { id: 'tech', name: 'Lauf-ABC / Technik', muscles: [], ids: ['a_skip', 'b_skip', 'ankling', 'pop_skip', 'high_knee_run', 'butt_kick', 'wall_drill'] },
@@ -109,4 +110,36 @@ export function pushHeavy(sel: DiySelection, covered: Set<string>): boolean {
   const push = slots.filter((s) => s.side === 'push' && has(s.id)).length;
   const pull = slots.filter((s) => s.side === 'pull' && has(s.id)).length;
   return push > pull;
+}
+
+/** Wie viele Möglichkeiten je Bereich sichtbar sind (Nick, 24.12.: 3 je Muskelgruppe). */
+export const TOP_N = 3;
+
+export interface DiyVideo { n: number; kind?: string; use: string[]; min?: number; hard?: boolean }
+/** Rahmen (Nick, 24.12.): 1 langes Video (ab 25 Min) oder 2 kurze (bis 20 Min). */
+export type FrameMode = 'long' | 'short' | 'none';
+export const isLong = (v: DiyVideo) => (v.min ?? 0) >= 25;
+export const isShort = (v: DiyVideo) => (v.min ?? 0) > 0 && (v.min ?? 0) <= 20;
+
+/** Bereiche, die die gewählten Videos abdecken. */
+export function coveredSlots(kind: DiyKind, videos: DiyVideo[]): Set<string> {
+  return new Set(videos.flatMap((v) => videoSlots(kind, v.use)));
+}
+
+/** Videos für den Rahmen: passende Art, Material ok, nach Abdeckung der Pflichtbereiche; in der Saison harte hinten. */
+export function frameVideos(kind: DiyKind, all: DiyVideo[], mode: FrameMode, ok: (v: DiyVideo) => boolean, season: boolean): DiyVideo[] {
+  if (mode === 'none') return [];
+  const kinds = DIY_VIDEO_KINDS[kind];
+  const req = DIY_SLOTS[kind].filter((s) => !s.optional).map((s) => s.id);
+  return all
+    .filter((v) => v.kind && kinds.includes(v.kind) && (mode === 'long' ? isLong(v) : isShort(v)) && ok(v) && videoSlots(kind, v.use).length > 0 && !(kind === 'upper' && v.use.includes('muscle:legs')))
+    .map((v, i) => ({ v, i, cov: videoSlots(kind, v.use).filter((id) => req.includes(id)).length, late: season && !!v.hard }))
+    .sort((a, b) => Number(a.late) - Number(b.late) || b.cov - a.cov || Math.abs((a.v.min ?? 0) - (mode === 'long' ? 32 : 15)) - Math.abs((b.v.min ?? 0) - (mode === 'long' ? 32 : 15)) || a.i - b.i)
+    .map((x) => x.v);
+}
+
+/** Lücken: Pflichtbereiche, die kein gewähltes Video abdeckt. */
+export function gapSlots(kind: DiyKind, videos: DiyVideo[]): DiySlot[] {
+  const cov = coveredSlots(kind, videos);
+  return DIY_SLOTS[kind].filter((s) => !cov.has(s.id));
 }

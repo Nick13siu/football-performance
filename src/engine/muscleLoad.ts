@@ -125,7 +125,7 @@ export function collectHits(inp: LoadInput): Hit[] {
     // Video (abgehakt oder Basis eines Wochentrainings)
     const vn = w.planId?.startsWith('video:') ? Number(w.planId.slice(6)) : session?.video;
     const vid = vn != null ? vidByN.get(vn) : undefined;
-    if (vid) hits.push(...videoHits(vid, at, src).map((h) => ({ ...h, level: bump(h.level) })));
+    for (const v of [...(vid ? [vid] : []), ...(w.videos ?? []).map((n) => vidByN.get(n)).filter((x): x is VideoTags => !!x)]) hits.push(...videoHits(v, at, src).map((h) => ({ ...h, level: bump(h.level) })));
     // Übungen: geloggte Sätze zählen, sonst die Planpunkte
     const logs = w.id != null ? logsBy.get(w.id) ?? [] : [];
     const items: PlanItem[] = w.items ?? session?.items ?? [];

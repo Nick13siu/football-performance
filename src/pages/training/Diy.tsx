@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
 import type { Exercise } from '../../db/types';
-import { DIY_KINDS, DIY_SLOTS, DIY_TITLE, DIY_VIDEO_KINDS, diyItem, isDiyKind, pushHeavy, seasonBlocked, slotExercises, videoSlots, type DiyKind, type DiyPick, type DiySelection, type DiySlot } from '../../engine/diy';
+import { DIY_KINDS, DIY_SLOTS, DIY_TITLE, DIY_VIDEO_KINDS, TOP_N, coveredSlots, diyItem, frameVideos, isDiyKind, pushHeavy, seasonBlocked, slotExercises, videoSlots, type DiyKind, type DiySelection, type DiySlot, type FrameMode } from '../../engine/diy';
 import { startWorkout } from '../../db/workouts';
 import ExerciseAnim from '../../ui/anim/ExerciseAnim';
 import { animFor } from '../../ui/anim/library';
@@ -16,20 +16,16 @@ import { gearTag, videoGearOk } from '../../ui/videoRules';
 import TrainingTabs from './TrainingTabs';
 
 const KEY = 'diySelection';
+/** Rahmen je Art: Modus und gewählte Videos (Nick, 24.12.). */
+const FRAME_KEY = 'diyFrame';
 type Saved = Partial<Record<DiyKind, DiySelection>>;
-const TITLE = DIY_TITLE;
-const SHORT: Record<DiyKind, string> = { upper: 'Oberkörper', legs: 'Beine', core: 'Rumpf', speed: 'Speed', prehab: 'Schutz', zone2: 'Cardio' };
-const ago = (iso?: string) => { if (!iso) return 'neu'; const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5); return d <= 0 ? 'zuletzt heute' : `zuletzt vor ${d} ${d === 1 ? 'Tag' : 'Tagen'}`; };
-
-/** Videos für einen Bereich: passende Art, Muskel, Material am Ort; in der Saison harte Videos ans Ende. */
-function slotVideos(kind: DiyKind, slot: DiySlot, have: Set<string> | undefined, season: boolean): Pick[] {
-  const kinds = DIY_VIDEO_KINDS[kind];
-  return PICKS.filter((p) => p.kind && kinds.includes(p.kind) && pickMinutes(p) && videoSlots(kind, p.use).includes(slot.id) && videoGearOk(p, have)
-    && !(kind === 'upper' && p.use.includes('muscle:legs')))
-    .sort((a, b) => Number(season && !!a.hard) - Number(season && !!b.hard) || (pickMinutes(a) ?? 0) - (pickMinutes(b) ?? 0));
-}
-
+type Frame = { mode: FrameMode; videos: number[] };
+type SavedFrames = Partial<Record<DiyKind, Frame>>;
+const SHORT: Record<DiyKind, string> = { upper: 'Oberkörper', legs: 'Beine', core: 'Rumpf', speed: 'Speed', prehab: 'Schutz', zone2: 'Laufen/Peloton' };
 const EQ: Record<string, string> = { dumbbells: 'Kurzhanteln', pullup_bar: 'Stange', band: 'Band', plyobox: 'Box', backpack: 'Rucksack', ab_roller: 'Ab-Roller', rebounder: 'Rebounder', peloton: 'Peloton', blackroll: 'Blackroll', pitch: 'Platz' };
+const ago = (iso?: string) => { if (!iso) return 'neu'; const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5); return d <= 0 ? 'heute' : `vor ${d} T`; };
+const slotShort = (s: DiySlot) => s.name.split(' /')[0].split(' (')[0];
+const linkStyle = { textAlign: 'left', color: 'inherit', textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: 4 } as const;
 
 export default function Diy() {
   const { kind: k = 'upper' } = useParams();
@@ -38,6 +34,7 @@ export default function Diy() {
   const exercises = useLiveQuery(() => db.exercises.toArray());
   const plan = useLiveQuery(() => db.plans.get(`diy_${kind}`), [kind]);
   const saved = useLiveQuery(async () => ((await db.settings.get(KEY))?.value as Saved | undefined) ?? {}, []);
+  const frames = useLiveQuery(async () => ((await db.settings.get(FRAME_KEY))?.value as SavedFrames | undefined) ?? {}, []);
   const lc = useLoadContext();
   const eq = useEquipment();
   const wm = useWeekMode();
@@ -50,108 +47,140 @@ export default function Diy() {
     return m;
   }, []);
   const [sp] = useSearchParams();
-  // Von der „Ich“-Figur: passenden Bereich gleich öffnen.
-  const [open, setOpen] = useState<string | null>(sp.get('slot'));
-  const [tab, setTab] = useState<'ex' | 'video'>('ex');
-  if (!exercises || !saved || !lc || !eq || !wm || !last || vac === undefined) return null;
+  // Von der „Ich“-Figur: passenden Bereich gleich aufklappen.
+  const [more, setMore] = useState<string | null>(sp.get('slot'));
+  const [moreVid, setMoreVid] = useState(false);
+  if (!exercises || !saved || !frames || !lc || !eq || !wm || !last || vac === undefined) return null;
   // Urlaub: nur das Urlaubs-Material (wie im Wochenplan), sonst Material am Ort.
   const vacOn = isVacationActive(vac);
   const have = vacOn ? new Set(vac!.equipment) : lc.home ? new Set(lc.home.equipment) : eq;
   const season = wm.mode === 'season';
-  const sel: DiySelection = saved[kind] ?? {};
   const exById = new Map(exercises.map((e) => [e.id, e]));
   const slots = DIY_SLOTS[kind];
-  // Bereiche, die ein gewähltes Video schon abdeckt
-  const coveredBy = new Map<string, Pick>();
-  for (const s of slots) { const p = sel[s.id]; if (p?.type === 'video') { const v = PICKS.find((x) => x.n === p.n); if (v) for (const id of videoSlots(kind, v.use)) if (id !== s.id && !sel[id]) coveredBy.set(id, v); } }
-  const save = (slotId: string, pick: DiyPick | undefined) => db.settings.put({ key: KEY, value: { ...saved, [kind]: { ...sel, [slotId]: pick } } });
-  const chosenEx = slots.map((s) => sel[s.id]).filter((p): p is { type: 'ex'; id: string } => p?.type === 'ex').map((p) => exById.get(p.id)).filter((e): e is Exercise => !!e);
-  const chosenVideos = slots.map((s) => sel[s.id]).filter((p): p is { type: 'video'; n: number } => p?.type === 'video').map((p) => PICKS.find((x) => x.n === p.n)).filter((v): v is Pick => !!v);
-  const heavy = kind === 'upper' && pushHeavy(sel, new Set(coveredBy.keys()));
-  const start = async () => {
-    if (!plan || !chosenEx.length) return;
-    nav(`/training/workout/${await startWorkout({ plan, sessionKey: 'A', items: chosenEx.map((e) => diyItem(kind, e)), title: TITLE[kind] })}`);
+  const hasVideos = DIY_VIDEO_KINDS[kind].length > 0;
+
+  // Auswahl; alte Video-Auswahl je Bereich (bis 24.12.) wird zum Rahmen.
+  const sel0: DiySelection = saved[kind] ?? {};
+  const oldVids = Object.values(sel0).filter((p) => p?.type === 'video').map((p) => (p as { n: number }).n);
+  const frame: Frame = frames[kind] ?? { mode: hasVideos ? (oldVids.length ? 'short' : 'long') : 'none', videos: oldVids };
+  const sel: DiySelection = Object.fromEntries(Object.entries(sel0).filter(([, p]) => p?.type === 'ex'));
+  const chosenVideos = frame.videos.map((n) => PICKS.find((p) => p.n === n)).filter((v): v is Pick => !!v);
+  const covered = coveredSlots(kind, chosenVideos);
+  const saveSel = (next: DiySelection) => db.settings.put({ key: KEY, value: { ...saved, [kind]: next } });
+  const saveFrame = (f: Frame) => db.settings.put({ key: FRAME_KEY, value: { ...frames, [kind]: f } });
+  const pickEx = (slotId: string, id: string) => saveSel({ ...sel, [slotId]: sel[slotId]?.type === 'ex' && (sel[slotId] as { id: string }).id === id ? undefined : { type: 'ex', id } });
+  const pickVideo = (n: number) => {
+    const on = frame.videos.includes(n);
+    const max = frame.mode === 'long' ? 1 : 2;
+    const videos = on ? frame.videos.filter((x) => x !== n) : [...frame.videos, n].slice(-max);
+    return saveFrame({ ...frame, videos });
   };
-  /** Coach-Vorschlag: je Pflichtbereich die Übung, die am längsten her ist (Abwechslung), nur Material vor Ort. */
-  const coach = () => {
-    const next: DiySelection = { ...sel };
+  const setMode = (mode: FrameMode) => saveFrame({ mode, videos: [] });
+
+  const options = (s: DiySlot) => slotExercises(kind, s, exercises, have, wm.mode);
+  const vidOptions = hasVideos ? frameVideos(kind, PICKS.map((p) => ({ ...p, min: pickMinutes(p) })), frame.mode, (v) => videoGearOk(v as Pick, have), season) as unknown as Pick[] : [];
+  const chosenEx = slots.map((s) => sel[s.id]).filter((p): p is { type: 'ex'; id: string } => p?.type === 'ex').map((p) => exById.get(p.id)).filter((e): e is Exercise => !!e);
+  const heavy = kind === 'upper' && pushHeavy(sel, covered);
+  const gaps = slots.filter((s) => !covered.has(s.id));
+  const required = gaps.filter((s) => !s.optional);
+  const optional = gaps.filter((s) => s.optional);
+  const ready = chosenEx.length > 0 || chosenVideos.length > 0;
+
+  const start = async () => {
+    if (!plan || !ready) return;
+    nav(`/training/workout/${await startWorkout({ plan, sessionKey: 'A', items: chosenEx.map((e) => diyItem(kind, e)), videos: chosenVideos.map((v) => v.n), title: DIY_TITLE[kind] })}`);
+  };
+  /** Coach-Vorschlag: Rahmen-Video, dann je offenen Pflichtbereich unter den wirksamsten 3 die am längsten nicht gemachte Übung. */
+  const coach = async () => {
+    const vids = frame.mode === 'none' ? [] : vidOptions.slice(0, frame.mode === 'long' ? 1 : 2).map((v) => v.n);
+    const cov = coveredSlots(kind, vids.map((n) => PICKS.find((p) => p.n === n)!));
+    const next: DiySelection = {};
     for (const s of slots) {
-      if (s.optional) continue;
-      const list = slotExercises(kind, s, exercises, have, wm.mode).filter((e) => !(season && seasonBlocked(kind, e)));
-      const best = [...list].sort((a, b) => (last.get(a.id) ?? '').localeCompare(last.get(b.id) ?? ''))[0];
+      if (s.optional || cov.has(s.id)) continue;
+      const top = options(s).filter((e) => !(season && seasonBlocked(kind, e))).slice(0, TOP_N);
+      const best = [...top].sort((a, b) => (last.get(a.id) ?? '').localeCompare(last.get(b.id) ?? ''))[0];
       if (best) next[s.id] = { type: 'ex', id: best.id };
     }
-    return db.settings.put({ key: KEY, value: { ...saved, [kind]: next } });
+    await saveFrame({ ...frame, videos: vids });
+    await saveSel(next);
   };
-  const label = (s: DiySlot) => {
-    const p = sel[s.id];
-    if (p?.type === 'ex') { const e = exById.get(p.id); const it = e && diyItem(kind, e); return e ? `${e.name} · ${it!.sets} × ${it!.reps}` : 'wählen'; }
-    if (p?.type === 'video') { const v = PICKS.find((x) => x.n === p.n); return v ? `▶ ${pickLabel(v)}` : 'wählen'; }
-    const c = coveredBy.get(s.id);
-    return c ? `durch Video abgedeckt` : s.optional ? 'optional' : 'wählen';
+
+  const exCard = (s: DiySlot, e: Exercise) => {
+    const it = diyItem(kind, e); const a = animFor(e.id); const on = sel[s.id]?.type === 'ex' && (sel[s.id] as { id: string }).id === e.id;
+    return (
+      <li key={e.id} className={`optcard ${on ? 'on' : ''}`}>
+        <button className="linklike" style={linkStyle} aria-pressed={on} onClick={() => pickEx(s.id, e.id)}>
+          <div className="anim-mini">{a ? <ExerciseAnim anim={a} height={64} /> : null}</div>
+          <span className="t">{on ? '✓ ' : ''}{e.name}</span>
+          <span className="m"><span className="nowrap">{it.sets} × {it.reps}</span> · {ago(last.get(e.id))}</span>
+          <span className="m">{e.equipment.filter((q) => q !== 'bodyweight' && q !== 'mat').map((q) => EQ[q] ?? q).join(', ') || 'ohne Gerät'}</span>
+        </button>
+        <Link to={`/training/exercise/${e.id}`} className="small muted" aria-label={`${e.name}: Anleitung`}>ℹ️ So geht’s</Link>
+      </li>
+    );
+  };
+  const slotBlock = (s: DiySlot) => {
+    const list = options(s);
+    const show = more === s.id ? list : list.slice(0, TOP_N);
+    const cur = sel[s.id]?.type === 'ex' ? exById.get((sel[s.id] as { id: string }).id) : undefined;
+    // Gewählte Übung bleibt sichtbar, auch wenn sie nicht unter den ersten 3 steht.
+    const cards = cur && !show.includes(cur) ? [...show, cur] : show;
+    return (
+      <div key={s.id} className="diy-slot">
+        <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}><b>{s.name}</b>{cur ? <span className="pill ok">✓</span> : null}</div>
+        {list.length ? <ul className="optgrid">{cards.map((e) => exCard(s, e))}</ul> : <p className="small muted">Keine Übung mit dem Material vor Ort.</p>}
+        {list.length > TOP_N && <button className="linklike small" style={{ marginTop: 6 }} onClick={() => setMore(more === s.id ? null : s.id)}>{more === s.id ? 'Weniger ▴' : `Mehr (${list.length - TOP_N}) ▾`}</button>}
+      </div>
+    );
   };
 
   return (
     <>
       <TrainingTabs />
       <div className="chips" style={{ marginBottom: 8, gap: 6, flexWrap: 'wrap', overflow: 'visible' }}>{DIY_KINDS.map((x) => <Link key={x} to={`/training/diy/${x}`} replace className={`chip ${x === kind ? 'on' : ''}`}>{SHORT[x]}</Link>)}</div>
-      <h2 style={{ margin: '0 4px 8px' }}>{TITLE[kind]}</h2>
+      <h2 style={{ margin: '0 4px 8px' }}>{DIY_TITLE[kind]}</h2>
       <button className="btn block" style={{ marginBottom: 10 }} onClick={coach}>Coach-Vorschlag</button>
       {(vacOn || lc.home) && <p className="small muted" style={{ margin: '0 4px 8px' }}>📍 {vacOn ? 'Urlaub' : lc.home!.name}: nur Material vor Ort.</p>}
-      {slots.map((s) => {
-        const isOpen = open === s.id;
-        const exs = isOpen ? slotExercises(kind, s, exercises, have, wm.mode) : [];
-        const vids = isOpen ? slotVideos(kind, s, have, season) : [];
-        const cur = sel[s.id];
-        return (
-          <div key={s.id} className="card" style={{ padding: '12px 16px' }}>
-            <button className="linklike" style={{ width: '100%', textAlign: 'left' }} onClick={() => { setOpen(isOpen ? null : s.id); setTab('ex'); }}>
-              <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}><b>{s.name}</b><span className="small muted">{isOpen ? '▴' : '▾'}</span></div>
-              <div className={`small ${cur ? '' : 'muted'}`} style={{ marginTop: 2 }}>{label(s)}</div>
-            </button>
-            {isOpen && <>
-              <div className="chips" style={{ margin: '10px 0 6px' }}>
-                <button className={`chip ${tab === 'ex' ? 'on' : ''}`} onClick={() => setTab('ex')}>Übungen {exs.length}</button>
-                {DIY_VIDEO_KINDS[kind].length > 0 && <button className={`chip ${tab === 'video' ? 'on' : ''}`} onClick={() => setTab('video')}>Videos {vids.length}</button>}
-                {cur && <button className="chip" onClick={() => save(s.id, undefined)}>Leeren</button>}
-              </div>
-              {tab === 'ex' && (exs.length ? <ul className="optgrid">{exs.map((e) => {
-                const it = diyItem(kind, e); const a = animFor(e.id); const on = cur?.type === 'ex' && cur.id === e.id;
-                return (
-                  <li key={e.id} className={`optcard ${on ? 'on' : ''}`}>
-                    <button className="linklike" style={{ textAlign: 'left', color: 'inherit', textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: 4 }} aria-pressed={on} onClick={() => { save(s.id, on ? undefined : { type: 'ex', id: e.id }); if (!on) setOpen(null); }}>
-                      <div className="anim-mini">{a ? <ExerciseAnim anim={a} height={70} /> : null}</div>
-                      <span className="t">{on ? '✓ ' : ''}{e.name}</span>
-                      <span className="m"><span className="nowrap">{it.sets} × {it.reps}</span> · {ago(last.get(e.id))}</span>
-                      <span className="m">{e.equipment.filter((q) => q !== 'bodyweight' && q !== 'mat').map((q) => EQ[q] ?? q).join(', ') || 'ohne Gerät'}</span>
-                    </button>
-                    <Link to={`/training/exercise/${e.id}`} className="small muted" aria-label={`${e.name}: Anleitung`}>ℹ️ So geht’s</Link>
-                  </li>
-                );
-              })}</ul> : <p className="small muted">Keine Übung mit dem Material vor Ort.</p>)}
-              {tab === 'video' && (vids.length ? <ul className="optgrid">{vids.map((v) => {
-                const also = videoSlots(kind, v.use).filter((id) => id !== s.id).map((id) => slots.find((x) => x.id === id)!.name.split(' /')[0].split(' (')[0]);
-                const on = cur?.type === 'video' && cur.n === v.n;
-                return (
-                  <li key={v.n} className={`optcard ${on ? 'on' : ''}`}>
-                    <button className="linklike" style={{ textAlign: 'left', color: 'inherit', textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: 4 }} aria-pressed={on} onClick={() => { save(s.id, on ? undefined : { type: 'video', n: v.n }); if (!on) setOpen(null); }}>
-                      <span className="t">{on ? '✓ ' : '▶ '}{pickShort(v)}</span>
-                      <span className="m nowrap">{pickMinutes(v)} Min</span>
-                      <span className="m">{gearTag(v)}{!online ? ' · offline' : ''}</span>
-                      {also.length > 0 && <span className="m">+ {also.join(', ')}</span>}
-                    </button>
-                    <Link to={`/training/videos?focus=pick-${v.n}`} className="small muted">▶ Ansehen</Link>
-                  </li>
-                );
-              })}</ul> : <p className="small muted">Kein passendes Video mit dem Material vor Ort.</p>)}
-              {tab === 'video' && !online && <p className="small muted" style={{ marginBottom: 0 }}>Offline: Videos laden nicht, nimm eine Übung.</p>}
-            </>}
-          </div>
-        );
-      })}
+
+      {hasVideos && (
+        <div className="card" style={{ padding: '12px 16px' }}>
+          <h3 className="small muted" style={{ margin: '0 0 8px' }}>1 · VIDEO-BASIS</h3>
+          <div className="seg3">{(['long', 'short', 'none'] as FrameMode[]).map((m) => <button key={m} className={`chip ${frame.mode === m ? 'on' : ''}`} onClick={() => setMode(m)}>{m === 'long' ? '1 langes' : m === 'short' ? '2 kurze' : 'Ohne'}</button>)}</div>
+          {frame.mode !== 'none' && (vidOptions.length ? <>
+            <ul className="optgrid">{(() => { const shown = moreVid ? vidOptions : vidOptions.slice(0, TOP_N); return [...shown, ...chosenVideos.filter((v) => !shown.some((x) => x.n === v.n))]; })().map((v) => {
+              const on = frame.videos.includes(v.n);
+              const cov = videoSlots(kind, v.use).map((id) => slotShort(slots.find((x) => x.id === id)!));
+              return (
+                <li key={v.n} className={`optcard ${on ? 'on' : ''}`}>
+                  <button className="linklike" style={linkStyle} aria-pressed={on} onClick={() => pickVideo(v.n)}>
+                    <span className="t">{on ? '✓ ' : '▶ '}{pickShort(v)}</span>
+                    <span className="m nowrap">{pickMinutes(v)} Min</span>
+                    <span className="m">{cov.join(', ')}</span>
+                    <span className="m">{gearTag(v)}{!online ? ' · offline' : ''}</span>
+                  </button>
+                  <Link to={`/training/videos?focus=pick-${v.n}`} className="small muted">▶ Ansehen</Link>
+                </li>
+              );
+            })}</ul>
+            {vidOptions.length > TOP_N && <button className="linklike small" style={{ marginTop: 6 }} onClick={() => setMoreVid(!moreVid)}>{moreVid ? 'Weniger ▴' : `Mehr (${vidOptions.length - TOP_N}) ▾`}</button>}
+          </> : <p className="small muted">Kein passendes Video mit dem Material vor Ort.</p>)}
+        </div>
+      )}
+
+      <div className="chips diy-cover" aria-label="Abdeckung">{slots.filter((s) => !s.optional || covered.has(s.id) || sel[s.id]).map((s) => {
+        const by = covered.has(s.id) ? 'video' : sel[s.id] ? 'ex' : '';
+        return <span key={s.id} className={`pill ${by ? 'ok' : ''}`}>{by === 'video' ? '▶ ' : by ? '✓ ' : '○ '}{slotShort(s)}</span>;
+      })}</div>
+
+      <div className="card" style={{ padding: '12px 16px' }}>
+        {hasVideos && <h3 className="small muted" style={{ margin: '0 0 8px' }}>2 · LÜCKEN FÜLLEN</h3>}
+        {required.length === 0 && <p className="small muted" style={{ margin: 0 }}>Alles durch Video abgedeckt.</p>}
+        {required.map(slotBlock)}
+        {optional.length > 0 && <details className="diy-opt"><summary className="small"><b>Optional</b> · {optional.map(slotShort).join(', ')}</summary>{optional.map(slotBlock)}</details>}
+      </div>
       {heavy && <div className="notice small">Mehr Druck als Zug: Rücken oder hintere Schulter ergänzen.</div>}
-      {chosenVideos.length > 0 && <div className="card small">{chosenVideos.map((v) => <div key={v.n}><Link to={`/training/videos?focus=pick-${v.n}`} style={{ textDecoration: 'underline' }}>▶ {pickLabel(v)}</Link></div>)}</div>}
-      <button className="btn block primary" disabled={!chosenEx.length} onClick={start}>{chosenEx.length ? `Training starten (${chosenEx.length} ${chosenEx.length === 1 ? "Übung" : "Übungen"})` : 'Erst Übungen wählen'}</button>
+      {chosenVideos.length > 0 && <div className="small" style={{ margin: '0 4px 8px' }}>{chosenVideos.map((v) => <div key={v.n} className="nowrap">▶ {pickLabel(v)}</div>)}</div>}
+      <button className="btn block primary" disabled={!ready} onClick={start}>{ready ? `Training starten${chosenEx.length ? ` (${chosenEx.length} ${chosenEx.length === 1 ? 'Übung' : 'Übungen'})` : ''}` : 'Video oder Übung wählen'}</button>
     </>
   );
 }

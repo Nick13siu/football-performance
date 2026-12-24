@@ -73,7 +73,7 @@ export default function Workout() {
       <div className="row" style={{ justifyContent: 'space-between', marginBottom: 12 }}>
         <div><b>{workout.title}</b>{workout.target && <div className="small">Vorgabe: {workout.target}</div>}<div className="small muted">{doneCount}/{logs.length} Sätze{finished ? ` · abgeschlossen, ${workout.durationMin} Min, RPE ${workout.rpe ?? '–'}` : ''}</div></div>
       </div>
-      {(() => { const v = plan?.sessions.find((x) => x.key === workout.sessionKey)?.video; return v != null && !finished ? <div className="card" style={{ padding: '12px 16px' }}><h3 className="small muted" style={{ margin: 0 }}>1 · VIDEO</h3><BaseVideo n={v} workoutId={wid} open /><h3 className="small muted" style={{ margin: '6px 0 0' }}>2 · DAZU UNTEN</h3></div> : null; })()}
+      {(() => { const sv = plan?.sessions.find((x) => x.key === workout.sessionKey)?.video; const vs = workout.videos ?? (sv != null ? [sv] : []); return vs.length > 0 && !finished ? <div className="card" style={{ padding: '12px 16px' }}><h3 className="small muted" style={{ margin: 0 }}>1 · VIDEO</h3>{vs.map((v, i) => <BaseVideo key={v} n={v} workoutId={wid} open={i === 0} />)}<h3 className="small muted" style={{ margin: '6px 0 0' }}>2 · DAZU UNTEN</h3></div> : null; })()}
       {order.map((eid) => {
         const ex = exercises.find((e) => e.id === eid);
         if (!ex) return null;

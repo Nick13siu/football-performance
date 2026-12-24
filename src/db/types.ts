@@ -157,6 +157,8 @@ export interface Workout {
   target?: string;      // Vorgabe, z. B. aus dem Laufplan
   /** Angepasste Planpunkte (Zeit, Ampel, Ort), falls abweichend vom Plan. */
   items?: PlanItem[];
+  /** Videos als Basis (DIY-Rahmen, Nick 24.12.). */
+  videos?: number[];
   startedAt: string;
   finishedAt?: string;
   durationMin?: number;

@@ -51,6 +51,12 @@ a { color: inherit; text-decoration: none; }
 .optcard .t { font-weight: 700; font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
 .optcard .m { font-size: 12px; color: var(--muted); line-height: 1.3; }
 .optcard .anim-mini { width: 100%; }
+.seg3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.seg3 .chip { min-height: 44px; font-weight: 700; }
+.diy-slot { padding: 10px 0 14px; border-bottom: 1px solid var(--border); }
+.diy-slot:last-child { border-bottom: 0; }
+.diy-cover { flex-wrap: wrap; gap: 6px; margin: 2px 4px 10px; overflow: visible; }
+.diy-opt summary { padding: 10px 0; cursor: pointer; }
 .btn.block { width: 100%; }
 .btn:disabled { opacity: .5; }
 input, select, textarea { display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }

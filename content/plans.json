@@ -3918,7 +3918,7 @@
   },
   {
     "id": "diy_zone2",
-    "name": "Cardio DIY",
+    "name": "Laufen & Peloton DIY",
     "method": "endurance",
     "goal": "Eigene Auswahl: Ausdauer plus optional Steigerungen.",
     "durationMin": 35,
