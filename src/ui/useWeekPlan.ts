@@ -1,18 +1,18 @@
-import { prepWeek } from '../engine/phase';
+import { prepWeek, resolvePhase } from '../engine/phase';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import type { EventType, Expected } from '../db/types';
-import { planDays, type Kind, type Pins, type VideoPick } from '../engine/weekPlan';
+import { dayKey, planDays, type Kind, type Pins, type VideoPick } from '../engine/weekPlan';
 import type { Budget, Phase } from '../engine/phase';
 import { PICKS, pickShort, pickMinutes } from './PlaylistPicks';
 import { loadHomes } from './useHomes';
 import { videoGear } from './videoRules';
 import { planGear } from '../engine/homes';
 import { loadReadiness } from './readinessData';
-import { isVacationActive, loadVacation, skiWorkouts } from './useVacation';
+import { isVacationActive, loadVacation, skiWorkouts, vacationPlanOk } from './useVacation';
 import { loadEvents } from './loadEvents';
 import { loadPins } from './weekPins';
-import { modeOf, type TrainingPrefs } from './useTrainingPrefs';
+import { effectiveBudget, modeOf, useTrainingPrefs, type TrainingPrefs } from './useTrainingPrefs';
 import type { RunGoalLite, VariantId } from '../engine/weekOptions';
 
 /** Videos für den Planer; Handtuch-Übungen mit Band (Nick, 23.12.), dann zählt das Band als Gerät. */
@@ -46,7 +46,7 @@ export interface WeekChoice { variant: VariantId; from: string; to: string; budg
 /** Gewählte Woche; ältere Wahl (vor dem Prehab-Bereich, 23.12.) bekommt 1× Prehab dazu. */
 export const activeChoice = (c: WeekChoice | undefined, todayKey: string) => (c && c.from <= todayKey && c.to >= todayKey ? { ...c, budget: { ...c.budget, prehab: c.budget.prehab ?? 1 } } : undefined);
 
-export function computeWeekPlan(data: WeekPlanData, prefs: TrainingPrefs, phase: Phase, budget: Budget, planOk: ((id: string) => boolean) | undefined, pins: Pins = data.pins, extra: { maxSessionMin?: number; videoFirst?: Kind[] } = {}) {
+export function computeWeekPlan(data: WeekPlanData, prefs: TrainingPrefs, phase: Phase, budget: Budget, planOk: ((id: string) => boolean) | undefined, pins: Pins = data.pins, extra: { maxSessionMin?: number; videoFirst?: Kind[]; avoid?: Record<string, Kind[]> } = {}) {
   const vacOn = isVacationActive(data.vacation);
   return planDays({
     events: data.events, overrides: data.ov, expected: data.expected, workouts: [...data.workouts, ...skiWorkouts(data.vacation)], plans: data.plans,
@@ -55,4 +55,17 @@ export function computeWeekPlan(data: WeekPlanData, prefs: TrainingPrefs, phase:
     homes: vacOn ? null : data.homes, planGear: data.gear, videos: VIDEOS, phase, prepWeek: phase === 'prep' ? prepWeek(data.events, new Date(), data.ov) : undefined,
     speedBeforeClub: prefs.speedBeforeClub ?? false, mode: modeOf(prefs, phase), ...extra,
   });
+}
+
+/** Gleiche Wochenplanung wie Wochenseite und Tageskarte (Pins, Wochenwahl, Urlaub). */
+export function useComputedWeek() {
+  const data = useWeekPlanData();
+  const prefs = useTrainingPrefs();
+  if (!data || !prefs) return undefined;
+  const now = new Date();
+  const vacOn = isVacationActive(data.vacation);
+  const ph = resolvePhase(prefs.phase, data.events, now, data.ov, vacOn);
+  const planOk = vacOn ? vacationPlanOk(data.vacation!, data.plans, data.exercises) : undefined;
+  const choice = activeChoice(data.weekChoice, dayKey(now));
+  return { data, prefs, ph, planOk, ...computeWeekPlan(data, prefs, ph.phase, choice?.budget ?? effectiveBudget(prefs, ph.phase), planOk, data.pins, { maxSessionMin: choice?.maxSessionMin, videoFirst: choice?.videoFirst }) };
 }

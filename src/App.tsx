@@ -32,6 +32,7 @@ import Summary from './pages/Summary';
 import HealthReport from './pages/HealthReport';
 import PlanDetail from './pages/training/PlanDetail';
 import Diy from './pages/training/Diy';
+import DiyAuto from './pages/training/DiyAuto';
 import Workout from './pages/training/Workout';
 import History from './pages/training/History';
 import Sources from './pages/Sources';
@@ -131,6 +132,7 @@ export default function App() {
           <Route path="/training/muscle/:id" element={<MuscleExercises />} />
           <Route path="/training/exercise/:id" element={<ExerciseDetail />} />
           <Route path="/training/plan/:id" element={<PlanDetail />} />
+          <Route path="/training/diy" element={<DiyAuto />} />
           <Route path="/training/diy/:kind" element={<Diy />} />
           <Route path="/training/workout/:id" element={<Workout />} />
           <Route path="/sources" element={<Sources />} />

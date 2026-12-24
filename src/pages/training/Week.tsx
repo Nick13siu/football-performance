@@ -2,36 +2,56 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { db } from '../../db/db';
 import type { Expected } from '../../db/types';
-import { DEFAULT_CAPACITY, dayKey, type Kind, type Pin, type Pins, type PlanDay, type PlannedSession, type WeekInfo } from '../../engine/weekPlan';
-import { BUDGET_KINDS, PHASES, resolvePhase, type Budget } from '../../engine/phase';
+import { dayKey, type Kind, type Pin, type Pins, type PlanDay, type PlannedSession, type WeekInfo, planGoal, isRestDay } from '../../engine/weekPlan';
+import { BUDGET_KINDS, resolvePhase } from '../../engine/phase';
 import PlaylistPicks, { PICKS, gearText, pickLabel } from '../../ui/PlaylistPicks';
 import { isVacationActive, vacationPlanOk } from '../../ui/useVacation';
 import { startWorkout } from '../../db/workouts';
 import { LOAD_LABEL } from '../../ui/bits';
 import { DIY_KINDS } from '../../engine/diy';
 import type { Verdict } from '../../engine/rules';
-import { effectiveBudget, holidayActive, modeOf, setPrefs, useTrainingPrefs, type TrainingPrefs } from '../../ui/useTrainingPrefs';
+import { effectiveBudget, useTrainingPrefs } from '../../ui/useTrainingPrefs';
 import TrainingTabs from './TrainingTabs';
 import { savePins, setExpected } from '../../ui/weekPins';
 import { activeChoice, computeWeekPlan, useWeekPlanData, VIDEOS } from '../../ui/useWeekPlan';
-import WeekChoice from '../../ui/WeekChoice';
-import { MotivationCard } from '../../ui/MotivationCards';
 import WeekPrefill from '../../ui/WeekPrefill';
-import { replanWeek } from '../../ui/weekPins';
-import { useLoadContext } from '../../ui/useTraining';
+import { PREFILL_KEY } from '../../ui/weekPins';
+import { prefillPins } from '../../engine/weekPrefill';
 
 /** Wie auf der Pläne-Seite: grüner Punkt, sonst „Eingeschränkt“ / „Heute nicht“. */
 function VerdictMark({ v }: { v: Verdict }) {
   return v === 'ok' ? <span className="okdot" title="Passt" aria-label="Passt" /> : <span className={`pill ${v === 'caution' ? 'warn' : 'danger'}`}>{v === 'caution' ? 'Eingeschränkt' : 'Heute nicht'}</span>;
 }
 
-function WeekGoal({ planOk }: { planOk?: (id: string) => boolean }) {
-  const lc = useLoadContext();
-  return lc ? <MotivationCard ctx={lc.ctx} planOk={planOk ?? lc.vacationOk} /> : null;
+/** Wochenziel oben (Nick, 24.12.): Ziel = erledigt + noch eingeplant, also genau der Wochenplan. */
+function WeekGoalTop({ w, days }: { w: WeekInfo; days: PlanDay[] }) {
+  const g = planGoal(w);
+  const pct = Math.min(1, g.done / Math.max(1, g.target));
+  const kinds = BUDGET_KINDS.filter((k) => w.done[k.id] + w.planned[k.id] > 0);
+  const rest = days.filter((d) => d.weekKey === w.key && isRestDay(d)).length;
+  return (
+    <div className="card" id="goal">
+      <div className="row" style={{ gap: 14, alignItems: 'center' }}>
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style={{ flexShrink: 0 }}>
+          <circle cx="32" cy="32" r="27" fill="none" stroke="var(--surface-2)" strokeWidth="8" />
+          <circle cx="32" cy="32" r="27" fill="none" stroke="var(--accent)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${pct * 169.6} 169.6`} transform="rotate(-90 32 32)" />
+          <text x="32" y="37" textAnchor="middle" fontSize="15" fontWeight="700" fill="var(--text)">{g.done}/{g.target}</text>
+        </svg>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <h2 style={{ margin: 0 }}>Wochenziel</h2>
+          <b className="small">{g.target === 0 ? 'Diese Woche nichts eingeplant' : g.done >= g.target ? 'Ziel geschafft!' : `Noch ${g.target - g.done} Einheit${g.target - g.done === 1 ? '' : 'en'}`}</b>
+          {rest > 0 && <div className="small muted">😴 {rest} Ruhetag{rest === 1 ? '' : 'e'}</div>}
+        </div>
+      </div>
+      {kinds.length > 0 && <div className="chips" style={{ flexWrap: 'wrap', margin: '10px 0 0', paddingBottom: 0 }}>{kinds.map((k) => {
+        const done = w.done[k.id], t = done + w.planned[k.id];
+        return <span key={k.id} className="pill" style={done >= t ? { borderColor: 'var(--ok)', color: 'var(--ok)' } : undefined}>{k.short} {done}/{t}{done >= t ? ' ✓' : ''}</span>;
+      })}</div>}
+    </div>
+  );
 }
 
 const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-const WD_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const time = (iso: string) => new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 const dm = (d: Date) => d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
 const EXPECTED: { id: Expected; label: string }[] = [{ id: 'light', label: 'Leicht' }, { id: 'normal', label: 'Normal' }, { id: 'hard', label: 'Hart' }];
@@ -39,9 +59,9 @@ const EXPECTED: { id: Expected; label: string }[] = [{ id: 'light', label: 'Leic
 export default function Week() {
   const nav = useNavigate();
   const prefs = useTrainingPrefs();
-  const [open, setOpen] = useState<string | null>(null);
   const [briefOpen, setBriefOpen] = useState(false);
   const [swapMsg, setSwapMsg] = useState<{ bad: boolean; text: string[] } | null>(null);
+  const [replanMsg, setReplanMsg] = useState<string | null>(null);
   const data = useWeekPlanData();
   if (!data || !prefs) return null;
   const now = new Date();
@@ -94,6 +114,23 @@ export default function Week() {
     const warn = moved.filter((s) => s.verdict === 'caution');
     setSwapMsg({ bad: false, text: warn.length ? ['Getauscht. Hinweis:', ...warn.flatMap((s) => s.reasons.slice(0, 2))] : ['Getauscht. Die Ampel hat für beide Tage nichts einzuwenden.'] });
   };
+  // „Woche neu planen“ (Nick, 24.12.: Knopf tat sichtbar nichts): Vorbefüllung verwerfen, sofort neu rechnen –
+  // dabei Arten nach Möglichkeit auf andere Tage legen – und in einem Schritt neu festhalten.
+  const replan = async () => {
+    const avoid: Record<string, Kind[]> = {};
+    const kept: Pins = {};
+    for (const [k, v] of Object.entries(data.pins)) {
+      if (Array.isArray(v) && v.every((x) => x.auto)) avoid[k] = v.map((x) => x.kind);
+      else kept[k] = v;
+    }
+    const before = days.filter((d) => d.weekKey === week0.key).map((d) => d.sessions.filter((x) => !x.done).map((x) => x.planId + x.sessionKey).join()).join('|');
+    const trial = computeWeekPlan(data, prefs, ph.phase, budget, planOk, kept, { maxSessionMin: choice?.maxSessionMin, videoFirst: choice?.videoFirst, avoid });
+    const r = prefillPins(trial.days, kept, todayKey);
+    await savePins(r.pins, todayKey);
+    await db.settings.put({ key: PREFILL_KEY, value: r.prefill });
+    const after = trial.days.filter((d) => d.weekKey === week0.key).map((d) => d.sessions.filter((x) => !x.done).map((x) => x.planId + x.sessionKey).join()).join('|');
+    setReplanMsg(after === before ? '✓ Neu geplant – Termine lassen keine andere Verteilung zu.' : '✓ Woche neu verteilt.');
+  };
   const unpin = async () => {
     const next: Pins = { ...data.pins };
     days.forEach((d) => { if (ownPin(d.key)) delete next[d.key]; });
@@ -105,14 +142,8 @@ export default function Week() {
     <>
       <WeekPrefill days={days} pins={data.pins} />
       <TrainingTabs />
-      <div className="card">
-        <h2>Deine nächsten 10 Tage</h2>
-        <WeekSummary w={week0} ski={vacOn && !!data.vacation?.ski} />
-        {replanNote && <div className="notice small" style={{ marginTop: 8 }}>🔁 {replanNote}</div>}
-        {vacOn && <div className="notice small" style={{ marginTop: 8 }}>Urlaubsmodus bis {new Date(data.vacation!.to + 'T12:00').toLocaleDateString('de-DE')}: nur Material vor Ort.</div>}
-        <HolidaySwitch prefs={prefs} now={now} phaseSeason={ph.phase === 'season'} />
-        <p className="small" style={{ marginBottom: 0 }}>Phase: <b>{PHASES[ph.phase].name}</b>{ph.auto ? ' (automatisch)' : ''} · Modus: <b>{modeOf(prefs, ph.phase, now) === 'season' ? 'Saison' : 'Ferien'}</b> · <Link to="/progress" style={{ textDecoration: 'underline' }}>Phase und Ziele</Link> · <a href="#planner-settings" onClick={(e) => { e.preventDefault(); document.getElementById('planner-settings')?.setAttribute('open', ''); document.getElementById('planner-settings')?.scrollIntoView({ behavior: 'smooth' }); }} style={{ textDecoration: 'underline' }}>Planung einstellen</a></p>
-      </div>
+      <WeekGoalTop w={week0} days={days} />
+      {replanNote && <div className="notice small" style={{ marginBottom: 12 }}>🔁 {replanNote}</div>}
 
       {briefing.length > 0 && (
         <div className="card" id="briefing">
@@ -167,7 +198,6 @@ export default function Week() {
               {d.fixed && (
                 <div className="notice" style={{ marginTop: 8 }}>
                   <b className="small">{d.fixed.title}</b>
-                  {d.fixed.text && <details className="small muted"><summary>Warum? ▾</summary>{d.fixed.text}</details>}
                   {d.fixed.planId && <div className="row" style={{ marginTop: 8 }}>{isToday && <button className="btn primary" onClick={() => start(d.fixed!.planId, d.fixed!.sessionKey)}>Starten</button>}<Link className="btn" to={`/training/plan/${d.fixed.planId}`}>Plan ansehen</Link></div>}
                   {d.match && <div style={{ marginTop: 8 }}><Link className="btn" to="/matchday">Spieltag-Ablauf</Link></div>}
                 </div>
@@ -179,11 +209,10 @@ export default function Week() {
                     <div className="row" style={{ justifyContent: 'space-between' }}>
                       {s.done
                         ? <b className="small" style={{ color: 'var(--ok)' }}>✓ {s.title}</b>
-                        : <button className="linklike" onClick={() => setOpen(open === k ? null : k)} style={{ textAlign: 'left', fontWeight: 700 }}>{s.title} {open === k ? '▴' : '▾'}</button>}
+                        : <b>{s.title}</b>}
                       {s.done ? <span className="small muted">erledigt</span> : <VerdictMark v={s.verdict} />}
                     </div>
                     {!s.done && <div className="small muted"><span className="nowrap">{s.minutes} Min</span>{legOf(s.planId, s.sessionKey) ? ` · Beine ${legOf(s.planId, s.sessionKey)}` : ''}{s.videos?.length || baseVideoOf(s.planId, s.sessionKey) != null ? <> · <span className="nowrap">▶ Video</span></> : ''}{d.club && (s.planId === 'speed_pre_training' || s.kind === 'prehab') ? ' · vor dem Training' : ''}{s.pinned && !s.auto ? ' · 📌' : ''}</div>}
-                    {open === k && <ul style={{ margin: '6px 0', paddingLeft: 18 }}>{s.reasons.map((r, j) => <li key={j} className="small muted">{r}</li>)}</ul>}
                     {!s.done && s.planId.startsWith('video:') && (
                       <>
                         <div className="small muted">Video aus deiner Playlist · {(() => { const pk = PICKS.find((p) => `video:${p.n}` === s.planId); return pk ? gearText(pk) : 'Material nicht geprüft'; })()}</div>
@@ -209,7 +238,7 @@ export default function Week() {
                   </div>
                 );
               })}
-              {!d.fixed && d.sessions.length === 0 && <div className="small muted" style={{ marginTop: 6 }}>{d.pinned && ownPin(d.key) ? 'Von dir freigehalten.' : d.club ? (d.pre ? '' : 'Nur Vereinstraining.') : d.minutes === 0 ? 'Keine Zeit eingeplant.' : 'Frei / Erholung.'}</div>}
+              {!d.fixed && d.sessions.length === 0 && <div className="small muted" style={{ marginTop: 6 }}>{d.pinned && ownPin(d.key) ? 'Von dir freigehalten.' : d.club ? (d.pre ? '' : 'Nur Vereinstraining.') : d.minutes === 0 ? 'Keine Zeit eingeplant.' : '😴 Ruhetag'}</div>}
               {d.doneTitles.length > 0 && !d.sessions.some((s) => s.done) && <div className="small" style={{ marginTop: 8, color: 'var(--ok)' }}>✓ Erledigt: {d.doneTitles.join(', ')}</div>}
               {isToday && canSwap && <button className="btn block" style={{ marginTop: 10 }} onClick={swap}>⇄ Heute mit morgen tauschen</button>}
               {isToday && swapMsg && <div className="notice small" style={{ marginTop: 8, borderColor: swapMsg.bad ? 'var(--danger)' : undefined }}>{swapMsg.text.map((t, j) => <div key={j}>{t}</div>)}</div>}
@@ -219,13 +248,8 @@ export default function Week() {
         );
       })}
 
-      {Object.values(data.pins).some((v) => Array.isArray(v) && v.some((x) => x.auto)) && <button className="btn block" style={{ marginBottom: 10 }} onClick={() => replanWeek(data.pins, todayKey)}>Woche neu planen</button>}
-      <details className="card" style={{ padding: '12px 16px' }}>
-        <summary><b>Andere Wochen-Vorschläge</b></summary>
-        <WeekChoice data={data} prefs={prefs} phase={ph.phase} base={baseBudget} planOk={planOk} />
-      </details>
-      <WeekGoal planOk={planOk} />
-      <PlannerSettings prefs={prefs} budget={baseBudget} />
+      {Object.values(data.pins).some((v) => Array.isArray(v) && v.some((x) => x.auto)) && <button className="btn block" style={{ marginBottom: 10 }} onClick={replan}>🔁 Woche neu planen</button>}
+      {replanMsg && <div className="notice small" style={{ marginBottom: 10 }}>{replanMsg}</div>}
       
     </>
   );
@@ -251,63 +275,3 @@ function WeekSummary({ w, compact, ski }: { w: WeekInfo; compact?: boolean; ski?
   );
 }
 
-/** Schalter „Ferien / spielfreie Woche“ (Nick, 23.12.): intensive Reize erlaubt, bis einschließlich Datum. */
-function HolidaySwitch({ prefs, now, phaseSeason }: { prefs: TrainingPrefs; now: Date; phaseSeason: boolean }) {
-  if (!phaseSeason) return null;
-  const on = holidayActive(prefs, now);
-  const sunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ((7 - now.getDay()) % 7));
-  return (
-    <div className="row" style={{ gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
-      <label className="row" style={{ gap: 8, color: 'var(--text)' }}><input type="checkbox" style={{ width: 20, minHeight: 20 }} checked={on} onChange={(e) => setPrefs({ holidayUntil: e.target.checked ? dayKey(sunday) : undefined })} />Ferien / spielfreie Woche</label>
-      {on && <label className="row small" style={{ gap: 6 }}>bis <input type="date" aria-label="Ferien bis" style={{ width: 'auto', padding: '6px 8px' }} value={prefs.holidayUntil} min={dayKey(now)} onChange={(e) => setPrefs({ holidayUntil: e.target.value || undefined })} /></label>}
-    </div>
-  );
-}
-
-function PlannerSettings({ prefs, budget }: { prefs: TrainingPrefs; budget: Budget }) {
-  const cap = prefs.capacity ?? DEFAULT_CAPACITY;
-  const setBudget = (k: keyof Budget, v: number) => setPrefs({ budget: { ...budget, [k]: Math.max(0, Math.min(4, v)) } });
-  const setMin = (wd: number, v: string) => {
-    const arr = [...(prefs.dayMinutes ?? [null, null, null, null, null, null, null])];
-    arr[wd] = v === '' ? null : Math.max(0, Math.min(240, Number(v) || 0));
-    setPrefs({ dayMinutes: arr.every((x) => x == null) ? undefined : arr });
-  };
-  const setCap = (k: keyof typeof cap, v: string) => setPrefs({ capacity: { ...cap, [k]: Math.max(0, Math.min(40, Number(v) || 0)) } });
-  return (
-    <details className="card" id="planner-settings">
-      <summary style={{ fontWeight: 700, cursor: 'pointer' }}>Planung einstellen</summary>
-      <h3 style={{ marginBottom: 4 }}>Speed vor dem Vereinstraining</h3>
-      <label className="row" style={{ gap: 8, color: 'var(--text)' }}><input type="checkbox" style={{ width: 20, minHeight: 20 }} checked={!!prefs.speedBeforeClub} onChange={(e) => setPrefs({ speedBeforeClub: e.target.checked || undefined })} />Speed darf direkt vor dem Vereinstraining liegen</label>
-      
-      <h3 style={{ marginBottom: 4 }}>Wochenbudget</h3>
-      <ul className="list">{BUDGET_KINDS.map((k) => (
-        <li key={k.id}><span className="small">{k.name}</span>
-          <span className="row" style={{ gap: 6 }}>
-            <button className="check" aria-label={`${k.name} weniger`} onClick={() => setBudget(k.id, budget[k.id] - 1)}>−</button>
-            <b style={{ minWidth: 18, textAlign: 'center' }}>{budget[k.id]}</b>
-            <button className="check" aria-label={`${k.name} mehr`} onClick={() => setBudget(k.id, budget[k.id] + 1)}>+</button>
-          </span></li>
-      ))}</ul>
-      {prefs.budget && <button className="btn block" style={{ marginTop: 8 }} onClick={() => setPrefs({ budget: undefined })}>Zurück zur Voreinstellung der Phase</button>}
-      {holidayActive(prefs) && <p className="small muted" style={{ marginBottom: 0 }}>Ferien-Schalter an: Ferien-Budget gilt.</p>}
-
-      <h3 style={{ marginBottom: 4 }}>Zeit pro Wochentag</h3>
-      
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4 }}>{WD_ORDER.map((wd) => (
-        <div key={wd}><label className="small" style={{ textAlign: 'center', display: 'block' }}>{WD[wd]}</label>
-          <input aria-label={`Minuten ${WD[wd]}`} type="number" inputMode="numeric" min={0} max={240} placeholder="–" style={{ padding: '10px 4px', textAlign: 'center' }} value={prefs.dayMinutes?.[wd] ?? ''} onChange={(e) => setMin(wd, e.target.value)} /></div>
-      ))}</div>
-
-      <h3 style={{ marginBottom: 4 }}>Kapazitätsgrenze</h3>
-      
-      <div className="grid2">
-        <div><label>Grenze</label><input type="number" inputMode="numeric" value={cap.limit} onChange={(e) => setCap('limit', e.target.value)} /></div>
-        <div><label>Spiel</label><input type="number" inputMode="numeric" value={cap.match} onChange={(e) => setCap('match', e.target.value)} /></div>
-        <div><label>Training leicht</label><input type="number" inputMode="numeric" value={cap.light} onChange={(e) => setCap('light', e.target.value)} /></div>
-        <div><label>Training normal</label><input type="number" inputMode="numeric" value={cap.normal} onChange={(e) => setCap('normal', e.target.value)} /></div>
-        <div><label>Training hart</label><input type="number" inputMode="numeric" value={cap.hard} onChange={(e) => setCap('hard', e.target.value)} /></div>
-      </div>
-      {prefs.capacity && <button className="btn block" style={{ marginTop: 8 }} onClick={() => setPrefs({ capacity: undefined })}>Standardwerte (12 · 1/2/3 · Spiel 4)</button>}
-    </details>
-  );
-}

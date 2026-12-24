@@ -2,7 +2,7 @@
  * Spieltags-Ablauf ab Anstoß. Mengen aus dem Ernährungskonsens (abreu2021nutrition),
  * Aufwärmen nach FIFA 11+ (fifa11_manual). Uhrzeiten, die der Konsens nicht festlegt, sind App-Vorschläge (heuristic).
  */
-import { carbMealExample, mealName } from './dayNutrition';
+import { carbMealExample, mealName, preMatchMeal } from './dayNutrition';
 export interface MatchInput {
   kickoff: string;          // HH:MM
   date?: string;            // YYYY-MM-DD
@@ -42,10 +42,12 @@ export function buildTimeline(input: MatchInput, base = new Date()): Step[] {
   const leave = travel !== undefined ? add(arrive, -travel - 10) : undefined;
 
   // Frühe Abfahrt: Hauptmahlzeit mindestens 1 h vor dem Losfahren, Snack dann unterwegs (Planungsregel der App).
-  const mealAt = leave && add(leave, -60) < add(ko, -210) ? add(leave, -60) : add(ko, -210);
+  const pre = preMatchMeal(ko);
+  const mealAt = leave && add(leave, -60) < pre.at ? add(leave, -60) : pre.at;
+  const mealTitle = mealAt.getTime() === pre.at.getTime() ? pre.name : mealName(mealAt);
   const snackOnRoad = !!leave && leave < add(ko, -90);
   const early = mealAt.getHours() < 7;
-  s('meal', mealAt, `Hauptmahlzeit: ${mealName(mealAt)}`, `Leicht verdaulich und kohlenhydratreich, dazu etwas mageres Eiweiß, wenig Fett und wenig Rohkost. Zum Beispiel: ${carbMealExample(mealAt)}${early ? ' Sehr früh? Wenn so früh nichts reingeht, etwas später ein kleineres Frühstück und den Snack davor etwas größer (App-Vorschlag).' : ''}${mealAt < add(ko, -210) ? ' Früher als sonst, weil du früh losfährst.' : ' 3–4 h vor Anstoß ist ein App-Vorschlag; der Konsens nennt keinen festen Zeitpunkt.'}`, ['abreu2021nutrition', 'athletesplate', 'heuristic']);
+  s('meal', mealAt, `Hauptmahlzeit: ${mealTitle}`, `Leicht verdaulich und kohlenhydratreich, dazu etwas mageres Eiweiß, wenig Fett und wenig Rohkost. Zum Beispiel: ${carbMealExample(mealAt, mealTitle)}${early ? ' Sehr früh? Wenn so früh nichts reingeht, etwas später ein kleineres Frühstück und den Snack davor etwas größer (App-Vorschlag).' : ''}${mealAt < add(ko, -210) ? ' Früher als sonst, weil du früh losfährst.' : ' 3–4 h vor Anstoß ist ein App-Vorschlag; der Konsens nennt keinen festen Zeitpunkt.'}`, ['abreu2021nutrition', 'athletesplate', 'heuristic']);
   s('drink', add(ko, -150), 'Trinken in kleinen Portionen', `In den 2–3 h vor dem Spiel 5–7 ml pro kg Körpergewicht, verteilt.${ml(5, 7)} Beim Aufwärmen weiter trinken.`, ['abreu2021nutrition']);
   if (leave) s('leave', leave, input.home ? 'Losfahren (Heimspiel)' : 'Losfahren (Auswärtsspiel)', `Anfahrt ${travel} Min plus 10 Min Puffer. Tasche: siehe Packliste weiter unten.`, ['heuristic']);
   s('snack', add(ko, -90), snackOnRoad ? 'Snack unterwegs' : 'Snack vor dem Spiel', `1–2 h vor Anstoß etwas Schnelles, z. B. 1 Banane, 2 Reiswaffeln mit Honig oder ein Müsliriegel.${snackOnRoad ? ' Pack ihn ein und iss ihn auf der Fahrt.' : ''} Das ist dein Snack des Tages.`, ['abreu2021nutrition'], { to: '/nutrition', label: 'Snack-Ideen' });

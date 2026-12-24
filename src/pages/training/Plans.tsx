@@ -1,4 +1,5 @@
-import { DIY_KINDS, DIY_TITLE } from '../../engine/diy';
+import { DIY_KINDS, DIY_TITLE, recommendedKind, type DiyKind } from '../../engine/diy';
+import { useComputedWeek } from '../../ui/useWeekPlan';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
@@ -15,13 +16,16 @@ const WEEKLY_PLANS = ['wk_upper_a', 'wk_upper_b', 'wk_legs', 'wk_core', 'wk_preh
 const ROUTINE_PLANS = ['pre_activation', 'mobility_flow', 'recovery'];
 /** Ergänzungen: nicht durch die Wochentrainings abgedeckt. */
 const EXTRA_PLANS = ['erg_speed', 'erg_legs', 'erg_cardio', 'pullup_program', 'prep_stages', 'joker_md1', 'comeback_week'];
+const DIY_ICON: Record<DiyKind, string> = { upper: '💪', legs: '🦵', core: '🧱', speed: '⚡', prehab: '🛡️', zone2: '🏃' };
 const RANK: Record<Verdict, number> = { ok: 0, caution: 1, avoid: 2 };
 
 export default function Plans() {
-  const plans = useLiveQuery(async () => (await db.plans.toArray()).filter((p) => !p.hidden && !p.diy));
+  const plans = useLiveQuery(async () => (await db.plans.toArray()).filter((p) => !p.hidden && !p.archived && !p.diy));
   const lc = useLoadContext();
   const wm = useWeekMode();
+  const cw = useComputedWeek();
   if (!plans || !lc || !wm) return null;
+  const rec = recommendedKind(cw?.days[0]);
   const card = (p: Plan) => {
     const best = p.sessions.map((s) => evaluate(p, s, lc.ctx).verdict).sort((a, b) => RANK[a] - RANK[b])[0];
     const badge = best === 'avoid' ? { cls: 'danger', text: 'Heute nicht' }
@@ -45,6 +49,12 @@ export default function Plans() {
   return (
     <>
       <TrainingTabs />
+      <section className="diy-hero" aria-label="DIY-Training">
+        <div className="diy-hero-h"><span>🛠️</span><b>DIY-Training</b><span className="small" style={{ marginLeft: 'auto', opacity: .85 }}>★ = heute</span></div>
+        <div className="diy-hero-grid">
+          {DIY_KINDS.map((k) => <Link key={k} to={`/training/diy/${k}`} className={`diy-tile${k === rec ? ' main' : ''}`}><span aria-hidden="true">{DIY_ICON[k]}</span>{DIY_TITLE[k].replace(' DIY', '')}{k === rec ? ' ★' : ''}</Link>)}
+        </div>
+      </section>
       {head('WOCHENTRAINING')}
       {pick(WEEKLY_PLANS).map(card)}
       {head('ROUTINEN')}
@@ -56,10 +66,6 @@ export default function Plans() {
       {pick(['mobility_flow', 'recovery']).map(card)}
       {head('ERGÄNZUNGEN')}
       {extras.map(card)}
-      {head('SELBST ZUSAMMENSTELLEN')}
-      <div className="chips" style={{ margin: '0 0 12px', gap: 6, flexWrap: 'wrap', overflow: 'visible' }}>
-        {DIY_KINDS.map((k) => <Link key={k} to={`/training/diy/${k}`} className="chip">{DIY_TITLE[k]}</Link>)}
-      </div>
       <details className="card" style={{ padding: '12px 16px' }}>
         <summary><b>Archiv</b> <span className="small muted">{archive.length}</span></summary>
         {archive.map(card)}

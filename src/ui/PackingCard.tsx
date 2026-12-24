@@ -7,7 +7,7 @@ const PERSONAL = 'packingPersonal';
 const CHECKED = 'packingChecked';
 
 export default function PackingCard({ ctx, date, bootLabel }: { ctx: PackContext; date: string; bootLabel?: string }) {
-  const personal = useLiveQuery(async () => ((await db.settings.get(PERSONAL))?.value as PackItem[] | undefined) ?? DEFAULT_PERSONAL, []);
+  const personal = useLiveQuery(async () => (((await db.settings.get(PERSONAL))?.value as PackItem[] | undefined) ?? DEFAULT_PERSONAL).filter((x) => x.id !== 'p_hrm'), []); // Brustgurt nie bekommen (Nick, 24.12.)
   const checked = useLiveQuery(async () => {
     const v = (await db.settings.get(CHECKED))?.value as { date: string; ids: string[] } | undefined;
     return v && v.date === date ? v.ids : [];

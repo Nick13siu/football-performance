@@ -189,3 +189,55 @@ details.card[open] > summary::after { content: ' ▴'; }
 .mf-dot.red { background: var(--danger); } .mf-dot.yellow { background: var(--warn); } .mf-dot.green { background: var(--ok); }
 .mf-info { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
 .quote { margin: 0 4px 10px; font-size: 15px; font-style: italic; color: var(--muted); }
+
+/* DIY-Hero oben auf der Pläne-Seite (Nick, 24.12.: groß, eigene Farbe) */
+.diy-hero { margin: 4px 0 14px; padding: 16px; border-radius: var(--radius); background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%); color: #fff; box-shadow: 0 8px 24px rgba(76, 29, 149, .35); }
+.diy-hero-h { display: flex; align-items: center; gap: 8px; font-size: 20px; margin-bottom: 12px; }
+.diy-hero-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.diy-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 72px; padding: 8px 4px; border-radius: 14px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22); color: #fff; font-weight: 700; font-size: 13px; text-align: center; line-height: 1.2; }
+.diy-tile span { font-size: 24px; }
+.diy-tile.main { background: rgba(255, 255, 255, .26); border-color: rgba(255, 255, 255, .5); }
+/* DIY nach Dauer: Bereich oben, nummerierte Schritte */
+.diy-area { margin: 4px 0 12px; padding: 14px 16px; border-radius: var(--radius); background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%); color: #fff; }
+.diy-area .muted { color: rgba(255, 255, 255, .8); }
+.diy-area-name { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; }
+.diy-area .chip { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .3); color: #fff; }
+.diy-step { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.diy-num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 13px; flex-shrink: 0; }
+/* Videos nach Bereichen */
+.video-areas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+.video-area { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; min-height: 64px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-size: 11px; font-weight: 700; line-height: 1.15; text-align: center; cursor: pointer; }
+.video-area span { font-size: 20px; }
+.video-area small { color: var(--muted); font-weight: 400; }
+.video-area.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); }
+/* Lebensmittel-Kacheln (Bilder statt Text) */
+.food-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.food-tile { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 10px 4px 8px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); font-size: 13px; line-height: 1.2; min-width: 0; }
+.food-pic { font-size: 34px; line-height: 1.1; }
+.food-more { position: absolute; top: 2px; right: 4px; text-align: left; }
+.food-more summary { list-style: none; cursor: pointer; font-size: 12px; opacity: .7; }
+.food-more summary::-webkit-details-marker { display: none; }
+.food-more[open] { position: static; margin-top: 4px; }
+.food-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
+/* Spieltag-Ablauf mit Bildern */
+.md-steps { list-style: none; margin: 0; padding: 0; }
+.md-steps li { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.md-steps li:last-child { border-bottom: 0; }
+.md-steps li.ko .md-time { color: var(--accent); }
+.md-icon { font-size: 22px; width: 28px; text-align: center; flex-shrink: 0; line-height: 1.2; }
+.md-time { width: 44px; flex-shrink: 0; font-size: 14px; line-height: 1.6; }
+.md-food { font-size: 20px; letter-spacing: 2px; margin: 2px 0; }
+.md-steps details summary { cursor: pointer; }
+/* Match-Readiness-Ring */
+.rr { display: flex; flex-direction: column; align-items: center; gap: 0; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; min-width: 72px; }
+.rr-fill { transition: stroke-dashoffset 1s cubic-bezier(.2, .8, .2, 1), stroke .3s; }
+.rr-word { font-size: 13px; font-weight: 800; margin-top: -2px; }
+.rr-sub { font-size: 10px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .rr-fill { transition: none; } .sheet { animation: none; } }
+.sheet-back { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, .5); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 560px; background: var(--surface); border-radius: 20px 20px 0 0; padding: 10px 18px calc(18px + env(safe-area-inset-bottom)); border: 1px solid var(--border); border-bottom: 0; animation: sheet-up .25s ease both; }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet-grip { width: 40px; height: 5px; border-radius: 3px; background: var(--border); margin: 0 auto 12px; }
+.rr-bars { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.rr-bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-top: 4px; }
+.rr-bar i { display: block; height: 100%; border-radius: 4px; }

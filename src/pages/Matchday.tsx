@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
@@ -6,7 +5,6 @@ import md from '../../content/matchday.json';
 import { buildTimeline, type MatchInput } from '../engine/matchday';
 import { dateKey, COMPLAINT_LABEL } from '../engine/readiness';
 import { useEquipment, useLoadContext } from '../ui/useTraining';
-import { rehydration } from '../engine/dayNutrition';
 import SourceLine from '../ui/SourceLine';
 import PackingCard from '../ui/PackingCard';
 import { timelineIcs } from '../engine/packing';
@@ -23,6 +21,10 @@ async function shareIcs(steps: { key: string; at: Date; title: string; text: str
 
 const KEY = 'matchdayInput';
 const BOOT_LABEL: Record<string, string> = { boots_sg: 'SG (Schraubstollen)', boots_mg: 'Multiground', boots_tf: 'Tausendfüßler', boots_fg: 'FG (feste Nocken)', boots_ag: 'AG (Kunstrasen)', boots_in: 'Hallenschuhe (IN)' };
+/** Bilder statt Text (Nick, 24.12.). */
+const STEP_ICON: Record<string, string> = { meal: '🍽️', drink: '💧', leave: '🚗', snack: '🍌', meet: '📍', check: '✅', activate: '🏃', warmup: '🔥', kickoff: '⚽', between: '⏱️', half: '⏸️', bench: '🪑', subin: '🔁', cooldown: '🧊', shake: '🥤', rehydrate: '💧' };
+const WEATHER_ICON: Record<string, string> = { normal: '🌤️', cold: '❄️', hot: '☀️' };
+const SURFACE_ICON: Record<string, string> = { grass_dry: '🌱', grass_wet: '🌧️', grass_deep: '🟫', artificial: '🟩', hard: '🪨', indoor: '🏟️' };
 const hhmm = (d: Date) => d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 
 export default function Matchday() {
@@ -67,10 +69,10 @@ export default function Matchday() {
         <label>Spielort</label>
         <div className="seg"><button className={input.home ? 'active' : ''} onClick={() => set({ home: true })}>Heim</button><button className={input.home === false ? 'active' : ''} onClick={() => set({ home: false })}>Auswärts</button></div>
         <label>Platz</label>
-        <div className="chips" style={{ flexWrap: 'wrap' }}>{md.surfaces.map((s) => <button key={s.id} className={`chip ${input.surface === s.id ? 'on' : ''}`} onClick={() => set({ surface: s.id })}>{s.label}</button>)}</div>
+        <div className="chips" style={{ flexWrap: 'wrap' }}>{md.surfaces.map((s) => <button key={s.id} className={`chip ${input.surface === s.id ? 'on' : ''}`} onClick={() => set({ surface: s.id })}>{SURFACE_ICON[s.id] ? `${SURFACE_ICON[s.id]} ` : ''}{s.label}</button>)}</div>
         <label>Wetter</label>
-        <div className="seg">{md.weather.map((w) => <button key={w.id} className={(input.weather ?? 'normal') === w.id ? 'active' : ''} onClick={() => set({ weather: w.id as MatchInput['weather'] })}>{w.label}</button>)}</div>
-        <label>Energielevel (1 leer, 5 voll)</label>
+        <div className="seg">{md.weather.map((w) => <button key={w.id} className={(input.weather ?? 'normal') === w.id ? 'active' : ''} onClick={() => set({ weather: w.id as MatchInput['weather'] })}>{WEATHER_ICON[w.id] ?? ''} {w.label.split(' (')[0]}</button>)}</div>
+        <label>🔋 Energie (1 leer, 5 voll)</label>
         <div className="seg">{[1, 2, 3, 4, 5].map((n) => <button key={n} className={input.energy === n ? 'active' : ''} onClick={() => set({ energy: n })}>{n}</button>)}</div>
         <p className="small muted" style={{ marginBottom: 0 }}>{profile?.bodyWeightKg ? `Trinkmenge gerechnet mit ${profile.bodyWeightKg} kg (Einstellungen).` : 'Trag in den Einstellungen dein Gewicht ein, dann rechnet die App die Trinkmenge aus.'}</p>
       </div>
@@ -89,13 +91,16 @@ export default function Matchday() {
       <div className="card">
         <h2>Ablauf {input.date ? new Date(input.date + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) : ''}</h2>
         {input.energy !== undefined && input.energy <= 2 && <div className="notice" style={{ marginBottom: 10 }}>Energielevel niedrig. Prüf, ob du am Vortag genug Kohlenhydrate gegessen und genug geschlafen hast. Fühlst du dich krank, mach den Check-in.</div>}
-        <ul className="list">{steps.map((st) => (
-          <li key={st.key} style={{ alignItems: 'flex-start' }}>
-            <b style={{ width: 52, flexShrink: 0, color: st.key === 'kickoff' ? 'var(--accent)' : undefined }}>{hhmm(st.at)}</b>
-            <div style={{ flex: 1 }}>
+        <ul className="md-steps">{steps.map((st) => (
+          <li key={st.key} className={st.key === 'kickoff' ? 'ko' : undefined}>
+            <span className="md-icon" aria-hidden="true">{STEP_ICON[st.key] ?? '•'}</span>
+            <b className="md-time">{hhmm(st.at)}</b>
+            <div style={{ flex: 1, minWidth: 0 }}>
               <b className="small">{st.title}</b>
-              <div className="small muted">{st.text}</div>
-              {st.link && <Link to={st.link.to} className="small" style={{ textDecoration: 'underline' }}>{st.link.label}</Link>}
+              {st.key === 'meal' && <div className="md-food" aria-label="Beispiele">{/Frühstück|Brunch/.test(st.title) ? '🥣 🍌 🍞 🍯' : '🍝 🍚 🍗'}</div>}
+              {st.key === 'snack' && <div className="md-food" aria-label="Beispiele">🍌 🍘 🍯</div>}
+              {st.key === 'shake' && <div className="md-food" aria-label="Beispiele">🥤 🍌 🥪</div>}
+              <details className="small muted"><summary>mehr ▾</summary>{st.text}{st.link && <> <Link to={st.link.to} style={{ textDecoration: 'underline' }}>{st.link.label}</Link></>}</details>
             </div>
           </li>
         ))}</ul>
@@ -109,23 +114,22 @@ export default function Matchday() {
       <div className="card">
         <h2>Platz und Schuhe</h2>
         {surface
-          ? <>{(() => { const mine = (surface as { prefer?: string[] }).prefer?.find((b) => owned.has(b)); return mine ? <div className="notice" style={{ marginBottom: 8 }}>Von deinen Schuhen: <b>{BOOT_LABEL[mine]}</b></div> : null; })()}<b>Allgemein: {surface.boot}</b><p className="small" style={{ margin: '4px 0 0' }}>{surface.text}</p><SourceLine ids={surface.sources} /></>
+          ? <>{(() => { const mine = (surface as { prefer?: string[] }).prefer?.find((b) => owned.has(b)); return mine ? <div className="notice" style={{ marginBottom: 8 }}>Von deinen Schuhen: <b>{BOOT_LABEL[mine]}</b></div> : null; })()}<b>👟 {surface.boot}</b><details className="small muted" style={{ marginTop: 4 }}><summary>mehr ▾</summary>{surface.text}<SourceLine ids={surface.sources} /></details></>
           : null}
       </div>
 
-      <SweatCheck />
 
       {weather && weather.tips.length > 0 && (
         <div className="card">
-          <h2>Wetter: {weather.label}</h2>
+          <h2>{WEATHER_ICON[weather.id] ?? ''} Wetter: {weather.label}</h2>
           <ul style={{ margin: 0, paddingLeft: 18 }}>{weather.tips.map((t, i) => <li key={i} className="small">{t}</li>)}</ul>
           <SourceLine ids={weather.sources} />
         </div>
       )}
 
-      <div className="card">
-        <h2>FIFA 11+ vor dem Spiel</h2>
-        <p className="small" style={{ marginTop: 0 }}>{md.fifa.note}</p>
+      <details className="card">
+        <summary><b>🔥 FIFA 11+ vor dem Spiel</b></summary>
+        <p className="small" style={{ marginTop: 8 }}>{md.fifa.note}</p>
         {md.fifa.parts.map((p) => (
           <div key={p.title} style={{ marginBottom: 10 }}>
             <b className="small">{p.title} (ca. {p.minutes} Min)</b> <span className="small muted">{p.dose}</span>
@@ -134,39 +138,8 @@ export default function Matchday() {
         ))}
         
         <SourceLine ids={md.fifa.sources.concat(['sadigursky2017fifa'])} />
-      </div>
+      </details>
     </>
   );
 }
 
-function SweatCheck() {
-  const [b, setB] = useState('');
-  const [a, setA] = useState('');
-  const [d, setD] = useState('');
-  const [mins, setMins] = useState('');
-  const n = (x: string) => Number(x.replace(',', '.'));
-  const ok = n(b) > 30 && n(a) > 30 && n(b) >= n(a);
-  const r = ok ? rehydration(n(b), n(a), d ? n(d) : 0) : null;
-  const f = (x: number, k = 1) => x.toLocaleString('de-DE', { maximumFractionDigits: k, minimumFractionDigits: k });
-  return (
-    <div className="card">
-      <h2>Schweißverlust-Check</h2>
-      <p className="small" style={{ marginTop: 0 }}>Vor und nach dem Spiel oder Training wiegen (gleiche Kleidung, abgetrocknet).</p>
-      <div className="grid2">
-        <div><label>Vorher (kg)</label><input inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} /></div>
-        <div><label>Nachher (kg)</label><input inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} /></div>
-      </div>
-      <div className="grid2">
-        <div><label>Getrunken (Liter, optional)</label><input inputMode="decimal" value={d} onChange={(e) => setD(e.target.value)} /></div>
-        <div><label>Dauer (Min, optional)</label><input inputMode="numeric" value={mins} onChange={(e) => setMins(e.target.value)} /></div>
-      </div>
-      {r && <div className="notice small" style={{ marginTop: 10 }}>
-        Verlust {f(r.lossKg)} kg ({f(r.pct)} % deines Gewichts){d ? `, geschwitzt etwa ${f(r.sweatL)} l` : ''}.<br />
-        {d && n(mins) > 10 && <>Deine Schweißrate: etwa <b>{f(r.sweatL / (n(mins) / 60))} l pro Stunde</b> ((Gewichtsverlust + Getrunkenes) ÷ Stunden). Einmal im Winter und einmal im Sommer messen, dann weißt du, wie viel du pro Stunde trinken solltest.<br /></>}
-        <b>Nachtrinken: etwa {f(r.drinkL)} l</b> in den nächsten 2–4 Stunden ({f(r.lossKg)} kg × 1,5 l), am besten mit etwas Natrium (0,46–1,15 g pro Liter, z. B. isotonisches Getränk oder salzige Mahlzeit dazu).
-        {r.pct >= 2 && <><br />Mehr als 2 % verloren: beim nächsten Spiel mehr trinken. Etwa 2 % Verlust verschlechtern die Leistung in der Hitze (Racinais 2015).</>}
-      </div>}
-      <SourceLine ids={['abreu2021nutrition', 'racinais2015heat']} />
-    </div>
-  );
-}

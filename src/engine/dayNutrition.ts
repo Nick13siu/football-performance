@@ -61,23 +61,34 @@ export function mealName(d: Date): 'Frühstück' | 'Mittagessen' | 'Mahlzeit am 
 }
 
 /** Kohlenhydratreiche, leicht verdauliche Beispiele, passend zur Tageszeit. */
-export function carbMealExample(d: Date): string {
-  return mealName(d) === 'Frühstück'
+export function carbMealExample(d: Date, name: string = mealName(d)): string {
+  return name === 'Frühstück' || name === 'Brunch'
     ? 'Porridge aus Haferflocken mit Milch und 1 Banane, oder 2–3 Brötchen bzw. Toast mit Honig oder Marmelade, dazu ein Joghurt. Wenig Fett, also eher keine Wurst, Speck oder viel Käse.'
     : 'ein halber Teller Beilage, etwa Nudeln mit Tomatensoße und etwas Hähnchen oder Reis mit Gemüse und Hähnchen.';
+}
+
+/**
+ * Hauptmahlzeit vor dem Spiel: Rahmen 3–4 h vorher (Abreu 2021). Planungsregel der App (Nick, 24.12.: bei Anstoß 14 Uhr
+ * ist ein Mittagessen um 10:30 unrealistisch): fällt 3,5 h vorher in den späten Vormittag (9:30–11:30), wird daraus ein
+ * kohlenhydratreicher Brunch 3 h vorher – also das erste richtige Essen nach dem Aufstehen, kein zweites Frühstück.
+ */
+export function preMatchMeal(ko: Date): { at: Date; name: 'Frühstück' | 'Brunch' | 'Mittagessen' | 'Mahlzeit am Nachmittag' | 'Abendessen' } {
+  const base = new Date(ko.getTime() - 3.5 * 3600e3);
+  const h = base.getHours() + base.getMinutes() / 60;
+  if (h >= 9.5 && h < 11.5) return { at: new Date(ko.getTime() - 3 * 3600e3), name: 'Brunch' };
+  return { at: base, name: mealName(base) };
 }
 
 /** Mahlzeiten am Spieltag nach Anstoßzeit. Rahmen: Mahlzeit 3–4 h vorher, Snack 1–2 h vorher (Abreu 2021); Zuordnung zur Tageszeit ist eine Planungsregel der App. */
 export function matchDayMeals(ko: Date): string[] {
   const at = (h: number) => new Date(ko.getTime() - h * 3600e3);
-  const pre = at(3.5);
+  const { at: pre, name: preName } = preMatchMeal(ko);
   const time = (d: Date) => d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
   const end = new Date(ko.getTime() + 105 * 60e3);
-  const preName = mealName(pre);
   const out: string[] = [];
-  if (preName !== 'Frühstück') out.push('Frühstück: normal und kohlenhydratbetont, z. B. Porridge mit Banane oder Brot mit Honig und Quark');
+  if (preName !== 'Frühstück' && preName !== 'Brunch') out.push('Frühstück: normal und kohlenhydratbetont, z. B. Porridge mit Banane oder Brot mit Honig und Quark');
   if (preName === 'Mahlzeit am Nachmittag' || preName === 'Abendessen') out.push('Mittagessen: kohlenhydratreich, z. B. Nudeln oder Reis mit Hähnchen');
-  out.push(`${preName} gegen ${time(pre)} (Hauptmahlzeit vor dem Spiel): ${carbMealExample(pre)}`);
+  out.push(`${preName} gegen ${time(pre)} (Hauptmahlzeit vor dem Spiel): ${carbMealExample(pre, preName)}`);
   out.push(`Gegen ${time(at(1.5))}: dein Snack des Tages (siehe oben)`);
   const after = mealName(new Date(end.getTime() + 60 * 60e3));
   out.push(`Nach dem Spiel: Proteinshake, danach ${after} mit halbem Teller Beilage${after === 'Abendessen' && end.getHours() >= 20 ? ' (spät zu Hause: belegte Brote und ein Glas Milch reichen)' : ''}`);

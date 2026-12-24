@@ -1,3 +1,4 @@
+import type { PlanDay } from './weekPlan';
 import type { Exercise, ItemLoad, MethodKey, PlanItem } from '../db/types';
 import { DRILLS, kindFor } from './loadPresets';
 import type { BudgetKind, WeekMode } from './phase';
@@ -143,3 +144,35 @@ export function gapSlots(kind: DiyKind, videos: DiyVideo[]): DiySlot[] {
   const cov = coveredSlots(kind, videos);
   return DIY_SLOTS[kind].filter((s) => !cov.has(s.id));
 }
+
+/** DIY nach Dauer (Nick, 24.12.): zuerst die Zeit, dann 3 Videos, dann Ergänzungen. */
+export const DURATIONS = [10, 15, 20, 25, 30, 45] as const;
+/** Planungsregel der App: eine Ergänzungsübung braucht mit Pausen etwa 6 Minuten. */
+export const MIN_PER_EXERCISE = 6;
+
+/** Videos, die in die gewählte Dauer passen: Art, Material, Abdeckung; ähnlich lang wie der Videoanteil zuerst, in der Saison harte hinten. */
+export function durationVideos(kind: DiyKind, all: DiyVideo[], minutes: number, ok: (v: DiyVideo) => boolean, season: boolean): DiyVideo[] {
+  const kinds = DIY_VIDEO_KINDS[kind];
+  const req = DIY_SLOTS[kind].filter((s) => !s.optional).map((s) => s.id);
+  // Videoanteil: kurze Einheiten fast ganz Video, längere lassen Platz für Ergänzungen.
+  const target = minutes <= 15 ? minutes : Math.round(minutes * 0.66);
+  return all
+    .filter((v) => v.kind && kinds.includes(v.kind) && (v.min ?? 0) > 0 && (v.min ?? 0) <= minutes && ok(v) && videoSlots(kind, v.use).length > 0 && !(kind === 'upper' && v.use.includes('muscle:legs')))
+    .map((v, i) => ({ v, i, cov: videoSlots(kind, v.use).filter((id) => req.includes(id)).length, late: season && !!v.hard, fit: Math.abs((v.min ?? 0) - target) }))
+    .sort((a, b) => Number(a.late) - Number(b.late) || Math.floor(a.fit / 6) - Math.floor(b.fit / 6) || b.cov - a.cov || a.i - b.i)
+    .map((x) => x.v);
+}
+
+/** Wie viele Ergänzungsübungen in die Restzeit passen (Planungsregel der App, mindestens 1 ohne Video). */
+export function exercisesFor(minutes: number, videoMinutes: number): number {
+  const rest = Math.max(0, minutes - videoMinutes);
+  const n = Math.floor(rest / MIN_PER_EXERCISE);
+  return videoMinutes > 0 ? n : Math.max(1, n);
+}
+
+/** Heutiger DIY-Bereich aus der Wochenplanung (berücksichtigt Verein, Spiel, 48-h-Beinregel); sonst Oberkörper. */
+export function recommendedKind(day: PlanDay | undefined): DiyKind {
+  const s = day?.sessions.find((x) => !x.done && isDiyKind(x.kind));
+  return s && isDiyKind(s.kind) ? s.kind : 'upper';
+}
+

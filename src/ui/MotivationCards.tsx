@@ -1,3 +1,5 @@
+import { useComputedWeek } from './useWeekPlan';
+import { planGoal } from '../engine/weekPlan';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -47,11 +49,14 @@ const shortDay = (iso: string) => `${new Date(iso).toLocaleDateString('de-DE', {
 /** Eine Zeile im Cockpit: Wochenziel und nächster Termin. Tippen führt zur Woche. */
 export function WeekLine({ ctx }: { ctx: DayContext }) {
   const p = useLiveQuery(goalProgress, []);
-  if (!p) return null;
+  const cw = useComputedWeek();
+  if (!p || !cw) return null;
+  // Gleiche Zahl wie das Wochenziel auf der Wochenseite: erledigt + eingeplant (Nick, 24.12.).
+  const g = planGoal(cw.weeks[0]);
   const next = [ctx.nextTraining, ctx.nextMatch].filter(Boolean).sort((a, b) => a!.start.localeCompare(b!.start))[0];
   return (
     <Link to="/training/week?focus=goal" className="weekline">
-      Woche <b>{p.done}/{p.target}{p.done >= p.target ? ' ✓' : ''}</b>{p.streak > 0 ? ` · Serie ${p.streak}` : ''}
+      Woche <b>{g.done}/{g.target}{g.target > 0 && g.done >= g.target ? ' ✓' : ''}</b>{p.streak > 0 ? ` · Serie ${p.streak}` : ''}
       {next && <> · {next === ctx.nextMatch ? 'Spiel' : 'Training'} <b>{shortDay(next.start)}</b></>} ›
     </Link>
   );

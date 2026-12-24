@@ -1,6 +1,6 @@
 [
   {
-    "id": "fullbody",
+    "id": "fullbody", "archived": true,
     "name": "Ganzkörper",
     "method": "hypertrophy",
     "goal": "Muskelaufbau und Robustheit für den ganzen Körper in einer Einheit. Passend bei 1 freien Tag pro Woche.",
@@ -71,7 +71,7 @@
     "group": "offseason"
   },
   {
-    "id": "upper_lower",
+    "id": "upper_lower", "archived": true,
     "name": "Oberkörper / Unterkörper",
     "method": "hypertrophy",
     "goal": "Zwei Einheiten pro Woche mit getrennter Ober- und Unterkörperbelastung. Der Oberkörpertag lässt sich näher am Spiel platzieren.",
@@ -177,7 +177,7 @@
     "group": "offseason"
   },
   {
-    "id": "ppl",
+    "id": "ppl", "archived": true,
     "name": "Push / Pull / Legs",
     "method": "hypertrophy",
     "goal": "Drei Einheiten nach Bewegungsmuster. Nur sinnvoll, wenn du neben dem Vereinstraining 3 freie Tage hast, sonst ist das Gesamtvolumen hoch.",
@@ -311,7 +311,7 @@
     "group": "offseason"
   },
   {
-    "id": "upper_physis",
+    "id": "upper_physis", "archived": true,
     "name": "Oberkörper Aufbau",
     "method": "hypertrophy",
     "goal": "Mehr Muskeln und Zugkraft für Zweikämpfe, beinneutral.",
@@ -683,7 +683,7 @@
     "category": "schutz"
   },
   {
-    "id": "hypertrophy_split",
+    "id": "hypertrophy_split", "archived": true,
     "name": "Hypertrophie-Split",
     "method": "hypertrophy",
     "goal": "Zwei Ganzkörper-Varianten mit Schwerpunkt Muskelaufbau, jeder Muskel ca. 2× pro Woche.",
@@ -776,7 +776,7 @@
     "group": "offseason"
   },
   {
-    "id": "explosive_split",
+    "id": "explosive_split", "archived": true,
     "name": "Explosivkraft-Split",
     "method": "explosive",
     "goal": "Tag A: Kraft schnell entwickeln (intramuskuläre Koordination, schwerste saubere Varianten). Tag B: Sprünge, Sprints, Oberkörper-Schnellkraft.",
@@ -1953,7 +1953,7 @@
     "mergedInto": "knee_thigh"
   },
   {
-    "id": "regen_roll",
+    "id": "regen_roll", "archived": true,
     "name": "Regeneration: Blackroll",
     "method": "recovery",
     "goal": "10–15 Min nach dem Training oder am Tag nach dem Spiel.",
@@ -2250,7 +2250,7 @@
     "presetExempt": "Ablauf und Pausen nach dem FIFA-11+-Handbuch"
   },
   {
-    "id": "core_rotation",
+    "id": "core_rotation", "archived": true,
     "name": "Rumpf",
     "method": "core",
     "goal": "Rumpf, der im Zweikampf nicht nachgibt. Anti-Rotation oder kurzer Zirkel.",
@@ -2467,7 +2467,7 @@
     "category": "speed"
   },
   {
-    "id": "peloton_football",
+    "id": "peloton_football", "archived": true,
     "name": "Peloton für Fußballer",
     "method": "endurance",
     "goal": "Drei Protokolle: Recovery, Basis, VO2max/Sprints.",
@@ -2778,7 +2778,7 @@
     "presetExempt": "Wiedereinstieg: bewusst weniger Sätze (Planungsregel)"
   },
   {
-    "id": "max_home",
+    "id": "max_home", "archived": true,
     "name": "Maximalkraft Oberkörper",
     "method": "hypertrophy",
     "goal": "Maximale Kraft im Oberkörper mit Rucksack und Band.",
@@ -3030,7 +3030,7 @@
     "mergedInto": "speed_stages"
   },
   {
-    "id": "knee_thigh",
+    "id": "knee_thigh", "archived": true,
     "name": "Knie & Sprunggelenk",
     "method": "prevention",
     "goal": "Knie, Hamstrings, Leiste und Sprunggelenk stark machen.",
@@ -3585,7 +3585,7 @@
     ]
   },
   {
-    "id": "legs_light",
+    "id": "legs_light", "archived": true,
     "name": "Beine & Stabilität leicht",
     "method": "prevention",
     "goal": "Beine stabil halten ohne schwere Ermüdung, auch kurz vor dem Wochenende.",
@@ -3951,7 +3951,7 @@
   },
   {
     "id": "wk_upper_a",
-    "name": "Oberkörper Druck",
+    "name": "Push-Day",
     "method": "hypertrophy",
     "goal": "Video Druck + Klimmzüge.",
     "durationMin": 30,
@@ -4052,7 +4052,7 @@
   },
   {
     "id": "wk_upper_b",
-    "name": "Oberkörper Zug",
+    "name": "Pull-Day",
     "method": "hypertrophy",
     "goal": "Video Zug + Klimmzüge.",
     "durationMin": 30,

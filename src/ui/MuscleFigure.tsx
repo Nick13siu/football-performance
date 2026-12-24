@@ -1,3 +1,4 @@
+import ReadinessRing from './ReadinessRing';
 import { useState, type CSSProperties, type ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { MUSCLE_BY_ID, RECOVERY_H, type Light, type MuscleId, type MuscleState } from '../engine/muscleLoad';
@@ -93,9 +94,12 @@ export default function MuscleFigure() {
   const count = (l: Light) => [...states.values()].filter((x) => x.light === l).length;
   return (
     <div className="card mf">
-      <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <h2 style={{ margin: 0 }}>Ich</h2>
-        <span className="small muted mf-legend"><i className="mf-dot red" />{count('red')} <i className="mf-dot yellow" />{count('yellow')} <i className="mf-dot green" />{count('green')}</span>
+      <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+        <div>
+          <h2 style={{ margin: 0 }}>Ich</h2>
+          <span className="small muted mf-legend"><i className="mf-dot red" />{count('red')} <i className="mf-dot yellow" />{count('yellow')} <i className="mf-dot green" />{count('green')}</span>
+        </div>
+        <ReadinessRing muscles={states} />
       </div>
       <div className="mf-figs">
         <Figure shapes={FRONT} states={states} sel={sel} onPick={(m) => setSel(sel === m ? null : m)} label="Vorne" />

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
-import { EvidenceBadge } from '../ui/bits';
 import { useCalendar } from '../ui/useCalendar';
 import { useState } from 'react';
 import { effectiveType } from '../engine/dayContext';
@@ -73,7 +72,7 @@ export default function Mobility() {
         <div className="card" key={g.title}>
           <h2>{g.title}</h2>
           <ul className="list">{g.ids.map((id) => exercises.find((e) => e.id === id)).filter(Boolean).map((e) => (
-            <li key={e!.id}><Link to={`/training/exercise/${e!.id}`} style={{ flex: 1 }}><b className="small">{e!.name}</b><div className="small muted">{Object.values(e!.methods)[0]?.reps}</div></Link><EvidenceBadge e={e!.evidence} /></li>
+            <li key={e!.id}><Link to={`/training/exercise/${e!.id}`} style={{ flex: 1 }}><b className="small">{e!.name}</b><div className="small muted">{Object.values(e!.methods)[0]?.reps}</div></Link></li>
           ))}</ul>
         </div>
       ))}

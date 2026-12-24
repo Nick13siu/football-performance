@@ -1,17 +1,31 @@
 [
   {
+    "id": "n-2026-12-24-ring",
+    "date": "2026-12-24",
+    "title": "Match-Readiness-Ring",
+    "text": "Im Cockpit neben „Ich“: 0–100 aus Check-in, Ruhepuls, Muskeln und letzter Belastung. Antippen zeigt die Aufschlüsselung. Eigener Richtwert, keine Messung.",
+    "to": "/"
+  },
+  {
+    "id": "n-2026-12-24-diy-dauer",
+    "date": "2026-12-24",
+    "title": "DIY nach Dauer",
+    "text": "Bereich kommt aus deinem Kalender. Erst Zeit wählen (10–45 Min), dann 1–2 von 3 Videos, dann Ergänzungen für die Restzeit.",
+    "to": "/training/diy"
+  },
+  {
+    "id": "n-2026-12-24-runde2",
+    "date": "2026-12-24",
+    "title": "Aufgeräumt",
+    "text": "Wochenziel oben, Ruhetag fest eingeplant, Push-/Pull-Day, Videos nach Bereichen, Bilder bei Ernährung und Spieltag. Bei 14 Uhr Anstoß: Brunch um 11 statt Mittagessen um 10:30.",
+    "to": "/training/week"
+  },
+  {
     "id": "n-2026-12-24-prefill",
     "date": "2026-12-24",
     "title": "Woche füllt sich selbst",
     "text": "Beim ersten Öffnen der Woche plant die App bis Sonntag aus deinen SpielerPlus-Terminen. Ändert sich ein Termin, plant sie den Rest neu. Jeder Tag öffnet direkt im DIY.",
     "to": "/training/week"
-  },
-  {
-    "id": "n-2026-12-24-diy-frame",
-    "date": "2026-12-24",
-    "title": "DIY mit Video-Basis",
-    "text": "Erst 1 langes oder 2 kurze Videos wählen, dann füllst du nur die Lücken. Je Bereich 3 Übungen, die wirksamsten zuerst. Alles mit 1 Tipp tauschbar.",
-    "to": "/training/diy/upper"
   },
   {
     "id": "n-2026-12-24-ich",

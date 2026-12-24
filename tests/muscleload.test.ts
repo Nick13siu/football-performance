@@ -42,7 +42,7 @@ describe('„Ich“-Figur: Ampel rein automatisch (Nick, 24.12.)', () => {
     expect(states({ events: [tr], teamLoads: [{ eventId: 7, date: '', kind: 'club_training', minutes: 0, rpe: 0, savedAt: '' }] }).get('quads')!.light).toBe('green');
   });
   it('geloggtes Oberkörper-Training belastet Brust, nicht die Beine', () => {
-    const w: Workout = { id: 1, planId: 'wk_upper_a', sessionKey: '30', title: 'Oberkörper Druck', startedAt: hAgo(6), finishedAt: hAgo(5), legLoad: 'none', impact: 'none' };
+    const w: Workout = { id: 1, planId: 'wk_upper_a', sessionKey: '30', title: 'Push-Day', startedAt: hAgo(6), finishedAt: hAgo(5), legLoad: 'none', impact: 'none' };
     const s = states({ workouts: [w] });
     expect(s.get('chest')!.light).not.toBe('green');
     expect(s.get('quads')!.light).toBe('green');

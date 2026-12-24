@@ -128,6 +128,8 @@ export interface Plan {
   /** Zusammengelegt: bleibt für den Verlauf, wird nicht mehr angezeigt. */
   hidden?: boolean;
   mergedInto?: string;
+  /** Von Nick am 24.12. aussortiert: nicht mehr auf der Pläne-Seite, Planer darf ihn weiter nutzen. */
+  archived?: boolean;
   /** Grund, warum die Belastungsvorlagen hier nicht gelten. */
   presetExempt?: string;
   /** Verwandte Pläne, direkt verlinkt (z. B. Klimmzug-Stufen bei Oberkörper Aufbau). */

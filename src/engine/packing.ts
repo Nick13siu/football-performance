@@ -22,7 +22,6 @@ export const DEFAULT_PERSONAL: PackItem[] = [
   { id: 'p_wipes', label: 'Feuchttücher (Isana Sensitiv)', when: 'always' },
   { id: 'p_iso', label: 'Iso-Pulver', when: 'always' },
   { id: 'p_bottle2', label: '2. Trinkflasche', when: 'hot' },
-  { id: 'p_hrm', label: 'Garmin HRM 600 (Brustgurt)', when: 'always' },
   { id: 'p_gel', label: 'Traumeel oder Kytta', when: 'always' },
   { id: 'p_sweets', label: 'Gummibärchen oder Datteln für die Halbzeit', when: 'always' },
   { id: 'p_tape', label: 'Tape', when: 'always' },

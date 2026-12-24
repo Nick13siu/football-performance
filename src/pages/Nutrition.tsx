@@ -1,3 +1,4 @@
+import { foodEmoji } from '../ui/foodEmoji';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
@@ -30,7 +31,7 @@ export default function Nutrition() {
         <h2>Dein Snack heute</h2>
         <div style={{ fontSize: 20, fontWeight: 700 }}>{today.title}</div>
         {data.ctx.matchdayTag && <span className="pill accent" style={{ marginTop: 6 }}>{data.ctx.matchdayTag}</span>}
-        <div className="row" style={{ flexWrap: 'wrap', gap: 6, margin: '10px 0 8px' }}>{today.options.map((o) => <span key={o} className="pill">{o}</span>)}</div>
+        <ul className="food-tiles" style={{ margin: '10px 0 8px' }}>{today.options.map((o) => <li key={o} className="food-tile"><span className="food-pic" aria-hidden="true">{foodEmoji(o)}</span><span className="small">{o}</span></li>)}</ul>
         <details className="small muted"><summary>Warum? ▾</summary>
           <p style={{ margin: '6px 0' }}><b>Ziel:</b> {today.target}</p>
           <p style={{ margin: '6px 0' }}>{today.why}</p>
@@ -43,12 +44,6 @@ export default function Nutrition() {
         {rec.more.length > 0 && <details className="small"><summary className="muted">Weitere {rec.more.length} ▾</summary><ul className="list">{rec.more.map((r) => <RecipeRow key={r.id} r={r} s={today.id} />)}</ul></details>}
       </div>
       <MyRecipesCard situation={today.id} />
-      <details className="card">
-        <summary><b>Deine Routinen</b></summary>
-        <ul className="list small">{snacks.routines.map((r) => (
-          <li key={r.id}><span><b>{r.title}</b> <span className="pill ok">{r.verdict}</span><br /><span className="muted">{r.text}</span><br /><span className="muted">{r.sources.map(srcName).join(' · ')}</span></span></li>
-        ))}</ul>
-      </details>
       <FuelCard srcName={srcName} />
       <details className="card">
         <summary><b>Nahrungsergänzung: Einordnung</b></summary>
@@ -64,5 +59,5 @@ export default function Nutrition() {
 }
 
 function RecipeRow({ r, s }: { r: Recipe; s: string }) {
-  return <li><Link to={`/nutrition/snack/${r.id}?s=${s}`} style={{ flex: 1 }}><b className="small">{r.title}</b><br /><span className="small muted">{r.prepMin ? `${r.prepMin} Min` : 'sofort'} · {r.ingredients.map((x) => x.label.replace(/ \(.*\)$/, '')).join(', ')}</span></Link><span className="muted">›</span></li>;
+  return <li><span className="food-pic" style={{ fontSize: 28, marginRight: 10 }} aria-hidden="true">{foodEmoji(r.title)}</span><Link to={`/nutrition/snack/${r.id}?s=${s}`} style={{ flex: 1 }}><b className="small">{r.title}</b><br /><span className="small muted">{r.prepMin ? `${r.prepMin} Min` : 'sofort'} · {r.ingredients.map((x) => x.label.replace(/ \(.*\)$/, '')).join(', ')}</span></Link><span className="muted">›</span></li>;
 }

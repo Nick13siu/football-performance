@@ -23,6 +23,7 @@ export const PREFILL_KEY = 'weekPrefill';
 export async function replanWeek(pins: Pins, todayKey: string) {
   const next: Pins = {};
   for (const [k, v] of Object.entries(pins)) if (!(Array.isArray(v) && v.every((x) => x.auto))) next[k] = v;
-  await savePins(next, todayKey);
+  // Erst die Vorbefüllung löschen, dann Pins speichern: die Pin-Änderung löst die frische Vorbefüllung aus (sonst Wettlauf).
   await db.settings.delete(PREFILL_KEY);
+  await savePins(next, todayKey);
 }

@@ -1,3 +1,4 @@
+import PlannerSettingsCard from '../ui/PlannerSettings';
 import { refreshEverything } from '../ui/PullToRefresh';
 import { Link } from 'react-router-dom';
 import { setPrefs, useTrainingPrefs } from '../ui/useTrainingPrefs';
@@ -45,7 +46,6 @@ export default function Settings() {
       {prefs && (
         <div className="card">
           <h2>Training</h2>
-          <p className="small" style={{ marginTop: 0 }}>Wochenbudget (Speed, Beine, Oberkörper, Zone 2, Core), Zeit pro Wochentag und Kapazitätsgrenze stellst du im <Link to="/training/week?focus=planner-settings" style={{ textDecoration: 'underline' }}>Wochenplaner unter „Planung einstellen“</Link> ein.</p>
           <div className="grid2">
             <div><label>Gewichtssprung je Hantel (kg)</label>
               <input type="number" inputMode="decimal" step="0.5" min={0.5} value={prefs.stepKg} onChange={(e) => setPrefs({ stepKg: Number(e.target.value) > 0 ? Number(e.target.value) : 2 })} /></div>
@@ -55,6 +55,7 @@ export default function Settings() {
           
         </div>
       )}
+      <PlannerSettingsCard />
       <HomesCard />
       <VacationCard />
       <PushCard />

@@ -90,6 +90,14 @@ const at = (d: Date, h: number, m = 0) => new Date(d.getFullYear(), d.getMonth()
 const mondayOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
 const rank: Record<Verdict, number> = { ok: 0, caution: 1, avoid: 2 };
 const H = 3600000;
+/** Wochenziel aus dem Plan: erledigt + noch eingeplant (ohne Mobility). */
+export function planGoal(w: WeekInfo) {
+  const ks = BUDGET_KINDS.map((k) => k.id);
+  const done = ks.reduce((n, k) => n + w.done[k], 0);
+  return { done, target: done + ks.reduce((n, k) => n + w.planned[k], 0) };
+}
+/** Voller Ruhetag: kein Verein, kein Spiel, keine Einheit außer Mobility (Planungsregel der App). */
+export const isRestDay = (d: PlanDay) => !d.club && !d.match && !d.sessions.some((s) => s.kind !== 'mobility');
 const ALL_KINDS: Kind[] = ['speed', 'legs', 'upper', 'zone2', 'core', 'prehab', 'mobility'];
 const zero = (): Record<Kind, number> => ({ speed: 0, legs: 0, upper: 0, zone2: 0, core: 0, prehab: 0, mobility: 0 });
 const WEIGHT: Record<Kind, number> = { speed: 5, legs: 4, upper: 3, zone2: 2, core: 1, prehab: 1, mobility: 1 };
@@ -150,6 +158,8 @@ export function planDays(opts: {
   speedBeforeClub?: boolean;
   /** Höchstdauer je Einheit in Minuten (Vorschlag „Kompakt“). */
   maxSessionMin?: number;
+  /** „Woche neu planen“: an diesen Tagen lagen vorher diese Arten – nach Möglichkeit anders verteilen. */
+  avoid?: Record<string, Kind[]>;
   /** Bei diesen Arten zuerst ein passendes Video aus der Playlist nehmen. */
   videoFirst?: Kind[];
   /** Woche der Vorbereitung (1 = erste); wählt die Stufe von „Vorbereitung in 3 Stufen“. */
@@ -268,7 +278,7 @@ export function planDays(opts: {
     const weekly = !!mode && plans.has('wk_upper_a');
     if (weekly && kind === 'upper') {
       const aDone = [...st.used].some((k) => k.startsWith('wk_upper_a')), bDone = [...st.used].some((k) => k.startsWith('wk_upper_b'));
-      const a = ver('wk_upper_a', 'Oberkörper Druck', ['30', 'U', '15']), b = ver('wk_upper_b', 'Oberkörper Zug', ['30', 'U', '15']);
+      const a = ver('wk_upper_a', 'Push-Day', ['30', 'U', '15']), b = ver('wk_upper_b', 'Pull-Day', ['30', 'U', '15']);
       list.push(...(aDone && !bDone ? [...b, ...a] : [...a, ...b]));
     } else if (weekly && kind === 'core') {
       list.push(...ver('wk_core', 'Rumpf', ['15', '30']));
@@ -377,6 +387,13 @@ export function planDays(opts: {
   };
 
   /** Bewertung eines Tages für eine Art; undefined = nicht erlaubt. Niedriger ist besser. */
+  const restDay = (x: PlanDay, st: State) => !x.club && !x.match && !(st.sessions.get(x.key) ?? []).some((y) => y.kind !== 'mobility');
+  const takesLastRest = (d: PlanDay, st: State) => {
+    const wk = days.filter((x) => x.weekKey === d.weekKey);
+    if (wk.length < 4) return false; // angeschnittene Woche: zu wenig Tage im Blick
+    const rest = wk.filter((x) => restDay(x, st));
+    return rest.length === 1 && rest[0].key === d.key;
+  };
   const scoreFor = (kind: Kind, d: PlanDay, st: State, short: boolean): { c: Candidate; v: Verdict; reasons: string[]; score: number } | undefined => {
     const already = st.sessions.get(d.key) ?? [];
     // Prehab (15 Min) darf zu einer anderen Einheit dazu, sonst eine Einheit pro Tag.
@@ -389,6 +406,8 @@ export function planDays(opts: {
     // Vereinstag: nur kurze Vorbeugung vor dem Training (z. B. FIFA 11+ Teil 2), sonst nichts (Nick, 23.12.).
     if (mode && d.club && kind !== 'prehab' && !(kind === 'speed' && speedBeforeClub && mode === 'holiday')) return undefined;
     if (d.minutes === 0) return undefined;
+    // Mindestens ein voller Ruhetag pro Woche: kein Verein, kein Spiel, keine Einheit (Planungsregel der App, Nick 24.12.: „Achte auf Restdays“).
+    if (kind !== 'mobility' && !stack && takesLastRest(d, st)) return undefined;
     if (d.fixed && !mdPlus1.has(d.key)) return undefined; // Spiel, MD-1, Ausgleich: keine Zusatzeinheit
     if (mdPlus1.has(d.key) && !['upper', 'core', 'mobility'].includes(kind)) return undefined; // Zone 2 steckt schon in der Regeneration (Peloton locker)
     if (kind === 'zone2' && d.club) return undefined; // Lauf nicht zusätzlich zum Vereinstraining (Planungsregel)
@@ -402,7 +421,8 @@ export function planDays(opts: {
     if (ev.verdict === 'avoid') return undefined;
     const i = idx.get(d.key)!;
     const t = slotTime(d, kind);
-    let score = i * 0.1 + (stack ? 20 : 0);
+    // Ferien: Oberkörper lieber zum Beintag dazu, damit ein Ruhetag frei bleibt (Planungsregel der App).
+    let score = i * 0.1 + (stack ? (mode === 'holiday' && kind === 'upper' && already[0].kind === 'legs' ? 0 : 20) : 0);
     if (kind === 'speed') {
       const since = hoursSinceLeg(t, st.simulated), to = hoursToMatch(t);
       if (since < 48 || to < 48 || near(st, d, ['legs'])) return undefined;
@@ -421,6 +441,7 @@ export function planDays(opts: {
     } else {
       score += rank[ev.verdict] * 30 + (d.club ? 5 : 0);
     }
+    if (opts.avoid?.[d.key]?.includes(kind)) score += 12;
     // Über die Woche verteilen statt alles an den Anfang (Nick, 20.12.): Nachbartage mit Zusatzeinheit kosten Punkte.
     for (const dist of [1, 2]) for (const j of [i - dist, i + dist]) {
       const o = days[j];
@@ -562,7 +583,7 @@ export function planDays(opts: {
     for (const d of days) for (const x of d.sessions) if (!x.done && !x.pinned && (x.planId === 'wk_upper_a' || x.planId === 'wk_upper_b')) {
       const wk = dayKey(mondayOf(d.date)); byWeek.set(wk, [...(byWeek.get(wk) ?? []), x]);
     }
-    for (const list of byWeek.values()) list.forEach((x, i) => { const a = i % 2 === 0; x.planId = a ? 'wk_upper_a' : 'wk_upper_b'; x.title = a ? 'Oberkörper Druck' : 'Oberkörper Zug'; });
+    for (const list of byWeek.values()) list.forEach((x, i) => { const a = i % 2 === 0; x.planId = a ? 'wk_upper_a' : 'wk_upper_b'; x.title = a ? 'Push-Day' : 'Pull-Day'; });
   }
   // Spieltag: Pre-Match-Routine = FIFA 11+ Teil 1 und 3 (Ablauf auf der Spieltag-Seite).
   if (mode) for (const d of days) if (d.match) d.pre = { title: 'Pre-Match-Routine · FIFA 11+ Teil 1 + 3', planId: 'matchday', sessionKey: '', minutes: 10 };
