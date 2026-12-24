@@ -9,6 +9,24 @@ import SourceLine from '../ui/SourceLine';
 import type { Exercise } from '../db/types';
 import PlaylistPicks from '../ui/PlaylistPicks';
 import { dateKey } from '../engine/readiness';
+import ExerciseAnim from '../ui/anim/ExerciseAnim';
+import { animFor } from '../ui/anim/library';
+
+/** Übung als Kachel mit Animation (Nick, 24.12.: Mobility optisch schöner). */
+function Tile({ e, tag, n }: { e: Exercise; tag?: string; n?: number }) {
+  const a = animFor(e.id);
+  return (
+    <li className="mob-tile">
+      <Link to={`/training/exercise/${e.id}`}>
+        {n != null && <span className="mob-n">{n}</span>}
+        <div className="anim-mini">{a ? <ExerciseAnim anim={a} height={64} /> : <span style={{ fontSize: 34 }}>🧘</span>}</div>
+        <b>{e.name}</b>
+        <span className="small muted">{dose(e)}</span>
+        {tag && <span className="pill" style={{ alignSelf: 'flex-start' }}>{tag}</span>}
+      </Link>
+    </li>
+  );
+}
 
 const TYPES = mob.types as Record<string, string>;
 const dose = (e?: Exercise) => (e ? Object.values(e.methods)[0]?.reps : '');
@@ -34,10 +52,9 @@ export default function Mobility() {
     : 'Nach dem Training: 10–15 Min Rollen. An freien Tagen: Mobility-Routine.';
   return (
     <>
-      <div className="card">
-        <h2>Heute</h2>
-        {tag && <span className="pill accent">{tag}</span>}
-        <p className="small" style={{ marginBottom: 0 }}>{tip}</p>
+      <div className="mob-hero">
+        <span className="mob-hero-ico" aria-hidden="true">{tag === 'MD+1' ? '🛌' : tag === 'MD' ? '⚽' : sitting ? '🪑' : '🧘'}</span>
+        <div><div className="small" style={{ opacity: .85 }}>Heute{tag ? ` · ${tag}` : ''}</div><b>{tip}</b></div>
       </div>
       {(() => {
         const auto = tag === 'MD' ? 'pre_match' : tag === 'MD+1' ? 'rest' : sitting ? 'general' : cal?.ctx.eventsToday.some((e) => effectiveType(e, cal.overrides) === 'club_training') ? 'pre_training' : 'general';
@@ -47,8 +64,8 @@ export default function Mobility() {
             <h2>Nach Situation</h2>
             <div className="chips" style={{ flexWrap: 'wrap' }}>{mob.situations.map((x) => <button key={x.id} className={`chip ${x.id === sit.id ? 'on' : ''}`} onClick={() => setSit(x.id)}>{x.title}</button>)}</div>
             <p className="small" style={{ marginTop: 0 }}><b>ca. {sit.minutes} Min</b> · {sit.types.map((t) => TYPES[t]).join(', ')}</p>
-            <p className="small muted">{sit.rule}</p>
-            <ol className="steps">{sit.routine.map((id) => { const e = exercises.find((x) => x.id === id); return e && <li key={id}><Link to={`/training/exercise/${id}`} style={{ textDecoration: 'underline' }}>{e.name}</Link> <span className="muted">{dose(e)}</span></li>; })}</ol>
+            <details className="small muted"><summary>Warum? ▾</summary>{sit.rule}</details>
+            <ul className="optgrid">{sit.routine.map((id, i) => { const e = exercises.find((x) => x.id === id); return e && <Tile key={id} e={e} n={i + 1} />; })}</ul>
             {'link' in sit && sit.link && <Link className="btn" style={{ marginTop: 8 }} to={sit.link.to}>{sit.link.label}</Link>}
             <SourceLine ids={sit.sources} />
           </div>
@@ -57,13 +74,11 @@ export default function Mobility() {
       <div className="card">
         <h2>Nach Körperregion</h2>
         <div className="chips" style={{ flexWrap: 'wrap' }}>{mob.regions.map((r) => <button key={r.id} className={`chip ${r.id === region ? 'on' : ''}`} onClick={() => setRegion(r.id)}>{r.name}</button>)}</div>
-        <ul className="list">{mob.regions.find((r) => r.id === region)!.items.map((it) => { const e = exercises.find((x) => x.id === it.exerciseId); return e && (
-          <li key={it.exerciseId}><Link to={`/training/exercise/${e.id}`} style={{ flex: 1 }}><b className="small">{e.name}</b><div className="small muted">{dose(e)}</div></Link><span className="pill">{TYPES[it.type]}</span></li>
-        ); })}</ul>
+        <ul className="optgrid">{mob.regions.find((r) => r.id === region)!.items.map((it) => { const e = exercises.find((x) => x.id === it.exerciseId); return e && <Tile key={it.exerciseId} e={e} tag={TYPES[it.type]} />; })}</ul>
         
       </div>
       {plans.filter(Boolean).map((p) => (
-        <Link key={p!.id} to={`/training/plan/${p!.id}`} className="card" style={{ display: 'block' }}>
+        <Link key={p!.id} to={`/training/plan/${p!.id}`} className="card run-tile" style={{ display: 'block', '--k': '#38bdf8' } as React.CSSProperties}>
           <div className="row" style={{ justifyContent: 'space-between' }}><b>{p!.name}</b><span className="muted">›</span></div>
           <p className="small muted" style={{ margin: '6px 0 0' }}>{p!.goal}</p>
         </Link>
@@ -71,9 +86,7 @@ export default function Mobility() {
       {GROUPS.map((g) => (
         <div className="card" key={g.title}>
           <h2>{g.title}</h2>
-          <ul className="list">{g.ids.map((id) => exercises.find((e) => e.id === id)).filter(Boolean).map((e) => (
-            <li key={e!.id}><Link to={`/training/exercise/${e!.id}`} style={{ flex: 1 }}><b className="small">{e!.name}</b><div className="small muted">{Object.values(e!.methods)[0]?.reps}</div></Link></li>
-          ))}</ul>
+          <ul className="optgrid">{g.ids.map((id) => exercises.find((e) => e.id === id)).filter(Boolean).map((e) => <Tile key={e!.id} e={e!} />)}</ul>
         </div>
       ))}
       <PlaylistPicks use="mobility" />

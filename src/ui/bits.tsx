@@ -20,9 +20,10 @@ export function planLegLabel(p: { legLoad: string; sessions: { legLoad?: string 
   return lo === hi ? LOAD_LABEL[lo] : `${LOAD_LABEL[lo]}–${LOAD_LABEL[hi]}`;
 }
 
-export function EvidenceBadge({ e }: { e: Evidence }) {
-  const cls = e === 'gut' ? 'ok' : e === 'moderat' ? '' : 'warn';
-  return <span className={`pill ${cls}`} title="Evidenzgrad der Empfehlung">Evidenz: {e}</span>;
+/** Evidenz-Badges ausgeblendet (Nick, 24.12.: „Evidenz gering“ überall weg). Quellen bleiben unter „Quellen“. */
+export function EvidenceBadge(_: { e: Evidence }) {
+  void _;
+  return null;
 }
 
 const V_TEXT: Record<Verdict, string> = { ok: 'Passt heute', caution: 'Mit Vorsicht', avoid: 'Heute ungünstig' };

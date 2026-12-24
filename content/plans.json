@@ -4394,7 +4394,7 @@
   },
   {
     "id": "erg_speed",
-    "name": "Speed",
+    "name": "Explosivkraft",
     "method": "explosive",
     "goal": "Antritt, Abbremsen, Top-Speed.",
     "durationMin": 30,

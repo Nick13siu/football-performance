@@ -16,7 +16,7 @@ const WEEKLY_PLANS = ['wk_upper_a', 'wk_upper_b', 'wk_legs', 'wk_core', 'wk_preh
 const ROUTINE_PLANS = ['pre_activation', 'mobility_flow', 'recovery'];
 /** Ergänzungen: nicht durch die Wochentrainings abgedeckt. */
 const EXTRA_PLANS = ['erg_speed', 'erg_legs', 'erg_cardio', 'pullup_program', 'prep_stages', 'joker_md1', 'comeback_week'];
-const DIY_ICON: Record<DiyKind, string> = { upper: '💪', legs: '🦵', core: '🧱', speed: '⚡', prehab: '🛡️', zone2: '🏃' };
+const DIY_ICON: Record<DiyKind, string> = { upper: '💪', legs: '🦵', core: '🧱', speed: '🔥', prehab: '🛡️', zone2: '🏃' };
 const RANK: Record<Verdict, number> = { ok: 0, caution: 1, avoid: 2 };
 
 export default function Plans() {

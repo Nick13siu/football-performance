@@ -27,7 +27,7 @@ export interface PlannedSession {
 }
 export interface VideoRef { n: number; title: string; min: number; hard?: boolean; gearUnknown?: boolean }
 /** Video aus der Playlist mit Einordnung (content/playlistPicks.json). gear = Geräte laut Transkript; fehlt es, ist es unbekannt. min = Videolänge. */
-export interface VideoPick { n: number; title: string; kind?: Kind; min?: number; hard?: boolean; phases?: Phase[]; gear?: string[] }
+export interface VideoPick { n: number; title: string; kind?: Kind; min?: number; hard?: boolean; phases?: Phase[]; gear?: string[]; area?: string }
 const videoId = (n: number) => `video:${n}`;
 /** Ersatzplan für die Ampel: Belastung eines Videos nach Art (Planungsregel der App). */
 export function videoPlan(v: VideoPick): Plan {
@@ -296,8 +296,15 @@ export function planDays(opts: {
       list.push(...ver('wk_legs', 'Beine leicht', ['30', 'U', '15']));
     } else if (weekly && kind === 'speed') {
       if (d.club && speedBeforeClub && mode === 'holiday') list.push({ kind, planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 });
-      else if (intenseOk(d)) list.push(...ver('erg_speed', 'Speed', ['30', '15']));
-      if (hoursToMatch(at(d.date, 17)) >= 36) list.push({ kind, planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC', minutes: 15 });
+      else if (intenseOk(d)) list.push(...ver('erg_speed', 'Explosivkraft', ['30', '15']));
+      // Intensiv ohne Sprünge (Nick, 24.12.: immer 1× intensiv, z. B. HIIT oder Muay Thai), auch in der Saison:
+      // nicht am Vereinstag, nicht am Tag nach dem Spiel, mindestens 48 h bis zum Spiel (Planungsregel der App).
+      if (!d.club && !mdPlus1.has(d.key) && hoursToMatch(at(d.date, 17)) >= 48) {
+        const have = haveOf(d);
+        for (const v of videos.filter((x) => x.kind === 'speed' && x.area === 'cardio' && x.min! <= avail && (!have || (x.gear ?? []).every((q) => have.has(q))) && !st.used.has(videoId(x.n))).sort((a, b) => Number(!!a.hard) - Number(!!b.hard) || (a.min! - b.min!))) {
+          list.push({ kind, planId: videoId(v.n), sessionKey: '', title: v.title, minutes: v.min! });
+        }
+      }
     } else if (weekly && kind === 'zone2') {
       list.push({ kind, planId: 'erg_cardio', sessionKey: '30', title: 'Laufen locker', minutes: 30 }, { kind, planId: 'erg_cardio', sessionKey: '45', title: 'Peloton 4 × 4', minutes: 45 }, { kind, planId: 'erg_cardio', sessionKey: '15', title: 'Peloton 15/15', minutes: 15 },
         // Lauf-Video schon diese Woche dran (Abwechslung): einfach ohne Video laufen.
@@ -360,7 +367,7 @@ export function planDays(opts: {
       const all = mode && d.club ? [fifa] : [knee, ankle, fifa];
       list.push(...all.filter((c) => !st.used.has(slotKey(c))), ...all.filter((c) => st.used.has(slotKey(c))));
     } else {
-      list.push({ kind, planId: 'mobility_flow', sessionKey: 'A', title: 'Mobility', minutes: 10 });
+      list.push({ kind, planId: 'mobility_flow', sessionKey: 'A', title: 'Recovery', minutes: 10 });
     }
     for (const c0 of list) {
       const sm = plans.get(c0.planId)?.sessions.find((x) => x.key === c0.sessionKey)?.durationMin;
@@ -399,7 +406,7 @@ export function planDays(opts: {
     // Prehab (15 Min) darf zu einer anderen Einheit dazu, sonst eine Einheit pro Tag.
     // Mit Wochenrhythmus: an freien Tagen bis zu 2 Einheiten, die zweite nur Oberkörper, Rumpf oder Prehab (Nick, 23.12.).
     const STACK: Kind[] = mode ? ['upper', 'core', 'prehab'] : ['prehab'];
-    const stack = STACK.includes(kind) && already.length === 1 && already[0].kind !== kind && !d.club && (mode ? already[0].kind !== 'speed' || already[0].planId === 'running_technique' : already[0].kind !== 'prehab')
+    const stack = STACK.includes(kind) && already.length === 1 && already[0].kind !== kind && !d.club && (mode ? already[0].kind !== 'speed' || already[0].planId === 'running_technique' || already[0].planId.startsWith('video:') : already[0].kind !== 'prehab')
       && (mode ? !(kind === 'upper' && already[0].kind === 'upper') : true)
       && already[0].minutes + 15 <= (d.minutes ?? (mode ? 70 : Infinity));
     if (!stack && (d.pinned || already.length > 0)) return undefined;
@@ -425,7 +432,8 @@ export function planDays(opts: {
     let score = i * 0.1 + (stack ? (mode === 'holiday' && kind === 'upper' && already[0].kind === 'legs' ? 0 : 20) : 0);
     if (kind === 'speed') {
       const since = hoursSinceLeg(t, st.simulated), to = hoursToMatch(t);
-      if (since < 48 || to < 48 || near(st, d, ['legs'])) return undefined;
+      // HIIT/Muay-Thai-Video: 48 h bis zum Spiel, 20 h nach harter Beinlast; Explosivkraft wie bisher 48 h (Planungsregel der App).
+      if (c.planId.startsWith('video:') ? (since < 20 || to < 48) : (since < 48 || to < 48 || near(st, d, ['legs']))) return undefined;
       score += rank[ev.verdict] * 100 + (d.club ? 0 : 40) + (d.clubExpected === 'hard' ? 60 : 0) - Math.min(since, to, 96) / 4;
     } else if (kind === 'legs') {
       if (near(st, d, ['speed', 'legs'])) return undefined;
@@ -511,7 +519,8 @@ export function planDays(opts: {
     for (const k of pinnedKeys) if (wdays.some((d) => d.key === k)) for (const s of st.sessions.get(k) ?? []) if (s.pinned && !s.done) pinnedN[s.kind]++;
     const budget: Budget & { mobility: number } = full
       ? { speed: 0, legs: 0, zone2: 0, core: 0, prehab: Math.min(1, target.prehab ?? 0), upper: Math.min(2, Math.max(1, target.upper)), mobility: 1 }
-      : { ...target, mobility: 0 };
+      // Recovery 1× pro Woche (Nick, 24.12.); in Wochen mit Tag nach dem Spiel steckt sie schon in der Regeneration.
+      : { ...target, mobility: wdays.some((d) => mdPlus1.has(d.key) || (d.fixed && ['recovery', 'mobility_flow'].includes(d.fixed.planId ?? ''))) ? 0 : 1 };
     const remaining = zero();
     for (const k of ALL_KINDS) remaining[k] = Math.max(0, (budget[k] ?? 0) - done[k] - pinnedN[k]);
     // Angeschnittene Folgewoche: nur anteilig vorplanen

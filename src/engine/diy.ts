@@ -8,8 +8,9 @@ import type { BudgetKind, WeekMode } from './phase';
  * Zuordnung der Übungen zu den Bereichen = Planungsregel der App.
  */
 export type DiyKind = BudgetKind;
-export const DIY_KINDS: DiyKind[] = ['upper', 'legs', 'core', 'speed', 'prehab', 'zone2'];
-export const DIY_TITLE: Record<DiyKind, string> = { upper: 'Oberkörper DIY', legs: 'Beine DIY', core: 'Rumpf DIY', speed: 'Speed DIY', prehab: 'Schutz DIY', zone2: 'Laufen & Peloton DIY' };
+/** Sichtbare DIY-Arten; Rumpf steckt im Oberkörper (Nick, 24.12.), /training/diy/core bleibt erreichbar. */
+export const DIY_KINDS: DiyKind[] = ['upper', 'speed', 'legs', 'prehab', 'zone2'];
+export const DIY_TITLE: Record<DiyKind, string> = { upper: 'Oberkörper DIY', legs: 'Beine DIY', core: 'Rumpf DIY', speed: 'Intensiv DIY', prehab: 'Schutz DIY', zone2: 'Laufen & Peloton DIY' };
 export const isDiyKind = (k: string | undefined): k is DiyKind => !!k && (DIY_KINDS as string[]).includes(k);
 /** Reihenfolge in ids = Wirksamkeit laut App (Nick, 24.12.: „Die effektiveren haben Vorrang“): belastbare Grundübungen zuerst, Band-Varianten danach. Planungsregel der App. */
 export interface DiySlot { id: string; name: string; optional?: boolean; ids: string[]; muscles: string[]; side?: 'push' | 'pull' }
@@ -21,7 +22,11 @@ export const DIY_SLOTS: Record<DiyKind, DiySlot[]> = {
     { id: 'shoulder', name: 'Schultern / Druck vertikal', side: 'push', muscles: ['shoulders'], ids: ['db_shoulder_press', 'pike_pushup', 'db_lateral_raise', 'band_shoulder_press', 'band_front_lateral_raise', 'push_press'] },
     { id: 'rear', name: 'Hintere Schulter / Haltung', side: 'pull', muscles: [], ids: ['band_face_pull', 'band_bent_over_raise', 'band_pull_apart', 'band_external_rotation', 'scapular_pullup', 'dead_hang'] },
     { id: 'arms', name: 'Arme (Bizeps / Trizeps)', optional: true, muscles: ['biceps', 'triceps'], ids: ['chinup', 'close_pushup', 'db_curl', 'db_overhead_ext', 'band_curl', 'band_triceps_pushdown', 'band_triceps_kickback', 'band_overhead_ext'] },
-    { id: 'core', name: 'Rumpf / Anti-Rotation', muscles: ['core', 'abs'], ids: ['ab_wheel', 'band_pallof_press', 'ab_wheel_oblique', 'side_plank', 'hanging_knee_raise', 'dead_bug', 'plank', 'band_reverse_woodchop', 'hollow_hold', 'farmer_carry'] },
+    // Rumpf gehört zum Oberkörper-DIY (Nick, 24.12.: Core-DIY zu Oberkörper hinzufügen).
+    { id: 'core', name: 'Rumpf vorne / Anti-Streckung', muscles: ['abs'], ids: ['ab_wheel', 'ab_wheel_pause', 'long_lever_plank', 'dead_bug', 'hollow_hold', 'plank', 'mountain_climber'] },
+    { id: 'rotation', name: 'Rumpf Anti-Rotation', muscles: ['core'], ids: ['band_pallof_press', 'ab_wheel_oblique', 'band_reverse_woodchop', 'band_twist', 'farmer_carry'] },
+    { id: 'side', name: 'Rumpf seitlich', optional: true, muscles: [], ids: ['side_plank', 'side_plank_crunch', 'band_side_bend'] },
+    { id: 'flex', name: 'Bauch / Hüftbeuger', optional: true, muscles: [], ids: ['hanging_knee_raise', 'band_kneeling_crunch', 'band_reverse_crunch', 'flutter_kick', 'toe_touch', 'band_bicycle', 'band_russian_twist'] },
   ],
   legs: [
     { id: 'single', name: 'Einbeinig / Quad', muscles: ['quads'], ids: ['bss', 'reverse_lunge', 'step_up', 'step_down', 'band_lunge', 'split_jump', 'skater_hop'] },
@@ -56,8 +61,10 @@ export const DIY_SLOTS: Record<DiyKind, DiySlot[]> = {
     { id: 'cool', name: 'Ausrollen / Lockern', optional: true, muscles: [], ids: ['peloton_recovery', 'roll_calves', 'roll_quads', 'roll_hamstrings'] },
   ],
 };
-/** Video-Arten je DIY; Speed nie als Video (Plyo-HIIT ist kein Sprinttraining). */
-export const DIY_VIDEO_KINDS: Record<DiyKind, string[]> = { upper: ['upper', 'core'], legs: ['legs', 'core', 'speed'], core: ['core'], speed: [], prehab: ['legs', 'core'], zone2: ['zone2'] };
+/** DIY-Arten mit Videos; welches Video passt, steht je Video in playlistPicks.json (Feld diy). */
+export const DIY_VIDEO_KINDS: Record<DiyKind, string[]> = { upper: ['upper', 'core'], legs: ['legs'], core: ['core'], speed: ['speed'], prehab: ['legs'], zone2: ['zone2'] };
+/** Passt das Video zu dieser DIY-Art? Nur die je Video geprüfte Zuordnung zählt (Nick, 24.12.: keine Hüft-Stabilität im Oberkörper). */
+export const videoFits = (kind: DiyKind, v: DiyVideo) => (v.diy ?? []).includes(kind === 'core' ? 'upper' : kind);
 
 /** Material, das überall geht (wie in scalePlan). */
 const SOFT = new Set(['bodyweight', 'mat', 'backpack', 'pitch']);
@@ -116,7 +123,7 @@ export function pushHeavy(sel: DiySelection, covered: Set<string>): boolean {
 /** Wie viele Möglichkeiten je Bereich sichtbar sind (Nick, 24.12.: 3 je Muskelgruppe). */
 export const TOP_N = 3;
 
-export interface DiyVideo { n: number; kind?: string; use: string[]; min?: number; hard?: boolean }
+export interface DiyVideo { n: number; kind?: string; use: string[]; min?: number; hard?: boolean; /** DIY-Arten, zu denen das Video passt (je Video geprüft). */ diy?: string[] }
 /** Rahmen (Nick, 24.12.): 1 langes Video (ab 25 Min) oder 2 kurze (bis 20 Min). */
 export type FrameMode = 'long' | 'short' | 'none';
 export const isLong = (v: DiyVideo) => (v.min ?? 0) >= 25;
@@ -130,10 +137,9 @@ export function coveredSlots(kind: DiyKind, videos: DiyVideo[]): Set<string> {
 /** Videos für den Rahmen: passende Art, Material ok, nach Abdeckung der Pflichtbereiche; in der Saison harte hinten. */
 export function frameVideos(kind: DiyKind, all: DiyVideo[], mode: FrameMode, ok: (v: DiyVideo) => boolean, season: boolean): DiyVideo[] {
   if (mode === 'none') return [];
-  const kinds = DIY_VIDEO_KINDS[kind];
   const req = DIY_SLOTS[kind].filter((s) => !s.optional).map((s) => s.id);
   return all
-    .filter((v) => v.kind && kinds.includes(v.kind) && (mode === 'long' ? isLong(v) : isShort(v)) && ok(v) && videoSlots(kind, v.use).length > 0 && !(kind === 'upper' && v.use.includes('muscle:legs')))
+    .filter((v) => videoFits(kind, v) && (mode === 'long' ? isLong(v) : isShort(v)) && ok(v))
     .map((v, i) => ({ v, i, cov: videoSlots(kind, v.use).filter((id) => req.includes(id)).length, late: season && !!v.hard }))
     .sort((a, b) => Number(a.late) - Number(b.late) || b.cov - a.cov || Math.abs((a.v.min ?? 0) - (mode === 'long' ? 32 : 15)) - Math.abs((b.v.min ?? 0) - (mode === 'long' ? 32 : 15)) || a.i - b.i)
     .map((x) => x.v);
@@ -152,12 +158,11 @@ export const MIN_PER_EXERCISE = 6;
 
 /** Videos, die in die gewählte Dauer passen: Art, Material, Abdeckung; ähnlich lang wie der Videoanteil zuerst, in der Saison harte hinten. */
 export function durationVideos(kind: DiyKind, all: DiyVideo[], minutes: number, ok: (v: DiyVideo) => boolean, season: boolean): DiyVideo[] {
-  const kinds = DIY_VIDEO_KINDS[kind];
   const req = DIY_SLOTS[kind].filter((s) => !s.optional).map((s) => s.id);
   // Videoanteil: kurze Einheiten fast ganz Video, längere lassen Platz für Ergänzungen.
   const target = minutes <= 15 ? minutes : Math.round(minutes * 0.66);
   return all
-    .filter((v) => v.kind && kinds.includes(v.kind) && (v.min ?? 0) > 0 && (v.min ?? 0) <= minutes && ok(v) && videoSlots(kind, v.use).length > 0 && !(kind === 'upper' && v.use.includes('muscle:legs')))
+    .filter((v) => videoFits(kind, v) && (v.min ?? 0) > 0 && (v.min ?? 0) <= minutes && ok(v))
     .map((v, i) => ({ v, i, cov: videoSlots(kind, v.use).filter((id) => req.includes(id)).length, late: season && !!v.hard, fit: Math.abs((v.min ?? 0) - target) }))
     .sort((a, b) => Number(a.late) - Number(b.late) || Math.floor(a.fit / 6) - Math.floor(b.fit / 6) || b.cov - a.cov || a.i - b.i)
     .map((x) => x.v);

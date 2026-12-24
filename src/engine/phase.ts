@@ -12,11 +12,11 @@ export type PhaseSetting = Phase | 'auto';
 export type BudgetKind = 'speed' | 'legs' | 'upper' | 'zone2' | 'core' | 'prehab';
 export type Budget = Record<BudgetKind, number>;
 export const BUDGET_KINDS: { id: BudgetKind; name: string; short: string }[] = [
-  { id: 'speed', name: 'Schnelligkeit', short: 'Speed' },
+  { id: 'speed', name: 'Intensiv (HIIT, Explosivkraft, Muay Thai)', short: 'Intensiv' },
   { id: 'legs', name: 'Beine / Explosivkraft', short: 'Beine' },
   { id: 'upper', name: 'Oberkörper', short: 'Oberkörper' },
   { id: 'zone2', name: 'Zone 2 (Lauf oder Peloton)', short: 'Zone 2' },
-  { id: 'core', name: 'Rumpf (Core)', short: 'Rumpf' },
+  { id: 'core', name: 'Rumpf extra (steckt sonst im Oberkörper)', short: 'Rumpf' },
   { id: 'prehab', name: 'Prehab (Knie, Knöchel, Leiste)', short: 'Prehab' },
 ];
 export const budgetTotal = (b: Budget) => BUDGET_KINDS.reduce((n, k) => n + (b[k.id] ?? 0), 0);
@@ -35,7 +35,8 @@ export const PHASES: Record<Phase, PhaseInfo> = {
     strength: '2 Krafteinheiten pro Woche', running: 'Laufen steckt im Vereinstraining',
     extraPerWeek: 3, runsPerWeek: 0,
     // Mit Vereinstraining kleiner als in der Pause (Nick, 23.12.); intensive Reize nur an freien Tagen mit Abstand.
-    budget: { speed: 1, legs: 1, upper: 1, zone2: 0, core: 1, prehab: 1 },
+    // Nick (24.12. 22:27): immer 2× Oberkörper (mit Rumpf), 1× intensiv, Prehab; Recovery dazu.
+    budget: { speed: 1, legs: 1, upper: 2, zone2: 0, core: 0, prehab: 1 },
     points: [
       '2 Krafteinheiten pro Woche für Zuwächse (Silva 2015).',
       'Schnelligkeit S1 → S2 → S3 der Reihe nach, nicht am Tag vor einem Testspiel.',
@@ -45,10 +46,11 @@ export const PHASES: Record<Phase, PhaseInfo> = {
   },
   season: {
     id: 'season', name: 'Saison', focus: 'Kraft und Schnelligkeit halten, frisch ins Spiel',
-    strength: 'Oberkörper 2×, Beine 1× leicht', running: 'Peloton locker am Tag nach dem Spiel',
+    strength: 'Oberkörper 2× mit Rumpf, 1× intensiv', running: 'Peloton locker am Tag nach dem Spiel',
     extraPerWeek: 2, runsPerWeek: 0,
     // Nicks Wochenrhythmus (23.12.): in der Saison keine intensiven Zusatzreize, Beine nur leicht.
-    budget: { speed: 0, legs: 1, upper: 2, zone2: 0, core: 1, prehab: 1 },
+    // Nick (24.12. 22:27): immer 2× Oberkörper (mit Rumpf), 1× intensiv (HIIT, Explosivkraft, Muay Thai), Prehab; Recovery dazu.
+    budget: { speed: 1, legs: 0, upper: 2, zone2: 0, core: 0, prehab: 1 },
     points: [
       '1 Krafteinheit pro Woche reicht, um die Kraft zu halten (Silva 2015). Eine zweite ist möglich, wenn die Ampel passt.',
       'Beine und Sprints mindestens 48 Stunden vor dem Spiel (Planungsregel der App).',
@@ -60,7 +62,7 @@ export const PHASES: Record<Phase, PhaseInfo> = {
     id: 'break', name: 'Pause (Winter oder Sommer)', focus: 'Erholen, dann Grundlagenausdauer und Kraft',
     strength: '2 Krafteinheiten pro Woche', running: '2 Läufe pro Woche, mit Laufziel mehr',
     extraPerWeek: 2, runsPerWeek: 2,
-    budget: { speed: 1, legs: 2, upper: 2, zone2: 2, core: 1, prehab: 1 },
+    budget: { speed: 1, legs: 2, upper: 2, zone2: 2, core: 0, prehab: 1 },
     points: [
       'Erste Woche locker: Regeneration, Mobility, Blackroll.',
       'Sommerpause nach Saisonende (meist Ende Mai): gute Zeit für den Halbmarathon-Plan und Ausgleichssport wie Schwimmen.',
@@ -78,7 +80,7 @@ export const PHASES: Record<Phase, PhaseInfo> = {
  */
 export type WeekMode = 'season' | 'holiday';
 /** Wochenbudget, wenn der Schalter „Ferien / spielfreie Woche“ in der Saison an ist (Planungsregel der App). */
-export const HOLIDAY_BUDGET: Budget = { speed: 1, legs: 2, upper: 2, zone2: 1, core: 1, prehab: 1 };
+export const HOLIDAY_BUDGET: Budget = { speed: 1, legs: 2, upper: 2, zone2: 1, core: 0, prehab: 1 };
 /** Ist der Ferien-Schalter heute an? until = letzter Tag (JJJJ-MM-TT). */
 export const holidayOn = (until: string | undefined, todayKey: string) => !!until && todayKey <= until;
 export function weekMode(phase: Phase, holiday: boolean): WeekMode {

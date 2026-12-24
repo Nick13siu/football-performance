@@ -33,7 +33,11 @@
       "needs": "Matte sinnvoll",
       "checked": "transcript",
       "content": "20 Level je 1 Min in Rückenlage: Reverse Crunch, Beine oben, Ellbogen zum Knie, T-Crunches",
-      "short": "Sixpack Challenge"
+      "short": "Sixpack Challenge",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 2,
@@ -47,7 +51,7 @@
         "muscle:legs"
       ],
       "min": 20,
-      "kind": "legs",
+      "kind": "speed",
       "phases": [
         "prep",
         "break"
@@ -58,7 +62,11 @@
       "needs": "Matte erwähnt",
       "checked": "transcript",
       "content": "„kein Gym, keine Geräte“: explosive und Hindu-Liegestütze, Kopenhagen-Plank, Sprünge",
-      "short": "Athletik Anfänger"
+      "short": "Athletik Anfänger",
+      "area": "speed",
+      "diy": [
+        "speed"
+      ]
     },
     {
       "n": 3,
@@ -77,7 +85,9 @@
       "needs": "Wand, Tür oder Couch",
       "checked": "transcript",
       "content": "Couch-Stretch an Wand/Tür/Couch, Ausfallschritt, Kniebeuge",
-      "short": "Mobility"
+      "short": "Mobility",
+      "area": "mobility",
+      "diy": []
     },
     {
       "n": 4,
@@ -96,7 +106,11 @@
       "needs": "Laufschuhe, Pulsuhr optional",
       "checked": "transcript",
       "content": "30 Min locker laufen; im Video Zone 2 mit „ca. 130 Puls“ (allgemeine Angabe, nicht deine Zone)",
-      "short": "Lockerer Lauf"
+      "short": "Lockerer Lauf",
+      "area": "cardio",
+      "diy": [
+        "zone2"
+      ]
     },
     {
       "n": 5,
@@ -117,7 +131,11 @@
       "needs": "Erhöhung (Bank, Sofa oder Bett)",
       "checked": "transcript",
       "content": "Liegestütz-Varianten und Dips an einer Erhöhung",
-      "short": "Brust + Trizeps"
+      "short": "Brust + Trizeps",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 6,
@@ -139,7 +157,12 @@
       "needs": "Wand",
       "checked": "transcript",
       "content": "Kniebeugen, große Ausfallschritte, Übungen an der Wand; Gewicht optional",
-      "short": "Beine ohne Springen"
+      "short": "Beine ohne Springen",
+      "area": "legs",
+      "diy": [
+        "legs",
+        "prehab"
+      ]
     },
     {
       "n": 7,
@@ -150,7 +173,9 @@
         "motivation"
       ],
       "id": "YRRHkKz4s8c",
-      "short": "Niemand rettet dich"
+      "short": "Niemand rettet dich",
+      "area": "more",
+      "diy": []
     },
     {
       "n": 8,
@@ -171,7 +196,11 @@
       "needs": "Handtuch, Stuhl/Sitz; Klimmzugstange optional",
       "checked": "transcript",
       "content": "Rücken- und Bizepsübungen mit Handtuch",
-      "short": "Bizeps + Rücken"
+      "short": "Bizeps + Rücken",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 9,
@@ -191,7 +220,11 @@
       "gear": [],
       "checked": "transcript",
       "content": "Bicycle Crunch, kleine Crunches, Plank, Reverse Plank",
-      "short": "Core Anfänger"
+      "short": "Core Anfänger",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 10,
@@ -208,17 +241,17 @@
       ],
       "min": 10,
       "hard": true,
-      "kind": "legs",
-      "phases": [
-        "prep",
-        "break"
-      ],
+      "kind": "speed",
       "id": "oHzjAgnj6V0",
       "videoMin": 12,
       "gear": [],
       "checked": "transcript",
       "content": "Kniebeugen, Sprünge, Skater, Boxen",
-      "short": "HIIT Anfänger"
+      "short": "HIIT Anfänger",
+      "area": "cardio",
+      "diy": [
+        "speed"
+      ]
     },
     {
       "n": 11,
@@ -237,7 +270,9 @@
       "gear": [],
       "checked": "transcript",
       "content": "Morgen-Mobility, im Transkript kein Material erwähnt",
-      "short": "Morgen-Mobility"
+      "short": "Morgen-Mobility",
+      "area": "mobility",
+      "diy": []
     },
     {
       "n": 12,
@@ -264,7 +299,9 @@
       "needs": "Erhöhung, langes Handtuch (in der Tür)",
       "checked": "transcript",
       "content": "Ganzkörper mit Rudern am Handtuch in der Tür",
-      "short": "Ganzkörper Muskelaufbau"
+      "short": "Ganzkörper Muskelaufbau",
+      "area": "full",
+      "diy": []
     },
     {
       "n": 13,
@@ -283,7 +320,11 @@
       "needs": "Laufschuhe, Uhr",
       "checked": "transcript",
       "content": "45 Min locker laufen; im Video „ca. 130 Puls“ (allgemeine Angabe)",
-      "short": "Lockerer Lauf"
+      "short": "Lockerer Lauf",
+      "area": "cardio",
+      "diy": [
+        "zone2"
+      ]
     },
     {
       "n": 14,
@@ -303,7 +344,9 @@
       "gear": [],
       "checked": "transcript",
       "content": "Animal Flow, im Transkript kein Material erwähnt",
-      "short": "Animal Flow"
+      "short": "Animal Flow",
+      "area": "mobility",
+      "diy": []
     },
     {
       "n": 15,
@@ -327,7 +370,11 @@
       "needs": "Erhöhung, langes Handtuch; Klimmzugstange empfohlen",
       "checked": "transcript",
       "content": "Oberkörper mit Handtuch-Rudern und Erhöhung",
-      "short": "Oberkörper Muskelaufbau"
+      "short": "Oberkörper Muskelaufbau",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 16,
@@ -347,7 +394,12 @@
       "needs": "Laufschuhe",
       "checked": "transcript",
       "content": "Einlaufen, dann 4-Minuten-Intervalle zügig (kein Vollsprint)",
-      "short": "VO₂max-Lauf"
+      "short": "VO₂max-Lauf",
+      "kind": "speed",
+      "area": "cardio",
+      "diy": [
+        "speed"
+      ]
     },
     {
       "n": 17,
@@ -363,13 +415,18 @@
       ],
       "min": 5,
       "id": "LLG6D0Rtyoo",
-      "kind": "core",
+      "kind": "legs",
       "videoMin": 10,
       "gear": [],
       "needs": "Wand, Stufe optional",
       "checked": "transcript",
       "content": "Ausfallschritte, Wandsitz, Wadenheben (auf Stufe)",
-      "short": "Starkes Knie"
+      "short": "Starkes Knie",
+      "area": "legs",
+      "diy": [
+        "legs",
+        "prehab"
+      ]
     },
     {
       "n": 18,
@@ -397,7 +454,9 @@
       "needs": "Erhöhung oder Tisch (Rudern darunter)",
       "checked": "transcript",
       "content": "Ganzkörper inkl. Rudern unter dem Tisch",
-      "short": "Ganzkörper Profi"
+      "short": "Ganzkörper Profi",
+      "area": "full",
+      "diy": []
     },
     {
       "n": 19,
@@ -419,7 +478,11 @@
       "needs": "Erhöhung; Rucksack als Gewicht optional",
       "checked": "transcript",
       "content": "Push Day: Liegestütz-Varianten, Dips, Pike",
-      "short": "Push Day"
+      "short": "Push Day",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 20,
@@ -441,7 +504,11 @@
       "needs": "langes Handtuch, Sofa",
       "checked": "transcript",
       "content": "Pull Day: Rudern und Curls mit Handtuch",
-      "short": "Pull Day"
+      "short": "Pull Day",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 21,
@@ -463,7 +530,11 @@
       "needs": "Erhöhung (Tisch, Sessel, Bett, Sofa – oder Plyobox)",
       "checked": "transcript",
       "content": "„brauchen nichts außer einer Erhöhung“: Sprünge mit Bein auf Erhöhung, Skater, Broad Jump, Pogo Jumps",
-      "short": "Plyo"
+      "short": "Plyo",
+      "area": "speed",
+      "diy": [
+        "speed"
+      ]
     },
     {
       "n": 22,
@@ -486,7 +557,11 @@
       "needs": "Sofa oder Bett, Wand; Handtuch optional",
       "checked": "transcript",
       "content": "Kniebeuge, Ausfallschritt, Bulgarian Split Squat, Hip Thrust, Waden, Good Mornings",
-      "short": "Leg Day"
+      "short": "Leg Day",
+      "area": "legs",
+      "diy": [
+        "legs"
+      ]
     },
     {
       "n": 23,
@@ -505,7 +580,11 @@
       "needs": "Laufschuhe, Pulsuhr optional",
       "checked": "transcript",
       "content": "60 Min locker; im Video „130er, 140er Puls“ (allgemeine Angabe)",
-      "short": "Lockerer Lauf"
+      "short": "Lockerer Lauf",
+      "area": "cardio",
+      "diy": [
+        "zone2"
+      ]
     },
     {
       "n": 25,
@@ -525,7 +604,11 @@
       "gear": [],
       "checked": "transcript",
       "content": "„ohne Equipment“: Plank, Reverse Plank, Bauchübungen",
-      "short": "Sixpack Extrem"
+      "short": "Sixpack Extrem",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 26,
@@ -539,14 +622,15 @@
         "muscle:core"
       ],
       "min": 14,
-      "kind": "upper",
       "id": "itnFtdDfZVw",
       "videoMin": 18,
       "gear": [],
       "needs": "Handtuch in der Tür; Klimmzugstange optional",
       "checked": "transcript",
       "content": "Calisthenics Ganzkörper",
-      "short": "Calisthenics"
+      "short": "Calisthenics",
+      "area": "full",
+      "diy": []
     },
     {
       "n": 27,
@@ -568,7 +652,9 @@
       "needs": "Handtuch empfohlen, Erhöhung (Sessel/Couch)",
       "checked": "transcript",
       "content": "Ganzkörper 60 Min: Liegestütz, Kniebeuge, Ausfallschritt, Sprünge, Plank, Rudern, Dips",
-      "short": "Ganzkörper lang"
+      "short": "Ganzkörper lang",
+      "area": "full",
+      "diy": []
     },
     {
       "n": 28,
@@ -584,7 +670,12 @@
       "videoMin": 35,
       "checked": "chapters",
       "content": "Schattenboxen in 5 Runden, laut Kapiteln ohne Equipment",
-      "short": "Muay Thai Schattenboxen"
+      "short": "Muay Thai Schattenboxen",
+      "kind": "speed",
+      "area": "cardio",
+      "diy": [
+        "speed"
+      ]
     },
     {
       "n": 29,
@@ -603,7 +694,9 @@
       "needs": "Wand optional",
       "checked": "transcript",
       "content": "„braucht nichts außer sich selbst“",
-      "short": "Mobility & Stretching"
+      "short": "Mobility & Stretching",
+      "area": "mobility",
+      "diy": []
     },
     {
       "n": 30,
@@ -613,7 +706,9 @@
       "use": [
         "nutrition"
       ],
-      "id": "YAEVnzbyq40"
+      "id": "YAEVnzbyq40",
+      "area": "more",
+      "diy": []
     },
     {
       "n": 31,
@@ -623,7 +718,9 @@
       "use": [
         "nutrition"
       ],
-      "id": "Zxolzm5Gr7I"
+      "id": "Zxolzm5Gr7I",
+      "area": "more",
+      "diy": []
     },
     {
       "n": 32,
@@ -645,7 +742,9 @@
       "needs": "Matte; Stock, Handtuch oder T-Shirt; Wand",
       "checked": "transcript",
       "content": "Oberkörper-Mobility und Dehnen",
-      "short": "Oberkörper-Mobility"
+      "short": "Oberkörper-Mobility",
+      "area": "mobility",
+      "diy": []
     },
     {
       "n": 33,
@@ -665,7 +764,9 @@
         "pullup_bar"
       ],
       "checked": "transcript",
-      "content": "Übersicht über 22 Übungen an der Stange (hoch, mittel, tief), keine Mitmach-Einheit"
+      "content": "Übersicht über 22 Übungen an der Stange (hoch, mittel, tief), keine Mitmach-Einheit",
+      "area": "upper",
+      "diy": []
     },
     {
       "n": 34,
@@ -675,7 +776,9 @@
       "use": [
         "phase:break"
       ],
-      "id": "rLwfIIS44jo"
+      "id": "rLwfIIS44jo",
+      "area": "more",
+      "diy": []
     },
     {
       "n": 35,
@@ -698,7 +801,11 @@
       "needs": "oder Wasserflaschen",
       "checked": "transcript",
       "content": "7 Curl-Varianten",
-      "short": "Bizeps Kurzhanteln"
+      "short": "Bizeps Kurzhanteln",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 36,
@@ -717,7 +824,11 @@
       "videoMin": 7,
       "checked": "intro",
       "content": "10 Bauchübungen je 30 s, 10 s Pause (Beschreibung); Transkript nur Intro",
-      "short": "Bauch"
+      "short": "Bauch",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 37,
@@ -733,16 +844,16 @@
       "titleDe": "20 Minuten hochintensives Training zur Fettverbrennung",
       "lang": "ru",
       "hard": true,
-      "kind": "legs",
-      "phases": [
-        "prep",
-        "break"
-      ],
+      "kind": "speed",
       "id": "TiOO7kB5D8E",
       "videoMin": 21,
       "checked": "intro",
       "content": "laut Titel hochintensive Intervalle; Transkript nur Musik, Beschreibung ohne Material",
-      "short": "HIIT 20"
+      "short": "HIIT 20",
+      "area": "cardio",
+      "diy": [
+        "speed"
+      ]
     },
     {
       "n": 38,
@@ -761,7 +872,11 @@
       "content": "Bauch ohne Pause (Beschreibung); Transkript nur Intro",
       "kind": "core",
       "min": 9,
-      "short": "Bauch ohne Pause"
+      "short": "Bauch ohne Pause",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 39,
@@ -783,7 +898,11 @@
       "videoMin": 5,
       "checked": "transcript",
       "content": "Liegestütz-Varianten ohne Gewichte",
-      "short": "Brust + Trizeps kurz"
+      "short": "Brust + Trizeps kurz",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 40,
@@ -806,7 +925,11 @@
       "content": "Liegestütz-Varianten inkl. Plyo- und Archer-Liegestütz",
       "kind": "upper",
       "min": 5,
-      "short": "Liegestütz-Varianten"
+      "short": "Liegestütz-Varianten",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 41,
@@ -830,9 +953,13 @@
       ],
       "checked": "transcript",
       "content": "Cindy: je Runde 5 Klimmzüge, 10 Liegestütze, 15 Kniebeugen",
-      "kind": "legs",
+      "kind": "speed",
       "min": 14,
-      "short": "Cindy-Komplex"
+      "short": "Cindy-Komplex",
+      "area": "cardio",
+      "diy": [
+        "speed"
+      ]
     },
     {
       "n": 42,
@@ -849,10 +976,14 @@
       "gear": [],
       "checked": "transcript",
       "content": "„braucht kein Equipment“: 18 Übungen je 30 s/10 s Pause in 3 Blöcken (Beine, Liegestütze, Bauch/Rücken)",
-      "kind": "legs",
+      "kind": "speed",
       "min": 15,
       "hard": true,
-      "short": "Ganzkörper definiert"
+      "short": "Ganzkörper definiert",
+      "area": "cardio",
+      "diy": [
+        "speed"
+      ]
     },
     {
       "n": 43,
@@ -874,7 +1005,11 @@
       "videoMin": 7,
       "checked": "intro",
       "content": "Beine zu Hause (Beschreibung); Transkript nur Intro",
-      "short": "Beine bis zum Brennen"
+      "short": "Beine bis zum Brennen",
+      "area": "legs",
+      "diy": [
+        "legs"
+      ]
     },
     {
       "n": 44,
@@ -897,7 +1032,11 @@
       "content": "5 Übungen für Haltung und Rücken, Handtuch unter der Brust",
       "kind": "mobility",
       "min": 12,
-      "short": "Haltung & Rücken"
+      "short": "Haltung & Rücken",
+      "area": "upper",
+      "diy": [
+        "upper"
+      ]
     },
     {
       "n": 45,
@@ -920,7 +1059,11 @@
       "gear": [],
       "checked": "transcript",
       "content": "Skater Jumps, Split-Lunge-Sprünge, Pogo Jumps, hohe Sprünge",
-      "short": "Plyo-HIIT"
+      "short": "Plyo-HIIT",
+      "area": "speed",
+      "diy": [
+        "speed"
+      ]
     },
     {
       "n": 46,
@@ -939,7 +1082,9 @@
       ],
       "needs": "Widerstandsband optional",
       "checked": "transcript",
-      "content": "Anleitung für hohe Klimmzüge, keine Mitmach-Einheit"
+      "content": "Anleitung für hohe Klimmzüge, keine Mitmach-Einheit",
+      "area": "upper",
+      "diy": []
     },
     {
       "n": 48,
@@ -955,14 +1100,19 @@
         "muscle:glutes"
       ],
       "min": 10,
-      "kind": "core",
+      "kind": "legs",
       "id": "VUF4Jezu54Y",
       "videoMin": 14,
       "gear": [],
       "needs": "Stufe/Erhöhung",
       "checked": "transcript",
       "content": "Einbeinige Übungen, Single Leg Glute Bridge, Gleichgewicht",
-      "short": "Stabilität Hüfte & Knie"
+      "short": "Stabilität Hüfte & Knie",
+      "area": "legs",
+      "diy": [
+        "legs",
+        "prehab"
+      ]
     }
   ],
   "gearNote": "Material aus Transkript und Beschreibung der Videos geprüft (19.12.), Bild nicht angesehen. gear = nötige Geräte aus deiner Liste; needs = Haushaltsdinge (Sofa, Handtuch, Wand). checked: transcript, chapters oder intro (nur Intro/Musik, Material unbekannt)."

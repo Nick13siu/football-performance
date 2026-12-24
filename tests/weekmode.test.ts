@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import plans from '../content/plans.json';
+import picks from '../content/playlistPicks.json';
 import { planDays } from '../src/engine/weekPlan';
 import { HOLIDAY_BUDGET, PHASES, budgetTotal, holidayOn, weekMode } from '../src/engine/phase';
 import { dueReminders } from '../src/engine/reminders';
@@ -14,8 +15,9 @@ const today = new Date(2027, 0, 5, 8);
 const base = { events, workouts: [] as Workout[], plans: plans as Plan[], today, speedBeforeClub: false, horizon: 7 };
 const planById = new Map((plans as Plan[]).map((p) => [p.id, p]));
 
+const VIDEOS = (picks.picks as { n: number; short?: string; title: string; kind?: string; min?: number; hard?: boolean; phases?: string[]; gear?: string[]; area?: string }[]).filter((p) => p.kind && p.min).map((p) => ({ n: p.n, title: p.short ?? p.title, kind: p.kind, min: p.min, hard: p.hard, phases: p.phases, gear: p.gear ?? [], area: p.area }));
 describe('Saison-Modus (Nick, 23.12.)', () => {
-  const r = planDays({ ...base, prefs: { budget: PHASES.season.budget }, phase: 'season', mode: 'season' });
+  const r = planDays({ ...base, videos: VIDEOS as never, prefs: { budget: PHASES.season.budget }, phase: 'season', mode: 'season' });
   it('Vereinstag: keine Zusatzeinheit, nur optionale Aktivierung 5–10 Min', () => {
     const clubDays = r.days.filter((x) => x.club);
     for (const d of clubDays) {
@@ -33,13 +35,15 @@ describe('Saison-Modus (Nick, 23.12.)', () => {
     expect(clubDays.some((d) => d.pre)).toBe(true);
     expect(planById.get('pre_activation')!.durationMin).toBeLessThanOrEqual(10);
   });
-  it('kein Speed, Beine nur leicht, höchstens 2 Einheiten am Tag', () => {
+  it('Nick 24.12.: 2× Oberkörper, 1× intensiv ohne Sprünge (HIIT/Muay Thai), keine Zusatz-Beine, höchstens 2 Einheiten am Tag', () => {
     const all = r.days.flatMap((d) => d.sessions);
-    expect(all.some((s) => s.kind === 'speed')).toBe(false);
-    expect(all.filter((s) => s.kind === 'legs').every((s) => s.planId === 'wk_legs')).toBe(true);
-    expect(all.filter((s) => s.kind === 'legs')).toHaveLength(1);
+    const speed = all.filter((s) => s.kind === 'speed');
+    expect(speed.length).toBeGreaterThanOrEqual(1);
+    for (const s of speed) expect(s.planId.startsWith('video:')).toBe(true);
+    expect(all.filter((s) => s.kind === 'legs')).toHaveLength(0);
     for (const d of r.days) expect(d.sessions.length).toBeLessThanOrEqual(2);
-    expect(all.filter((s) => s.kind === 'upper').length).toBeGreaterThanOrEqual(1);
+    expect(all.filter((s) => s.kind === 'upper').length).toBeGreaterThanOrEqual(2);
+    for (const d of r.days.filter((x) => x.sessions.some((s) => s.kind === 'speed'))) { expect(d.club).toBeUndefined(); expect(d.tag).not.toBe('MD+1'); }
   });
   it('MD-1 bleibt kurz: nur Aktivierung/Mobility', () => {
     const md1 = r.days.find((d) => d.tag === 'MD-1')!;
@@ -103,7 +107,8 @@ describe('Budgets und Schalter', () => {
   it('Vorbereitung mit Vereinstraining hat weniger Einheiten als Pause und Ferien', () => {
     expect(budgetTotal(PHASES.prep.budget)).toBeLessThan(budgetTotal(HOLIDAY_BUDGET));
     expect(budgetTotal(PHASES.prep.budget)).toBeLessThan(budgetTotal(PHASES.break.budget));
-    expect(PHASES.season.budget.speed).toBe(0);
+    expect(PHASES.season.budget.speed).toBe(1);
+    expect(PHASES.season.budget.core).toBe(0);
     expect(PHASES.season.budget.upper).toBe(2);
   });
   it('Modus: Saison nur ohne Schalter, Pause und Vorbereitung sind Ferien-Modus', () => {

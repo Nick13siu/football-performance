@@ -135,8 +135,8 @@ ol.steps { padding-left: 20px; margin: 0; } ol.steps li { margin-bottom: 6px; fo
 .bell { position: relative; }
 .bell .badge { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--danger); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
 /* Wochenplaner: geplant gestrichelt, erledigt durchgezogen */
-.plan-session { margin-top: 10px; padding: 10px 12px; border-radius: 12px; }
-.plan-session.planned { border: 1.5px dashed color-mix(in srgb, var(--text) 30%, var(--border)); background: color-mix(in srgb, var(--surface-2) 50%, transparent); }
+.plan-session { --k: var(--accent); margin-top: 10px; padding: 10px 12px; border-radius: 12px; border-left: 5px solid var(--k) !important; }
+.plan-session.planned { border: 1.5px solid color-mix(in srgb, var(--k) 45%, var(--border)); background: linear-gradient(90deg, color-mix(in srgb, var(--k) 18%, var(--surface-2)) 0%, color-mix(in srgb, var(--surface-2) 60%, transparent) 100%); }
 .plan-session.done { border: 1.5px solid var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--surface)); }
 details.card > summary { list-style: none; }
 details.card > summary::after { content: ' ▾'; color: var(--muted); }
@@ -241,3 +241,40 @@ details.card[open] > summary::after { content: ' ▴'; }
 .rr-bars { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
 .rr-bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-top: 4px; }
 .rr-bar i { display: block; height: 100%; border-radius: 4px; }
+/* Cockpit: Wochentabelle */
+.wt { display: block; color: inherit; text-decoration: none; }
+.wt-table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
+.wt-table th { width: 44px; text-align: left; vertical-align: top; padding: 8px 6px 8px 10px; border-radius: 12px 0 0 12px; background: var(--surface-2); font-weight: 400; }
+.wt-table th b { display: block; font-size: 13px; }
+.wt-table th span { font-size: 11px; color: var(--muted); }
+.wt-table td { padding: 6px 8px; border-radius: 0 12px 12px 0; background: var(--surface-2); display: flex; flex-wrap: wrap; gap: 4px; min-height: 40px; align-items: center; }
+.wt-table tr { display: table-row; }
+.wt-table tr.today th, .wt-table tr.today td { background: color-mix(in srgb, var(--accent) 22%, var(--surface-2)); }
+.wt-table tr.today th { box-shadow: inset 4px 0 0 var(--accent); }
+.wt-table tr.today th b { color: var(--accent); }
+.wt-table tr.past { opacity: .55; }
+.wt-chip { --k: var(--muted); display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--k) 22%, transparent); border: 1px solid color-mix(in srgb, var(--k) 55%, transparent); white-space: nowrap; }
+.wt-chip.match { --k: #ef4444; }
+.wt-chip.club { --k: #3b82f6; }
+.wt-chip.fixed { --k: #38bdf8; }
+.wt-chip.rest { --k: #64748b; font-weight: 400; }
+.wt-chip.done { --k: #4ade80; }
+/* Woche farbiger (Nick, 24.12.) */
+.week-day.today { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent), 0 8px 24px color-mix(in srgb, var(--accent) 18%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 16%, var(--surface)) 0%, var(--surface) 70%); }
+.week-day.rest { opacity: .8; background: linear-gradient(180deg, color-mix(in srgb, #64748b 14%, var(--surface)) 0%, var(--surface) 80%); }
+.wk-ev { display: inline-flex; padding: 3px 10px; border-radius: 999px; font-weight: 600; margin-right: 6px; }
+.wk-ev.match { background: color-mix(in srgb, #ef4444 22%, transparent); border: 1px solid color-mix(in srgb, #ef4444 55%, transparent); }
+.wk-ev.club { background: color-mix(in srgb, #3b82f6 22%, transparent); border: 1px solid color-mix(in srgb, #3b82f6 55%, transparent); }
+/* Laufen farbiger */
+.run-tile { --k: var(--accent); border-left: 5px solid var(--k); background: linear-gradient(90deg, color-mix(in srgb, var(--k) 20%, var(--surface)) 0%, var(--surface) 75%); }
+.run-forms { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.run-forms li { --k: var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--k) 16%, var(--surface-2)); border: 1px solid color-mix(in srgb, var(--k) 45%, transparent); }
+.run-forms a { display: flex; flex-direction: column; gap: 2px; padding: 10px; color: inherit; text-decoration: none; min-height: 72px; }
+.run-forms span[aria-hidden] { font-size: 20px; }
+/* Mobility schöner */
+.mob-hero { display: flex; gap: 12px; align-items: center; margin: 4px 0 12px; padding: 16px; border-radius: var(--radius); background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%); color: #fff; }
+.mob-hero-ico { font-size: 40px; }
+.mob-tile { position: relative; border-radius: 14px; background: color-mix(in srgb, #38bdf8 12%, var(--surface-2)); border: 1px solid color-mix(in srgb, #38bdf8 35%, var(--border)); min-width: 0; }
+.mob-tile a { display: flex; flex-direction: column; gap: 4px; padding: 10px; color: inherit; text-decoration: none; font-size: 13px; line-height: 1.25; }
+.mob-n { position: absolute; top: 6px; left: 8px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 12px; z-index: 1; }
+.wk-goal { background: linear-gradient(135deg, color-mix(in srgb, #f97316 14%, var(--surface)) 0%, color-mix(in srgb, #8b5cf6 14%, var(--surface)) 100%); }

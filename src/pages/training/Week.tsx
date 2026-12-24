@@ -15,6 +15,7 @@ import TrainingTabs from './TrainingTabs';
 import { savePins, setExpected } from '../../ui/weekPins';
 import { activeChoice, computeWeekPlan, useWeekPlanData, VIDEOS } from '../../ui/useWeekPlan';
 import WeekPrefill from '../../ui/WeekPrefill';
+import { KIND_STYLE } from '../../ui/WeekTable';
 import { PREFILL_KEY } from '../../ui/weekPins';
 import { prefillPins } from '../../engine/weekPrefill';
 
@@ -30,11 +31,12 @@ function WeekGoalTop({ w, days }: { w: WeekInfo; days: PlanDay[] }) {
   const kinds = BUDGET_KINDS.filter((k) => w.done[k.id] + w.planned[k.id] > 0);
   const rest = days.filter((d) => d.weekKey === w.key && isRestDay(d)).length;
   return (
-    <div className="card" id="goal">
+    <div className="card wk-goal" id="goal">
       <div className="row" style={{ gap: 14, alignItems: 'center' }}>
         <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style={{ flexShrink: 0 }}>
+          <defs><linearGradient id="wgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f97316" /><stop offset="1" stopColor="#8b5cf6" /></linearGradient></defs>
           <circle cx="32" cy="32" r="27" fill="none" stroke="var(--surface-2)" strokeWidth="8" />
-          <circle cx="32" cy="32" r="27" fill="none" stroke="var(--accent)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${pct * 169.6} 169.6`} transform="rotate(-90 32 32)" />
+          <circle cx="32" cy="32" r="27" fill="none" stroke="url(#wgGrad)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${pct * 169.6} 169.6`} transform="rotate(-90 32 32)" />
           <text x="32" y="37" textAnchor="middle" fontSize="15" fontWeight="700" fill="var(--text)">{g.done}/{g.target}</text>
         </svg>
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -45,7 +47,8 @@ function WeekGoalTop({ w, days }: { w: WeekInfo; days: PlanDay[] }) {
       </div>
       {kinds.length > 0 && <div className="chips" style={{ flexWrap: 'wrap', margin: '10px 0 0', paddingBottom: 0 }}>{kinds.map((k) => {
         const done = w.done[k.id], t = done + w.planned[k.id];
-        return <span key={k.id} className="pill" style={done >= t ? { borderColor: 'var(--ok)', color: 'var(--ok)' } : undefined}>{k.short} {done}/{t}{done >= t ? ' ✓' : ''}</span>;
+        const ks = KIND_STYLE[k.id as Kind];
+        return <span key={k.id} className="wt-chip" style={{ '--k': done >= t ? 'var(--ok)' : ks?.color } as React.CSSProperties}>{ks?.icon} {k.short} {done}/{t}{done >= t ? ' ✓' : ''}</span>;
       })}</div>}
     </div>
   );
@@ -187,13 +190,13 @@ export default function Week() {
                 <WeekSummary w={w} compact ski={vacOn && !!data.vacation?.ski} />
               </div>
             )}
-            <div className="card week-day" style={isToday ? { borderColor: 'var(--accent)' } : undefined}>
+            <div className={`card week-day${isToday ? ' today' : ''}${!d.fixed && isRestDay(d) && !d.club ? ' rest' : ''}`}>
               <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
                 <b>{isToday ? 'Heute' : i === 1 ? 'Morgen' : WD[d.date.getDay()]} {dm(d.date)}{d.minutes != null && <span className="small muted" style={{ fontWeight: 400 }}> · {d.minutes} Min Zeit</span>}</b>
                 <span className="row" style={{ gap: 6 }}>{d.place && <span className="pill">📍 {d.place}</span>}{d.pinned && ownPin(d.key) && <span className="pill" title="Von dir festgelegt">📌</span>}{d.tag && <span className="pill">{d.tag}</span>}</span>
               </div>
-              {d.match && <div className="small" style={{ marginTop: 6 }}>⚽ Spiel {time(d.match.start)}{d.match.title ? ` · ${d.match.title}` : ''}</div>}
-              {d.club && <div className="small" style={{ marginTop: 6 }}>👥 Vereinstraining {time(d.club.start)}{d.clubExpected ? ` · ${EXPECTED.find((x) => x.id === d.clubExpected)?.label}` : ''}</div>}
+              {d.match && <div className="small wk-ev match" style={{ marginTop: 6 }}>⚽ Spiel {time(d.match.start)}{d.match.title ? ` · ${d.match.title}` : ''}</div>}
+              {d.club && <div className="small wk-ev club" style={{ marginTop: 6 }}>👥 Vereinstraining {time(d.club.start)}{d.clubExpected ? ` · ${EXPECTED.find((x) => x.id === d.clubExpected)?.label}` : ''}</div>}
               {d.pre && <div className="small" style={{ marginTop: 6 }}>Routine: <Link to={d.pre.planId === 'matchday' ? '/matchday' : `/training/plan/${d.pre.planId}`} style={{ textDecoration: 'underline' }}>{d.pre.title}</Link> · {d.pre.minutes} Min</div>}
               {d.fixed && (
                 <div className="notice" style={{ marginTop: 8 }}>
@@ -205,11 +208,11 @@ export default function Week() {
               {d.sessions.map((s) => {
                 const k = `${d.key}-${s.planId}-${s.title}`;
                 return (
-                  <div key={k} className={`plan-session ${s.done ? 'done' : 'planned'}`}>
+                  <div key={k} className={`plan-session ${s.done ? 'done' : 'planned'}`} style={{ '--k': KIND_STYLE[s.kind].color } as React.CSSProperties}>
                     <div className="row" style={{ justifyContent: 'space-between' }}>
                       {s.done
                         ? <b className="small" style={{ color: 'var(--ok)' }}>✓ {s.title}</b>
-                        : <b>{s.title}</b>}
+                        : <b><span aria-hidden="true">{KIND_STYLE[s.kind].icon}</span> {s.title}</b>}
                       {s.done ? <span className="small muted">erledigt</span> : <VerdictMark v={s.verdict} />}
                     </div>
                     {!s.done && <div className="small muted"><span className="nowrap">{s.minutes} Min</span>{legOf(s.planId, s.sessionKey) ? ` · Beine ${legOf(s.planId, s.sessionKey)}` : ''}{s.videos?.length || baseVideoOf(s.planId, s.sessionKey) != null ? <> · <span className="nowrap">▶ Video</span></> : ''}{d.club && (s.planId === 'speed_pre_training' || s.kind === 'prehab') ? ' · vor dem Training' : ''}{s.pinned && !s.auto ? ' · 📌' : ''}</div>}

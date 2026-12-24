@@ -21,7 +21,7 @@ export function gearText(p: Pick): string {
 export const pickMinutes = (p: Pick) => p.min ?? p.videoMin;
 const search = (t: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(t)}`;
 
-export interface Pick { n: number; title: string; titleDe?: string; lang?: string; category: string; why: string; use: string[]; min?: number; id?: string; hard?: boolean; kind?: 'speed' | 'legs' | 'upper' | 'zone2' | 'core' | 'mobility'; phases?: ('prep' | 'season' | 'break')[]; gear?: string[]; videoMin?: number; needs?: string; checked?: 'transcript' | 'chapters' | 'intro'; content?: string; /** Kurztitel für Listen. */ short?: string }
+export interface Pick { n: number; title: string; titleDe?: string; lang?: string; category: string; why: string; use: string[]; min?: number; id?: string; hard?: boolean; kind?: 'speed' | 'legs' | 'upper' | 'zone2' | 'core' | 'mobility'; phases?: ('prep' | 'season' | 'break')[]; gear?: string[]; videoMin?: number; needs?: string; checked?: 'transcript' | 'chapters' | 'intro'; content?: string; /** Kurztitel für Listen. */ short?: string; /** Bereich auf der Videoseite (Nick, 24.12.: jedes Video einzeln). */ area?: string; /** DIY-Arten, zu denen das Video wirklich passt. */ diy?: string[] }
 export const PICKS = picks.picks as Pick[];
 export const PICK_ORDER = picks.order as string[];
 export const picksFor = (use: string | string[]) => { const u = Array.isArray(use) ? use : [use]; return PICKS.filter((p) => p.use.some((x) => u.includes(x))); };

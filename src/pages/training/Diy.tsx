@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/db';
@@ -23,7 +23,7 @@ type Saved = Partial<Record<DiyKind, DiySelection>>;
 /** min = gewählte Dauer (Nick, 24.12.: zuerst Dauer, dann Videos, dann Ergänzungen). */
 type Frame = { mode: FrameMode; videos: number[]; min?: number };
 type SavedFrames = Partial<Record<DiyKind, Frame>>;
-const SHORT: Record<DiyKind, string> = { upper: 'Oberkörper', legs: 'Beine', core: 'Rumpf', speed: 'Speed', prehab: 'Schutz', zone2: 'Laufen/Peloton' };
+const SHORT: Record<DiyKind, string> = { upper: 'Oberkörper', legs: 'Beine', core: 'Rumpf', speed: 'Intensiv', prehab: 'Schutz', zone2: 'Laufen/Peloton' };
 const EQ: Record<string, string> = { dumbbells: 'Kurzhanteln', pullup_bar: 'Stange', band: 'Band', plyobox: 'Box', backpack: 'Rucksack', ab_roller: 'Ab-Roller', rebounder: 'Rebounder', peloton: 'Peloton', blackroll: 'Blackroll', pitch: 'Platz' };
 const ago = (iso?: string) => { if (!iso) return 'neu'; const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5); return d <= 0 ? 'heute' : `vor ${d} T`; };
 const slotShort = (s: DiySlot) => s.name.split(' /')[0].split(' (')[0];
@@ -50,9 +50,9 @@ export default function Diy() {
     return m;
   }, []);
   const [sp, setSp] = useSearchParams();
-  // Von der „Ich“-Figur: passenden Bereich gleich aufklappen.
-  const [more, setMore] = useState<string | null>(sp.get('slot'));
-  const [moreVid, setMoreVid] = useState(false);
+  // Von der „Ich“-Figur: zum passenden Bereich scrollen.
+  const slotParam = sp.get('slot');
+  useEffect(() => { if (slotParam) setTimeout(() => document.getElementById(`slot-${slotParam}`)?.scrollIntoView({ block: 'start' }), 300); }, [slotParam]);
   // Aus der Woche: Einheit (Video + Übungen) in den DIY-Rahmen übernehmen, danach frei tauschbar.
   const from = sp.get('from');
   useEffect(() => {
@@ -158,15 +158,15 @@ export default function Diy() {
   };
   const slotBlock = (s: DiySlot) => {
     const list = options(s);
-    const show = more === s.id ? list : list.slice(0, TOP_N);
+    // Alle Möglichkeiten direkt zeigen (Nick, 24.12.), wirksamste zuerst.
+    const show = list;
     const cur = sel[s.id]?.type === 'ex' ? exById.get((sel[s.id] as { id: string }).id) : undefined;
     // Gewählte Übung bleibt sichtbar, auch wenn sie nicht unter den ersten 3 steht.
     const cards = cur && !show.includes(cur) ? [...show, cur] : show;
     return (
-      <div key={s.id} className="diy-slot">
+      <div key={s.id} className="diy-slot" id={`slot-${s.id}`}>
         <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}><b>{s.name}</b>{cur ? <span className="pill ok">✓</span> : null}</div>
         {list.length ? <ul className="optgrid">{cards.map((e) => exCard(s, e))}</ul> : <p className="small muted">Keine Übung mit dem Material vor Ort.</p>}
-        {list.length > TOP_N && <button className="linklike small" style={{ marginTop: 6 }} onClick={() => setMore(more === s.id ? null : s.id)}>{more === s.id ? 'Weniger ▴' : `Mehr (${list.length - TOP_N}) ▾`}</button>}
       </div>
     );
   };
@@ -194,7 +194,7 @@ export default function Diy() {
         <div className="card" style={{ padding: '12px 16px' }}>
           {step(2, 'Video wählen', <span className="small muted" style={{ marginLeft: 'auto' }}>1–2 · {videoMin}/{dur} Min</span>)}
           {frame.mode !== 'none' && (vidOptions.length ? <>
-            <ul className="optgrid">{(() => { const shown = moreVid ? vidOptions : vidOptions.slice(0, TOP_N); return [...shown, ...chosenVideos.filter((v) => !shown.some((x) => x.n === v.n))]; })().map((v) => {
+            <ul className="optgrid">{(() => { const shown = vidOptions; return [...shown, ...chosenVideos.filter((v) => !shown.some((x) => x.n === v.n))]; })().map((v) => {
               const on = frame.videos.includes(v.n);
               const fits = on || (frame.videos.length < 2 && videoMin + (pickMinutes(v) ?? 0) <= dur);
               const cov = videoSlots(kind, v.use).map((id) => slotShort(slots.find((x) => x.id === id)!));
@@ -210,7 +210,6 @@ export default function Diy() {
                 </li>
               );
             })}</ul>
-            {vidOptions.length > TOP_N && <button className="linklike small" style={{ marginTop: 6 }} onClick={() => setMoreVid(!moreVid)}>{moreVid ? 'Weniger ▴' : `Mehr (${vidOptions.length - TOP_N}) ▾`}</button>}
           </> : <p className="small muted">Kein Video passt in {dur} Min.</p>)}
           <button className={`chip ${frame.mode === 'none' ? 'on' : ''}`} style={{ marginTop: 8 }} onClick={noVideo}>{frame.mode === 'none' ? '✓ ' : ''}Ohne Video</button>
         </div>
@@ -227,7 +226,7 @@ export default function Diy() {
           <button className="btn block" style={{ margin: '4px 0 8px' }} onClick={coach}>Coach-Vorschlag</button>
           {required.length === 0 && <p className="small muted" style={{ margin: 0 }}>Alles durch Video abgedeckt.</p>}
           {required.map(slotBlock)}
-          {optional.length > 0 && <details className="diy-opt"><summary className="small"><b>Optional</b> · {optional.map(slotShort).join(', ')}</summary>{optional.map(slotBlock)}</details>}
+          {optional.length > 0 && <details className="diy-opt" open={optional.some((o) => o.id === slotParam) || undefined}><summary className="small"><b>Optional</b> · {optional.map(slotShort).join(', ')}</summary>{optional.map(slotBlock)}</details>}
         </div>
       </>}
       {heavy && <div className="notice small">Mehr Druck als Zug: Rücken oder hintere Schulter ergänzen.</div>}

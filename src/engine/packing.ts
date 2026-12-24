@@ -9,11 +9,11 @@ export const WHEN_LABEL: Record<PackWhen, string> = { always: 'immer', hot: 'bei
 export const BASE_ITEMS: PackItem[] = [
   { id: 'boots', label: 'Fußballschuhe passend zum Platz' },
   { id: 'shin', label: 'Schienbeinschoner' },
-  { id: 'socks', label: 'Stutzen und Ersatzsocken' },
+  { id: 'socks', label: 'Footballsocks' },
   { id: 'drink', label: 'Trinkflasche mit isotonischem Getränk' },
-  { id: 'shake', label: 'Proteinshake für danach' },
+  { id: 'shake', label: 'Recovery' },
   { id: 'snack', label: 'Snack für vor dem Spiel (z. B. 1 Banane)' },
-  { id: 'clothes', label: 'Wechselkleidung und Handtuch' },
+  { id: 'clothes', label: 'Wechselkleidung' },
 ];
 
 /** Persönliche Vorschläge (vom Agenten genannt), beim ersten Öffnen vorbelegt und frei änderbar. */
@@ -32,7 +32,7 @@ export interface PackContext { surface?: string; weather?: 'normal' | 'cold' | '
 export function packingList(ctx: PackContext, personal: PackItem[], bootLabel?: string): PackItem[] {
   const wet = ctx.surface === 'grass_wet' || ctx.surface === 'grass_deep';
   const extra: PackItem[] = [];
-  if (wet) extra.push({ id: 'x_wet', label: 'Zweites Paar Socken und Plastiktüte für nasse Schuhe', when: 'wet' }, { id: 'x_studs', label: 'Stollenschlüssel (bei Schraubstollen)', when: 'wet' });
+  if (wet) extra.push({ id: 'x_wet', label: 'Plastiktüte für nasse Schuhe', when: 'wet' }, { id: 'x_studs', label: 'Stollenschlüssel (bei Schraubstollen)', when: 'wet' });
   if (ctx.weather === 'cold') extra.push({ id: 'x_cold', label: 'Langes Unterziehshirt, Handschuhe, warme Jacke für Bank und Halbzeit', when: 'cold' });
   if (ctx.weather === 'hot') extra.push({ id: 'x_hot', label: 'Cap und Kühltuch für die Bank', when: 'hot' });
   if (ctx.home === false) extra.push({ id: 'x_away', label: 'Duschzeug und Badelatschen', when: 'away' });

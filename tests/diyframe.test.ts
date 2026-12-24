@@ -14,7 +14,7 @@ describe('DIY-Rahmen: Video-Basis + Lücken füllen (Nick, 24.12.)', () => {
     for (const v of frameVideos('upper', V, 'long', all, false)) expect(v.min!).toBeGreaterThanOrEqual(25);
     for (const v of frameVideos('upper', V, 'short', all, false)) expect(v.min!).toBeLessThanOrEqual(20);
     expect(frameVideos('upper', V, 'none', all, false)).toEqual([]);
-    expect(frameVideos('speed', V, 'long', all, false)).toEqual([]);
+    for (const v of frameVideos('speed', V, 'long', all, false)) expect(v.diy).toContain('speed');
   });
   it('Push Day deckt Brust/Schulter/Arme ab, Lücken bleiben Rücken, hintere Schulter, Rumpf', () => {
     const push = byN(19);

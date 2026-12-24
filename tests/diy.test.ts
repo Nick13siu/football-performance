@@ -16,7 +16,7 @@ describe('DIY-Baukasten (Nick, 23.12.)', () => {
       expect(byId.has(id), id).toBe(true);
       expect(JSON.stringify(byId.get(id)).toLowerCase()).not.toContain('handtuch');
     }
-    expect(DIY_SLOTS.upper.map((s) => s.id)).toEqual(['chest', 'back', 'shoulder', 'rear', 'arms', 'core']);
+    expect(DIY_SLOTS.upper.map((s) => s.id)).toEqual(['chest', 'back', 'shoulder', 'rear', 'arms', 'core', 'rotation', 'side', 'flex']);
     expect(DIY_SLOTS.legs.map((s) => s.id)).toEqual(['single', 'hinge', 'groin', 'calf', 'knee']);
   });
   it('Beine: Sprünge auch in der Saison wählbar, aber hinten (Nick, 24.12.)', () => {
@@ -92,8 +92,8 @@ describe('DIY für alle Bereiche (Nick, 23.12. abends)', () => {
     expect(item2('speed', byId.get('half_kneeling_start')!).load).toBe('sprint');
     expect(item2('core', byId.get('plank')!).load).toBe('ke');
   });
-  it('Speed ohne Videos, Cardio-Videos nur Laufen', () => {
-    expect(DIY_VIDEO_KINDS.speed).toEqual([]);
+  it('Intensiv mit HIIT-/Explosiv-Videos, Cardio-Videos nur Laufen', () => {
+    expect(DIY_VIDEO_KINDS.speed).toEqual(['speed']);
     expect(vs2('zone2', ['running', 'phase:break'])).toEqual(['main']);
     expect(vs2('prehab', ['muscle:quads'])).toEqual([]);
   });
