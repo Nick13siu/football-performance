@@ -42,7 +42,6 @@ export function PickRow({ pick, mine }: { pick: Pick; mine: MyVideo[] }) {
       <b className="small">{pickTitle(pick)}</b>
       {pick.titleDe && <div className="small muted">Original (russisch): {title}</div>}
       <div className="row small" style={{ gap: 6, flexWrap: 'wrap', marginTop: 2 }}>
-        {(pick.min || pick.videoMin) && <span className="pill">{pick.min && pick.videoMin && pick.videoMin !== pick.min ? `${pick.min} Min Training · Video ${pick.videoMin} Min` : `${pickMinutes(pick)} Min`}</span>}
         {pick.hard && <span className="pill warn">hart: 48 h vor dem Spiel nicht</span>}
         {(pick.kind || pick.checked) && <span className={`pill wrap${pick.gear ? '' : ' warn'}`}>{gearText(pick)}</span>}
       </div>
@@ -91,7 +90,7 @@ export function CompactPicks({ use, title }: { use: string; title: string }) {
       <ul className="list" style={{ marginTop: 8 }}>{list.map((p) => (
         <li key={p.n} style={{ display: 'block' }}>
           <button className="linklike" style={{ textAlign: 'left', width: '100%', display: 'flex', gap: 8, alignItems: 'center', color: 'inherit', textDecoration: 'none' }} aria-expanded={open === p.n} onClick={() => setOpen(open === p.n ? null : p.n)}>
-            <span style={{ flex: 1, minWidth: 0 }}><b className="small">{pickTitle(p)}</b><br /><span className="small muted">▶ {pickMinutes(p)} Min{p.gear && p.gear.length ? ` · ${p.gear.map((g) => GEAR_LABEL[g] ?? g).join(', ')}` : ' · ohne Gerät'}</span></span>
+            <span style={{ flex: 1, minWidth: 0 }}><b className="small">{pickTitle(p)}</b><br /><span className="small muted">▶ {p.gear && p.gear.length ? p.gear.map((g) => GEAR_LABEL[g] ?? g).join(', ') : 'ohne Gerät'}</span></span>
             <span className="muted">{open === p.n ? '▴' : '▾'}</span>
           </button>
           {open === p.n && <div style={{ marginTop: 8 }}><VideoEmbed id={p.id!} title={pickTitle(p)} /></div>}

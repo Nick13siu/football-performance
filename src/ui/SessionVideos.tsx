@@ -35,12 +35,12 @@ export default function SessionVideos({ plan, sessionKey, list }: { plan: Plan; 
           <div style={{ flex: 1 }}>
             {label && <span className="pill" style={{ marginBottom: 4 }}>{label}</span>}
             <div className="small"><b>{p.n === cur.pick.n ? '▶ ' : ''}{pickTitle(p)}</b></div>
-            <div className="small muted">▶ {pickMinutes(p)} Min · Beine {LOAD_LABEL[videoLegLoad(p)]} · {gearTag(p)}</div>
+            <div className="small muted">▶ Beine {LOAD_LABEL[videoLegLoad(p)]} · {gearTag(p)}</div>
           </div>
         </li>
       ))}</ul>
       {cur.pick.id && <div style={{ marginTop: 8 }}><VideoEmbed id={cur.pick.id} title={pickTitle(cur.pick)} /></div>}
-      <button className="btn block primary" style={{ marginTop: 8 }} disabled={done === cur.pick.n} onClick={() => log(cur.pick)}>{done === cur.pick.n ? '✓ Eingetragen' : `✓ Video gemacht (${pickMinutes(cur.pick)} Min)`}</button>
+      <button className="btn block primary" style={{ marginTop: 8 }} disabled={done === cur.pick.n} onClick={() => log(cur.pick)}>{done === cur.pick.n ? '✓ Eingetragen' : '✓ Video gemacht'}</button>
     </>
   );
 }

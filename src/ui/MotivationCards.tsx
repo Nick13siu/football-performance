@@ -99,7 +99,7 @@ export function MotivationCard({ ctx, planOk }: { ctx: LoadContext; planOk?: (id
         const vids = quickVideos(budget).slice(0, 3);
         return vids.length > 0 && <>
           <div className="small muted" style={{ marginTop: 8 }}>Oder ein Video aus deiner Playlist zum Mitmachen:</div>
-          <ul className="list">{vids.map((v) => <li key={v.n}><Link to={`/training/videos?focus=pick-${v.n}`} className="small" style={{ flex: 1 }}><b>{pickTitle(v)}</b><br /><span className="muted">{v.min} Min · {v.category}</span></Link></li>)}</ul>
+          <ul className="list">{vids.map((v) => <li key={v.n}><Link to={`/training/videos?focus=pick-${v.n}`} className="small" style={{ flex: 1 }}><b>{pickTitle(v)}</b><br /><span className="muted">{v.category}</span></Link></li>)}</ul>
         </>;
       })()}
       {p.done < p.target && <p className="small" style={{ marginBottom: 0 }}>Keine Lust? <Link to="/training/videos?focus=pick-7" style={{ textDecoration: 'underline' }}>„Niemand rettet dich“ ansehen</Link> oder mit <Link to="/training/videos?focus=pick-11" style={{ textDecoration: 'underline' }}>5 Min Mobility</Link> anfangen.</p>}

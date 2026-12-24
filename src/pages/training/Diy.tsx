@@ -79,7 +79,7 @@ export default function Diy() {
   const label = (s: DiySlot) => {
     const p = sel[s.id];
     if (p?.type === 'ex') { const e = exById.get(p.id); const it = e && diyItem(kind, e); return e ? `${e.name} · ${it!.sets} × ${it!.reps}` : 'wählen'; }
-    if (p?.type === 'video') { const v = PICKS.find((x) => x.n === p.n); return v ? `▶ ${pickTitle(v)} · ${pickMinutes(v)} Min` : 'wählen'; }
+    if (p?.type === 'video') { const v = PICKS.find((x) => x.n === p.n); return v ? `▶ ${pickTitle(v)}` : 'wählen'; }
     const c = coveredBy.get(s.id);
     return c ? `durch Video abgedeckt` : s.optional ? 'optional' : 'wählen';
   };
@@ -127,7 +127,7 @@ export default function Diy() {
                   <li key={v.n} style={{ alignItems: 'center', gap: 8 }}>
                     <div style={{ flex: 1 }}>
                       <Link to={`/training/videos?focus=pick-${v.n}`} className="small"><b>▶ {pickTitle(v)}</b></Link>
-                      <div className="small muted">{pickMinutes(v)} Min · {gearTag(v)}{!online ? ' · offline' : ''}</div>
+                      <div className="small muted">{gearTag(v)}{!online ? ' · offline' : ''}</div>
                       {also.length > 0 && <span className="pill" style={{ marginTop: 4 }}>deckt auch: {also.join(', ')}</span>}
                     </div>
                     <button className={`btn ${on ? 'primary' : ''}`} onClick={() => { save(s.id, { type: 'video', n: v.n }); setOpen(null); }}>{on ? '✓' : 'Nehmen'}</button>
@@ -140,7 +140,7 @@ export default function Diy() {
         );
       })}
       {heavy && <div className="notice small">Mehr Druck als Zug: Rücken oder hintere Schulter ergänzen.</div>}
-      {chosenVideos.length > 0 && <div className="card small">{chosenVideos.map((v) => <div key={v.n}><Link to={`/training/videos?focus=pick-${v.n}`} style={{ textDecoration: 'underline' }}>▶ {pickTitle(v)}</Link> · {pickMinutes(v)} Min</div>)}</div>}
+      {chosenVideos.length > 0 && <div className="card small">{chosenVideos.map((v) => <div key={v.n}><Link to={`/training/videos?focus=pick-${v.n}`} style={{ textDecoration: 'underline' }}>▶ {pickTitle(v)}</Link></div>)}</div>}
       <button className="btn block primary" disabled={!chosenEx.length} onClick={start}>{chosenEx.length ? `Training starten (${chosenEx.length} ${chosenEx.length === 1 ? "Übung" : "Übungen"})` : 'Erst Übungen wählen'}</button>
     </>
   );

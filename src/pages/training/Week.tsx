@@ -178,7 +178,7 @@ export default function Week() {
                         : <button className="linklike" onClick={() => setOpen(open === k ? null : k)} style={{ textAlign: 'left', fontWeight: 700 }}>{s.title} {open === k ? '▴' : '▾'}</button>}
                       {s.done ? <span className="small muted">erledigt</span> : <VerdictMark v={s.verdict} />}
                     </div>
-                    {!s.done && <div className="small muted">{s.minutes} Min{legOf(s.planId, s.sessionKey) ? ` · Beine ${legOf(s.planId, s.sessionKey)}` : ''}{s.videos?.length || baseVideoOf(s.planId, s.sessionKey) != null ? ' · ▶ Video' : ''}{d.club && (s.planId === 'speed_pre_training' || s.kind === 'prehab') ? ' · vor dem Training' : ''}{s.pinned ? ' · 📌' : ''}</div>}
+                    {!s.done && <div className="small muted">{s.planId.startsWith('video:') ? 'Video' : `${s.minutes} Min`}{legOf(s.planId, s.sessionKey) ? ` · Beine ${legOf(s.planId, s.sessionKey)}` : ''}{s.videos?.length || baseVideoOf(s.planId, s.sessionKey) != null ? ' · ▶ Video' : ''}{d.club && (s.planId === 'speed_pre_training' || s.kind === 'prehab') ? ' · vor dem Training' : ''}{s.pinned ? ' · 📌' : ''}</div>}
                     {open === k && <ul style={{ margin: '6px 0', paddingLeft: 18 }}>{s.reasons.map((r, j) => <li key={j} className="small muted">{r}</li>)}</ul>}
                     {!s.done && s.planId.startsWith('video:') && (
                       <>
@@ -196,9 +196,9 @@ export default function Week() {
                         {(DIY_KINDS as string[]).includes(s.kind) && !s.planId.startsWith('diy_') && <Link className="btn" to={`/training/diy/${s.kind}`}>DIY</Link>}
                       </div>
                     )}
-                    {!s.done && baseVideoOf(s.planId, s.sessionKey) != null && (() => { const v = PICKS.find((x) => x.n === baseVideoOf(s.planId, s.sessionKey)); return v ? <div className="small" style={{ marginTop: 6 }}>▶ Basis: {shortTitle(v.titleDe ?? v.title)} <span className="muted">· {v.videoMin ?? v.min} Min</span></div> : null; })()}
+                    {!s.done && baseVideoOf(s.planId, s.sessionKey) != null && (() => { const v = PICKS.find((x) => x.n === baseVideoOf(s.planId, s.sessionKey)); return v ? <div className="small" style={{ marginTop: 6 }}>▶ Basis: {shortTitle(v.titleDe ?? v.title)} </div> : null; })()}
                     {!s.done && baseVideoOf(s.planId, s.sessionKey) == null && s.videos && s.videos.length > 0 && (
-                      <div className="small" style={{ marginTop: 6 }}>{s.videos.map((v) => <div key={v.n}><Link to={`/training/videos?focus=pick-${v.n}`} style={{ textDecoration: 'underline' }}>▶ {shortTitle(v.title)}</Link> <span className="muted">· {v.min} Min{v.hard ? ' · hart' : ''}</span></div>)}</div>
+                      <div className="small" style={{ marginTop: 6 }}>{s.videos.map((v) => <div key={v.n}><Link to={`/training/videos?focus=pick-${v.n}`} style={{ textDecoration: 'underline' }}>▶ {shortTitle(v.title)}</Link> {v.hard && <span className="muted">· hart</span>}</div>)}</div>
                     )}
                   </div>
                 );
