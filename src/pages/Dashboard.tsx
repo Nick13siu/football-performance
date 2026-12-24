@@ -29,8 +29,8 @@ export default function Dashboard() {
       )}
       <p className="quote">„{quoteOfDay()}“</p>
       <CoachCard />
-      <WeekTable />
       <MuscleFigure />
+      <WeekTable />
       {!lc.checkin && <Link to="/health" className="card minitile" style={{ borderColor: 'var(--accent)' }}><span className="ico">☀️</span><span style={{ flex: 1 }}><b>Check-in</b><span>30 Sekunden</span></span><span className="muted">›</span></Link>}
       <TeamLoadPrompt />
       <CockpitNotices />
