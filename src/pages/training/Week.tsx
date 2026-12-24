@@ -4,12 +4,11 @@ import { db } from '../../db/db';
 import type { Expected } from '../../db/types';
 import { DEFAULT_CAPACITY, dayKey, type Kind, type Pin, type Pins, type PlanDay, type PlannedSession, type WeekInfo } from '../../engine/weekPlan';
 import { BUDGET_KINDS, PHASES, resolvePhase, type Budget } from '../../engine/phase';
-import PlaylistPicks, { PICKS, gearText } from '../../ui/PlaylistPicks';
+import PlaylistPicks, { PICKS, gearText, pickLabel } from '../../ui/PlaylistPicks';
 import { isVacationActive, vacationPlanOk } from '../../ui/useVacation';
 import { startWorkout } from '../../db/workouts';
 import { LOAD_LABEL } from '../../ui/bits';
 import { DIY_KINDS } from '../../engine/diy';
-import { shortTitle } from '../../ui/videoRules';
 import type { Verdict } from '../../engine/rules';
 import { effectiveBudget, holidayActive, modeOf, setPrefs, useTrainingPrefs, type TrainingPrefs } from '../../ui/useTrainingPrefs';
 import TrainingTabs from './TrainingTabs';
@@ -103,9 +102,9 @@ export default function Week() {
       <TrainingTabs />
       <div className="card">
         <h2>Deine nächsten 10 Tage</h2>
-        <WeekSummary w={week0} />
+        <WeekSummary w={week0} ski={vacOn && !!data.vacation?.ski} />
         {replanNote && <div className="notice small" style={{ marginTop: 8 }}>🔁 {replanNote}</div>}
-        {vacOn && <div className="notice small" style={{ marginTop: 8 }}>Urlaubsmodus bis {new Date(data.vacation!.to + 'T12:00').toLocaleDateString('de-DE')}: nur Pläne, die mit deinem Urlaubs-Equipment gehen.</div>}
+        {vacOn && <div className="notice small" style={{ marginTop: 8 }}>Urlaubsmodus bis {new Date(data.vacation!.to + 'T12:00').toLocaleDateString('de-DE')}: nur Material vor Ort.</div>}
         <HolidaySwitch prefs={prefs} now={now} phaseSeason={ph.phase === 'season'} />
         <p className="small" style={{ marginBottom: 0 }}>Phase: <b>{PHASES[ph.phase].name}</b>{ph.auto ? ' (automatisch)' : ''} · Modus: <b>{modeOf(prefs, ph.phase, now) === 'season' ? 'Saison' : 'Ferien'}</b> · <Link to="/progress" style={{ textDecoration: 'underline' }}>Phase und Ziele</Link> · <a href="#planner-settings" onClick={(e) => { e.preventDefault(); document.getElementById('planner-settings')?.setAttribute('open', ''); document.getElementById('planner-settings')?.scrollIntoView({ behavior: 'smooth' }); }} style={{ textDecoration: 'underline' }}>Planung einstellen</a></p>
       </div>
@@ -149,7 +148,7 @@ export default function Week() {
             {newWeek && (
               <div className="card" style={{ padding: '10px 16px' }}>
                 <b className="small">Woche ab Mo {dm(w.monday)}{w.partial ? ' (Vorschau)' : ''}</b>
-                <WeekSummary w={w} compact />
+                <WeekSummary w={w} compact ski={vacOn && !!data.vacation?.ski} />
               </div>
             )}
             <div className="card week-day" style={isToday ? { borderColor: 'var(--accent)' } : undefined}>
@@ -178,7 +177,7 @@ export default function Week() {
                         : <button className="linklike" onClick={() => setOpen(open === k ? null : k)} style={{ textAlign: 'left', fontWeight: 700 }}>{s.title} {open === k ? '▴' : '▾'}</button>}
                       {s.done ? <span className="small muted">erledigt</span> : <VerdictMark v={s.verdict} />}
                     </div>
-                    {!s.done && <div className="small muted">{s.planId.startsWith('video:') ? 'Video' : `${s.minutes} Min`}{legOf(s.planId, s.sessionKey) ? ` · Beine ${legOf(s.planId, s.sessionKey)}` : ''}{s.videos?.length || baseVideoOf(s.planId, s.sessionKey) != null ? ' · ▶ Video' : ''}{d.club && (s.planId === 'speed_pre_training' || s.kind === 'prehab') ? ' · vor dem Training' : ''}{s.pinned ? ' · 📌' : ''}</div>}
+                    {!s.done && <div className="small muted"><span className="nowrap">{s.minutes} Min</span>{legOf(s.planId, s.sessionKey) ? ` · Beine ${legOf(s.planId, s.sessionKey)}` : ''}{s.videos?.length || baseVideoOf(s.planId, s.sessionKey) != null ? <> · <span className="nowrap">▶ Video</span></> : ''}{d.club && (s.planId === 'speed_pre_training' || s.kind === 'prehab') ? ' · vor dem Training' : ''}{s.pinned ? ' · 📌' : ''}</div>}
                     {open === k && <ul style={{ margin: '6px 0', paddingLeft: 18 }}>{s.reasons.map((r, j) => <li key={j} className="small muted">{r}</li>)}</ul>}
                     {!s.done && s.planId.startsWith('video:') && (
                       <>
@@ -196,9 +195,9 @@ export default function Week() {
                         {(DIY_KINDS as string[]).includes(s.kind) && !s.planId.startsWith('diy_') && <Link className="btn" to={`/training/diy/${s.kind}`}>DIY</Link>}
                       </div>
                     )}
-                    {!s.done && baseVideoOf(s.planId, s.sessionKey) != null && (() => { const v = PICKS.find((x) => x.n === baseVideoOf(s.planId, s.sessionKey)); return v ? <div className="small" style={{ marginTop: 6 }}>▶ Basis: {shortTitle(v.titleDe ?? v.title)} </div> : null; })()}
+                    {!s.done && baseVideoOf(s.planId, s.sessionKey) != null && (() => { const v = PICKS.find((x) => x.n === baseVideoOf(s.planId, s.sessionKey)); return v ? <div className="small" style={{ marginTop: 6 }}>▶ Basis: <span className="nowrap">{pickLabel(v)}</span></div> : null; })()}
                     {!s.done && baseVideoOf(s.planId, s.sessionKey) == null && s.videos && s.videos.length > 0 && (
-                      <div className="small" style={{ marginTop: 6 }}>{s.videos.map((v) => <div key={v.n}><Link to={`/training/videos?focus=pick-${v.n}`} style={{ textDecoration: 'underline' }}>▶ {shortTitle(v.title)}</Link> {v.hard && <span className="muted">· hart</span>}</div>)}</div>
+                      <div className="small" style={{ marginTop: 6 }}>{s.videos.map((v) => <div key={v.n}><Link to={`/training/videos?focus=pick-${v.n}`} style={{ textDecoration: 'underline' }}><span className="nowrap">▶ {v.title} · {v.min} Min</span></Link> {v.hard && <span className="muted">· hart</span>}</div>)}</div>
                     )}
                   </div>
                 );
@@ -224,9 +223,12 @@ export default function Week() {
   );
 }
 
-function WeekSummary({ w, compact }: { w: WeekInfo; compact?: boolean }) {
+function WeekSummary({ w, compact, ski }: { w: WeekInfo; compact?: boolean; ski?: boolean }) {
   const kinds = BUDGET_KINDS.filter((k) => w.target[k.id] > 0 || w.done[k.id] > 0);
-  const miss = w.missing.length ? [...new Set(w.missing)].map((k) => `${w.missing.filter((x) => x === k).length}× ${BUDGET_KINDS.find((b) => b.id === k)?.short ?? 'Mobility'}`).join(', ') : '';
+  // Skiurlaub: Beine und Speed bewusst pausiert, kein „fehlt“ (Nick, 24.12.).
+  const paused: string[] = ski ? w.missing.filter((k) => k === 'legs' || k === 'speed') : [];
+  const rest = w.missing.filter((k) => !paused.includes(k));
+  const miss = rest.length ? [...new Set(rest)].map((k) => `${rest.filter((x) => x === k).length}× ${BUDGET_KINDS.find((b) => b.id === k)?.short ?? 'Mobility'}`).join(', ') : '';
   return (
     <div style={{ marginTop: compact ? 4 : 0 }}>
       {!compact && <div className="chips" style={{ flexWrap: 'wrap', marginBottom: 6 }}>{kinds.map((k) => {
@@ -235,6 +237,7 @@ function WeekSummary({ w, compact }: { w: WeekInfo; compact?: boolean }) {
       })}</div>}
       <div className="small">Teamwoche: <b>{w.points} von {w.limit} Punkten</b>{w.full ? '' : ` · noch eingeplant: ${BUDGET_KINDS.map((k) => w.planned[k.id] ? `${w.planned[k.id]}× ${k.short}` : '').filter(Boolean).join(', ') || 'nichts'}`}</div>
       {w.full && <div className="notice small" style={{ marginTop: 6 }}><b>Kalender bereits voll – nur 1–2× kurzes Oberkörper-EMOM + Mobility.</b> Keine Zusatz-Beine, kein Speed und keine Läufe in dieser Woche (Planungsregel der App, Grenze einstellbar).</div>}
+      {paused.length > 0 && <div className="small muted" style={{ marginTop: 4 }}>Ski: Beine und Speed pausiert.</div>}
       {miss && <div className="small muted" style={{ marginTop: 4 }}>Kein passender Tag für: {miss}.</div>}
     </div>
   );

@@ -202,10 +202,10 @@
     ],
     "methods": {
       "h": {
-        "sets": "3–4",
-        "reps": "10–20",
-        "rest": "1,5–2 Min",
-        "intensity": "RIR 1–2, Tempo 3-1-1-0"
+        "sets": "4",
+        "reps": "15–25",
+        "rest": "90 s",
+        "intensity": "RIR 1–2, knapp vor dem Muskelversagen"
       }
     },
     "difficulty": 1,
@@ -238,7 +238,8 @@
       "schoenfeld2017volume",
       "schoenfeld2017load",
       "schoenfeld2016rest",
-      "zourdos2016rir"
+      "zourdos2016rir",
+      "kikuchi2017pushup"
     ],
     "evidence": "gut",
     "unit": "reps"
@@ -259,8 +260,8 @@
     ],
     "methods": {
       "h": {
-        "sets": "3–4",
-        "reps": "8–15",
+        "sets": "4",
+        "reps": "10–20",
         "rest": "90–120 s",
         "intensity": "RIR 1–2, Tempo 3-1-1-0"
       }
@@ -292,7 +293,8 @@
       "schoenfeld2017volume",
       "schoenfeld2017load",
       "schoenfeld2016rest",
-      "zourdos2016rir"
+      "zourdos2016rir",
+      "kikuchi2017pushup"
     ],
     "evidence": "moderat",
     "unit": "reps"
@@ -313,8 +315,8 @@
     ],
     "methods": {
       "h": {
-        "sets": "3–4",
-        "reps": "8–15",
+        "sets": "4",
+        "reps": "10–20",
         "rest": "90–120 s",
         "intensity": "RIR 1–2, Tempo 3-1-1-0"
       }
@@ -345,7 +347,8 @@
       "schoenfeld2017volume",
       "schoenfeld2017load",
       "schoenfeld2016rest",
-      "zourdos2016rir"
+      "zourdos2016rir",
+      "kikuchi2017pushup"
     ],
     "evidence": "moderat",
     "unit": "reps"
@@ -690,8 +693,8 @@
     ],
     "methods": {
       "h": {
-        "sets": "3–4",
-        "reps": "10–20",
+        "sets": "4",
+        "reps": "12–20",
         "rest": "60–90 s",
         "intensity": "RIR 1–2, Tempo 3-1-1-0"
       }
@@ -722,7 +725,8 @@
       "schoenfeld2017volume",
       "schoenfeld2017load",
       "schoenfeld2016rest",
-      "zourdos2016rir"
+      "zourdos2016rir",
+      "kikuchi2017pushup"
     ],
     "evidence": "moderat",
     "unit": "reps"
@@ -6053,7 +6057,9 @@
     "difficulty": 2,
     "legLoad": "none",
     "impact": "none",
-    "sources": [],
+    "sources": [
+      "kikuchi2017pushup"
+    ],
     "evidence": "begrenzt",
     "unit": "reps",
     "id": "band_pushup",
@@ -6064,8 +6070,8 @@
     ],
     "methods": {
       "h": {
-        "sets": "3",
-        "reps": "8–15",
+        "sets": "4",
+        "reps": "10–15",
         "rest": "90–120 s",
         "intensity": "RIR 1–2, Tempo 3-1-1-0"
       }
@@ -7862,7 +7868,8 @@
       "Füße erhöht"
     ],
     "sources": [
-      "schoenfeld2017load"
+      "schoenfeld2017load",
+      "kikuchi2017pushup"
     ],
     "evidence": "moderat",
     "unit": "reps",
@@ -7885,8 +7892,8 @@
         "intensity": "so schwer, dass 5 sauber gehen"
       },
       "h": {
-        "sets": "3–4",
-        "reps": "8–15",
+        "sets": "4",
+        "reps": "10–15",
         "rest": "90–120 s",
         "intensity": "RIR 1–2, Tempo 3-1-1-0"
       }
@@ -8061,6 +8068,108 @@
     "cues": [
       "Rippen zum Becken.",
       "Kurzer Weg sauber statt weit.",
+      "Ausatmen beim Zurückrollen."
+    ]
+  },
+  {
+    "secondary": [
+      "shoulders",
+      "back"
+    ],
+    "progression": [
+      "kurzer Weg",
+      "weiter Weg",
+      "mit 2 s Halt"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "difficulty": 4,
+    "legLoad": "none",
+    "impact": "none",
+    "id": "ab_wheel_oblique",
+    "name": "Ab-Roller schräg",
+    "primary": [
+      "abs",
+      "core"
+    ],
+    "equipment": [
+      "ab_roller"
+    ],
+    "methods": {
+      "c": {
+        "sets": "3",
+        "reps": "6–8 je Seite",
+        "rest": "60 s",
+        "intensity": "nur so weit, wie der Rücken gerade bleibt"
+      }
+    },
+    "goal": "Schräge Bauchmuskeln halten gegen Verdrehen, wie im Zweikampf.",
+    "steps": [
+      "Auf den Knien (Matte), Roller vor dem Körper.",
+      "Bauch fest, Becken leicht einrollen.",
+      "Schräg nach vorne rechts rollen, zurückziehen.",
+      "Dann schräg nach links, abwechselnd."
+    ],
+    "mistakes": [
+      "Hohlkreuz am Umkehrpunkt.",
+      "Oberkörper dreht mit.",
+      "Zu weit rollen."
+    ],
+    "cues": [
+      "Hüfte bleibt gerade.",
+      "Kurzer Weg sauber statt weit.",
+      "Ausatmen beim Zurückrollen."
+    ]
+  },
+  {
+    "secondary": [
+      "shoulders",
+      "back"
+    ],
+    "progression": [
+      "kürzerer Weg mit Halt",
+      "weiter Weg mit Halt",
+      "aus dem Stand (sehr schwer)"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps",
+    "difficulty": 4,
+    "legLoad": "none",
+    "impact": "none",
+    "id": "ab_wheel_pause",
+    "name": "Ab-Roller mit Halt",
+    "primary": [
+      "abs",
+      "core"
+    ],
+    "equipment": [
+      "ab_roller"
+    ],
+    "methods": {
+      "c": {
+        "sets": "3",
+        "reps": "5–8 (2 s Halt)",
+        "rest": "60 s",
+        "intensity": "nur so weit, wie der Rücken gerade bleibt"
+      }
+    },
+    "goal": "Mehr Spannung im Rumpf durch Halten in der langen Position.",
+    "steps": [
+      "Auf den Knien (Matte), Hände am Roller unter den Schultern.",
+      "Bauch fest, langsam nach vorne rollen.",
+      "Vorne 2 s halten, Rücken gerade.",
+      "Mit dem Bauch zurückziehen."
+    ],
+    "mistakes": [
+      "Hohlkreuz beim Halten.",
+      "Luft anhalten.",
+      "Hüfte geht zuerst zurück."
+    ],
+    "cues": [
+      "Rippen zum Becken.",
+      "2 s ruhig halten.",
       "Ausatmen beim Zurückrollen."
     ]
   },

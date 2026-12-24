@@ -204,8 +204,8 @@
           },
           {
             "exerciseId": "feet_elevated_pushup",
-            "sets": 3,
-            "reps": "8–15",
+            "sets": 4,
+            "reps": "10–20",
             "rest": "1,5 Min"
           },
           {
@@ -349,8 +349,8 @@
           },
           {
             "exerciseId": "weighted_pushup",
-            "sets": 3,
-            "reps": "8–15",
+            "sets": 4,
+            "reps": "10–15",
             "rest": "90–120 s",
             "load": "hyp",
             "note": "Ohne Rucksack: Defizit-Liegestütz"
@@ -753,8 +753,8 @@
           },
           {
             "exerciseId": "deficit_pushup",
-            "sets": 3,
-            "reps": "8–15",
+            "sets": 4,
+            "reps": "10–20",
             "rest": "2 Min"
           },
           {
@@ -2599,7 +2599,7 @@
           {
             "exerciseId": "pushup",
             "sets": 3,
-            "reps": "8–12",
+            "reps": "15–25",
             "rest": "direkt weiter"
           },
           {
@@ -3315,8 +3315,8 @@
           },
           {
             "exerciseId": "pushup",
-            "sets": 3,
-            "reps": "10–15",
+            "sets": 4,
+            "reps": "15–25",
             "rest": "90–120 s",
             "load": "hyp"
           },
@@ -3688,8 +3688,8 @@
         "items": [
           {
             "exerciseId": "pushup",
-            "sets": 3,
-            "reps": "10–20",
+            "sets": 4,
+            "reps": "15–25",
             "rest": "90–120 s",
             "load": "hyp"
           },
@@ -4025,7 +4025,7 @@
       },
       {
         "key": "U",
-        "name": "Urlaub 30 Min",
+        "name": "Band 30 Min",
         "durationMin": 30,
         "video": 5,
         "items": [
@@ -4080,8 +4080,8 @@
           },
           {
             "exerciseId": "weighted_pushup",
-            "sets": 3,
-            "reps": "8–12",
+            "sets": 4,
+            "reps": "10–15",
             "rest": "90–120 s",
             "load": "hyp"
           }
@@ -4126,7 +4126,7 @@
       },
       {
         "key": "U",
-        "name": "Urlaub 30 Min",
+        "name": "Band 30 Min",
         "durationMin": 30,
         "video": 8,
         "items": [
@@ -4244,7 +4244,7 @@
       },
       {
         "key": "U",
-        "name": "Urlaub 30 Min",
+        "name": "Band 30 Min",
         "durationMin": 30,
         "video": 6,
         "items": [
@@ -4394,14 +4394,14 @@
   },
   {
     "id": "erg_speed",
-    "name": "Ferien-Speed",
+    "name": "Speed",
     "method": "explosive",
     "goal": "Antritt, Abbremsen, Top-Speed.",
     "durationMin": 30,
     "intensity": "mittel",
     "legLoad": "high",
     "impact": "high",
-    "recovery": "Nur in Ferien, 48 h vor dem Spiel nicht.",
+    "recovery": "48 h vor dem Spiel nicht.",
     "sources": [
       "acsm2009progression",
       "heuristic"
@@ -4536,14 +4536,14 @@
   },
   {
     "id": "erg_legs",
-    "name": "Ferien-Beine",
+    "name": "Beine Kraft",
     "method": "explosive",
     "goal": "Einbeinig schwer, Sprünge, Beinbeuger.",
     "durationMin": 30,
     "intensity": "mittel",
     "legLoad": "high",
     "impact": "high",
-    "recovery": "Nur in Ferien, 48 h vor dem Spiel nicht.",
+    "recovery": "48 h vor dem Spiel nicht.",
     "sources": [
       "acsm2009progression",
       "heuristic"
@@ -4604,9 +4604,9 @@
   },
   {
     "id": "erg_cardio",
-    "name": "Cardio",
+    "name": "Laufen & Peloton",
     "method": "endurance",
-    "goal": "Peloton oder Laufen.",
+    "goal": "Locker laufen oder Peloton-Intervalle.",
     "durationMin": 30,
     "intensity": "mittel",
     "legLoad": "low",
@@ -4619,7 +4619,7 @@
     "sessions": [
       {
         "key": "30",
-        "name": "30 Min",
+        "name": "Laufen locker 30 Min",
         "durationMin": 30,
         "video": 4,
         "items": [
@@ -4635,7 +4635,7 @@
       },
       {
         "key": "15",
-        "name": "15 Min",
+        "name": "Peloton 15/15 · 15 Min",
         "durationMin": 15,
         "items": [
           {
@@ -4650,7 +4650,7 @@
       },
       {
         "key": "45",
-        "name": "45 Min",
+        "name": "Peloton 4 × 4 · 45 Min",
         "durationMin": 45,
         "items": [
           {

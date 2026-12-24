@@ -57,7 +57,7 @@ export default function RunPlanDetail() {
                   {pt && <div className="small" style={{ color: 'var(--accent)' }}>Pace {pt}{r.note?.includes('HM-Tempo') && pace.zones ? ` (HM-Tempo: ${paceText('HM', pace.zones)})` : ''}</div>}
                 </div>
                 {done.has(key) ? <span className="pill ok">erledigt</span> : (
-                  <button className="btn" style={{ minHeight: 40 }} title={ev.reasons.map((x) => x.text).join(' ')}
+                  <button className="btn" title={ev.reasons.map((x) => x.text).join(' ')}
                     onClick={async () => nav(`/training/workout/${await startWorkout({ exercise: ex, planId: id, sessionKey: key, title: `${plan.name} · W${w.n}: ${r.label}`, target: `${r.amount}, ${r.intensity}${pt ? `, Pace ${pt}` : ''}${r.note ? `, ${r.note}` : ''}` })}`)}>
                     Start {ev.verdict !== 'ok' && <VerdictPill v={ev.verdict} />}
                   </button>

@@ -827,6 +827,9 @@ ANIMS.ab_wheel = {
     lab({ hip: [20, 32], torso: 82, hands: [[116, 14], [114, 14]], feet: [[-50, 8], [-50, 8]], knee: ['d', 'd'], toe: [180, 180] }, 'Nur so weit, wie der Rücken gerade bleibt', 300, 1400),
   ],
 };
+// 24.12.: Ab-Roller-Varianten als Core-Ergänzung (Nick)
+ANIMS.ab_wheel_oblique = { ...ANIMS.ab_wheel, frames: [lab(ANIMS.ab_wheel.frames[0], 'Kniend, Roller vor dem Körper', 300, 1200), lab(ANIMS.ab_wheel.frames[1], 'Schräg rechts, dann schräg links', 300, 1400)] };
+ANIMS.ab_wheel_pause = { ...ANIMS.ab_wheel, frames: [lab(ANIMS.ab_wheel.frames[0], 'Kniend, Bauch fest', 300, 1400), lab(ANIMS.ab_wheel.frames[1], 'Vorne 2 s halten', 2000, 1400)] };
 ANIMS.band_iso_hold = {
   band: [['f0', 'h0'], ['f0', 'h1']],
   frames: [

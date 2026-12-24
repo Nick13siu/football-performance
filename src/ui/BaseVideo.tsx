@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import { MAX_STEP, videoCoach, videoRpes } from '../engine/videoProgress';
-import { PICKS, pickTitle } from './PlaylistPicks';
+import { PICKS, pickLabel, pickTitle } from './PlaylistPicks';
 import VideoEmbed, { useOnline } from './VideoEmbed';
 import { gearTag } from './videoRules';
 
@@ -17,7 +17,7 @@ export default function BaseVideo({ n, workoutId, open: open0 = false }: { n: nu
   return (
     <div className="basevideo" style={{ margin: '8px 0 10px' }}>
       <button className="linklike" style={{ width: '100%', textAlign: 'left', display: 'flex', gap: 8, alignItems: 'center' }} aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span style={{ flex: 1, minWidth: 0 }}><b className="small">▶ {pickTitle(pick)}</b><br /><span className="small muted">{gearTag(pick)}</span></span>
+        <span style={{ flex: 1, minWidth: 0 }}><b className="small">▶ {pickLabel(pick)}</b><br /><span className="small muted">{gearTag(pick)}</span></span>
         <span className="muted">{open ? '▴' : '▾'}</span>
       </button>
       <div className="small" style={{ marginTop: 6 }}><b>Coach · Stufe {c.level}/{MAX_STEP}:</b> {c.tip}{c.change === 'up' ? ' ↑' : c.change === 'down' ? ' ↓' : ''}</div>

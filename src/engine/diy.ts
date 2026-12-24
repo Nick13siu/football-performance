@@ -19,7 +19,7 @@ export const DIY_SLOTS: Record<DiyKind, DiySlot[]> = {
     { id: 'shoulder', name: 'Schultern / Druck vertikal', side: 'push', muscles: ['shoulders'], ids: ['db_shoulder_press', 'pike_pushup', 'band_shoulder_press', 'db_lateral_raise', 'band_front_lateral_raise', 'push_press'] },
     { id: 'rear', name: 'Hintere Schulter / Haltung', side: 'pull', muscles: [], ids: ['band_face_pull', 'band_pull_apart', 'band_external_rotation', 'band_bent_over_raise', 'scapular_pullup', 'dead_hang'] },
     { id: 'arms', name: 'Arme (Bizeps / Trizeps)', optional: true, muscles: ['biceps', 'triceps'], ids: ['db_curl', 'band_curl', 'chinup', 'close_pushup', 'db_overhead_ext', 'band_triceps_pushdown', 'band_triceps_kickback', 'band_overhead_ext'] },
-    { id: 'core', name: 'Rumpf / Anti-Rotation', muscles: ['core', 'abs'], ids: ['band_pallof_press', 'side_plank', 'dead_bug', 'ab_wheel', 'plank', 'band_reverse_woodchop', 'hollow_hold', 'hanging_knee_raise', 'farmer_carry'] },
+    { id: 'core', name: 'Rumpf / Anti-Rotation', muscles: ['core', 'abs'], ids: ['band_pallof_press', 'side_plank', 'dead_bug', 'ab_wheel', 'ab_wheel_oblique', 'plank', 'band_reverse_woodchop', 'hollow_hold', 'hanging_knee_raise', 'farmer_carry'] },
   ],
   legs: [
     { id: 'single', name: 'Einbeinig / Quad', muscles: ['quads'], ids: ['bss', 'reverse_lunge', 'step_up', 'step_down', 'band_lunge', 'split_jump', 'skater_hop'] },
@@ -29,8 +29,8 @@ export const DIY_SLOTS: Record<DiyKind, DiySlot[]> = {
     { id: 'knee', name: 'Knie-Isometrie', optional: true, muscles: [], ids: ['spanish_squat', 'wall_sit'] },
   ],
   core: [
-    { id: 'front', name: 'Vorne / Anti-Streckung', muscles: ['abs'], ids: ['plank', 'long_lever_plank', 'ab_wheel', 'dead_bug', 'hollow_hold', 'mountain_climber'] },
-    { id: 'rotation', name: 'Anti-Rotation', muscles: ['core'], ids: ['band_pallof_press', 'band_reverse_woodchop', 'band_twist', 'farmer_carry'] },
+    { id: 'front', name: 'Vorne / Anti-Streckung', muscles: ['abs'], ids: ['ab_wheel', 'ab_wheel_pause', 'plank', 'long_lever_plank', 'dead_bug', 'hollow_hold', 'mountain_climber'] },
+    { id: 'rotation', name: 'Anti-Rotation', muscles: ['core'], ids: ['band_pallof_press', 'ab_wheel_oblique', 'band_reverse_woodchop', 'band_twist', 'farmer_carry'] },
     { id: 'side', name: 'Seitlich', muscles: [], ids: ['side_plank', 'side_plank_crunch', 'band_side_bend'] },
     { id: 'flex', name: 'Bauch / Hüftbeuger', optional: true, muscles: [], ids: ['hanging_knee_raise', 'band_reverse_crunch', 'band_kneeling_crunch', 'flutter_kick', 'toe_touch', 'band_bicycle', 'band_russian_twist'] },
   ],
@@ -62,7 +62,7 @@ const SOFT = new Set(['bodyweight', 'mat', 'backpack', 'pitch']);
 /** Schwere Sprünge: in der Saison nicht im Beine-DIY (Nick, 23.12.). */
 export const isJump = (e: Pick<Exercise, 'impact'>) => e.impact === 'high';
 const HARD_CARDIO = new Set(['peloton_4x4', 'peloton_15_15', 'int_4x4', 'int_15_15', 'rsa_sprints', 'tempo_run']);
-/** In der Saison raus (Nick, 23.12.: intensive Reize nur in Ferien/Pause): Beine ohne Sprünge, Speed/Cardio ohne Sprünge und ohne hohe Beinlast. */
+/** In der Saison hinten einsortiert und nicht im Coach-Vorschlag. Wählbar bleibt alles (Nick, 24.12.: harte Beinkraft auch in der Saison, wenn es passt). */
 export function seasonBlocked(kind: DiyKind, e: Pick<Exercise, 'id' | 'impact' | 'legLoad'>): boolean {
   if (kind === 'legs') return isJump(e);
   if (kind === 'speed') return isJump(e) || e.legLoad === 'high';
@@ -70,12 +70,12 @@ export function seasonBlocked(kind: DiyKind, e: Pick<Exercise, 'id' | 'impact' |
   return false;
 }
 
-/** Übungen eines Bereichs: Material am Ort (have, fehlt = alles), in der Saison bei Beinen ohne Sprünge. */
+/** Übungen eines Bereichs: Material am Ort (have, fehlt = alles); in der Saison harte Reize ans Ende. */
 export function slotExercises(kind: DiyKind, slot: DiySlot, exercises: Exercise[], have: Set<string> | undefined, mode: WeekMode): Exercise[] {
   const byId = new Map(exercises.map((e) => [e.id, e]));
   return slot.ids.map((id) => byId.get(id)).filter((e): e is Exercise => !!e)
     .filter((e) => !have || e.equipment.every((q) => SOFT.has(q) || have.has(q)))
-    .filter((e) => !(mode === 'season' && seasonBlocked(kind, e)));
+    .map((e, i) => ({ e, i, late: mode === 'season' && seasonBlocked(kind, e) })).sort((a, b) => Number(a.late) - Number(b.late) || a.i - b.i).map((x) => x.e);
 }
 
 const PREF: Record<DiyKind, string[]> = { upper: ['h', 'c', 'p', 'i'], legs: ['h', 'p', 'c', 'e', 'i'], core: ['c', 'h', 'p', 'i'], speed: ['e'], prehab: ['p', 'h', 'c', 'i'], zone2: ['r'] };

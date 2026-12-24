@@ -19,10 +19,13 @@ describe('DIY-Baukasten (Nick, 23.12.)', () => {
     expect(DIY_SLOTS.upper.map((s) => s.id)).toEqual(['chest', 'back', 'shoulder', 'rear', 'arms', 'core']);
     expect(DIY_SLOTS.legs.map((s) => s.id)).toEqual(['single', 'hinge', 'groin', 'calf', 'knee']);
   });
-  it('Beine in der Saison ohne Sprünge, in den Ferien mit', () => {
+  it('Beine: Sprünge auch in der Saison wählbar, aber hinten (Nick, 24.12.)', () => {
     const single = DIY_SLOTS.legs[0];
-    expect(slotExercises('legs', single, EX, undefined, 'season').some((e) => e.impact === 'high')).toBe(false);
-    expect(slotExercises('legs', single, EX, undefined, 'holiday').some((e) => e.impact === 'high')).toBe(true);
+    const season = slotExercises('legs', single, EX, undefined, 'season');
+    expect(season.some((e) => e.impact === 'high')).toBe(true);
+    const firstJump = season.findIndex((e) => e.impact === 'high');
+    expect(season.slice(firstJump).every((e) => e.impact === 'high')).toBe(true);
+    expect(slotExercises('legs', single, EX, undefined, 'holiday')[0].impact).not.toBe('high');
   });
   it('Material am Ort: ohne Kurzhanteln keine Kurzhantel-Übung', () => {
     const have = new Set(['band', 'pullup_bar']);
@@ -32,7 +35,8 @@ describe('DIY-Baukasten (Nick, 23.12.)', () => {
     const it = diyItem('upper', byId.get('pushup')!);
     expect(it.sets).toBeGreaterThanOrEqual(2);
     expect(it.sets).toBeLessThanOrEqual(4);
-    expect(it.reps).toBe('10–20');
+    expect(it.reps).toBe('15–25');
+    expect(it.sets).toBe(4);
   });
   it('Video deckt zwei Bereiche ab (Brust + Trizeps → Brust, Arme)', () => {
     const v5 = (picks.picks as { n: number; use: string[] }[]).find((p) => p.n === 5)!;
@@ -73,11 +77,12 @@ describe('DIY für alle Bereiche (Nick, 23.12. abends)', () => {
       if (!s.optional) { expect(slotEx2(k, s, EX, undefined, 'season').length, `${k}/${s.id} Saison`).toBeGreaterThan(0); expect(slotEx2(k, s, EX, undefined, 'holiday').length).toBeGreaterThan(0); }
     }
   });
-  it('Saison: Speed ohne Sprünge und harte Sprints, Cardio ohne harte Intervalle', () => {
-    const sp = SLOTS2.speed.flatMap((s) => slotEx2('speed', s, EX, undefined, 'season')).map((e) => e.id);
-    expect(sp).not.toContain('sprint_10'); expect(sp).not.toContain('pogo'); expect(sp).toContain('a_skip');
+  it('Saison: harte Speed-/Cardio-Reize bleiben wählbar, stehen aber hinten', () => {
+    const accel = SLOTS2.speed.find((s) => s.id === 'accel')!;
+    const sp = slotEx2('speed', accel, EX, undefined, 'season').map((e) => e.id);
+    expect(sp).toContain('sprint_10'); expect(sp.indexOf('sprint_10')).toBe(sp.length - 1);
     const z = SLOTS2.zone2.flatMap((s) => slotEx2('zone2', s, EX, undefined, 'season')).map((e) => e.id);
-    expect(z).not.toContain('int_4x4'); expect(z).not.toContain('peloton_4x4'); expect(z).toContain('peloton_zone2');
+    expect(z).toContain('int_4x4'); expect(z.indexOf('peloton_zone2')).toBeLessThan(z.indexOf('int_4x4'));
     const zh = SLOTS2.zone2.flatMap((s) => slotEx2('zone2', s, EX, undefined, 'holiday')).map((e) => e.id);
     expect(zh).toContain('int_4x4');
   });

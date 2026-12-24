@@ -10,9 +10,6 @@ export const videoGearOk = (p: Pick, have?: Set<string>) => { const g = videoGea
 export function gearTag(p: Pick): string {
   const label: Record<string, string> = { dumbbells: 'Kurzhanteln', pullup_bar: 'Stange', band: 'Band', plyobox: 'Box', backpack: 'Rucksack', ab_roller: 'Ab-Roller' };
   const parts = (p.gear ?? []).filter((g) => !(needsTowel(p) && g === 'band')).map((g) => label[g] ?? g);
-  if (needsTowel(p)) parts.push('Band statt Handtuch');
   return parts.length ? parts.join(', ') : 'ohne Gerät';
 }
 
-/** Kurzer Videotitel für Listen: Teil vor „|“ oder „–“, höchstens ca. 40 Zeichen. */
-export const shortTitle = (t: string) => { const x = t.split(/ [|–-] /)[0]; return x.length > 42 ? x.slice(0, 40).trimEnd() + '…' : x; };

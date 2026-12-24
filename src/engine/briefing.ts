@@ -1,5 +1,4 @@
 import type { CalendarEvent, CheckIn, Expected, Workout } from '../db/types';
-import { shortTitle } from '../ui/videoRules';
 import type { LoadContext } from './rules';
 import type { PlanDay, PlannedSession } from './weekPlan';
 
@@ -139,8 +138,7 @@ export function coachBriefing(inp: BriefingInput): Briefing {
     const s = open[0];
     const when = day.club ? (s.planId === 'speed_pre_training' || s.kind === 'prehab' ? ` (direkt vor deinem Teamtraining um ${club})` : `, dazu Teamtraining um ${club}`) : '';
     const more = open[1] ? ` Danach noch: ${open[1].title}.` : '';
-    const vid = s.planId.startsWith('video:');
-    return done(`${vid ? shortTitle(s.title) : `${s.title} · ${s.minutes} Min`}${day.club && s.planId === 'speed_pre_training' ? ` · vor ${hm(new Date(day.club.start))}` : ''}`, cautionShort || (ctx.returnAfterBreakDays ? 'Nach der Pause ➔ dosiert einsteigen.' : REASON[s.kind] ?? REASON.mobility), `${vid ? s.title : `${s.title}, ${s.minutes} Min`}${when}.${more}`, `${whyFor(s, inp)}${caution}${comeback}`, { session: s });
+    return done(`${s.title} · ${s.minutes} Min${day.club && s.planId === 'speed_pre_training' ? ` · vor ${hm(new Date(day.club.start))}` : ''}`, cautionShort || (ctx.returnAfterBreakDays ? 'Nach der Pause ➔ dosiert einsteigen.' : REASON[s.kind] ?? REASON.mobility), `${s.title}, ${s.minutes} Min${when}.${more}`, `${whyFor(s, inp)}${caution}${comeback}`, { session: s });
   }
   if (day.sessions.length) return done('Alles erledigt ✓', 'Gut gemacht ➔ jetzt erholen.', `Erledigt: ${day.sessions.map((s) => s.title).join(', ')}. Gut gemacht.`, 'Jetzt zählt die Erholung, damit du für die nächste Einheit wieder frisch bist.');
   if (day.club) {

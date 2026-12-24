@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { shortTitle } from './videoRules';
 import { db } from '../db/db';
 import { BUDGET_KINDS, type Phase, type Budget } from '../engine/phase';
 import { dayKey, workoutKind, type Pin, type Pins } from '../engine/weekPlan';
@@ -102,10 +101,10 @@ export default function WeekChoice({ data, prefs, phase, base, planOk }: { data:
         <div key={o.id} className="choice-opt">
           <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}>
             <span><b>{VARIANT[o.id].name}</b><br /><span className="small muted">{o.sum.sessions} Einheit{o.sum.sessions === 1 ? '' : 'en'} · ca. {o.sum.minutes} Min{o.sum.videos ? ` · ${o.sum.videos} Video${o.sum.videos === 1 ? '' : 's'}` : ''}</span></span>
-            <button className="btn primary" style={{ minHeight: 40 }} onClick={() => choose(o)}>Nehmen</button>
+            <button className="btn primary" onClick={() => choose(o)}>Nehmen</button>
           </div>
           <ul className="choice-days">{o.days.filter((d) => d.sessions.length).map((d) => d.sessions.map((s, i) => (
-            <li key={d.key + i}><span className="muted">{dm(d.date)}{d.place ? ` · ${d.place}` : ''}</span> {s.done ? '✓ ' : s.planId.startsWith('video:') ? '▶ ' : ''}{s.planId.startsWith('video:') ? shortTitle(s.title) : `${s.title} · ${s.minutes} Min`}</li>
+            <li key={d.key + i}><span className="muted">{dm(d.date)}{d.place ? ` · ${d.place}` : ''}</span> {s.done ? '✓ ' : s.planId.startsWith('video:') ? '▶ ' : ''}<span className="nowrap-label">{s.title} · {s.minutes} Min</span></li>
           )))}{o.days.every((d) => !d.sessions.length) && <li className="muted">Keine Zusatzeinheit (Kalender voll oder Ruhewoche)</li>}</ul>
           {o.note && <div className="small muted">{o.note}</div>}
           {(() => { const miss = nk.filter((k) => !o.sum.byKind[k]); return miss.length ? <div className="small muted">Bleibt offen: {miss.map(kindName).join(', ')}</div> : null; })()}

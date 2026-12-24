@@ -780,5 +780,16 @@
     "type": "Meta-Analyse (Kongressbeitrag)",
     "supports": "Mehrere Sätze mit mittlerer Last (ca. 60–80 %) und 3–7 Min Pause wirkten besser als schwere Last oder über 10 Min Pause.",
     "evidence": "begrenzt"
+  },
+  {
+    "id": "kikuchi2017pushup",
+    "authors": "Kikuchi N, Nakazato K",
+    "title": "Low-load bench press and push-up induce similar muscle hypertrophy and strength gain",
+    "journal": "Journal of Exercise Science & Fitness 15(1):37–42",
+    "year": 2017,
+    "doi": "10.1016/j.jesf.2017.06.003",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29541130/",
+    "type": "Randomisierte Studie (18 untrainierte Männer, 8 Wochen)",
+    "supports": "3 Sätze Liegestütze bis zum Muskelversagen (2× pro Woche) brachten ähnlich viel Brust-/Trizeps-Dicke und 1RM wie Bankdrücken mit 40 % 1RM."
   }
 ]

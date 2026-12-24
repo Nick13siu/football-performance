@@ -3,7 +3,7 @@ import { db } from '../db/db';
 import type { Plan } from '../db/types';
 import { videoPlan } from '../engine/weekPlan';
 import { LOAD_LABEL } from './bits';
-import { PICKS, pickMinutes, pickTitle, type Pick } from './PlaylistPicks';
+import { PICKS, pickLabel, pickMinutes, pickShort, pickTitle, type Pick } from './PlaylistPicks';
 import VideoEmbed from './VideoEmbed';
 import { gearTag, videoGearOk } from './videoRules';
 
@@ -25,7 +25,7 @@ export default function SessionVideos({ plan, sessionKey, list }: { plan: Plan; 
     const min = pickMinutes(p) ?? 10;
     const vp = videoPlan({ n: p.n, title: p.title, kind: p.kind, min, hard: p.hard });
     const end = new Date(); const begin = new Date(end.getTime() - min * 60000);
-    await db.workouts.add({ title: `${plan.name}: ▶ ${pickTitle(p)}`, planId: plan.id, sessionKey, startedAt: begin.toISOString(), finishedAt: end.toISOString(), durationMin: min, legLoad: vp.legLoad, impact: vp.impact });
+    await db.workouts.add({ title: `${plan.name}: ▶ ${pickShort(p)}`, planId: plan.id, sessionKey, startedAt: begin.toISOString(), finishedAt: end.toISOString(), durationMin: min, legLoad: vp.legLoad, impact: vp.impact });
     setDone(p.n);
   };
   return (
@@ -34,13 +34,13 @@ export default function SessionVideos({ plan, sessionKey, list }: { plan: Plan; 
         <li key={p.n} style={{ cursor: 'pointer' }} onClick={() => setSel(p.n)}>
           <div style={{ flex: 1 }}>
             {label && <span className="pill" style={{ marginBottom: 4 }}>{label}</span>}
-            <div className="small"><b>{p.n === cur.pick.n ? '▶ ' : ''}{pickTitle(p)}</b></div>
+            <div className="small"><b>{p.n === cur.pick.n ? '▶ ' : ''}{pickLabel(p)}</b></div>
             <div className="small muted">▶ Beine {LOAD_LABEL[videoLegLoad(p)]} · {gearTag(p)}</div>
           </div>
         </li>
       ))}</ul>
       {cur.pick.id && <div style={{ marginTop: 8 }}><VideoEmbed id={cur.pick.id} title={pickTitle(cur.pick)} /></div>}
-      <button className="btn block primary" style={{ marginTop: 8 }} disabled={done === cur.pick.n} onClick={() => log(cur.pick)}>{done === cur.pick.n ? '✓ Eingetragen' : '✓ Video gemacht'}</button>
+      <button className="btn block primary" style={{ marginTop: 8 }} disabled={done === cur.pick.n} onClick={() => log(cur.pick)}>{done === cur.pick.n ? '✓ Eingetragen' : `✓ Video gemacht (${pickMinutes(cur.pick)} Min)`}</button>
     </>
   );
 }

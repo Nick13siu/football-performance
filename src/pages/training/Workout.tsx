@@ -107,7 +107,7 @@ export default function Workout() {
               return <div className="notice small" style={{ margin: '6px 0 10px' }}>
                 {alts.length === 0 ? 'Keine passende Ersatzübung gefunden. Lass die Übung heute weg.' : <>
                   <b>{swap.mode === 'joint' ? 'Weniger Bein- und Sprungbelastung, ähnliche Muskeln:' : swap.mode === 'other' ? 'Gleiche Muskeln:' : 'Nur Körpergewicht, Matte oder Band:'}</b>
-                  {alts.map((a) => <button key={a.id} className="btn block" style={{ marginTop: 6, minHeight: 40 }} onClick={async () => {
+                  {alts.map((a) => <button key={a.id} className="btn block" style={{ marginTop: 6 }} onClick={async () => {
                     const open = logs.filter((x) => x.exerciseId === eid && !x.done);
                     await Promise.all(open.map((x) => db.setLogs.update(x.id!, { exerciseId: a.id, weightKg: undefined })));
                     setSwap(null);
@@ -143,7 +143,7 @@ export default function Workout() {
               </div>
             ))}
             {!isRun && !finished && <div className="small muted" style={{ marginTop: 2 }}>RIR = Wiederholungen, die du noch geschafft hättest (0 = am Limit). Optional, hilft bei der Steigerung.</div>}
-            {!finished && <button className="btn" style={{ minHeight: 36, marginTop: 4 }} onClick={() => {
+            {!finished && <button className="btn" style={{ marginTop: 4 }} onClick={() => {
               const n = logs.filter((x) => x.exerciseId === eid).length;
               db.setLogs.add({ workoutId: wid, exerciseId: eid, setIndex: n, done: false });
             }}>+ Satz</button>}

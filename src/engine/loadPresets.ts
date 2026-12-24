@@ -88,7 +88,9 @@ export function checkDose(ex: Pick<Exercise, 'id' | 'primary' | 'impact'>, m: Me
   const reps = parseRange(d.reps);
   // Klimmzug-Varianten ab 5 Wdh.: das Körpergewicht ist die Last (Planungsregel).
   const minReps = /pullup|chinup/.test(ex.id) ? 5 : 8;
-  if (kind === 'hyp' && reps && !/\d\s*(s|m)\b/.test(d.reps) && (reps[0] < minReps || reps[1] > 20)) out.push(`Wdh. ${d.reps} außerhalb ${minReps}–20`);
+  // Liegestütze ohne Zusatzgewicht: höheres Volumen bis 25 Wdh. (Nick, 24.12.; Kikuchi & Nakazato 2017: bis zum Versagen ähnlich wirksam wie Bankdrücken).
+  const maxReps = /pushup/.test(ex.id) ? 25 : 20;
+  if (kind === 'hyp' && reps && !/\d\s*(s|m)\b/.test(d.reps) && (reps[0] < minReps || reps[1] > maxReps)) out.push(`Wdh. ${d.reps} außerhalb ${minReps}–${maxReps}`);
   if (kind === 'ik' && reps && (reps[0] < 3 || reps[1] > 5)) out.push(`Wdh. ${d.reps} statt 3–5`);
   return out;
 }

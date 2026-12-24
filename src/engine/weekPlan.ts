@@ -119,8 +119,8 @@ export function clubIntensity(e: CalendarEvent, teamLoads: TeamLoad[] = [], expe
 }
 
 interface Candidate { kind: Kind; planId: string; sessionKey: string; title: string; minutes: number }
-interface State { sessions: Map<string, PlannedSession[]>; simulated: Workout[]; legsExplosiveNext: boolean; used: Set<string> }
-const clone = (s: State): State => ({ sessions: new Map([...s.sessions].map(([k, v]) => [k, [...v]])), simulated: [...s.simulated], legsExplosiveNext: s.legsExplosiveNext, used: new Set(s.used) });
+interface State { sessions: Map<string, PlannedSession[]>; simulated: Workout[]; legsExplosiveNext: boolean; used: Set<string>; /** Video → Tage, an denen es eingeplant ist (Abwechslung). */ vids: Map<number, Date[]> }
+const clone = (s: State): State => ({ sessions: new Map([...s.sessions].map(([k, v]) => [k, [...v]])), simulated: [...s.simulated], legsExplosiveNext: s.legsExplosiveNext, used: new Set(s.used), vids: new Map([...s.vids].map(([k, v]) => [k, [...v]])) });
 
 const slotKey = (c: { planId: string; sessionKey: string }) => `${c.planId}:${c.sessionKey}`;
 /** Joker MD+1 ab weniger als 25 Einsatzminuten (Nick, 23.12.). */
@@ -237,6 +237,7 @@ export function planDays(opts: {
     const clubTomorrow = next ? !!next.club : clubs.some((c) => dayKey(new Date(c.start)) === dayKey(new Date(d.date.getFullYear(), d.date.getMonth(), d.date.getDate() + 1)));
     return !d.club && !clubTomorrow && hoursToMatch(at(d.date, 17)) >= 48;
   };
+  const videoOf = (c: { planId: string; sessionKey: string }): number | undefined => c.planId.startsWith('video:') ? Number(c.planId.slice(6)) : plans.get(c.planId)?.sessions.find((x) => x.key === c.sessionKey)?.video;
   const haveOf = (d: PlanDay) => { const h = homeFor(opts.homes, d.date); return h ? new Set(h.equipment) : undefined; };
   /** Videos, die an diesem Tag passen: Art, Material, Zeit, Phase, harte Videos nicht 48 h vor dem Spiel und nicht am Tag nach dem Spiel. */
   const videosFor = (kind: Kind, d: PlanDay, minMin = 0): VideoPick[] => {
@@ -278,15 +279,17 @@ export function planDays(opts: {
           const stage = prepStage(opts.prepWeek);
           list.push({ kind, planId: 'prep_stages', sessionKey: stage, title: `Vorbereitung: ${stage === 'EARLY' ? 'früh' : stage === 'MID' ? 'Mitte' : 'spät'}`, minutes: 60 });
         }
-        list.push(...ver('erg_legs', 'Ferien-Beine', ['30', '15']));
+        list.push(...ver('erg_legs', 'Beine Kraft', ['30', '15']));
       }
       list.push(...ver('wk_legs', 'Beine leicht', ['30', 'U', '15']));
     } else if (weekly && kind === 'speed') {
       if (d.club && speedBeforeClub && mode === 'holiday') list.push({ kind, planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 });
-      else if (intenseOk(d)) list.push(...ver('erg_speed', 'Ferien-Speed', ['30', '15']));
+      else if (intenseOk(d)) list.push(...ver('erg_speed', 'Speed', ['30', '15']));
       if (hoursToMatch(at(d.date, 17)) >= 36) list.push({ kind, planId: 'running_technique', sessionKey: 'A', title: 'Lauf-ABC', minutes: 15 });
     } else if (weekly && kind === 'zone2') {
-      list.push(...ver('erg_cardio', 'Cardio', ['30', '15']));
+      list.push({ kind, planId: 'erg_cardio', sessionKey: '30', title: 'Laufen locker', minutes: 30 }, { kind, planId: 'erg_cardio', sessionKey: '45', title: 'Peloton 4 × 4', minutes: 45 }, { kind, planId: 'erg_cardio', sessionKey: '15', title: 'Peloton 15/15', minutes: 15 },
+        // Lauf-Video schon diese Woche dran (Abwechslung): einfach ohne Video laufen.
+        { kind, planId: 'run_football', sessionKey: 'EASY', title: 'Laufen locker', minutes: 30 });
     } else if (kind === 'speed' && mode) {
       if (d.club && speedBeforeClub && mode === 'holiday') list.push({ kind, planId: 'speed_pre_training', sessionKey: 'A', title: 'Schnelligkeit vor dem Training', minutes: 30 });
       else if (intenseOk(d)) {
@@ -352,6 +355,9 @@ export function planDays(opts: {
       const c = sm ? { ...c0, minutes: sm } : c0;
       if (c.minutes > avail) continue;
       if (opts.planOk && !opts.planOk(c.planId, plans.get(c.planId)?.versions ? c.sessionKey : undefined)) continue;
+      // Abwechslung (Nick, 24.12.): dasselbe Video nie am Vortag/Folgetag und höchstens 1× pro Kalenderwoche.
+      const vn = videoOf(c);
+      if (vn != null && (st.vids.get(vn) ?? []).some((x) => Math.abs(x.getTime() - d.date.getTime()) < 1.5 * 864e5 || dayKey(mondayOf(x)) === dayKey(mondayOf(d.date)))) continue;
       if (!plans.has(c.planId)) continue;
       if (have && kind !== 'zone2' && !gearOk(opts.planGear?.get(c.planId), have, { club: !!d.club })) continue;
       return c;
@@ -422,6 +428,7 @@ export function planDays(opts: {
   };
 
   const commit = (st: State, d: PlanDay, c: Candidate, v: Verdict, reasons: string[], pinned = false) => {
+    const vn = videoOf(c); if (vn != null) st.vids.set(vn, [...(st.vids.get(vn) ?? []), d.date]);
     st.sessions.set(d.key, [...(st.sessions.get(d.key) ?? []), { ...c, verdict: v, reasons, pinned }]);
     if ((c.kind !== 'zone2' && c.kind !== 'mobility') || c.planId.startsWith('video:')) { st.used.add(c.planId); st.used.add(slotKey(c)); }
     if (c.kind === 'legs') st.legsExplosiveNext = c.planId !== 'lower_explosive';
@@ -443,7 +450,7 @@ export function planDays(opts: {
 
   // Startzustand: echte Einheiten, Beinfolge, erledigte Einheiten heute, festgelegte Tage
   const lastLeg = [...finished].filter((w) => workoutKind(w) === 'legs').sort((a, b) => b.finishedAt!.localeCompare(a.finishedAt!))[0];
-  const state: State = { sessions: new Map(), simulated: [...finished], legsExplosiveNext: lastLeg?.planId !== 'lower_explosive', used: new Set() };
+  const state: State = { sessions: new Map(), simulated: [...finished], legsExplosiveNext: lastLeg?.planId !== 'lower_explosive', used: new Set(), vids: new Map() };
   const today0 = days[0];
   const doneToday = finished.filter((w) => dayKey(new Date(w.finishedAt!)) === todayKey && workoutKind(w, opts.workoutKinds) && workoutKind(w, opts.workoutKinds) !== 'mobility');
   if (doneToday.length) state.sessions.set(today0.key, doneToday.map((w) => ({ title: w.title, planId: w.planId ?? '', sessionKey: w.sessionKey ?? '', kind: workoutKind(w, opts.workoutKinds)!, minutes: w.durationMin ?? 0, verdict: 'ok' as Verdict, reasons: [], done: true })));

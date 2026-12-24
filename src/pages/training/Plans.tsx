@@ -15,8 +15,6 @@ const WEEKLY_PLANS = ['wk_upper_a', 'wk_upper_b', 'wk_legs', 'wk_core', 'wk_preh
 const ROUTINE_PLANS = ['pre_activation', 'mobility_flow', 'recovery'];
 /** Ergänzungen: nicht durch die Wochentrainings abgedeckt. */
 const EXTRA_PLANS = ['erg_speed', 'erg_legs', 'erg_cardio', 'pullup_program', 'prep_stages', 'joker_md1', 'comeback_week'];
-/** Intensive Pläne: in der Saison nur mit Abstand, eigentlich für Ferien und Pause. */
-const isIntense = (p: Plan) => p.legLoad === 'high' || p.impact === 'high' || p.method === 'explosive';
 const RANK: Record<Verdict, number> = { ok: 0, caution: 1, avoid: 2 };
 
 export default function Plans() {
@@ -27,7 +25,6 @@ export default function Plans() {
   const card = (p: Plan) => {
     const best = p.sessions.map((s) => evaluate(p, s, lc.ctx).verdict).sort((a, b) => RANK[a] - RANK[b])[0];
     const badge = best === 'avoid' ? { cls: 'danger', text: 'Heute nicht' }
-      : wm.mode === 'season' && isIntense(p) ? { cls: 'warn', text: 'Ferien-Fokus' }
       : best === 'caution' ? { cls: 'warn', text: 'Eingeschränkt' } : undefined;
     const video = p.sessions.some((s) => s.video != null) || p.videoPicks?.length || p.videos?.length;
     return (

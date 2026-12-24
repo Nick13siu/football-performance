@@ -19,7 +19,7 @@ export default function ClubBreakCard() {
       ))}</ul>}
       {breaks.length > 0 && <ul className="list small">{breaks.map((b, i) => (
         <li key={i}><span><b>{b.label}</b>{b.to < today ? <span className="muted"> (vorbei)</span> : null}<br /><span className="muted">{de(b.from)} – {de(b.to)}{b.matchesToo ? ' · auch Spiele' : ' · nur Trainings'}</span></span>
-          <button className="btn" style={{ minHeight: 36 }} onClick={() => saveClubBreaks(breaks.filter((_, j) => j !== i))}>Entfernen</button></li>
+          <button className="btn" onClick={() => saveClubBreaks(breaks.filter((_, j) => j !== i))}>Entfernen</button></li>
       ))}</ul>}
       <label>Name</label>
       <input value={f.label} onChange={(e) => setF({ ...f, label: e.target.value })} />

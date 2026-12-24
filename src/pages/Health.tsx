@@ -114,7 +114,7 @@ function CheckInForm({ initial, onDone, garmin }: { initial?: CheckIn; onDone: (
         <input type="number" inputMode="numeric" min={30} max={120} value={c.restingHr ?? ''} placeholder="Schläge pro Minute" onChange={(e) => set({ restingHr: e.target.value ? Number(e.target.value) : undefined })} />
         <div className="row small" style={{ justifyContent: 'space-between', gap: 8, marginTop: 12, padding: '10px 12px', borderRadius: 12, background: 'var(--surface-2)' }}>
           <span>Gestern noch Sport gemacht, der nicht eingetragen ist (Kicken, Peloton, Schulsport)?</span>
-          <Link className="btn" style={{ minHeight: 36, flexShrink: 0 }} to="/training/log?y=1">Nachtragen</Link>
+          <Link className="btn" style={{ flexShrink: 0 }} to="/training/log?y=1">Nachtragen</Link>
         </div>
       </>}
       <button className="btn primary block" style={{ marginTop: 14 }} onClick={save}>{missing ? `Speichern (${missing} Regler offen)` : 'Speichern'}</button>

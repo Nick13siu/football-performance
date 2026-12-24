@@ -46,7 +46,7 @@ export default function LogActivity() {
         <ul className="list">{open.map((a) => (
           <li key={a.id}>
             <span className="small" style={{ flex: 1 }}><b>{a.name}</b><br /><span className="muted">{new Date(a.start).toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · {a.minutes} Min{a.km ? ` · ${String(a.km).replace('.', ',')} km` : ''}{a.avgHr ? ` · Ø ${a.avgHr}` : ''}</span></span>
-            <button className="btn" style={{ minHeight: 36 }} onClick={() => takeGarmin(a)}>Übernehmen</button>
+            <button className="btn" onClick={() => takeGarmin(a)}>Übernehmen</button>
             <button className="linkbtn small" onClick={() => markImported(a.id)}>Ignorieren</button>
           </li>
         ))}</ul>

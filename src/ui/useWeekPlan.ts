@@ -4,7 +4,7 @@ import { db } from '../db/db';
 import type { EventType, Expected } from '../db/types';
 import { planDays, type Kind, type Pins, type VideoPick } from '../engine/weekPlan';
 import type { Budget, Phase } from '../engine/phase';
-import { PICKS, pickTitle, pickMinutes } from './PlaylistPicks';
+import { PICKS, pickShort, pickMinutes } from './PlaylistPicks';
 import { loadHomes } from './useHomes';
 import { videoGear } from './videoRules';
 import { planGear } from '../engine/homes';
@@ -16,7 +16,7 @@ import { modeOf, type TrainingPrefs } from './useTrainingPrefs';
 import type { RunGoalLite, VariantId } from '../engine/weekOptions';
 
 /** Videos für den Planer; Handtuch-Übungen mit Band (Nick, 23.12.), dann zählt das Band als Gerät. */
-export const VIDEOS: VideoPick[] = PICKS.map((p) => ({ n: p.n, title: pickTitle(p), kind: p.kind, min: pickMinutes(p), hard: p.hard, phases: p.phases, gear: videoGear(p) }));
+export const VIDEOS: VideoPick[] = PICKS.map((p) => ({ n: p.n, title: pickShort(p), kind: p.kind, min: pickMinutes(p), hard: p.hard, phases: p.phases, gear: videoGear(p) }));
 const ZONE2_EX = new Set(['easy_run', 'long_run', 'peloton_recovery', 'tempo_run', 'int_4x4', 'int_15_15', 'rsa_sprints', 'fartlek']);
 
 /** Alle Daten, die der Wochenplaner braucht (Wochenansicht und Coach-Karte im Cockpit). */

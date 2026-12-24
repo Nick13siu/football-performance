@@ -13,22 +13,25 @@ export const useMyVideos = () => useLiveQuery(loadMyVideos, []);
 const GEAR_LABEL: Record<string, string> = { dumbbells: 'Kurzhanteln', pullup_bar: 'Klimmzugstange', band: 'Bänder', plyobox: 'Plyobox', mat: 'Matte', table: 'Tisch', backpack: 'Rucksack', ab_roller: 'Ab-Roller' };
 /** Material eines Videos in einem Satz (geprüft aus Transkript/Beschreibung, siehe checked). */
 export function gearText(p: Pick): string {
-  const src = p.checked === 'chapters' ? 'laut Kapiteln' : 'laut Transkript';
   if (!p.gear) return p.checked === 'intro' ? 'Material unbekannt (im Video nur Musik oder Intro)' : 'Material nicht geprüft';
   const dev = p.gear.length ? `Gerät: ${p.gear.map((g) => GEAR_LABEL[g] ?? g).join(', ')}` : 'kein Gerät nötig';
-  return `${dev}${p.needs ? `, dazu ${p.needs}` : ''} (${src})`;
+  return `${dev}${p.needs ? `, dazu ${p.needs}` : ''}`;
 }
-/** Zeitbedarf: echte Videolänge, sonst Minuten aus dem Titel. */
-export const pickMinutes = (p: Pick) => p.videoMin ?? p.min;
+/** Zeitbedarf: Minuten aus dem Videotitel (Nick, 24.12.), sonst echte Videolänge. */
+export const pickMinutes = (p: Pick) => p.min ?? p.videoMin;
 const search = (t: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(t)}`;
 
-export interface Pick { n: number; title: string; titleDe?: string; lang?: string; category: string; why: string; use: string[]; min?: number; id?: string; hard?: boolean; kind?: 'speed' | 'legs' | 'upper' | 'zone2' | 'core' | 'mobility'; phases?: ('prep' | 'season' | 'break')[]; gear?: string[]; videoMin?: number; needs?: string; checked?: 'transcript' | 'chapters' | 'intro'; content?: string }
+export interface Pick { n: number; title: string; titleDe?: string; lang?: string; category: string; why: string; use: string[]; min?: number; id?: string; hard?: boolean; kind?: 'speed' | 'legs' | 'upper' | 'zone2' | 'core' | 'mobility'; phases?: ('prep' | 'season' | 'break')[]; gear?: string[]; videoMin?: number; needs?: string; checked?: 'transcript' | 'chapters' | 'intro'; content?: string; /** Kurztitel für Listen. */ short?: string }
 export const PICKS = picks.picks as Pick[];
 export const PICK_ORDER = picks.order as string[];
 export const picksFor = (use: string | string[]) => { const u = Array.isArray(use) ? use : [use]; return PICKS.filter((p) => p.use.some((x) => u.includes(x))); };
 /** Kurze, nicht harte Videos für ein Zeitbudget (Motivation „Wie viel Zeit hast du heute?“). */
 export const quickVideos = (budget: number, allowHard = false) => PICKS.filter((p) => p.min && p.min <= budget && (allowHard || !p.hard) && !['Ernährung (Ideen, nicht geprüft)', 'Ausgleichssport', 'Motivation'].includes(p.category)).sort((a, b) => (b.min ?? 0) - (a.min ?? 0));
 export const pickTitle = (p: Pick) => p.titleDe ?? p.title;
+/** Kurzname eines Videos, z. B. „Pull Day“. */
+export const pickShort = (p: Pick) => p.short ?? (p.titleDe ?? p.title).split(/ [|–-] /)[0].slice(0, 40);
+/** Kurzname mit Minuten aus dem Titel, z. B. „Pull Day · 30 Min“. */
+export const pickLabel = (p: Pick) => { const m = pickMinutes(p); return m ? `${pickShort(p)} · ${m} Min` : pickShort(p); };
 
 /** Ein Video aus der Playlist: abspielen, wenn die ID bekannt oder der Link gespeichert ist, sonst suchen und Link einfügen. */
 export function PickRow({ pick, mine }: { pick: Pick; mine: MyVideo[] }) {
@@ -90,7 +93,7 @@ export function CompactPicks({ use, title }: { use: string; title: string }) {
       <ul className="list" style={{ marginTop: 8 }}>{list.map((p) => (
         <li key={p.n} style={{ display: 'block' }}>
           <button className="linklike" style={{ textAlign: 'left', width: '100%', display: 'flex', gap: 8, alignItems: 'center', color: 'inherit', textDecoration: 'none' }} aria-expanded={open === p.n} onClick={() => setOpen(open === p.n ? null : p.n)}>
-            <span style={{ flex: 1, minWidth: 0 }}><b className="small">{pickTitle(p)}</b><br /><span className="small muted">▶ {p.gear && p.gear.length ? p.gear.map((g) => GEAR_LABEL[g] ?? g).join(', ') : 'ohne Gerät'}</span></span>
+            <span style={{ flex: 1, minWidth: 0 }}><b className="small nowrap-label">{pickLabel(p)}</b><br /><span className="small muted">▶ {p.gear && p.gear.length ? p.gear.map((g) => GEAR_LABEL[g] ?? g).join(', ') : 'ohne Gerät'}</span></span>
             <span className="muted">{open === p.n ? '▴' : '▾'}</span>
           </button>
           {open === p.n && <div style={{ marginTop: 8 }}><VideoEmbed id={p.id!} title={pickTitle(p)} /></div>}
