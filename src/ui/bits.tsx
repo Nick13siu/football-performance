@@ -2,7 +2,7 @@
 import type { Evidence } from '../db/types';
 import type { Evaluation, Verdict } from '../engine/rules';
 
-export const METHOD_LABEL: Record<string, string> = { h: 'Muskelaufbau', i: 'Maximalkraft', e: 'Schnellkraft', p: 'Schutz & Haltung', c: 'Rumpf', r: 'Regeneration', m: 'Beweglichkeit' };
+export const METHOD_LABEL: Record<string, string> = { h: 'Muskelaufbau', i: 'Maximalkraft', e: 'Schnellkraft', p: 'Schutz & Haltung', c: 'Rumpf', r: 'Ausdauer / Regeneration', m: 'Beweglichkeit' };
 export const LOAD_LABEL: Record<string, string> = { none: 'keine', low: 'gering', medium: 'mittel', high: 'hoch' };
 const LOAD_ORDER = ['none', 'low', 'medium', 'high'];
 /** Dauer einer Planseite: „40 Min“ oder „4 Einheiten · je 20–40 Min“. */

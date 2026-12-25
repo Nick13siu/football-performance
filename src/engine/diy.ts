@@ -47,6 +47,7 @@ export const DIY_SLOTS: Record<DiyKind, DiySlot[]> = {
     { id: 'cod', name: 'Abbremsen / Richtungswechsel', muscles: [], ids: ['decel_stick', 'cone_sprint_backpedal', 'cod_505'] },
     { id: 'jump', name: 'Sprung / Reaktivkraft', optional: true, muscles: [], ids: ['pogo', 'line_hops', 'cmj', 'squat_jump', 'box_jump', 'broad_jump', 'lateral_bound', 'drop_jump'] },
     { id: 'top', name: 'Top-Speed', optional: true, muscles: [], ids: ['strides', 'flying_sprint'] },
+    { id: 'hiit', name: 'HIIT ohne Gerät', optional: true, muscles: [], ids: ['navy_seal_burpee', 'mountain_climber'] },
   ],
   prehab: [
     { id: 'knee', name: 'Knie', muscles: ['quads', 'glutes'], ids: ['spanish_squat', 'wall_sit', 'step_down'] },
@@ -57,6 +58,7 @@ export const DIY_SLOTS: Record<DiyKind, DiySlot[]> = {
   ],
   zone2: [
     { id: 'main', name: 'Ausdauer', muscles: [], ids: ['peloton_zone2', 'easy_run', 'fartlek', 'tempo_run', 'peloton_4x4', 'int_4x4', 'peloton_15_15', 'int_15_15', 'rsa_sprints'] },
+    { id: 'hiit', name: 'HIIT ohne Gerät', optional: true, muscles: [], ids: ['navy_seal_burpee', 'mountain_climber'] },
     { id: 'strides', name: 'Steigerungsläufe', optional: true, muscles: [], ids: ['strides'] },
     { id: 'cool', name: 'Ausrollen / Lockern', optional: true, muscles: [], ids: ['peloton_recovery', 'roll_calves', 'roll_quads', 'roll_hamstrings'] },
   ],

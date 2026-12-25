@@ -858,6 +858,21 @@ ANIMS.prone_ytw = { frames: [
   lab({ hip: supineHip, torso: 90, hands: [[98, 22], [96, 22]], feet: [[-86, 5], [-86, 5]], toe: [0, 0], face: -1 }, 'Arme anheben, 2 s halten (Y, T, W)', 900, 1100),
 ] };
 
+// Navy Seal Burpee (Nick, 25.12.): Hocke, Liegestütz-Position, 3 Liegestütze, zurück, Strecksprung.
+{
+  const crouch: Pose = { hip: [4, 46], torso: 74, hands: [[47, 5], [45, 5]], feet: [[4, 5], [0, 5]], toe: [-10, -10] };
+  ANIMS.navy_seal_burpee = { frames: [
+    lab(stand(), 'Aufrecht starten', 200, 600),
+    lab(crouch, 'Hände auf den Boden', 0, 500),
+    lab(pushTop, 'Füße nach hinten springen', 100, 450),
+    lab(pushBottom, 'Liegestütz 1', 0, 600), lab(pushTop, 'Liegestütz 1', 0, 500),
+    lab(pushBottom, 'Liegestütz 2', 0, 600), lab(pushTop, 'Liegestütz 2', 0, 500),
+    lab(pushBottom, 'Liegestütz 3', 0, 600), lab(pushTop, 'Liegestütz 3', 0, 500),
+    lab(crouch, 'Füße nach vorne springen', 0, 450),
+    lab({ hip: [0, 126], torso: 0, hands: [[10, 178], [6, 178]], feet: [[3, 40], [-3, 40]], toe: [-70, -70] }, 'Strecksprung', 100, 380),
+  ] };
+}
+
 ANIMS.skater_hop = { ...ANIMS.lateral_bound, frames: ANIMS.lateral_bound.frames.map((f, i) => ({ ...f, hold: i % 2 === 0 ? 120 : 0, label: i % 2 === 0 ? 'Landen und rhythmisch weiter' : 'Seitlich abspringen' })) };
 
 export function animFor(id: string): Anim | undefined {

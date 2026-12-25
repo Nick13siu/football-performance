@@ -8415,5 +8415,57 @@
     "sources": [],
     "evidence": "begrenzt",
     "unit": "reps"
+  },
+  {
+    "id": "navy_seal_burpee",
+    "name": "Navy Seal Burpee",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "shoulders",
+      "core",
+      "quads"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "r": {
+        "sets": "3–4 Runden",
+        "reps": "4–6 (= 12–18 Liegestütze)",
+        "rest": "60–90 s",
+        "intensity": "zügig, aber jeder Liegestütz sauber; Alternative EMOM: 3 pro Minute, 8–10 Min"
+      }
+    },
+    "difficulty": 3,
+    "legLoad": "medium",
+    "impact": "high",
+    "goal": "Harter Ganzkörper-Cardio-Reiz ohne Geräte, mit viel Liegestütz-Volumen.",
+    "steps": [
+      "Aus dem Stand in die Hocke, Hände schulterbreit auf den Boden.",
+      "Füße nach hinten in die Liegestützposition springen und 3 Liegestütze machen.",
+      "Füße zurück zu den Händen springen und aus der Hocke explosiv nach oben springen."
+    ],
+    "mistakes": [
+      "Hüfte hängt bei den Liegestützen durch.",
+      "Halbe Liegestütze, wenn es anstrengend wird.",
+      "Harte Landung mit steifen Knien."
+    ],
+    "cues": [
+      "Körper beim Liegestütz wie ein Brett.",
+      "Brust bis knapp über den Boden.",
+      "Weich landen, sofort weiter.",
+      "Lieber weniger Wiederholungen als unsaubere."
+    ],
+    "progression": [
+      "mehr Runden",
+      "Pause auf 45 s",
+      "Variante mit Knie zum Ellbogen je Seite nach den Liegestützen"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
   }
 ]
