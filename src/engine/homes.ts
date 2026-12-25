@@ -8,7 +8,7 @@ export interface Home { id: string; name: string; /** Wochentage wie Date.getDay
 export interface Homes { enabled: boolean; list: Home[] }
 
 /** Matte zählt nicht als Pflicht: Bodenübungen gehen auch auf Teppich oder Handtuch (Planungsregel der App). */
-const SOFT = new Set(['bodyweight', 'mat', 'backpack']);
+const SOFT = new Set(['bodyweight', 'mat', 'backpack', 'table', 'towel']);
 
 export function homeFor(homes: Homes | null | undefined, date: Date): Home | undefined {
   if (!homes?.enabled) return undefined;

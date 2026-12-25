@@ -11,10 +11,10 @@ const EX = exercises as unknown as Exercise[];
 const byId = new Map(EX.map((e) => [e.id, e]));
 
 describe('DIY-Baukasten (Nick, 23.12.)', () => {
-  it('alle Übungen der Bereiche existieren, keine Handtuch-Übung', () => {
+  it('alle Übungen der Bereiche existieren; Handtuch nur als eigenes Material (Nick, 25.12.)', () => {
     for (const k of ['upper', 'legs'] as const) for (const s of DIY_SLOTS[k]) for (const id of s.ids) {
       expect(byId.has(id), id).toBe(true);
-      expect(JSON.stringify(byId.get(id)).toLowerCase()).not.toContain('handtuch');
+      if (JSON.stringify(byId.get(id)).toLowerCase().includes('handtuch')) expect(byId.get(id)!.equipment, id).toContain('towel');
     }
     expect(DIY_SLOTS.upper.map((s) => s.id)).toEqual(['chest', 'back', 'shoulder', 'rear', 'arms', 'core', 'rotation', 'side', 'flex']);
     expect(DIY_SLOTS.legs.map((s) => s.id)).toEqual(['single', 'hinge', 'groin', 'calf', 'knee']);
@@ -29,7 +29,7 @@ describe('DIY-Baukasten (Nick, 23.12.)', () => {
   });
   it('Material am Ort: ohne Kurzhanteln keine Kurzhantel-Übung', () => {
     const have = new Set(['band', 'pullup_bar']);
-    for (const s of DIY_SLOTS.upper) for (const e of slotExercises('upper', s, EX, have, 'season')) expect(e.equipment.every((q) => ['band', 'pullup_bar', 'bodyweight', 'mat', 'backpack', 'pitch'].includes(q)), e.id).toBe(true);
+    for (const s of DIY_SLOTS.upper) for (const e of slotExercises('upper', s, EX, have, 'season')) expect(e.equipment.every((q) => ['band', 'pullup_bar', 'bodyweight', 'mat', 'backpack', 'pitch', 'table', 'towel'].includes(q)), e.id).toBe(true);
   });
   it('Dosierung aus der Übung, 2–4 Sätze', () => {
     const it = diyItem('upper', byId.get('pushup')!);
@@ -96,5 +96,16 @@ describe('DIY für alle Bereiche (Nick, 23.12. abends)', () => {
     expect(DIY_VIDEO_KINDS.speed).toEqual(['speed']);
     expect(vs2('zone2', ['running', 'phase:break'])).toEqual(['main']);
     expect(vs2('prehab', ['muscle:quads'])).toEqual([]);
+  });
+});
+
+describe('Urlaub ohne Material (Nick, 25.12.)', () => {
+  it('Rücken, Schultern und hintere Schulter haben Übungen mit Tisch, Handtuch, Band oder Körpergewicht', async () => {
+    const { vacationGear } = await import('../src/ui/useVacation');
+    const have = vacationGear({ equipment: [] });
+    for (const id of ['back', 'shoulder', 'rear']) {
+      const s = DIY_SLOTS.upper.find((x) => x.id === id)!;
+      expect(slotExercises('upper', s, EX, have, 'season').length, id).toBeGreaterThanOrEqual(2);
+    }
   });
 });

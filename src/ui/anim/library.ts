@@ -846,6 +846,18 @@ patch(['plank', 'long_lever_plank', 'pushup', 'band_pushup', 'close_pushup', 'de
 patch(['sl_hip_thrust'], { guides: [HIP_LINE] });
 patch(['goblet_squat', 'bss', 'step_down', 'childs_pose', 'soleus_raise'], { arrow: 'hip' });
 
+// Handtuch und Bauchlage (Nick, 25.12.)
+ANIMS.towel_row = { ...ANIMS.band_row, frames: ANIMS.band_row.frames.map((f, i) => ({ ...f, label: i === 0 ? 'Handtuch um den Pfosten, Arme lang' : 'Brust zu den Händen ziehen' })) };
+ANIMS.towel_pull_apart = { ...ANIMS.band_pull_apart, frames: ANIMS.band_pull_apart.frames.map((f, i) => ({ ...f, label: i === 0 ? 'Handtuch straff vor der Brust' : 'Kräftig auseinanderziehen, 5 s halten', hold: i === 0 ? 300 : 1500 })) };
+ANIMS.towel_pulldown_iso = { front: true, band: [['h0', 'h1']], frames: [
+  lab(stand({ hands: [[30, 196], [-30, 196]], fore: { arms: [true, true] }, feet: [[10, 5], [-10, 5]] }), 'Handtuch straff über dem Kopf', 300, 1000),
+  lab(stand({ hands: [[46, 158], [-46, 158]], elbow: ['d', 'd'], fore: { arms: [true, true] }, feet: [[10, 5], [-10, 5]] }), 'Auseinanderziehen, Ellbogen nach unten, 5 s', 1500, 1100),
+] };
+ANIMS.prone_ytw = { frames: [
+  lab({ hip: supineHip, torso: 90, hands: [[100, 10], [98, 10]], feet: [[-86, 5], [-86, 5]], toe: [0, 0], face: -1 }, 'Bauchlage, Arme als Y nach vorne', 300, 1100),
+  lab({ hip: supineHip, torso: 90, hands: [[98, 22], [96, 22]], feet: [[-86, 5], [-86, 5]], toe: [0, 0], face: -1 }, 'Arme anheben, 2 s halten (Y, T, W)', 900, 1100),
+] };
+
 ANIMS.skater_hop = { ...ANIMS.lateral_bound, frames: ANIMS.lateral_bound.frames.map((f, i) => ({ ...f, hold: i % 2 === 0 ? 120 : 0, label: i % 2 === 0 ? 'Landen und rhythmisch weiter' : 'Seitlich abspringen' })) };
 
 export function animFor(id: string): Anim | undefined {

@@ -37,7 +37,12 @@
   {
     "id": "table",
     "name": "Stabiler Tisch (für Rudern darunter)",
-    "available": false
+    "available": true
+  },
+  {
+    "id": "towel",
+    "name": "Handtuch",
+    "available": true
   },
   {
     "id": "band",

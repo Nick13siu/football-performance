@@ -37,9 +37,10 @@ describe('Belastungsvorlagen', () => {
     expect(kindFor({ id: 'a_skip', impact: 'low' }, 'e')).toBeNull();
     expect(kindFor({ id: 'int_4x4', impact: 'low' }, 'r')).toBeNull();
   });
-  it('keine Handtuch-Übungen', () => {
+  it('Handtuch-Übungen nur mit Material „towel“ (Nick, 25.12.: alle möglichen Übungen freischalten)', () => {
     const towel = EX.filter((e) => JSON.stringify(e).includes('Handtuch')).map((e) => e.id);
-    expect(towel).toEqual([]);
+    expect(towel.sort()).toEqual(['towel_pull_apart', 'towel_pulldown_iso', 'towel_row']);
+    for (const id of towel) expect(EX.find((e) => e.id === id)!.equipment).toContain('towel');
   });
 });
 

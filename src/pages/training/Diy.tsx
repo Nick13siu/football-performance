@@ -9,7 +9,7 @@ import ExerciseAnim from '../../ui/anim/ExerciseAnim';
 import { animFor } from '../../ui/anim/library';
 import { PICKS, pickLabel, pickMinutes, pickShort, type Pick } from '../../ui/PlaylistPicks';
 import { useEquipment, useLoadContext } from '../../ui/useTraining';
-import { isVacationActive, useVacation } from '../../ui/useVacation';
+import { isVacationActive, vacationGear, useVacation } from '../../ui/useVacation';
 import { useWeekMode } from '../../ui/useWeekMode';
 import { useOnline } from '../../ui/VideoEmbed';
 import { gearTag, videoGearOk } from '../../ui/videoRules';
@@ -24,7 +24,7 @@ type Saved = Partial<Record<DiyKind, DiySelection>>;
 type Frame = { mode: FrameMode; videos: number[]; min?: number };
 type SavedFrames = Partial<Record<DiyKind, Frame>>;
 const SHORT: Record<DiyKind, string> = { upper: 'Oberkörper', legs: 'Beine', core: 'Rumpf', speed: 'Intensiv', prehab: 'Schutz', zone2: 'Laufen/Peloton' };
-const EQ: Record<string, string> = { dumbbells: 'Kurzhanteln', pullup_bar: 'Stange', band: 'Band', plyobox: 'Box', backpack: 'Rucksack', ab_roller: 'Ab-Roller', rebounder: 'Rebounder', peloton: 'Peloton', blackroll: 'Blackroll', pitch: 'Platz' };
+const EQ: Record<string, string> = { dumbbells: 'Kurzhanteln', pullup_bar: 'Stange', band: 'Band', plyobox: 'Box', backpack: 'Rucksack', ab_roller: 'Ab-Roller', rebounder: 'Rebounder', peloton: 'Peloton', blackroll: 'Blackroll', pitch: 'Platz', towel: 'Handtuch', table: 'Tisch' };
 const ago = (iso?: string) => { if (!iso) return 'neu'; const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5); return d <= 0 ? 'heute' : `vor ${d} T`; };
 const slotShort = (s: DiySlot) => s.name.split(' /')[0].split(' (')[0];
 const linkStyle = { textAlign: 'left', color: 'inherit', textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: 4 } as const;
@@ -78,7 +78,7 @@ export default function Diy() {
   if (!exercises || !saved || !frames || !lc || !eq || !wm || !last || vac === undefined) return null;
   // Urlaub: nur das Urlaubs-Material (wie im Wochenplan), sonst Material am Ort.
   const vacOn = isVacationActive(vac);
-  const have = vacOn ? new Set(vac!.equipment) : lc.home ? new Set(lc.home.equipment) : eq;
+  const have = vacOn ? vacationGear(vac!) : lc.home ? new Set(lc.home.equipment) : eq;
   const season = wm.mode === 'season';
   const exById = new Map(exercises.map((e) => [e.id, e]));
   const slots = DIY_SLOTS[kind];

@@ -18,9 +18,9 @@ export interface DiySlot { id: string; name: string; optional?: boolean; ids: st
 export const DIY_SLOTS: Record<DiyKind, DiySlot[]> = {
   upper: [
     { id: 'chest', name: 'Brust / Druck horizontal', side: 'push', muscles: ['chest'], ids: ['weighted_pushup', 'deficit_pushup', 'pushup', 'feet_elevated_pushup', 'db_floor_press', 'band_pushup', 'band_chest_press', 'band_chest_fly', 'plyo_pushup'] },
-    { id: 'back', name: 'Rücken / Zug', side: 'pull', muscles: ['back'], ids: ['weighted_pullup', 'pullup', 'chinup', 'db_row', 'negative_pullup', 'band_assisted_pullup', 'band_row', 'band_seated_row', 'band_single_arm_pulldown', 'band_lat_pull_hinged', 'band_straight_arm_pulldown'] },
+    { id: 'back', name: 'Rücken / Zug', side: 'pull', muscles: ['back'], ids: ['weighted_pullup', 'pullup', 'chinup', 'db_row', 'negative_pullup', 'inverted_row', 'band_assisted_pullup', 'band_row', 'band_seated_row', 'band_single_arm_pulldown', 'band_lat_pull_hinged', 'band_straight_arm_pulldown', 'towel_row', 'towel_pulldown_iso'] },
     { id: 'shoulder', name: 'Schultern / Druck vertikal', side: 'push', muscles: ['shoulders'], ids: ['db_shoulder_press', 'pike_pushup', 'db_lateral_raise', 'band_shoulder_press', 'band_front_lateral_raise', 'push_press'] },
-    { id: 'rear', name: 'Hintere Schulter / Haltung', side: 'pull', muscles: [], ids: ['band_face_pull', 'band_bent_over_raise', 'band_pull_apart', 'band_external_rotation', 'scapular_pullup', 'dead_hang'] },
+    { id: 'rear', name: 'Hintere Schulter / Haltung', side: 'pull', muscles: [], ids: ['band_face_pull', 'band_bent_over_raise', 'band_pull_apart', 'band_external_rotation', 'scapular_pullup', 'dead_hang', 'prone_ytw', 'towel_pull_apart'] },
     { id: 'arms', name: 'Arme (Bizeps / Trizeps)', optional: true, muscles: ['biceps', 'triceps'], ids: ['chinup', 'close_pushup', 'db_curl', 'db_overhead_ext', 'band_curl', 'band_triceps_pushdown', 'band_triceps_kickback', 'band_overhead_ext'] },
     // Rumpf gehört zum Oberkörper-DIY (Nick, 24.12.: Core-DIY zu Oberkörper hinzufügen).
     { id: 'core', name: 'Rumpf vorne / Anti-Streckung', muscles: ['abs'], ids: ['ab_wheel', 'ab_wheel_pause', 'long_lever_plank', 'dead_bug', 'hollow_hold', 'plank', 'mountain_climber'] },
@@ -67,7 +67,8 @@ export const DIY_VIDEO_KINDS: Record<DiyKind, string[]> = { upper: ['upper', 'co
 export const videoFits = (kind: DiyKind, v: DiyVideo) => (v.diy ?? []).includes(kind === 'core' ? 'upper' : kind);
 
 /** Material, das überall geht (wie in scalePlan). */
-const SOFT = new Set(['bodyweight', 'mat', 'backpack', 'pitch']);
+// Tisch und Handtuch gibt es überall (Nick, 25.12.: alle möglichen Übungen freischalten).
+const SOFT = new Set(['bodyweight', 'mat', 'backpack', 'pitch', 'table', 'towel']);
 /** Schwere Sprünge: in der Saison nicht im Beine-DIY (Nick, 23.12.). */
 export const isJump = (e: Pick<Exercise, 'impact'>) => e.impact === 'high';
 const HARD_CARDIO = new Set(['peloton_4x4', 'peloton_15_15', 'int_4x4', 'int_15_15', 'rsa_sprints', 'tempo_run']);

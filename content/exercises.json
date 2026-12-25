@@ -481,8 +481,7 @@
       "triceps"
     ],
     "equipment": [
-      "bodyweight",
-      "plyobox"
+      "bodyweight"
     ],
     "methods": {
       "h": {
@@ -2356,7 +2355,7 @@
   },
   {
     "id": "inverted_row",
-    "name": "Invertiertes Rudern (unter dem Tisch)",
+    "name": "Tischrudern (unter dem Tisch)",
     "primary": [
       "back"
     ],
@@ -8225,5 +8224,196 @@
       "Kurz ausatmen und Spannung halten.",
       "Erst Spannung aufbauen, dann voll."
     ]
+  },
+  {
+    "id": "towel_row",
+    "name": "Rudern mit Handtuch (Pfosten oder Geländer)",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "biceps"
+    ],
+    "equipment": [
+      "towel"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3",
+        "reps": "10–15",
+        "rest": "90–120 s",
+        "intensity": "RIR 1–2, Tempo 3-1-1-0"
+      }
+    },
+    "difficulty": 2,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Zugübung ohne Geräte, wenn kein Band oder keine Stange da ist.",
+    "steps": [
+      "Handtuch um einen stabilen Pfosten, ein Geländer oder ein Bettgestell legen, beide Enden greifen.",
+      "Füße nah an den Pfosten, Körper gerade nach hinten lehnen, Arme lang.",
+      "Brust zu den Händen ziehen, Ellbogen nah am Körper, langsam zurück."
+    ],
+    "mistakes": [
+      "Hüfte knickt ab.",
+      "Schultern ziehen zu den Ohren.",
+      "Wackelige Befestigung (Türklinke) statt festem Pfosten."
+    ],
+    "cues": [
+      "Körper bleibt ein Brett.",
+      "Ellbogen nach hinten unten.",
+      "2 Sekunden zurücklassen.",
+      "Steiler stehen = leichter."
+    ],
+    "progression": [
+      "Füße weiter nach vorne (flacher)",
+      "einarmig",
+      "Pause oben 2 s"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "towel_pulldown_iso",
+    "name": "Handtuch-Latzug isometrisch",
+    "primary": [
+      "back"
+    ],
+    "secondary": [
+      "shoulders"
+    ],
+    "equipment": [
+      "towel"
+    ],
+    "methods": {
+      "h": {
+        "sets": "3",
+        "reps": "5 Halte à 5 s",
+        "rest": "90–120 s",
+        "intensity": "fast maximal auseinanderziehen"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Breiter Rücken ohne Geräte: Handtuch über Kopf auseinanderziehen und nach unten führen.",
+    "steps": [
+      "Handtuch straff über dem Kopf halten, Hände etwas weiter als schulterbreit.",
+      "Kräftig auseinanderziehen und Ellbogen Richtung Hüfte führen, bis das Handtuch hinter dem Kopf ist.",
+      "5 Sekunden halten, lösen, wiederholen."
+    ],
+    "mistakes": [
+      "Hohlkreuz.",
+      "Nur die Arme arbeiten, Schulterblätter bleiben oben.",
+      "Luft anhalten."
+    ],
+    "cues": [
+      "Ellbogen in die Hosentaschen.",
+      "Brust raus, Rippen unten.",
+      "Gleichmäßig weiteratmen."
+    ],
+    "progression": [
+      "länger halten (8 s)",
+      "langsamer führen",
+      "im Sitzen ohne Lehne"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "towel_pull_apart",
+    "name": "Handtuch-Pull-Apart isometrisch",
+    "primary": [
+      "shoulders"
+    ],
+    "secondary": [
+      "back"
+    ],
+    "equipment": [
+      "towel"
+    ],
+    "methods": {
+      "p": {
+        "sets": "3",
+        "reps": "5 Halte à 5 s",
+        "rest": "60 s",
+        "intensity": "kräftig auseinanderziehen"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Hintere Schulter und Haltung ohne Band.",
+    "steps": [
+      "Handtuch auf Brusthöhe mit gestreckten Armen straff halten.",
+      "Kräftig auseinanderziehen, Schulterblätter zusammen und nach unten.",
+      "5 Sekunden halten, kurz lösen."
+    ],
+    "mistakes": [
+      "Schultern hochziehen.",
+      "Arme beugen.",
+      "Hohlkreuz."
+    ],
+    "cues": [
+      "Schulterblätter in die Gesäßtaschen.",
+      "Arme bleiben lang.",
+      "Weiteratmen."
+    ],
+    "progression": [
+      "über Kopf halten",
+      "länger halten (8 s)"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
+  },
+  {
+    "id": "prone_ytw",
+    "name": "Y-T-W in Bauchlage",
+    "primary": [
+      "shoulders"
+    ],
+    "secondary": [
+      "back"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "methods": {
+      "p": {
+        "sets": "2–3",
+        "reps": "je Buchstabe 6–8",
+        "rest": "60 s",
+        "intensity": "langsam, 2 s oben halten"
+      }
+    },
+    "difficulty": 1,
+    "legLoad": "none",
+    "impact": "none",
+    "goal": "Hintere Schulter und oberer Rücken für eine aufrechte Haltung, ganz ohne Material.",
+    "steps": [
+      "Bauchlage, Stirn knapp über dem Boden, Daumen zeigen nach oben.",
+      "Arme als Y nach vorne, dann als T zur Seite, dann als W (Ellbogen gebeugt) vom Boden heben.",
+      "Jeweils 2 Sekunden oben halten, langsam ablegen."
+    ],
+    "mistakes": [
+      "Kopf in den Nacken.",
+      "Schwung statt langsam.",
+      "Schultern zu den Ohren."
+    ],
+    "cues": [
+      "Blick zum Boden.",
+      "Schulterblätter nach hinten unten.",
+      "Daumen zur Decke."
+    ],
+    "progression": [
+      "Wasserflaschen in die Hände",
+      "längere Halte (5 s)"
+    ],
+    "sources": [],
+    "evidence": "begrenzt",
+    "unit": "reps"
   }
 ]

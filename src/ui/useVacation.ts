@@ -14,6 +14,8 @@ const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${Stri
 export async function loadVacation(): Promise<Vacation | null> {
   return ((await db.settings.get('vacation'))?.value as Vacation | undefined) ?? null;
 }
+/** Urlaubs-Material: Band ist immer dabei, Tisch und Handtuch gibt es überall (Nick, 25.12.). */
+export const vacationGear = (v: Pick<Vacation, 'equipment'>) => new Set(['bodyweight', 'band', 'table', 'towel', ...v.equipment]);
 export const isVacationActive = (v: Vacation | null | undefined, day = todayKey()) => !!v && v.from <= day && day <= v.to;
 export function useVacation() { return useLiveQuery(loadVacation); }
 export async function saveVacation(v: Vacation | null) {
@@ -43,7 +45,7 @@ export function skiWorkouts(v: Vacation | null | undefined, now = new Date()): W
 }
 /** Prüft, ob alle Übungen eines Plans mit dem Urlaubs-Equipment gehen. */
 export function vacationPlanOk(v: Vacation, plans: Plan[], exercises: Exercise[]) {
-  const have = new Set(['bodyweight', ...v.equipment]);
+  const have = vacationGear(v);
   const exMap = new Map(exercises.map((e) => [e.id, e]));
   /** sessionKey fehlt: geht irgendeine Einheit (Versionen) bzw. alle Einheiten (normale Pläne)? */
   return (planId: string, sessionKey?: string) => {

@@ -33,5 +33,6 @@ export function useLoadContext() {
 }
 
 export function useEquipment() {
-  return useLiveQuery(async () => new Set((await db.equipment.toArray()).filter((e) => e.available).map((e) => e.id)), []);
+  // Tisch und Handtuch gibt es überall (Nick, 25.12.).
+  return useLiveQuery(async () => new Set(['table', 'towel', ...(await db.equipment.toArray()).filter((e) => e.available).map((e) => e.id)]), []);
 }

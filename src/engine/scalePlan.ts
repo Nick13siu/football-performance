@@ -29,7 +29,7 @@ export interface ScaleOpts {
 
 const HARD = new Set(['plyo', 'sprint', 'ik', 'contrast']);
 // Platz: Sprints gehen auch auf Wiese oder Weg; der Wochenplaner prüft den Ort selbst.
-const SOFT = new Set(['bodyweight', 'mat', 'backpack', 'pitch']);
+const SOFT = new Set(['bodyweight', 'mat', 'backpack', 'pitch', 'table', 'towel']);
 
 /** Geschätzte Sekunden eines Planpunkts (Arbeit + Pausen). */
 export function itemSeconds(i: PlanItem): number {
