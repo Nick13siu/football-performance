@@ -286,3 +286,11 @@ details.card[open] > summary::after { content: ' ▴'; }
 .wk-ev { align-items: center; gap: 4px; white-space: nowrap; }
 .wk-ev.other { background: color-mix(in srgb, #ec4899 18%, transparent); border: 1px solid color-mix(in srgb, #ec4899 50%, transparent); }
 .wk-ev.off { border: 1px dashed var(--border); }
+/* Nichts darf aus Kästen laufen (Nick, 25.12.) */
+.wt-chip { white-space: normal; max-width: 100%; }
+.wk-ev { white-space: normal; flex-wrap: wrap; max-width: 100%; }
+.card .pill, .card .wt-chip { max-width: 100%; overflow-wrap: anywhere; }
+.card .pill { white-space: normal; }
+.optcard .m, .mob-tile .small { overflow-wrap: anywhere; }
+.card { overflow-wrap: break-word; }
+.card a { overflow-wrap: anywhere; }
