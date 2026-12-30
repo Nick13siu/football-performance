@@ -19,6 +19,8 @@ export async function setExpected(eventId: number, expected: Expected | undefine
 
 
 export const PREFILL_KEY = 'weekPrefill';
+/** Stand der SpielerPlus-Daten auf diesem Gerät. */
+export const calendarStamp = async () => (await db.syncStatus.get('spielerplus'))?.dataTime;
 /** Vorbefüllung verwerfen und die Woche frisch planen lassen (eigene Festlegungen bleiben). */
 export async function replanWeek(pins: Pins, todayKey: string) {
   const next: Pins = {};

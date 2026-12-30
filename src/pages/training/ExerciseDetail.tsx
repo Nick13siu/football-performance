@@ -58,7 +58,8 @@ export default function ExerciseDetail() {
   const unit = ex.unit === 'time' ? 's' : ex.unit === 'distance' ? 'm' : 'Wdh.';
   return (
     <>
-      <h2 style={{ fontSize: 24, margin: '0 0 12px' }}>{ex.name}</h2>
+      <h2 className="full" style={{ fontSize: 24, margin: '0 0 12px' }}>{ex.name}</h2>
+      <div className="split"><div>
       {animFor(ex.id) ? <ExerciseAnim anim={animFor(ex.id)!} height={220} legend caption={`Bewegungsablauf: ${ex.name}`} /> : <MediaPlaceholder name={ex.name} region={gName(ex.primary[0])} />}
       {ex.video && <VideoEmbed id={ex.video.id} start={ex.video.start} title={ex.video.title} />}
       {ex.zone && (
@@ -83,6 +84,7 @@ export default function ExerciseDetail() {
         </ul>
         {missing.length > 0 && <div className="notice error small">Fehlendes Equipment: {missing.join(', ')}</div>}
       </div>
+      </div><div>
       {Object.entries(ex.methods).map(([k, d]) => (
         <div className="card" key={k}>
           <h2>{METHOD_LABEL[k]}</h2>
@@ -127,6 +129,7 @@ export default function ExerciseDetail() {
         <details className="card"><summary style={{ fontWeight: 700, cursor: 'pointer' }}>Quellen</summary>{sources.map((s) => <p key={s!.id} className="small" style={{ margin: '4px 0' }}>{s!.authors} ({s!.year || 'o. J.'}): {s!.title}. <span className="muted">{s!.supports}</span></p>)}
           <Link to="/sources" className="small" style={{ textDecoration: 'underline' }}>Alle Quellen</Link></details>
       )}
+      </div></div>
       <button className="btn primary block" disabled={missing.length > 0} onClick={async () => nav(`/training/workout/${await startWorkout({ exercise: ex })}`)}>Diese Übung trainieren</button>
     </>
   );

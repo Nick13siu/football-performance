@@ -24,17 +24,20 @@ export default function Dashboard() {
           <h2>Kein Kalender auf diesem Gerät</h2>
           <p className="small" style={{ marginTop: 0 }}>Ohne deine Termine kann die App nicht planen.</p>
           <details className="small muted"><summary>Warum leer?</summary>Die App speichert alles nur in diesem Browser. Auf dem iPhone haben Safari und die App auf dem Home-Bildschirm getrennte Speicher.</details>
-          <div className="row" style={{ marginTop: 10 }}><Link className="btn primary" to="/settings/spielerplus">SpielerPlus verbinden</Link><Link className="btn" to="/calendar">Kalender</Link></div>
+          <div className="row" style={{ marginTop: 10 }}><Link className="btn primary" to="/settings/spielerplus">SpielerPlus verbinden</Link><Link className="btn" to="/settings?focus=sync">Anderes Gerät verbinden</Link></div>
         </div>
       )}
       <p className="quote">„{quoteOfDay()}“</p>
+      <div className="split"><div>
       <CoachCard />
       <MuscleFigure />
+      </div><div>
       <WeekTable />
       {!lc.checkin && <Link to="/health" className="card minitile" style={{ borderColor: 'var(--accent)' }}><span className="ico">☀️</span><span style={{ flex: 1 }}><b>Check-in</b><span>30 Sekunden</span></span><span className="muted">›</span></Link>}
       <TeamLoadPrompt />
       <CockpitNotices />
       {sync?.lastError && <div className="notice error small">SpielerPlus-Sync fehlgeschlagen: {sync.lastError}</div>}
+      </div></div>
     </>
   );
 }

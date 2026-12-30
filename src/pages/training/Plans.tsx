@@ -45,30 +45,30 @@ export default function Plans() {
   const listed = new Set([...WEEKLY_PLANS, ...ROUTINE_PLANS, ...EXTRA_PLANS]);
   const archive = plans.filter((p) => !listed.has(p.id)).sort((a, b) => a.name.localeCompare(b.name, 'de'));
   const extras = pick(EXTRA_PLANS).filter((p) => p.id !== 'prep_stages' || wm.phase === 'prep');
-  const head = (t: string) => <h3 className="small muted" style={{ margin: '12px 4px 8px' }}>{t}</h3>;
+  const head = (t: string) => <h3 className="small muted full" style={{ margin: '12px 4px 8px' }}>{t}</h3>;
   return (
     <>
       <TrainingTabs />
-      <section className="diy-hero" aria-label="DIY-Training">
+      <section className="diy-hero full" aria-label="DIY-Training">
         <div className="diy-hero-h"><span>🛠️</span><b>DIY-Training</b><span className="small" style={{ marginLeft: 'auto', opacity: .85 }}>★ = heute</span></div>
         <div className="diy-hero-grid">
           {DIY_KINDS.map((k) => <Link key={k} to={`/training/diy/${k}`} className={`diy-tile${k === rec ? ' main' : ''}`}><span aria-hidden="true">{DIY_ICON[k]}</span>{DIY_TITLE[k].replace(' DIY', '')}{k === rec ? ' ★' : ''}</Link>)}
         </div>
       </section>
       {head('WOCHENTRAINING')}
-      {pick(WEEKLY_PLANS).map(card)}
+      <div className="wide-grid">{pick(WEEKLY_PLANS).map(card)}</div>
       {head('ROUTINEN')}
-      {pick(['pre_activation']).map(card)}
+      <div className="wide-grid">{pick(['pre_activation']).map(card)}
       <Link to="/matchday" className="card" style={{ display: 'block', padding: '12px 16px' }}>
         <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}><b>Pre-Match-Routine</b><span className="okdot" aria-label="Passt" /></div>
         <div className="small muted" style={{ marginTop: 4 }}>10 Min · FIFA 11+ Teil 1 + 3</div>
       </Link>
-      {pick(['mobility_flow', 'recovery']).map(card)}
+      {pick(['mobility_flow', 'recovery']).map(card)}</div>
       {head('ERGÄNZUNGEN')}
-      {extras.map(card)}
-      <details className="card" style={{ padding: '12px 16px' }}>
+      <div className="wide-grid">{extras.map(card)}</div>
+      <details className="card full" style={{ padding: '12px 16px' }}>
         <summary><b>Archiv</b> <span className="small muted">{archive.length}</span></summary>
-        {archive.map(card)}
+        <div className="wide-grid">{archive.map(card)}</div>
       </details>
     </>
   );

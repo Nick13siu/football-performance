@@ -24,6 +24,7 @@ export default function Calendar() {
         <div className="small muted">{days[0].toLocaleDateString('de-DE')} – {days[6].toLocaleDateString('de-DE')}</div>
         <button className="btn" onClick={() => setOffset(offset + 1)}>›</button>
       </div>
+      <div className="split main"><div>
       <div className="card">
         {days.map((d) => {
           const evs = data.events.filter((e) => new Date(e.start).toDateString() === d.toDateString()).sort((a, b) => a.start.localeCompare(b.start));
@@ -56,9 +57,11 @@ export default function Calendar() {
           );
         })}
       </div>
+      </div><div>
       {adding ? <AddEvent onDone={() => setAdding(false)} /> : <button className="btn primary block" onClick={() => setAdding(true)}>Termin hinzufügen</button>}
       <div style={{ height: 12 }} />
       <ClubBreakCard />
+      </div></div>
     </>
   );
 }

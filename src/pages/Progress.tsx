@@ -176,13 +176,13 @@ export default function Progress() {
   return (
     <>
       <Link to="/progress/year" className="card" style={{ display: 'block' }}><h2>Jahresbilanz</h2></Link>
-      <PhaseCard />
-      <RunGoalCard />
+      <div className="wide-grid"><PhaseCard />
+      <RunGoalCard /></div>
       <div className="card" id="tests">
         <h2>Tests</h2>
         <ul style={{ margin: 0, paddingLeft: 18 }}>{testsContent.general.map((g) => <li key={g} className="small" style={{ marginBottom: 4 }}>{g}</li>)}</ul>
       </div>
-      {testsContent.items.map((t) => <TestCard key={t.id} t={t} goal={goals[t.id]} />)}
+      <div className="wide-grid">{testsContent.items.map((t) => <TestCard key={t.id} t={t} goal={goals[t.id]} />)}</div>
       
     </>
   );

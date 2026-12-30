@@ -49,6 +49,7 @@ export default function Matchday() {
 
   return (
     <>
+      <div className="split"><div>
       <div className="card">
         <h2>Dein Spiel</h2>
         {next && <p className="small muted" style={{ marginTop: 0 }}>Aus dem Kalender: {next.title}, {new Date(next.start).toLocaleString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>}
@@ -88,6 +89,7 @@ export default function Matchday() {
         <Link className="btn" style={{ marginTop: 10 }} to="/health">Beschwerden und Warnzeichen</Link>
       </div>
 
+      </div><div>
       <div className="card">
         <h2>Ablauf {input.date ? new Date(input.date + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) : ''}</h2>
         {input.energy !== undefined && input.energy <= 2 && <div className="notice" style={{ marginBottom: 10 }}>Energielevel niedrig. Prüf, ob du am Vortag genug Kohlenhydrate gegessen und genug geschlafen hast. Fühlst du dich krank, mach den Check-in.</div>}
@@ -139,6 +141,7 @@ export default function Matchday() {
         
         <SourceLine ids={md.fifa.sources.concat(['sadigursky2017fifa'])} />
       </details>
+      </div></div>
     </>
   );
 }

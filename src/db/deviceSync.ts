@@ -1,7 +1,7 @@
-import type { Table } from 'dexie';
+import Dexie, { type Table } from 'dexie';
 import { db as defaultDb, type PerformanceDB } from './db';
 import type { CalendarEvent } from './types';
-import { emptySnapshot, mergeSnapshots, type Rec, type Snapshot } from './syncCore';
+import { emptySnapshot, mergeSnapshots, needsUpload, type Rec, type Snapshot } from './syncCore';
 import equipmentDefaults from '../../content/equipment.json';
 import { decryptCalendar, encryptCalendar, type EncryptedCalendar } from '../crypto/calendarCrypto';
 
@@ -26,17 +26,22 @@ const flush = () => { if (times) store.set(TIMES, JSON.stringify(times)); if (to
 const T = () => (times ??= readKV(TIMES));
 const TB = () => (tombs ??= readKV(TOMBS));
 let tracking = true;
+/** Transaktionen der Übernahme vom anderen Gerät: nur deren Schreibvorgänge zählen nicht als eigene Änderung. */
+const silent = new WeakSet<object>();
+/** Eigene Änderungen, die noch nicht hochgeladen sind. */
+let dirty = false;
+export const hasPendingChanges = () => dirty;
 let onChange: (() => void) | undefined;
 function mark(dbn: string, table: string, key: unknown, t = Date.now()) {
   if (!tracking || (table === 'settings' && LOCAL_SETTINGS.has(String(key)))) return;
   T()[`${dbn}|${table}|${String(key)}`] = t;
   clearTimeout(flushT); flushT = setTimeout(flush, 50);
-  onChange?.();
+  dirty = true; onChange?.();
 }
 function tomb(dbn: string, table: string, id: string, t = Date.now()) {
   if (!tracking) return;
   TB()[`${dbn}|${table}|${id}`] = t;
-  flush(); onChange?.();
+  flush(); dirty = true; onChange?.();
 }
 const setTimeFor = (dbn: string) => (table: string, key: unknown, t: number) => { T()[`${dbn}|${table}|${String(key)}`] = t; };
 
@@ -69,14 +74,14 @@ export function installTracking(db: PerformanceDB = defaultDb, changed?: () => v
   const n = db.name;
   for (const name of SYNCED) {
     const t = (db as unknown as Record<string, Table>)[name];
-    t.hook('creating', function (primKey) {
-      if (name === 'setLogs') return;
+    t.hook('creating', function (primKey, _obj, tx) {
+      if (name === 'setLogs' || silent.has(tx)) return;
       if (primKey !== undefined) mark(n, name, primKey);
       else this.onsuccess = (k: unknown) => mark(n, name, k);
     });
-    t.hook('updating', (_mods, primKey) => { if (name !== 'setLogs') mark(n, name, primKey); });
-    t.hook('deleting', (primKey, obj) => {
-      if (name === 'setLogs') return;
+    t.hook('updating', (_mods, primKey, _obj, tx) => { if (name !== 'setLogs' && !silent.has(tx)) mark(n, name, primKey); });
+    t.hook('deleting', (primKey, obj, tx) => {
+      if (name === 'setLogs' || silent.has(tx)) return;
       const nk = nkOf[name]?.(obj as Record<string, unknown>);
       if (name === 'teamLoads' || name === 'eventOverrides') tomb(n, name, `#${(obj as { eventId: number }).eventId}`);
       else if (nk) tomb(n, name, nk);
@@ -84,8 +89,8 @@ export function installTracking(db: PerformanceDB = defaultDb, changed?: () => v
     });
   }
   // Sätze ändern die Einheit: Zeit der Einheit erhöhen
-  db.setLogs.hook('creating', (_k, obj) => mark(n, 'workouts', obj.workoutId));
-  db.setLogs.hook('updating', (_m, _k, obj) => mark(n, 'workouts', (obj as { workoutId: number }).workoutId));
+  db.setLogs.hook('creating', (_k, obj, tx) => { if (!silent.has(tx)) mark(n, 'workouts', obj.workoutId); });
+  db.setLogs.hook('updating', (_m, _k, obj, tx) => { if (!silent.has(tx)) mark(n, 'workouts', (obj as { workoutId: number }).workoutId); });
 }
 
 /* ---------- lokaler Stand ---------- */
@@ -128,11 +133,14 @@ export async function localSnapshot(db: PerformanceDB = defaultDb, device?: stri
 
 /* ---------- Übernahme in die lokale Datenbank ---------- */
 export async function applySnapshot(merged: Snapshot, db: PerformanceDB = defaultDb): Promise<number> {
-  const local = await localSnapshot(db);
   const setTime = setTimeFor(db.name);
   let changes = 0;
-  const newer = (table: string, nk: string, r: Rec) => { const l = local.tables[table]?.[nk]; return !l || r.t > l.t; };
-  await withoutTracking(() => db.transaction('rw', [db.checkins, db.settings, db.profile, db.equipment, db.testResults, db.myRecipes, db.events, db.workouts, db.setLogs, db.teamLoads, db.eventOverrides], async () => {
+  await db.transaction('rw', [db.checkins, db.settings, db.profile, db.equipment, db.testResults, db.myRecipes, db.events, db.workouts, db.setLogs, db.teamLoads, db.eventOverrides], async () => {
+    // Nur diese Transaktion läuft ohne Zeitstempel: Was du währenddessen eintippst, bleibt deine (neuere) Änderung.
+    silent.add(Dexie.currentTransaction);
+    // Vergleichsstand erst innerhalb der Sperre lesen, sonst könnte eine Eingabe dazwischen überschrieben werden.
+    const local = await localSnapshot(db);
+    const newer = (table: string, nk: string, r: Rec) => { const l = local.tables[table]?.[nk]; return !l || r.t > l.t; };
     const events = await db.events.toArray();
     const idByKey = new Map(events.map((e) => [eventKey(e), e.id!]));
     const tb = merged.tables;
@@ -186,7 +194,7 @@ export async function applySnapshot(merged: Snapshot, db: PerformanceDB = defaul
       else if (table === 'eventOverrides') { const id = idByKey.get(nk); if (id != null) await db.eventOverrides.where('eventId').equals(id).delete(); }
       else changes--;
     }
-  }));
+  });
   // Grabsteine vom anderen Gerät merken, damit sie beim nächsten Hochladen erhalten bleiben
   for (const [table, list] of Object.entries(merged.tomb)) for (const [nk, t] of Object.entries(list)) { const k = `${db.name}|${table}|${nk}`; if (!(TB()[k] >= t)) TB()[k] = t; }
   flush();
@@ -196,58 +204,118 @@ export async function applySnapshot(merged: Snapshot, db: PerformanceDB = defaul
 /* ---------- GitHub Gist (geheim, Inhalt verschlüsselt) ---------- */
 export interface SyncState { gistId?: string; lastSync?: string; lastError?: string; records?: number; otherDevice?: string; otherAt?: string }
 export const loadSyncState = async (db: PerformanceDB = defaultDb) => ((await db.settings.get('syncState'))?.value as SyncState | undefined) ?? {};
-const deviceName = () => (/iPhone|iPad/.test(globalThis.navigator?.userAgent ?? '') ? 'iPhone' : /Windows/.test(globalThis.navigator?.userAgent ?? '') ? 'Windows-Laptop' : 'Gerät');
 
-async function gh(base: string, token: string, path: string, init: RequestInit = {}) {
-  const r = await fetch(`${base}${path}`, { ...init, cache: 'no-store', headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28', ...(init.body ? { 'Content-Type': 'application/json' } : {}) } });
+/** iPadOS meldet sich im Browser als Mac; nur die Touch-Punkte verraten das iPad. */
+export function deviceName(nav: { userAgent?: string; maxTouchPoints?: number } | undefined = globalThis.navigator) {
+  const ua = nav?.userAgent ?? '';
+  if (/iPad/.test(ua) || (/Macintosh/.test(ua) && (nav?.maxTouchPoints ?? 0) > 1)) return 'iPad';
+  if (/iPhone/.test(ua)) return 'iPhone';
+  return /Windows/.test(ua) ? 'Windows-Laptop' : 'Gerät';
+}
+
+export class OfflineError extends Error {}
+const TIMEOUT = 25000;
+/** Ohne Zeitlimit könnte eine hängende Verbindung (z. B. iPad im Ruhezustand) den Abgleich dauerhaft blockieren. */
+async function request(url: string, init: RequestInit): Promise<Response> {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), TIMEOUT);
+  try { return await fetch(url, { ...init, cache: 'no-store', signal: ctl.signal }); }
+  catch { throw new OfflineError('Keine Verbindung zu GitHub. Der Abgleich läuft weiter, sobald du wieder online bist.'); }
+  finally { clearTimeout(t); }
+}
+async function gh(base: string, token: string, path: string, init: RequestInit = {}, etag?: string): Promise<Response> {
+  const r = await request(`${base}${path}`, { ...init, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, ...(etag ? { 'If-None-Match': etag } : {}), ...(init.body ? { 'Content-Type': 'application/json' } : {}) } });
+  if (r.status === 304) return r;
   if (r.status === 401) throw new Error('GitHub lehnt den Token ab (abgelaufen oder falsch kopiert).');
+  if (r.status === 429 || (r.status === 403 && (r.headers.get('retry-after') || r.headers.get('x-ratelimit-remaining') === '0'))) throw new Error('GitHub bremst gerade (zu viele Anfragen). Der Abgleich versucht es später von selbst wieder.');
   if (r.status === 403 || r.status === 404) throw new Error(`GitHub verweigert den Zugriff (HTTP ${r.status}). Hat der Token die Berechtigung „Gists: Read and write“?`);
   if (!r.ok) throw new Error(`GitHub antwortet mit HTTP ${r.status}.`);
-  return r.json();
+  return r;
+}
+
+/** Stand auf GitHub, den dieses Gerät zuletzt vollständig übernommen hat. */
+const seen = new Map<string, string>();
+/**
+ * Beim allerersten Abgleich darf der automatisch vorbefüllte Wochenplan eines neuen Geräts
+ * nie deine Woche vom anderen Gerät ersetzen, auch wenn er jünger ist.
+ */
+async function demoteAutoPlan(db: PerformanceDB) {
+  const pins = (await db.settings.get('weekPins'))?.value as Record<string, unknown> | undefined;
+  const auto = Object.values(pins ?? {}).every((v) => Array.isArray(v) && v.every((x: { auto?: boolean }) => x.auto));
+  if (!auto) return;
+  for (const k of ['weekPins', 'weekPrefill']) {
+    T()[`${db.name}|settings|${k}`] = -2;
+    delete TB()[`${db.name}|settings|${k}`];
+  }
+  flush();
 }
 
 let running: Promise<SyncState> | null = null;
-/** Holt den Stand des anderen Geräts, führt zusammen, übernimmt lokal und lädt den gemeinsamen Stand verschlüsselt hoch. */
-export function syncDevices(db: PerformanceDB = defaultDb): Promise<SyncState> {
-  return (running ??= run(db).finally(() => { running = null; }));
+/**
+ * Holt den Stand des anderen Geräts, führt zusammen, übernimmt lokal und lädt nur bei Neuem verschlüsselt hoch.
+ * quick: fragt nur, ob sich auf GitHub etwas geändert hat (Antwort 304 ohne Inhalt), solange hier nichts Neues liegt.
+ */
+export function syncDevices(db: PerformanceDB = defaultDb, opts: { quick?: boolean } = {}): Promise<SyncState> {
+  return (running ??= run(db, opts).finally(() => { running = null; }));
 }
-async function run(db: PerformanceDB): Promise<SyncState> {
+async function run(db: PerformanceDB, { quick }: { quick?: boolean }): Promise<SyncState> {
   const prev = await loadSyncState(db);
   const token = (await db.settings.get('syncToken'))?.value as string | undefined;
   const pass = (await db.settings.get('calendarPassphrase'))?.value as string | undefined;
   const base = ((await db.settings.get('syncApiBase'))?.value as string | undefined) ?? 'https://api.github.com';
-  const save = async (s: SyncState) => { await withoutTracking(() => db.settings.put({ key: 'syncState', value: s })); return s; };
+  const save = async (s: SyncState) => { await db.settings.put({ key: 'syncState', value: s }); return s; };
+  const hadChanges = dirty;
   try {
     if (!token) throw new Error('Kein GitHub-Token hinterlegt.');
-    if (!pass) throw new Error('Kein Kalender-Passwort hinterlegt. Der Abgleich nutzt dasselbe Passwort auf beiden Geräten.');
+    if (!pass) throw new Error('Kein Kalender-Passwort hinterlegt. Der Abgleich nutzt dasselbe Passwort auf allen Geräten.');
     let gistId = prev.gistId;
     if (!gistId) {
-      const list = (await gh(base, token, '/gists?per_page=100')) as { id: string; files: Record<string, unknown> }[];
+      const list = (await (await gh(base, token, '/gists?per_page=100')).json()) as { id: string; files: Record<string, unknown> }[];
       gistId = list.find((g) => g.files?.[FILE])?.id;
     }
     let remote: Snapshot | null = null;
+    let etag: string | null = null;
     if (gistId) {
-      const g = (await gh(base, token, `/gists/${gistId}`)) as { files: Record<string, { content?: string; truncated?: boolean; raw_url?: string }> };
+      const known = quick && !dirty ? seen.get(db.name) : undefined;
+      const res = await gh(base, token, `/gists/${gistId}`, {}, known);
+      if (res.status === 304) { const s = { ...prev, lastSync: new Date().toISOString(), lastError: undefined }; return prev.lastError ? save(s) : s; }
+      etag = res.headers.get('etag');
+      const g = (await res.json()) as { files: Record<string, { content?: string; truncated?: boolean; raw_url?: string }> };
       const f = g.files?.[FILE];
       let text = f?.content;
-      if (f?.truncated && f.raw_url) text = await (await fetch(f.raw_url, { cache: 'no-store' })).text();
+      if (f?.truncated && f.raw_url) {
+        const raw = await request(f.raw_url, {});
+        if (!raw.ok) throw new Error(`GitHub antwortet mit HTTP ${raw.status}.`);
+        text = await raw.text();
+      }
       if (text) {
         let payload: EncryptedCalendar;
         try { payload = JSON.parse(text); } catch { throw new Error('Gemeinsamer Stand ist beschädigt.'); }
-        try { remote = JSON.parse(await decryptCalendar(payload, pass)); } catch { throw new Error('Gemeinsamer Stand lässt sich nicht entschlüsseln. Ist auf beiden Geräten dasselbe Kalender-Passwort eingetragen?'); }
+        try { remote = JSON.parse(await decryptCalendar(payload, pass)); } catch { throw new Error('Gemeinsamer Stand lässt sich nicht entschlüsseln. Ist auf allen Geräten dasselbe Kalender-Passwort eingetragen?'); }
       }
     }
     const lastMerged = (await db.settings.get('syncLast'))?.value as Snapshot | undefined;
+    if (!lastMerged && remote) await demoteAutoPlan(db);
+    dirty = false; // ab hier zählt jede Eingabe wieder als neu
     const local = await localSnapshot(db, deviceName());
     const merged = mergeSnapshots([local, ...(lastMerged ? [lastMerged] : []), ...(remote ? [remote] : [])]);
     merged.device = deviceName(); merged.at = new Date().toISOString();
     await applySnapshot(merged, db);
-    await withoutTracking(() => db.settings.put({ key: 'syncLast', value: merged }));
-    const content = JSON.stringify(await encryptCalendar(JSON.stringify(merged), pass));
-    const body = JSON.stringify({ description: 'ELEVENX Abgleich (verschlüsselt)', files: { [FILE]: { content } }, ...(gistId ? {} : { public: false }) });
-    const res = (await gh(base, token, gistId ? `/gists/${gistId}` : '/gists', { method: gistId ? 'PATCH' : 'POST', body })) as { id: string };
-    return await save({ gistId: res.id, lastSync: merged.at, records: Object.values(merged.tables).reduce((n, r) => n + Object.keys(r).length, 0), otherDevice: remote?.device, otherAt: remote?.at });
+    await db.settings.put({ key: 'syncLast', value: merged });
+    if (needsUpload(merged, remote)) {
+      const content = JSON.stringify(await encryptCalendar(JSON.stringify(merged), pass));
+      const body = JSON.stringify({ description: 'ELEVENX Abgleich (verschlüsselt)', files: { [FILE]: { content } }, ...(gistId ? {} : { public: false }) });
+      const res = await gh(base, token, gistId ? `/gists/${gistId}` : '/gists', { method: gistId ? 'PATCH' : 'POST', body });
+      gistId = ((await res.json()) as { id: string }).id;
+      // Der eigene Stand wird beim nächsten Blick einmal gegengelesen: So fällt auf, wenn zwei Geräte gleichzeitig hochgeladen haben.
+      seen.delete(db.name);
+    } else if (etag) seen.set(db.name, etag);
+    const other = remote?.device && remote.device !== deviceName();
+    return await save({ gistId, lastSync: merged.at, records: Object.values(merged.tables).reduce((n, r) => n + Object.keys(r).length, 0), otherDevice: other ? remote!.device : prev.otherDevice, otherAt: other ? remote!.at : prev.otherAt });
   } catch (e) {
-    return save({ ...prev, lastError: e instanceof Error ? e.message : String(e) });
+    dirty = dirty || hadChanges;
+    await save({ ...prev, lastError: e instanceof Error ? e.message : String(e) });
+    if (e instanceof OfflineError) throw e;
+    return loadSyncState(db);
   }
 }

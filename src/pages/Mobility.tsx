@@ -56,6 +56,7 @@ export default function Mobility() {
         <span className="mob-hero-ico" aria-hidden="true">{tag === 'MD+1' ? '🛌' : tag === 'MD' ? '⚽' : sitting ? '🪑' : '🧘'}</span>
         <div><div className="small" style={{ opacity: .85 }}>Heute{tag ? ` · ${tag}` : ''}</div><b>{tip}</b></div>
       </div>
+      <div className="split"><div>
       {(() => {
         const auto = tag === 'MD' ? 'pre_match' : tag === 'MD+1' ? 'rest' : sitting ? 'general' : cal?.ctx.eventsToday.some((e) => effectiveType(e, cal.overrides) === 'club_training') ? 'pre_training' : 'general';
         const sit = mob.situations.find((x) => x.id === (sitSel ?? auto))!;
@@ -71,24 +72,26 @@ export default function Mobility() {
           </div>
         );
       })()}
+      </div><div>
       <div className="card">
         <h2>Nach Körperregion</h2>
         <div className="chips" style={{ flexWrap: 'wrap' }}>{mob.regions.map((r) => <button key={r.id} className={`chip ${r.id === region ? 'on' : ''}`} onClick={() => setRegion(r.id)}>{r.name}</button>)}</div>
         <ul className="optgrid">{mob.regions.find((r) => r.id === region)!.items.map((it) => { const e = exercises.find((x) => x.id === it.exerciseId); return e && <Tile key={it.exerciseId} e={e} tag={TYPES[it.type]} />; })}</ul>
         
       </div>
-      {plans.filter(Boolean).map((p) => (
+      </div></div>
+      <div className="wide-grid three">{plans.filter(Boolean).map((p) => (
         <Link key={p!.id} to={`/training/plan/${p!.id}`} className="card run-tile" style={{ display: 'block', '--k': '#38bdf8' } as React.CSSProperties}>
           <div className="row" style={{ justifyContent: 'space-between' }}><b>{p!.name}</b><span className="muted">›</span></div>
           <p className="small muted" style={{ margin: '6px 0 0' }}>{p!.goal}</p>
         </Link>
-      ))}
-      {GROUPS.map((g) => (
+      ))}</div>
+      <div className="wide-grid">{GROUPS.map((g) => (
         <div className="card" key={g.title}>
           <h2>{g.title}</h2>
           <ul className="optgrid">{g.ids.map((id) => exercises.find((e) => e.id === id)).filter(Boolean).map((e) => <Tile key={e!.id} e={e!} />)}</ul>
         </div>
-      ))}
+      ))}</div>
       <PlaylistPicks use="mobility" />
     </>
   );

@@ -40,6 +40,7 @@ import Running from './pages/training/Running';
 import RunPlanDetail from './pages/training/RunPlanDetail';
 import LogActivity from './pages/training/LogActivity';
 import PullToRefresh from './ui/PullToRefresh';
+import SyncBadge from './ui/SyncBadge';
 
 const TABS = [
   { to: '/', label: 'Cockpit', icon: Icon.home, title: 'Cockpit', area: 'home' },
@@ -161,9 +162,13 @@ export default function App() {
           <Route path="*" element={<div className="card" data-notfound="1"><h2>Seite nicht gefunden</h2><p className="small">Dieser Link führt ins Leere. Bitte gib mir Bescheid, wo du ihn gefunden hast.</p><Link className="btn primary" to="/">Zum Cockpit</Link></div>} />
         </Routes>
       </div>
-      <nav className="nav"><div className="nav-inner">
+      <nav className="nav">
+        <div className="nav-brand"><img src="./icon-192.png" alt="" width="40" height="40" /><b>ELEVENX</b></div>
+        <div className="nav-inner">
         {TABS.map(({ to, label, icon: I, area }) => <NavLink key={to} to={to} end={to === '/'} style={{ '--c': `var(--c-${area})` } as React.CSSProperties}><I />{label}</NavLink>)}
-      </div></nav>
+        </div>
+        <SyncBadge />
+      </nav>
     </HashRouter>
   );
 }

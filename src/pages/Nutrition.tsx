@@ -27,6 +27,7 @@ export default function Nutrition() {
   const srcName = (sid: string) => { const s = sources.find((x) => x.id === sid); return s ? `${s.authors} (${s.year || 'o. J.'})` : sid; };
   return (
     <>
+      <div className="split"><div>
       <div className="card">
         <h2>Dein Snack heute</h2>
         <div style={{ fontSize: 20, fontWeight: 700 }}>{today.title}</div>
@@ -44,6 +45,7 @@ export default function Nutrition() {
         {rec.more.length > 0 && <details className="small"><summary className="muted">Weitere {rec.more.length} ▾</summary><ul className="list">{rec.more.map((r) => <RecipeRow key={r.id} r={r} s={today.id} />)}</ul></details>}
       </div>
       <MyRecipesCard situation={today.id} />
+      </div><div>
       <FuelCard srcName={srcName} />
       <details className="card">
         <summary><b>Nahrungsergänzung: Einordnung</b></summary>
@@ -54,6 +56,7 @@ export default function Nutrition() {
       </details>
       <PlaylistPicks use="nutrition" title="Ideen aus deiner Playlist" />
       <p className="small muted"><Link to="/sources" style={{ textDecoration: 'underline' }}>Quellen</Link></p>
+      </div></div>
     </>
   );
 }
