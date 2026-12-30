@@ -27,6 +27,7 @@ export default function Settings() {
   useLiveQuery(async () => setPersisted(navigator.storage?.persisted ? await navigator.storage.persisted() : null));
   return (
     <>
+      <div className="split"><div>
       <Link to="/settings/spielerplus" className="card" style={{ display: 'block' }}>
         <h2>SpielerPlus</h2><div className="row" style={{ justifyContent: 'space-between' }}><span>Kalender-Verbindung</span><span className="muted">›</span></div>
       </Link>
@@ -59,6 +60,7 @@ export default function Settings() {
       <HomesCard />
       <VacationCard />
       <PushCard />
+      </div><div>
       {history && (
         <div className="card">
           <h2>Vorbelastungen</h2>
@@ -102,6 +104,7 @@ export default function Settings() {
         }}>{confirmDel ? 'Wirklich alle Check-ins löschen? Nochmal tippen' : 'Check-ins löschen'}</button>
         {msg && <p className="small">{msg}</p>}
       </div>
+      </div></div>
     </>
   );
 }

@@ -294,3 +294,59 @@ details.card[open] > summary::after { content: ' ▴'; }
 .optcard .m, .mob-tile .small { overflow-wrap: anywhere; }
 .card { overflow-wrap: break-word; }
 .card a { overflow-wrap: anywhere; }
+
+/* ---------- iPad und breite Fenster ----------
+   Ab 740 px Breite; die Mindesthöhe hält das iPhone im Querformat beim gewohnten Layout.
+   Außerhalb dieser Regel sind .split und .wide-grid normale Blöcke: gleiche Reihenfolge wie bisher. */
+.nav-brand, .nav .sync-badge { display: none; }
+@media (min-width: 740px) and (min-height: 560px) {
+  :root { --side: calc(92px + env(safe-area-inset-left)); --nav-h: 0px; }
+  .app { max-width: none; margin-left: var(--side); padding: calc(env(safe-area-inset-top) + 16px) calc(24px + env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 32px) 24px; }
+  /* Einzelne Karten bleiben lesbar schmal, Raster nutzen die ganze Breite */
+  .app > * { max-width: 760px; margin-left: auto !important; margin-right: auto !important; }
+  .app > .topbar, .app > .split, .app > .wide-grid, .app > .full { max-width: 1180px; }
+  .topbar h1 { font-size: 32px; }
+  .split, .wide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-bottom: 16px; }
+  .split > div { min-width: 0; }
+  .split.main { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .wide-grid > * { min-width: 0; margin-bottom: 0 !important; }
+  .wide-grid.three { align-items: stretch; }
+  .plan-session .btn { white-space: nowrap; padding: 0 14px; }
+  .plan-session .pill { white-space: nowrap; overflow-wrap: normal; flex-shrink: 0; font-size: 11px; padding: 3px 8px; }
+  .wide-grid > .span-all { grid-column: 1 / -1; }
+  .card { margin-bottom: 16px; padding: 18px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card h2 + .pill { white-space: nowrap; flex-shrink: 0; }
+  .card .tile { padding: 12px; hyphens: auto; -webkit-hyphens: auto; }
+  .card .tile b { font-size: 14px; }
+  .quote { text-align: center; }
+  .sheet { border-radius: 20px; border-bottom: 1px solid var(--border); padding-bottom: 18px; }
+  .sheet-back { align-items: center; padding: 24px; }
+  .timer { left: calc(50% + var(--side) / 2); }
+
+  /* Leiste links statt unten */
+  .nav { top: 0; right: auto; width: var(--side); height: auto; padding: calc(env(safe-area-inset-top) + 24px) 8px calc(env(safe-area-inset-bottom) + 16px) calc(8px + env(safe-area-inset-left)); flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 20px; border-top: 0; border-right: 1px solid var(--border); overflow-y: auto; }
+  .nav-brand { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; letter-spacing: .08em; }
+  .nav-brand img { border-radius: 10px; }
+  .nav-inner { grid-template-columns: 1fr; gap: 6px; max-width: none; }
+  .nav a { min-height: 60px; border-radius: 14px; font-size: 11px; }
+  .nav a.active { background: color-mix(in srgb, var(--c) 16%, var(--surface)); }
+  .nav a.active::after { display: none; }
+  .nav .sync-badge { display: flex; flex-direction: column; justify-content: center; gap: 6px; margin-top: auto; text-align: center; line-height: 1.25; color: var(--muted); }
+  .sync-badge i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+  .sync-badge.ok i { background: var(--ok); }
+  .sync-badge.syncing i { background: var(--info); }
+  .sync-badge.offline i { background: var(--warn); }
+  .sync-badge.error i { background: var(--danger); }
+  .sync-badge small { display: block; font-size: 11px; }
+}
+/* iPad quer: breite Leiste mit Text daneben, drei Tage nebeneinander */
+@media (min-width: 1020px) and (min-height: 560px) {
+  :root { --side: calc(208px + env(safe-area-inset-left)); }
+  .nav { padding-left: calc(14px + env(safe-area-inset-left)); padding-right: 14px; }
+  .nav-brand { flex-direction: row; gap: 12px; font-size: 16px; padding-left: 6px; }
+  .nav a { flex-direction: row; justify-content: flex-start; gap: 14px; min-height: 50px; padding: 0 14px; font-size: 15px; }
+  .nav .sync-badge { flex-direction: row; justify-content: flex-start; text-align: left; gap: 12px; font-size: 13px; }
+  .wide-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

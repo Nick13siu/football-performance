@@ -1,6 +1,6 @@
 import { effectiveType } from '../../engine/dayContext';
 import { setEventSkipped } from '../../ui/loadEvents';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { db } from '../../db/db';
 import type { Expected } from '../../db/types';
@@ -18,7 +18,7 @@ import { savePins, setExpected } from '../../ui/weekPins';
 import { activeChoice, computeWeekPlan, useWeekPlanData, VIDEOS } from '../../ui/useWeekPlan';
 import WeekPrefill from '../../ui/WeekPrefill';
 import { KIND_STYLE } from '../../ui/WeekTable';
-import { PREFILL_KEY } from '../../ui/weekPins';
+import { calendarStamp, PREFILL_KEY } from '../../ui/weekPins';
 import { prefillPins } from '../../engine/weekPrefill';
 
 /** Wie auf der Pläne-Seite: grüner Punkt, sonst „Eingeschränkt“ / „Heute nicht“. */
@@ -132,7 +132,7 @@ export default function Week() {
     const trial = computeWeekPlan(data, prefs, ph.phase, budget, planOk, kept, { maxSessionMin: choice?.maxSessionMin, videoFirst: choice?.videoFirst, avoid });
     const r = prefillPins(trial.days, kept, todayKey);
     await savePins(r.pins, todayKey);
-    await db.settings.put({ key: PREFILL_KEY, value: r.prefill });
+    await db.settings.put({ key: PREFILL_KEY, value: { ...r.prefill, cal: await calendarStamp() } });
     const after = trial.days.filter((d) => d.weekKey === week0.key).map((d) => d.sessions.filter((x) => !x.done).map((x) => x.planId + x.sessionKey).join()).join('|');
     setReplanMsg(after === before ? '✓ Neu geplant – Termine lassen keine andere Verteilung zu.' : '✓ Woche neu verteilt.');
   };
@@ -147,7 +147,7 @@ export default function Week() {
     <>
       <WeekPrefill days={days} pins={data.pins} />
       <TrainingTabs />
-      <WeekGoalTop w={week0} days={days} />
+      <div className="wide-grid"><WeekGoalTop w={week0} days={days} />
       {replanNote && <div className="notice small" style={{ marginBottom: 12 }}>🔁 {replanNote}</div>}
 
       {briefing.length > 0 && (
@@ -178,16 +178,17 @@ export default function Week() {
         </div>
       )}
 
+      </div>
       {!vacOn && ph.phase !== 'season' && <PlaylistPicks use={`phase:${ph.phase}`} title={ph.phase === 'break' ? 'Für die Pause aus deiner Playlist' : 'Für die Vorbereitung aus deiner Playlist'} note={ph.phase === 'break' ? 'Jetzt ist Zeit für längere Einheiten, Laufen und Ausgleichssport. Die erste Woche nach der Saison locker angehen.' : 'Athletik und Intervalle für die Vorbereitung. Harte Videos nicht am Tag vor einem Testspiel.'} />}
 
-      {days.map((d, i) => {
+      <div className="wide-grid three">{days.map((d, i) => {
         const isToday = i === 0;
         const newWeek = i > 0 && d.weekKey !== days[i - 1].weekKey;
         const w = weeks.find((x) => x.key === d.weekKey)!;
         return (
-          <div key={d.key}>
+          <Fragment key={d.key}>
             {newWeek && (
-              <div className="card" style={{ padding: '10px 16px' }}>
+              <div className="card span-all" style={{ padding: '10px 16px' }}>
                 <b className="small">Woche ab Mo {dm(w.monday)}{w.partial ? ' (Vorschau)' : ''}</b>
                 <WeekSummary w={w} compact ski={vacOn && !!data.vacation?.ski} />
               </div>
@@ -257,9 +258,9 @@ export default function Week() {
               {isToday && swapMsg && <div className="notice small" style={{ marginTop: 8, borderColor: swapMsg.bad ? 'var(--danger)' : undefined }}>{swapMsg.text.map((t, j) => <div key={j}>{t}</div>)}</div>}
               {isToday && pinnedInView && <button className="linklike small" style={{ marginTop: 8, textDecoration: 'underline', display: 'block' }} onClick={unpin}>Festlegungen aufheben, wieder automatisch planen</button>}
             </div>
-          </div>
+          </Fragment>
         );
-      })}
+      })}</div>
 
       {Object.values(data.pins).some((v) => Array.isArray(v) && v.some((x) => x.auto)) && <button className="btn block" style={{ marginBottom: 10 }} onClick={replan}>🔁 Woche neu planen</button>}
       {replanMsg && <div className="notice small" style={{ marginBottom: 10 }}>{replanMsg}</div>}

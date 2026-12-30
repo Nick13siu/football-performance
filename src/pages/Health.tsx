@@ -142,6 +142,7 @@ export default function Health() {
   const linked = data.today ? [ILL_TO_SYMPTOM[data.today.illness], ...data.today.complaints.map((k) => COMPLAINT_TO_SYMPTOM[k])].filter(Boolean) as string[] : [];
   return (
     <>
+      <div className="split"><div>
       <div className="card">
         <h2>Tipp des Tages</h2>
         <b>{tip.title}</b>
@@ -189,6 +190,7 @@ export default function Health() {
           })}</ul>
         </div>
       )}
+      </div><div>
       <div className="card">
         <h2>Beschwerden & Krankheit</h2>
         <p className="small muted" style={{ marginTop: 0 }}>{symptoms.disclaimer}</p>
@@ -197,6 +199,7 @@ export default function Health() {
       <Link to="/health/report" className="card" style={{ display: 'block' }}>
         <h2>Kurzbericht für Arzt oder Physio</h2>
       </Link>
+      </div></div>
     </>
   );
 }

@@ -33,4 +33,15 @@ export function mergeSnapshots(list: Snapshot[], now = Date.now()): Snapshot {
   return out;
 }
 
+/** Enthält der zusammengeführte Stand etwas, das auf GitHub noch fehlt oder dort älter ist? */
+export function needsUpload(merged: Snapshot, remote: Snapshot | null): boolean {
+  if (!remote) return true;
+  for (const [table, recs] of Object.entries(merged.tables)) for (const [nk, r] of Object.entries(recs)) {
+    const o = remote.tables?.[table]?.[nk];
+    if (!o || r.t > o.t) return true;
+  }
+  for (const [table, list] of Object.entries(merged.tomb)) for (const [nk, t] of Object.entries(list)) if (!(remote.tomb?.[table]?.[nk] >= t)) return true;
+  return false;
+}
+
 export const countRecords = (s: Snapshot) => Object.values(s.tables).reduce((n, r) => n + Object.keys(r).length, 0);

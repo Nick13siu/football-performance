@@ -5,7 +5,14 @@ import type { Pin, Pins, PlanDay } from './weekPlan';
  * Grundlage sind die Termine aus SpielerPlus (rollierend, nichts fest auf Mo/Di/Do). Ändert sich in der Woche ein Termin,
  * wird der Rest der Woche neu vorbefüllt (ein neues Spiel ändert auch die Nachbartage). Eigene Festlegungen bleiben immer.
  */
-export interface Prefill { week: string; sig: Record<string, string> }
+export interface Prefill {
+  week: string; sig: Record<string, string>;
+  /** Stand der Kalenderdaten, mit denen geplant wurde. */
+  cal?: string;
+}
+
+/** Kennt dieses Gerät mindestens die Termine, mit denen das andere geplant hat? Sonst planen sich zwei Geräte gegenseitig um. */
+export const calendarUpToDate = (own: string | undefined, prefill: Prefill) => !prefill.cal || (own ?? '') >= prefill.cal;
 
 /** Termin-Fingerabdruck eines Tages: Vereinstraining und Spiel mit Uhrzeit. */
 export const daySig = (d: Pick<PlanDay, 'club' | 'match'>) => `${d.club?.start ?? ''}|${d.match?.start ?? ''}`;

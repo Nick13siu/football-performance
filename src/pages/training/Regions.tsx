@@ -20,17 +20,17 @@ export default function Regions() {
       <TrainingTabs />
       {active && <Link to={`/training/workout/${active.id}`} className="card" style={{ display: 'block', borderColor: 'var(--accent)' }}><h2>Laufendes Training</h2><b>{active.title}</b> <span className="muted small">fortsetzen ›</span></Link>}
       {sections.map(([r, label]) => (
-        <div key={r}>
+        <div key={r} className="full">
           <div className="eyebrow" style={{ margin: '12px 0 8px' }}>{label}</div>
-          <div className="grid2">
+          <div className="grid2 full tiles">
             {groups.filter((g) => g.region === r).map((g) => (
               <Link key={g.id} to={`/training/muscle/${g.id}`} className="tile"><b>{g.name}</b><span>{count(g.id)} Übungen</span></Link>
             ))}
           </div>
         </div>
       ))}
-      <div className="eyebrow" style={{ margin: '12px 0 8px' }}>Nach Material</div>
-      <div className="grid2">
+      <div className="eyebrow full" style={{ margin: '12px 0 8px' }}>Nach Material</div>
+      <div className="grid2 full tiles">
         <Link to="/training/muscle/band" className="tile"><b>Mit Terra-Band</b><span>{exercises.filter((e) => e.equipment.includes('band')).length} Übungen</span></Link>
       </div>
       
