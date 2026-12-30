@@ -1,3 +1,4 @@
+import { useClock } from './useClock';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -17,6 +18,7 @@ const R = 26, C = 2 * Math.PI * R;
 
 /** Daten für den Ring: dieselben Quellen wie Check-in-Ampel, Muskelfigur und Tageskarte (keine Doppelrechnung). */
 function useMatchReadiness(muscles: Map<MuscleId, { light: Light }>): MatchReadiness | undefined {
+  const clock = useClock();
   const lc = useLoadContext();
   const d = useLiveQuery(async () => {
     const now = new Date();
@@ -29,7 +31,7 @@ function useMatchReadiness(muscles: Map<MuscleId, { light: Light }>): MatchReadi
     const ends = new Map(events.filter((e) => e.id != null).map((e) => [e.id!, new Date(e.end || e.start).getTime()]));
     const last = teamLoads.map((t) => ({ t, end: ends.get(t.eventId) ?? new Date(t.date + 'T20:00').getTime() })).filter((x) => x.end <= now.getTime()).sort((a, b) => b.end - a.end)[0];
     return { rd, hr, h, lastTeam: last ? { srpe: last.t.minutes * last.t.rpe, hoursAgo: Math.floor((now.getTime() - last.end) / 36e5) } : undefined };
-  }, []);
+  }, [clock]);
   if (!lc || !d) return undefined;
   return calculateReadiness({ readiness: d.rd.readiness, checkin: d.rd.today, hrDelta: d.hr?.delta ?? null, muscles, hoursSinceHardLegs: d.h, lastTeam: d.lastTeam, daysSinceMatch: lc.ctx.day.daysSinceMatch });
 }

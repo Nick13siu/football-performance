@@ -41,7 +41,7 @@ export default function Mobility() {
   const exercises = useLiveQuery(() => db.exercises.toArray());
   const plans = useLiveQuery(() => db.plans.bulkGet(['regen_roll', 'mobility_flow', 'knee_thigh']));
   const cal = useCalendar();
-  const sitting = useLiveQuery(async () => !!(await db.checkins.get(dateKey()))?.sitting, []);
+  const sitting = useLiveQuery(async () => !!(await db.checkins.get(dateKey()))?.sitting, [dateKey()]);
   const [sitSel, setSit] = useState<string | null>(null);
   const [region, setRegion] = useState('hip');
   if (!exercises || !plans) return null;

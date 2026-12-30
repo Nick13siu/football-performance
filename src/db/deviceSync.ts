@@ -113,6 +113,10 @@ export async function localSnapshot(db: PerformanceDB = defaultDb, device?: stri
   const events = await db.events.toArray();
   const keyById = new Map(events.map((e) => [e.id!, eventKey(e)]));
   for (const e of events) if (e.source !== 'spielerplus') add('events', eventKey(e), e.id, strip(e as never, 'id'));
+  // Vergangene Vereinstermine: SpielerPlus liefert sie irgendwann nicht mehr. Ein neues Gerät kennt sie dann nicht,
+  // und Bewertungen dazu fehlen in Match-Readiness, Muskel-Ampel und Verlauf. Absage (2) schlägt Termin (1).
+  const nowIso = new Date().toISOString();
+  for (const e of events) if (e.source === 'spielerplus' && e.externalUid && e.start < nowIso) (s.tables.pastEvents ??= {})[eventKey(e)] = { t: e.cancelled ? 2 : 1, v: strip(e as never, 'id', 'importedAt', 'gone') };
   const sets = await db.setLogs.toArray();
   for (const w of await db.workouts.toArray()) {
     const own = sets.filter((x) => x.workoutId === w.id).map((x) => strip(x as never, 'id', 'workoutId'));
@@ -159,6 +163,13 @@ export async function applySnapshot(merged: Snapshot, db: PerformanceDB = defaul
     }
     for (const [nk, r] of Object.entries(tb.events ?? {})) if (newer('events', nk, r)) {
       const id = await db.events.put({ ...r.v, ...(idByKey.has(nk) ? { id: idByKey.get(nk) } : {}) } as never); idByKey.set(nk, id as number); setTime('events', id, r.t); changes++;
+    }
+    const byKey = new Map(events.map((e) => [eventKey(e), e]));
+    for (const [nk, r] of Object.entries(tb.pastEvents ?? {})) {
+      const own = byKey.get(nk);
+      if (!own) { idByKey.set(nk, (await db.events.add({ ...r.v, gone: true } as never)) as number); changes++; }
+      // Kurz vorher abgesagt, während dieses Gerät aus war
+      else if (r.t === 2 && own.gone && !own.cancelled) { await db.events.update(own.id!, { cancelled: true }); changes++; }
     }
     for (const [nk, r] of Object.entries(tb.workouts ?? {})) if (newer('workouts', nk, r)) {
       const { sets, ...w } = r.v as { sets?: Record<string, unknown>[] } & Record<string, unknown>;

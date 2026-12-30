@@ -66,17 +66,17 @@ describe('Abgleich Laptop ↔ iPhone', () => {
     }
   });
 
-  it('Bewertung für einen Termin, den das Gerät noch nicht kennt, geht nicht verloren', async () => {
+  it('Angabe zu einem künftigen Termin, den das Gerät noch nicht kennt, geht nicht verloren', async () => {
     const a = new PerformanceDB('sync-a-3'), b = new PerformanceDB('sync-b-3');
     installTracking(a); installTracking(b);
-    const id = (await a.events.add({ source: 'spielerplus', externalUid: 'neu', type: 'club_training', title: 'Training', start: '2026-12-16T18:00:00Z', end: '2026-12-16T19:30:00Z' } as never)) as number;
-    await a.teamLoads.put({ eventId: id, date: '2026-12-16', kind: 'club_training', minutes: 80, rpe: 6, savedAt: 'x' });
+    const id = (await a.events.add({ source: 'spielerplus', externalUid: 'neu', type: 'club_training', title: 'Training', start: '2099-12-16T18:00:00Z', end: '2099-12-16T19:30:00Z' } as never)) as number;
+    await a.teamLoads.put({ eventId: id, date: '2099-12-16', kind: 'club_training', minutes: 80, rpe: 6, savedAt: 'x' });
     await wait();
     const shared = await sync(a, null);
     const afterB = await sync(b, shared); // b hat den Termin noch nicht
     expect(await b.teamLoads.count()).toBe(0);
     expect(Object.keys(afterB.tables.teamLoads ?? {})).toEqual(['uid:neu']);
-    const idB = (await b.events.add({ source: 'spielerplus', externalUid: 'neu', type: 'club_training', title: 'Training', start: '2026-12-16T18:00:00Z', end: '2026-12-16T19:30:00Z' } as never)) as number;
+    const idB = (await b.events.add({ source: 'spielerplus', externalUid: 'neu', type: 'club_training', title: 'Training', start: '2099-12-16T18:00:00Z', end: '2099-12-16T19:30:00Z' } as never)) as number;
     await sync(b, afterB);
     expect((await b.teamLoads.get(idB))?.rpe).toBe(6);
   });

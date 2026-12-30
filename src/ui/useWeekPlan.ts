@@ -1,3 +1,4 @@
+import { useClock } from './useClock';
 import { prepWeek, resolvePhase } from '../engine/phase';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
@@ -21,6 +22,7 @@ const ZONE2_EX = new Set(['easy_run', 'long_run', 'peloton_recovery', 'tempo_run
 
 /** Alle Daten, die der Wochenplaner braucht (Wochenansicht und Coach-Karte im Cockpit). */
 export function useWeekPlanData() {
+  const clock = useClock();
   return useLiveQuery(async () => {
     const now = new Date();
     const [events, overrides, workouts, plans, rd, teamLoads, vacation, exercises, pins, homes, runGoal, testGoals, weekChoice] = await Promise.all([loadEvents(), db.eventOverrides.toArray(), db.workouts.toArray(), db.plans.toArray(), loadReadiness(now), db.teamLoads.toArray(), loadVacation(), db.exercises.toArray(), loadPins(), loadHomes(), db.settings.get('runGoal'), db.settings.get('testGoals'), db.settings.get('weekChoice')]);
@@ -36,7 +38,7 @@ export function useWeekPlanData() {
     workouts.forEach((w) => { const v = w.planId?.startsWith("video:") ? PICKS.find((x) => `video:${x.n}` === w.planId) : undefined; if (v?.kind && w.id != null) workoutKinds.set(w.id, v.kind); });
     return { events, ov, expected, workouts, plans, readiness: rd.readiness, teamLoads, vacation, exercises, pins, workoutKinds, homes, gear: planGear(plans, exercises),
       runGoal: runGoal?.value as RunGoalLite | undefined, testGoals: testGoals?.value as Record<string, number> | undefined, weekChoice: weekChoice?.value as WeekChoice | undefined };
-  }, []);
+  }, [clock]);
 }
 export type WeekPlanData = NonNullable<ReturnType<typeof useWeekPlanData>>;
 

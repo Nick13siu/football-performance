@@ -20,6 +20,8 @@ export interface CalendarEvent {
   /** Eigene Termine: wie stark die Beine belastet werden (z. B. Schulsport, Volkslauf). */
   legLoad?: Load;
   cancelled?: boolean;
+  /** Vergangener Termin, den SpielerPlus nicht mehr liefert (nur dieses Gerät, wird nicht abgeglichen). */
+  gone?: boolean;
   /** Grund, warum die App den Termin ignoriert (Vereinspause oder eigene Absage). */
   skipReason?: string;
   importedAt?: string;

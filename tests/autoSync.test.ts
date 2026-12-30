@@ -1,5 +1,6 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { mergeEvents } from '../src/calendar/sync';
 import { PerformanceDB } from '../src/db/db';
 import { applySnapshot, deviceName, installTracking, localSnapshot, syncDevices } from '../src/db/deviceSync';
 import { emptySnapshot, needsUpload } from '../src/db/syncCore';
@@ -128,5 +129,33 @@ describe('Hilfen', () => {
     expect(calendarUpToDate(undefined, p)).toBe(false);
     expect(calendarUpToDate('2026-12-30T12:00:00Z', p)).toBe(true);
     expect(calendarUpToDate(undefined, { week: 'w', sig: {} })).toBe(true);
+  });
+});
+
+describe('Gleiche Werte auf beiden Geräten', () => {
+  const past = { source: 'spielerplus', type: 'match', title: 'Hallenspiel', start: '2026-12-20T17:00:00.000Z', end: '2026-12-20T18:30:00.000Z' } as const;
+  it('alter Vereinstermin, den SpielerPlus nicht mehr liefert, kommt samt Bewertung aufs iPad', async () => {
+    fakeGitHub();
+    const phone = await device('same-a1'), pad = await device('same-b1');
+    const id = (await phone.events.add({ ...past, externalUid: 'alt' } as never)) as number;
+    await phone.teamLoads.put({ eventId: id, date: '2026-12-20', kind: 'match', minutes: 90, rpe: 8, savedAt: 'x' });
+    await pad.events.add({ ...past, title: 'anderer', externalUid: 'andere-id' } as never); // andere lokale IDs
+    await syncDevices(phone); await syncDevices(pad);
+    const ev = (await pad.events.where('externalUid').equals('alt').first())!;
+    expect((await pad.teamLoads.get(ev.id!))?.rpe).toBe(8);
+    // Der nächste Kalenderabruf ohne diesen Termin lässt ihn stehen
+    await mergeEvents([], 'spielerplus', pad);
+    expect((await pad.events.get(ev.id!))?.cancelled).toBeFalsy();
+  });
+  it('kurzfristige Absage gilt auch auf dem Gerät, das aus war; gelieferte Termine bleiben', async () => {
+    fakeGitHub();
+    const phone = await device('same-a2'), pad = await device('same-b2');
+    await phone.events.bulkAdd([{ ...past, externalUid: 'weg', cancelled: true }, { ...past, externalUid: 'da', contentHash: 'h', cancelled: true }] as never);
+    await pad.events.bulkAdd([{ ...past, externalUid: 'weg' }, { ...past, externalUid: 'da', contentHash: 'h' }] as never);
+    await mergeEvents([{ ...past, externalUid: 'da', contentHash: 'h' } as never], 'spielerplus', pad);
+    await syncDevices(phone); await syncDevices(pad);
+    const c = async (u: string) => !!(await pad.events.where('externalUid').equals(u).first())?.cancelled;
+    expect(await c('weg')).toBe(true);
+    expect(await c('da')).toBe(false);
   });
 });

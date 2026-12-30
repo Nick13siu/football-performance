@@ -1,3 +1,4 @@
+import { useClock } from './useClock';
 import { loadEvents } from './loadEvents';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -31,11 +32,12 @@ function Rate({ e, type }: { e: CalendarEvent; type: EventType }) {
 
 /** 10-Sekunden-Abfrage nach Vereinstraining oder Spiel (Session-RPE, Foster 2001). */
 export default function TeamLoadPrompt() {
+  const clock = useClock();
   const data = useLiveQuery(async () => {
     const [events, overrides, loads, vac] = await Promise.all([loadEvents(), db.eventOverrides.toArray(), db.teamLoads.toArray(), loadVacation()]);
     const ov = new Map<number, EventType>(); overrides.forEach((o) => o.typeOverride && ov.set(o.eventId, o.typeOverride));
     return { open: unratedTeamEvents(events, loads, new Date(), ov, vac).slice(0, 3), ov };
-  }, []);
+  }, [clock]);
   if (!data || data.open.length === 0) return null;
   return (
     <div className="card" id="team" style={{ borderColor: 'var(--accent)' }}>

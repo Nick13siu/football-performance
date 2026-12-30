@@ -1,3 +1,4 @@
+import { useClock } from './useClock';
 import { useComputedWeek } from './useWeekPlan';
 import { planGoal } from '../engine/weekPlan';
 import { useState } from 'react';
@@ -21,7 +22,8 @@ import { VerdictPill } from './bits';
 
 /** Was noch zu tun ist (dieselbe Liste wie in der Glocke). */
 export function OpenEntriesCard() {
-  const list = useLiveQuery(() => loadTasks(), []);
+  const clock = useClock();
+  const list = useLiveQuery(() => loadTasks(), [clock]);
   if (!list || list.length === 0) return null;
   return (
     <div className="card">
@@ -48,7 +50,8 @@ const shortDay = (iso: string) => `${new Date(iso).toLocaleDateString('de-DE', {
 
 /** Eine Zeile im Cockpit: Wochenziel und nächster Termin. Tippen führt zur Woche. */
 export function WeekLine({ ctx }: { ctx: DayContext }) {
-  const p = useLiveQuery(goalProgress, []);
+  const clock = useClock();
+  const p = useLiveQuery(goalProgress, [clock]);
   const cw = useComputedWeek();
   if (!p || !cw) return null;
   // Gleiche Zahl wie das Wochenziel auf der Wochenseite: erledigt + eingeplant (Nick, 24.12.).
