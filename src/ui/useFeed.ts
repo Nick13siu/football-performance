@@ -1,3 +1,4 @@
+import { useClock } from './useClock';
 import { workoutKind } from '../engine/weekPlan';
 import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -70,7 +71,8 @@ export async function loadTasks(now = new Date()): Promise<FeedTask[]> {
 
 /** Glocke: Aufgaben, Neuigkeiten der App und empfangene Push-Mitteilungen. */
 export function useFeed() {
-  const tasks = useLiveQuery(() => loadTasks(), []);
+  const clock = useClock();
+  const tasks = useLiveQuery(() => loadTasks(), [clock]);
   const read = useLiveQuery(async () => new Set(((await db.settings.get('newsRead'))?.value as string[] | undefined) ?? []), []);
   const [inbox, setInbox] = useState<InboxMessage[]>([]);
   useEffect(() => {

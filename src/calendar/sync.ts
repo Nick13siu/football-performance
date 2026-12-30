@@ -23,16 +23,17 @@ export async function mergeEvents(incoming: CalendarEvent[], source: EventSource
       seen.add(uid);
       const old = byUid.get(uid);
       if (!old) { await db.events.add({ ...ev, importedAt }); result.added++; }
-      else if (old.contentHash !== ev.contentHash || old.cancelled) {
-        await db.events.update(old.id!, { ...ev, importedAt, cancelled: ev.cancelled });
+      else if (old.contentHash !== ev.contentHash || old.cancelled || old.gone) {
+        await db.events.update(old.id!, { ...ev, importedAt, cancelled: ev.cancelled, gone: undefined });
         result.updated++;
       } else result.unchanged++;
     }
     for (const old of existing) {
-      if (!seen.has(old.externalUid!) && !old.cancelled && new Date(old.start) > now) {
+      if (seen.has(old.externalUid!) || old.cancelled) continue;
+      if (new Date(old.start) > now) {
         await db.events.update(old.id!, { cancelled: true });
         result.removed++;
-      }
+      } else if (!old.gone) await db.events.update(old.id!, { gone: true });
     }
   });
   return result;

@@ -1,3 +1,4 @@
+import { useClock } from './useClock';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
@@ -9,12 +10,13 @@ import { CompactPicks } from './PlaylistPicks';
 
 /** Hinweise im Cockpit: Urlaub, Backup, Belastungssprung, Entlastungswoche. */
 export default function CockpitNotices() {
+  const clock = useClock();
   const d = useLiveQuery(async () => {
     const [vac, backup, loads, workouts, checkins, nCheck] = await Promise.all([loadVacation(), daysSinceBackup(), db.teamLoads.toArray(), db.workouts.toArray(), db.checkins.orderBy('date').reverse().limit(5).toArray(), db.checkins.count()]);
     const lastW = workouts.filter((w) => w.finishedAt).sort((a, b) => b.finishedAt!.localeCompare(a.finishedAt!))[0];
     const sets = lastW?.id != null ? await db.setLogs.where('workoutId').equals(lastW.id).toArray() : [];
     return { vac, backup, trend: loadTrend(loadEntries(loads, workouts)), deload: deloadAdvice(checkins, sets), hasData: nCheck + workouts.length + loads.length > 0 };
-  }, []);
+  }, [clock]);
   if (!d) return null;
   const pct = d.trend.change != null ? Math.round(d.trend.change * 100) : 0;
   return (

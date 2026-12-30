@@ -1,3 +1,4 @@
+import { useClock } from '../ui/useClock';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -123,6 +124,7 @@ function CheckInForm({ initial, onDone, garmin }: { initial?: CheckIn; onDone: (
 }
 
 export default function Health() {
+  useClock(); // Tageswechsel, wenn die App offen bleibt
   const key = dateKey();
   const data = useLiveQuery(async () => {
     const from = new Date(); from.setDate(from.getDate() - 15);
